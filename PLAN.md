@@ -32,11 +32,12 @@ Status: `todo` · `doing` · `done` · `blocked`. Owner `?` = unassigned.
 | Q3 Sweet spot in closeness to the image? | pilot done (weak) | off-image captions lose (21/22), literal ones gain nothing (p 0.05–0.13) |
 | Next steps | todo | choose 2 questions (suggested: Q1 + Q2), hand-validate clusters, threshold sensitivity + HDBSCAN, replicate on cartoon 540, mixed model with cartoon random effects |
 
-## Chapter 2: the wording (same joke, which version wins?)
-| item | owner | status | notes |
-|---|---|---|---|
-| Length, rare words, proper names (spaCy), GPT-2 perplexity | ? | doing | early: best at 7–9 words (uniform era: 7–11 words), more predictable captions win |
-| Paired comparisons within joke clusters | ? | todo | reuse `cluster_captions` from Ch.1 |
+## Chapter 2: the wording (same joke, which version wins?). Owner: Nathan, Zhihao
+| item | status | evidence so far (`reports/ch2_wording_report.md`) |
+|---|---|---|
+| Features + same-joke fixed-effects regression | pilot done | exclamation (−0.048, 22/22) and GPT-2 surprisal (−0.039, 21/22) lose; joke 67% vs versions 33% of real differences, and our 17 features capture 3% of the versions part |
+| Pair prediction on unseen cartoons, TF-IDF baseline | pilot done | confident pairs: features 58.8%, TF-IDF 56.0%, both 60.7% |
+| Next steps | todo | hand-validate clusters (P2 if time allows), non-linear length, caption-level required knowledge (P3) |
 
 ## Chapter 3: the outside world (topical humor)
 | item | owner | status | notes |
@@ -44,11 +45,13 @@ Status: `todo` · `doing` · `done` · `blocked`. Owner `?` = unassigned.
 | Topic lexicons, bursts, Wikipedia pageviews | ? | doing | early: COVID 5.9% of captions in 2020, ρ = 0.71 with Wikipedia; topical jokes score lower |
 | Contest dates | ? | todo | use `load_official()` (official numbers); NextML numbers are shifted in 645–659 |
 
-## P2 deliverables (deadline: ?)
+## P2 deliverables (deadline: Fri 6 Nov 2026, 23:59 CET)
+Full tracker: `reports/p2_checklist.md`.
+
 | item | owner | status |
 |---|---|---|
-| `README.md` proposal (≤ 1000 words: abstract, RQs, datasets, methods, timeline, team) | ? | todo |
-| `results.ipynb` (single notebook, pipeline + math + preliminary results) | ? | todo |
+| `README.md` proposal (≤ 1000 words: abstract, RQs, datasets, methods, timeline, team) | Nathan | doing |
+| `results.ipynb` (single notebook, pipeline + math + preliminary results): reserved for the team merge. `results_chapter2.ipynb` holds Data + Ch.2, with Ch.1 and Ch.3 sections reserved for the team | team | todo |
 | `pip_requirements.txt` | Pablo | done |
 
 ## Open questions
@@ -56,5 +59,9 @@ Status: `todo` · `doing` · `done` · `blocked`. Owner `?` = unassigned.
   `lil-KLUCB`. State this in the notebook (TA asked to show the evidence and mention the label).
 
 ## Log (only entries whose *why* matters later)
+- 2026-11-04: Contest 540 is a sanity check only, not a replication or a basis for verdicts. One cartoon of its size gets the expected sign 100% of the time for exclamation and about 50–60% for null features, so it can't confirm or overturn much.
+- 2026-11-04: Automatic searches for caption–anomaly links found nothing; do not retry (`MS3/uncanny/findings.md`). Lead for Ch.1 Q3: middle-distance captions win in 18/22, but not on 540.
+- 2026-11-03: Ch.2 target is the z-score, not `#votes`. `end_surprisal` must drop trailing punctuation, or it
+  measures the final period (first version gave a false effect).
 - 2026-11-03: Uniform set curated to 22 cartoons. Three snapshot duplicates, 657.csv belongs to image
   656, numbering shifted vs official. Evidence: finalists search + CLIP matching + NextML issue #38.

@@ -1,0 +1,13 @@
+test,explore_median,explore_pos,explore_p,confirm_median,confirm_pos,confirm_p,c540
+T2 anomaly-only direction,-0.0281,5/11,0.3652,-0.0015,4/11,0.3203,0.0442
+T2 control: other anomaly,-0.0185,5/11,0.4131,-0.0003,5/11,0.8311,0.0151
+T5 entity similarity,-0.0596,5/11,0.1475,-0.0329,4/11,0.4131,0.0228
+T5 control: other entities,-0.0133,4/11,0.3652,-0.0027,4/11,0.2402,0.1132
+T3 quadratic term (sim_U),-0.7904,2/11,0.0537,-0.7077,2/11,0.0322,0.171
+T4 joke level sim_U,-0.1514,2/11,0.0068,-0.0428,5/11,0.5771,-0.275
+T4 joke level anomaly-only,-0.1742,1/11,0.002,-0.0018,5/11,0.7646,-0.1611
+T6 winner words near anomaly,0.003,6/11,0.9658,-0.009,3/11,0.5195,0.0062
+T6 control: other anomaly,0.0046,6/11,0.5195,-0.0155,3/11,0.3652,-0.0073
+T1 anomaly gain (GPT-2),-0.012,5/11,0.7646,-0.0125,4/11,0.3652,-0.0347
+T1 control: other anomaly,-0.0159,4/11,0.1475,-0.013,3/11,0.3203,-0.0004
+"T1 gain, captions without anomaly words",0.0206,7/11,0.7646,-0.018,5/11,0.8311,-0.0244

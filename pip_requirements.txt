@@ -15,6 +15,10 @@ torch>=2.3
 torchvision>=0.18
 sentence-transformers>=2.7
 open-clip-torch>=2.24
+transformers>=4.40
+spacy>=3.7
+wordfreq>=3.1
+vaderSentiment>=3.3
 jupyter
 ipykernel
 nbformat
