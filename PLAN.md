@@ -41,8 +41,11 @@ Status: `todo` · `doing` · `done` · `blocked`. Owner `?` = unassigned.
 ## Chapter 3: the outside world (topical humor)
 | item | owner | status | notes |
 |---|---|---|---|
-| Topic lexicons, bursts, Wikipedia pageviews | ? | doing | early: COVID 5.9% of captions in 2020, ρ = 0.71 with Wikipedia; topical jokes score lower |
-| Contest dates | ? | todo | use `load_official()` (official numbers); NextML numbers are shifted in 645–659 |
+| EDA: world timeline (Wikipedia), caption terms, topic lexicon v1 (frozen), first look at scores | Zhiqian | done (draft) | `notebooks/zhiqian_ch3_world_eda.ipynb`, `reports/ch3_world_report.md`, `src/data/wikipedia.py`, `src/models/world.py`, `data/lexicon/`. 20 topics, 2.6% of captions; 54% image-triggered. First look: score Δz mixed (11/22), polarization higher in 22/22 (not tested) |
+| Check the 877 draft validation labels (`data/lexicon/validation_sample.csv`, `label_check`) | ? (not Zhiqian) | todo | labels are an LLM draft; needed before P1/P2 |
+| P1: does a topical reference change z within cartoon? | Zhiqian | todo | sign test / Wilcoxon over 22 cartoons, within-cartoon permutation, Holm, length + placebo controls |
+| P2: do topical references polarize votes at equal score? | Zhiqian | todo | quadratic residual in score; also score-bin matching and multinomial resampling (possible artefact) |
+| Contest dates | Zhiqian | done | `official` from `load_official()`; submission window assumed [submission_end − 6, submission_end] |
 
 ## P2 deliverables (deadline: ?)
 | item | owner | status |

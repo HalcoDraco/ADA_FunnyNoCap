@@ -1,0 +1,671 @@
+{
+ "version": "v1-draft",
+ "frozen": false,
+ "note": "v1 rules as first written (section 5.2), before the co-occurrence expansion (expand_lexicon) and the validation fixes (fix_after_validation). The frozen lexicon is world_topics_v1.json.",
+ "topics": {
+  "shutdown": {
+   "include": [
+    "shutdowns?",
+    "government (?:is )?shut ?down",
+    "shut ?down the government",
+    "furlough\\w*"
+   ],
+   "ambiguous": [
+    "shut ?down"
+   ],
+   "context": [
+    "government",
+    "federal",
+    "congress",
+    "trump",
+    "walls?",
+    "pelosi",
+    "tsa",
+    "park rangers?",
+    "national parks?",
+    "paychecks?",
+    "washington",
+    "senate",
+    "president",
+    "schumer",
+    "mcconnell"
+   ],
+   "exclude": [
+    "l[- ]?train shut ?down",
+    "shut ?down (?:of )?the l[- ]?train"
+   ],
+   "broad": [
+    "shut ?down"
+   ],
+   "kind": "news_event",
+   "wiki": "2018–19_US_government_shutdown"
+  },
+  "border_wall": {
+   "include": [
+    "border walls?",
+    "build(?:s|ing)? (?:a|the|that|this|my|your|his|our|their) (?:big |beautiful |great |new )?wall",
+    "pay for (?:the|that|his|a|my|your|our) wall",
+    "(?:trump|trump's|president's) wall",
+    "wall (?:funding|money)",
+    "steel slats?",
+    "beautiful wall"
+   ],
+   "ambiguous": [
+    "walls?"
+   ],
+   "context": [
+    "border",
+    "mexic\\w*",
+    "pay for",
+    "trump",
+    "president",
+    "immigra\\w*",
+    "caravans?",
+    "migrants?",
+    "pelosi",
+    "shutdown",
+    "build\\w*"
+   ],
+   "exclude": [
+    "wall street",
+    "(?:the )?wolf of wall street",
+    "walls? have ears",
+    "off the wall",
+    "fly on the wall",
+    "writing on the wall",
+    "great wall(?: of china)?",
+    "humpty dumpty",
+    "pink floyd"
+   ],
+   "broad": [
+    "walls?"
+   ],
+   "kind": "news_event",
+   "wiki": "Mexico–United_States_barrier"
+  },
+  "us_elections": {
+   "include": [
+    "mid-?terms?",
+    "recounts?",
+    "recounting",
+    "blue wave",
+    "red wave",
+    "elections?",
+    "electoral",
+    "voter (?:fraud|suppression|id|registration|rolls?)",
+    "ballots?",
+    "polling (?:places?|stations?|booths?)",
+    "voting (?:machines?|booths?|rights)"
+   ],
+   "ambiguous": [
+    "vot(?:e|es|ed|ing|ers?)"
+   ],
+   "context": [
+    "democrats?",
+    "republicans?",
+    "gop",
+    "florida",
+    "georgia",
+    "north carolina",
+    "trump",
+    "congress",
+    "senate",
+    "house",
+    "candidates?",
+    "campaign\\w*",
+    "polls?",
+    "fraud",
+    "russia\\w*",
+    "hillary"
+   ],
+   "exclude": [],
+   "broad": [
+    "vot(?:e|es|ed|ing|ers?)"
+   ],
+   "kind": "news_event",
+   "wiki": "2018_United_States_elections"
+  },
+  "kavanaugh": {
+   "include": [
+    "kavanaugh",
+    "blasey",
+    "christine (?:blasey )?ford",
+    "i like beer",
+    "devil'?s triangle",
+    "boof(?:ing|ed)?"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [
+    "supreme court"
+   ],
+   "kind": "news_event",
+   "wiki": "Brett_Kavanaugh"
+  },
+  "amazon_hq2": {
+   "include": [
+    "hq ?2",
+    "amazon(?:'s)? (?:new |second )?(?:headquarters|hq|campus)",
+    "long island city",
+    "crystal city"
+   ],
+   "ambiguous": [
+    "amazon"
+   ],
+   "context": [
+    "queens",
+    "new york",
+    "nyc",
+    "virginia",
+    "headquarters",
+    "tax (?:breaks?|incentives?)",
+    "subsid\\w*",
+    "gentrif\\w*",
+    "cuomo",
+    "de ?blasio",
+    "moving (?:in|here|to)"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "wiki": "Amazon_HQ2"
+  },
+  "kondo": {
+   "include": [
+    "kondo",
+    "konmari",
+    "spark(?:s|ed|ing)? (?:\\w+ )?joy",
+    "tidying up",
+    "life-?changing magic"
+   ],
+   "ambiguous": [
+    "tid(?:y|ying|ied)",
+    "declutter\\w*"
+   ],
+   "context": [
+    "joy",
+    "marie",
+    "netflix",
+    "thank (?:it|them|you)",
+    "throw (?:it|them) (?:out|away)"
+   ],
+   "exclude": [],
+   "broad": [
+    "declutter\\w*"
+   ],
+   "kind": "news_event",
+   "wiki": "Marie_Kondo"
+  },
+  "fyre": {
+   "include": [
+    "fyre",
+    "ja rule",
+    "billy mcfarland"
+   ],
+   "ambiguous": [
+    "festival",
+    "cheese sandwich(?:es)?"
+   ],
+   "context": [
+    "islands?",
+    "bahamas",
+    "sandwich(?:es)?",
+    "influencers?",
+    "scam",
+    "documentary",
+    "netflix",
+    "hulu",
+    "models?",
+    "luxury",
+    "tents?"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "wiki": "Fyre_Festival"
+  },
+  "polar_vortex": {
+   "include": [
+    "polar vortex(?:es)?",
+    "bomb cyclone",
+    "arctic blast"
+   ],
+   "ambiguous": [
+    "vortex(?:es)?"
+   ],
+   "context": [
+    "polar",
+    "freez\\w*",
+    "chicago",
+    "midwest",
+    "winter",
+    "frigid",
+    "arctic",
+    "below zero",
+    "snow\\w*"
+   ],
+   "exclude": [],
+   "broad": [
+    "vortex(?:es)?"
+   ],
+   "kind": "news_event",
+   "wiki": "Polar_vortex"
+  },
+  "brexit": {
+   "include": [
+    "brexit\\w*",
+    "theresa may",
+    "backstop",
+    "article 50",
+    "remainers?",
+    "no-deal"
+   ],
+   "ambiguous": [
+    "theresa",
+    "parliament",
+    "british",
+    "britain",
+    "uk"
+   ],
+   "context": [
+    "deal",
+    "eu",
+    "europe\\w*",
+    "leave",
+    "vote\\w*",
+    "may"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "wiki": "Brexit"
+  },
+  "banksy": {
+   "include": [
+    "banksy",
+    "girl with (?:a |the )?balloon",
+    "love is in the bin"
+   ],
+   "ambiguous": [
+    "sotheby'?s",
+    "auction\\w*"
+   ],
+   "context": [
+    "shred\\w*",
+    "paintings?",
+    "art\\w*",
+    "canvas",
+    "frame",
+    "million"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "wiki": "Banksy"
+  },
+  "anti_vax": {
+   "include": [
+    "measles",
+    "anti-?vax\\w*",
+    "anti-?vaccin\\w*",
+    "unvaccinated",
+    "vaxx\\w*"
+   ],
+   "ambiguous": [
+    "vaccin\\w*"
+   ],
+   "context": [
+    "kids?",
+    "children",
+    "parents?",
+    "autism",
+    "believe",
+    "oppos\\w*",
+    "against",
+    "refus\\w*",
+    "not",
+    "n't",
+    "never",
+    "no"
+   ],
+   "exclude": [],
+   "broad": [
+    "vaccin\\w*"
+   ],
+   "kind": "news_event",
+   "wiki": "Measles"
+  },
+  "trump": {
+   "include": [
+    "trumps?",
+    "trump's",
+    "the president",
+    "potus",
+    "drumpf",
+    "maga",
+    "make america great(?: again)?",
+    "melania",
+    "ivanka",
+    "mar-a-lago",
+    "covfefe"
+   ],
+   "ambiguous": [
+    "donald"
+   ],
+   "context": [
+    "president",
+    "tax\\w*",
+    "white house",
+    "walls?",
+    "putin",
+    "tweet\\w*",
+    "twitter",
+    "golf\\w*",
+    "toupee",
+    "impeach\\w*",
+    "mueller",
+    "border",
+    "russia\\w*",
+    "j\\.?",
+    "orange",
+    "hair",
+    "election",
+    "america",
+    "fake news",
+    "covfefe"
+   ],
+   "exclude": [
+    "donald duck",
+    "trump cards?",
+    "trumped[- ]up",
+    "trumps (?:all|everything|mine|yours|the rest)"
+   ],
+   "broad": [
+    "donald",
+    "the president",
+    "white house",
+    "oval office"
+   ],
+   "kind": "persistent_politics",
+   "wiki": "Donald_Trump"
+  },
+  "mueller_russia": {
+   "include": [
+    "mueller",
+    "collu(?:sion|de|ded|ding)",
+    "putin",
+    "kremlin",
+    "special counsel",
+    "witch ?hunts?",
+    "manafort",
+    "comey",
+    "giuliani",
+    "michael cohen",
+    "russian (?:interference|meddling|hack\\w*|bots?|agents?|translator|interpreter|oligarchs?|spies|spy|trolls?)"
+   ],
+   "ambiguous": [
+    "russians?",
+    "russia",
+    "muller",
+    "barr",
+    "cohen",
+    "indict\\w*",
+    "subpoena\\w*",
+    "obstruct\\w*"
+   ],
+   "context": [
+    "trump",
+    "president",
+    "collu\\w*",
+    "election",
+    "hack\\w*",
+    "interfer\\w*",
+    "spy|spies",
+    "meddl\\w*",
+    "notes",
+    "translator",
+    "interpreter",
+    "white house",
+    "investigat\\w*",
+    "evidence",
+    "report",
+    "mueller",
+    "putin",
+    "special counsel",
+    "helsinki",
+    "emails?"
+   ],
+   "exclude": [
+    "russian (?:roulette|dressing|dolls?|ballet|novels?|literature|tea room)"
+   ],
+   "broad": [
+    "russians?",
+    "russia"
+   ],
+   "kind": "persistent_politics",
+   "wiki": "Robert_Mueller"
+  },
+  "trump_taxes": {
+   "include": [
+    "(?:trump|trump's|trumps|donald|president|president's|potus) (?:\\w+ ){0,3}tax(?:es| returns?| records| documents)"
+   ],
+   "ambiguous": [
+    "tax returns?",
+    "taxes"
+   ],
+   "context": [
+    "trump\\w*",
+    "donald",
+    "president\\w*",
+    "potus",
+    "release\\w*",
+    "his",
+    "irs",
+    "white house"
+   ],
+   "exclude": [],
+   "broad": [
+    "tax returns?"
+   ],
+   "kind": "persistent_politics",
+   "wiki": null
+  },
+  "fake_news_media": {
+   "include": [
+    "fake news",
+    "fox news",
+    "fox (?:&|and) friends",
+    "cnn",
+    "msnbc",
+    "hannity",
+    "tucker carlson",
+    "enemy of the people",
+    "breitbart",
+    "alternative facts",
+    "rachel maddow",
+    "maddow"
+   ],
+   "ambiguous": [
+    "fox"
+   ],
+   "context": [
+    "news",
+    "channel",
+    "tv",
+    "watch\\w*",
+    "television",
+    "cable"
+   ],
+   "exclude": [],
+   "broad": [
+    "news"
+   ],
+   "kind": "persistent_politics",
+   "wiki": "Fake_news"
+  },
+  "climate": {
+   "include": [
+    "climate change",
+    "global warming",
+    "climate (?:crisis|deniers?|denial|science|scientists?|skeptics?|hoax|emergency|action|accords?|refugees?)",
+    "paris (?:climate )?(?:accord|agreement)",
+    "greenhouse (?:gas|gases|effect)",
+    "carbon (?:footprint|emissions?|tax|neutral|dioxide)",
+    "green new deal",
+    "fossil fuels?",
+    "rising (?:sea|seas|oceans?|temperatures?)",
+    "sea levels?",
+    "melting (?:ice|glaciers?|ice caps?|polar)",
+    "ice caps?",
+    "greta"
+   ],
+   "ambiguous": [
+    "climate",
+    "warming",
+    "carbon",
+    "emissions"
+   ],
+   "context": [
+    "earth",
+    "planet",
+    "weather",
+    "temperatures?",
+    "heat\\w*",
+    "science",
+    "hoax",
+    "deny|denier|denial",
+    "believe",
+    "green",
+    "pollut\\w*",
+    "environment\\w*",
+    "ice"
+   ],
+   "exclude": [
+    "warming up",
+    "warm(?:ing)? up to"
+   ],
+   "broad": [
+    "climate",
+    "warming",
+    "environment\\w*",
+    "pollut\\w*"
+   ],
+   "kind": "persistent_issue",
+   "wiki": "Global_warming"
+  },
+  "metoo": {
+   "include": [
+    "#\\s?me ?too\\w*",
+    "metoo\\w*",
+    "me[- ]too (?:movement|era|age|moment|times?|complaints?|claims?|allegations?|accus\\w*|investigation|thing|generation|world|culture|stor(?:y|ies)|lawsuit|defen[cs]e)",
+    "sexual(?:ly)? (?:harass\\w*|assault\\w*|misconduct)",
+    "weinstein"
+   ],
+   "ambiguous": [
+    "me ?too",
+    "time'?s up",
+    "harass\\w*",
+    "inappropriate(?:ly)? touch\\w*"
+   ],
+   "context": [
+    "movement",
+    "era",
+    "harass\\w*",
+    "assault\\w*",
+    "hr",
+    "human resources",
+    "consent",
+    "allegations?",
+    "accus\\w*",
+    "kavanaugh",
+    "complain\\w*",
+    "lawsuit",
+    "sexual\\w*",
+    "grop\\w*"
+   ],
+   "exclude": [],
+   "broad": [
+    "harass\\w*",
+    "consent"
+   ],
+   "kind": "persistent_issue",
+   "wiki": "Me_Too_movement"
+  },
+  "game_of_thrones": {
+   "include": [
+    "game of thrones",
+    "winter is coming",
+    "khaleesi",
+    "daenerys",
+    "jon snow",
+    "john snow",
+    "cersei",
+    "lannisters?",
+    "targaryens?",
+    "white walkers?",
+    "iron throne",
+    "night'?s watch",
+    "hodor",
+    "tyrion",
+    "westeros",
+    "mother of dragons",
+    "house stark"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "pop_culture",
+   "wiki": "Game_of_Thrones"
+  },
+  "dating_apps": {
+   "include": [
+    "tinder",
+    "bumble",
+    "ok ?cupid",
+    "match\\.com",
+    "e-?harmony",
+    "grindr",
+    "swip(?:e|ed|ing) (?:left|right)",
+    "dating (?:apps?|sites?|profiles?)",
+    "online dating"
+   ],
+   "ambiguous": [
+    "hinge"
+   ],
+   "context": [
+    "dat\\w+",
+    "apps?",
+    "profiles?",
+    "swip\\w*",
+    "match\\w*"
+   ],
+   "exclude": [
+    "bumble ?bees?",
+    "flight of the bumble ?\\w*",
+    "bumble beast"
+   ],
+   "broad": [],
+   "kind": "brand",
+   "wiki": "Tinder_(app)"
+  },
+  "amazon": {
+   "include": [
+    "amazon",
+    "alexa",
+    "bezos",
+    "prime (?:delivery|day|members?|membership|now|video|shipping)"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [
+    "amazon (?:river|rain ?forests?|jungle|basin|women|warriors?|tribes?)",
+    "amazonian"
+   ],
+   "broad": [],
+   "kind": "brand",
+   "wiki": "Amazon_(company)"
+  }
+ }
+}
