@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Every week, thousands of people caption the same cartoon and readers rate the results. This shared prompt lets us compare responses while keeping the image fixed. We ask which captions receive higher crowd ratings through three chapters: the **idea**, its **wording**, and its **references to the outside world**. We study 22 cartoons with approximately even vote exposure (138k captions, 26.7M votes); uneven exposure complicates comparisons elsewhere. Initial analyses connect textual neighbour density with ratings, suggest modest predictive value for wording features, and find that topical references divide votes without raising ratings. Our story follows one image from individual captions to shared ideas and the week's news, distinguishing descriptive patterns from predictive performance. We aim to identify repeatable associations and their limits, rather than claim a causal recipe for humour.
+Every week, thousands of people caption the same cartoon and readers rate the results. This shared prompt lets us compare responses while keeping the image fixed. We ask which captions receive higher crowd ratings through three chapters: the **idea**, its **wording**, and its **references to the outside world**. We study 22 cartoons with approximately even vote exposure (138k captions, 26.7M votes); uneven exposure complicates comparisons elsewhere. Initial analyses link closeness to other captions with higher ratings, suggest modest predictive value for wording features, and find that topical references divide votes without raising ratings. Our story follows one image from individual captions to shared ideas and the week's news, distinguishing descriptive patterns from predictive performance. We aim to identify repeatable associations and their limits, rather than claim a causal recipe for humour.
 
 ## Research questions
 
@@ -20,8 +20,8 @@ Every week, thousands of people caption the same cartoon and readers rate the re
 
 **Chapter 3: the outside world**
 
-5. Do captions referring to current events score differently from comparable captions?
-6. Does this depend on how much public attention the event had that week?
+5. Do captions referring to current events receive different ratings or more divided votes than comparable captions?
+6. Do such references follow the week's public attention, and does it change their ratings?
 
 Chapter 3 is the first to be cut if time runs short.
 
@@ -38,9 +38,9 @@ Chapter 3 is the first to be cut if time runs short.
 
 **Target.** A caption's mean crowd rating (1–3), standardised within its cartoon. This differs from the magazine's official winner. We recompute ratings from category counts and retain source row identifiers.
 
-**Semantic families (Chapters 1 and 2).** MiniLM captions are grouped per cartoon by average-linkage cosine clustering. Three exploratory cuts use the 75th, 90th and 97th percentiles of an equal-cartoon nearest-neighbour sample. The primary distance cut is 0.122; it uses no ratings and is not a validated joke boundary. Human review is pending. TF-IDF is the separate lexical baseline.
+**Semantic families (Chapters 1 and 2).** Captions are grouped per cartoon by average-linkage clustering of MiniLM vectors. Three exploratory cuts use the 75th, 90th and 97th percentiles of an equal-cartoon nearest-neighbour sample. The main similarity anchor is 0.878; it uses no ratings and is not a validated joke boundary. Human review is pending. TF-IDF is the separate lexical baseline.
 
-**Chapter 1.** Density is mean similarity to ten neighbours of the same cartoon. We compare MiniLM and TF-IDF per-cartoon correlations, checking 5/10/20 neighbours and word-count adjustment. Group summaries include resolution sensitivity, coverage and shuffled-rating diagnostics. ICC is model-dependent, not a causal share attributable to ideas.
+**Chapter 1.** The neighbour score is the mean similarity to the ten closest captions of the same cartoon. We compare MiniLM and TF-IDF per-cartoon correlations, checking 5/10/20 neighbours and word-count adjustment. Group summaries include resolution sensitivity, coverage and shuffled-rating diagnostics. ICC is model-dependent, not a causal share attributable to ideas.
 
 **Chapter 2.** We compare formulations inside provisional families with a fixed-effects regression:
 
@@ -48,9 +48,9 @@ $$z_{ij}=\alpha_j+x_{ij}^\top\beta+\varepsilon_{ij}$$
 
 Here $\alpha_j$ is a family-specific baseline. Standard errors are clustered by cartoon, with a t reference and Holm correction across 17 features: length, punctuation, word frequency, sentiment and frozen SmolLM2-135M scores. Weighting and grouping resolution are sensitivity checks. Pair prediction holds out entire cartoons; clipping, scaling and TF-IDF fitting use training cartoons only. Comparing style with style plus language scores isolates the three language scores' joint contribution. These are associations: wording is not assigned and families may mix ideas.
 
-**Chapter 3.** A frozen, word-bounded lexicon of 20 topics, including non-news controls, tags 2.6% of captions, mostly prompted by the drawing. Within cartoons we compare topical and plain captions on ratings and, at equal rating, on extreme-vote shares, and relate topic shares to weekly pageviews. Validation labels are LLM drafts awaiting human review.
+**Chapter 3.** A frozen, word-bounded lexicon of 20 topics, including non-news controls, marks 2.6% of captions as topical, about half of them triggered by the drawing. Within cartoons we compare topical and plain captions on ratings and, at equal rating, on extreme-vote shares, and relate topic shares to weekly pageviews. Validation labels are LLM drafts awaiting human review.
 
-**Alternatives dropped.** Vote count is not the target; allocation periods are not pooled. CLIP is a scene-alignment control. Human descriptions already cover our sample.
+**Alternatives dropped.** Vote count is not the target. CLIP is a scene-alignment control. Human descriptions already cover our sample.
 
 **Communication.** The data story will walk through one cartoon, from captions to jokes and references.
 

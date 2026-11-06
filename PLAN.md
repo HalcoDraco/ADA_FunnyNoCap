@@ -46,7 +46,7 @@ The chapter tables below record historical pilots; current estimates and checks 
 | item | owner | status | notes |
 |---|---|---|---|
 | EDA: Wikipedia timeline, caption terms, frozen 20-topic lexicon | Zhiqian | done | `notebooks/zhiqian_ch3_world_eda.ipynb`, `reports/ch3_world_report.md`, `src/models/world.py`, `src/data/wikipedia.py`, `data/lexicon/` |
-| Integrate Chapter 3 into `results.ipynb` | Zhihao | done (branch `zhihao`) | topical 2.6%, 54% called by the drawing; ratings vs plain mixed (11/22); extreme-vote share higher at equal rating in 22/22 (score-bin matched) |
+| Integrate Chapter 3 into `results.ipynb` | Zhihao | done (branch `zhihao`) | topical 2.6%, 54% image-triggered; ratings vs plain mixed (11/22); extreme-vote share higher at equal rating in 22/22 (score-bin matched) |
 | Human check of the 877 draft validation labels (`label_check`) | ? | todo | labels are an LLM draft; needed before any claim |
 | Vote-resampling check of the polarization pattern | ? | todo | rating and split share the same votes |
 | Contest dates | Zhiqian | done | `official` via `load_official()`; submission week assumed [deadline − 6 days, deadline] |

@@ -111,6 +111,10 @@ def geometry(df, manifest, k=10):
     return df.merge(pd.concat(frames), on="caption_id", validate="one_to_one", sort=False), pd.concat(pairs, ignore_index=True)
 
 
+# Display names of the three cuts, matching family_counts and the notebook text.
+CUT_LABELS = {"Broad": "Broader", "Primary": "Main", "Strict": "Stricter"}
+
+
 def calibration(df):
     """Outcome-blind working cuts, not a learned definition of 'the same joke'."""
     # Give each cartoon the same influence on the calibration distribution.
@@ -330,8 +334,8 @@ def mean_interval(values):
 
 
 # --- Chapter 3: the outside world -------------------------------------------------------------
-# Lexicon, validation sample and image cues come from Zhiqian's exploration
-# (notebooks/zhiqian_ch3_world_eda.ipynb). The lexicon was frozen before ratings were examined.
+# Lexicon, validation sample and image cues come from Zhiqian's Chapter 3 exploration.
+# The lexicon was frozen before ratings were examined.
 
 LEXICON = Path("data/lexicon/world_topics_v1.json")
 LEXICON_DRAFT = Path("data/lexicon/world_topics_v1_draft.json")
@@ -340,6 +344,13 @@ TOPICAL_KINDS = ["news_event", "persistent_politics", "persistent_issue"]
 KIND_LABELS = {"news_event": "Dated news event", "persistent_politics": "Persistent politics",
                "persistent_issue": "Persistent issue", "pop_culture": "Control: pop culture",
                "brand": "Control: brand"}
+TOPIC_LABELS = {"shutdown": "Government shutdown", "border_wall": "Border wall", "us_elections": "US elections",
+                "kavanaugh": "Kavanaugh", "amazon_hq2": "Amazon HQ2", "kondo": "Marie Kondo",
+                "fyre": "Fyre Festival", "polar_vortex": "Polar vortex", "brexit": "Brexit", "banksy": "Banksy",
+                "anti_vax": "Measles / anti-vax", "trump": "Trump", "mueller_russia": "Mueller / Russia",
+                "trump_taxes": "Trump's taxes", "fake_news_media": "Fake news / media",
+                "climate": "Climate change", "metoo": "#MeToo", "game_of_thrones": "Game of Thrones",
+                "dating_apps": "Dating apps", "amazon": "Amazon"}
 WORLD_GROUPS = {"topical": "All topical", "free": "Free references", "image": "Image-triggered",
                 "control": "Controls"}
 # Words of a drawing's human description that can call a topic into the captions.
@@ -397,9 +408,10 @@ def world_tags(df):
 def topic_table(world):
     """Captions, drawings and the image-triggered share of each topic."""
     tags = world["tags"]
-    return pd.DataFrame({"Kind": world["kinds"].map(KIND_LABELS), "Captions": tags.sum(),
-                         "Drawings": (tags.groupby(world["official"]).sum() > 0).sum(),
-                         "Share in image-triggered drawings": (tags & world["in_image"]).sum() / tags.sum().clip(lower=1)})
+    table = pd.DataFrame({"Kind": world["kinds"].map(KIND_LABELS), "Captions": tags.sum(),
+                          "Drawings": (tags.groupby(world["official"]).sum() > 0).sum(),
+                          "Share in image-triggered drawings": (tags & world["in_image"]).sum() / tags.sum().clip(lower=1)})
+    return table.rename(index=TOPIC_LABELS).rename_axis("Topic")
 
 
 def lexicon_validation(df):
@@ -490,8 +502,8 @@ def world_scores(df, min_n=5):
 
 def world_summary(scores, outcomes=("z",)):
     """Drawings, how many are above plain captions, and the equal-drawing mean with its interval."""
-    names = {"z": "Rating z", "polar_adjusted": "Polarization · score-adjusted",
-             "polar_matched": "Polarization · score-bin matched"}
+    names = {"z": "Rating z", "polar_adjusted": "Extreme-vote share · rating-adjusted",
+             "polar_matched": "Extreme-vote share · same rating bin"}
     rows = []
     for outcome in outcomes:
         for group, label in WORLD_GROUPS.items():

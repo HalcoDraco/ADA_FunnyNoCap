@@ -89,7 +89,7 @@
   "chapter_3": {
     "status": "integrated on branch zhihao; descriptive",
     "topical_caption_share": 0.026,
-    "called_by_the_drawing_share": 0.54,
+    "image_triggered_share": 0.54,
     "rating_above_plain": "11/22 drawings",
     "extreme_votes_above_plain_matched": "22/22 drawings",
     "lexicon_before_fixes": {
@@ -98,7 +98,7 @@
     },
     "validation_labels": "LLM draft; human check pending"
   },
-  "notebook_sha256": "588ededb5179efe319aff6a7ec149ec87516ad2ad1d1116c5fd81c929e3a277a",
+  "notebook_sha256": "66f693f33582c504094b5ca3a9e170d03547bfac2dd9d99f42b2aa683a092faa",
   "integration_run": {
     "date": "2026-11-06",
     "python": "3.11.16",
@@ -113,8 +113,8 @@
       "pyarrow": "26.0.1",
       "nbclient": "0.11.0"
     },
-    "seconds_with_caches": 41,
-    "not_rerun": "three course-audit cells; their saved outputs come from the previous full run",
-    "reproduction": "all 18 re-executed unchanged code cells reproduced their saved text outputs"
+    "seconds_with_caches": 43,
+    "reproduction": "every code cell whose code and figure are unchanged reproduced its saved text output; changed figures, Chapter 3 and two relabelled outputs come from this run, with identical numbers",
+    "scope": "all 29 code cells, including the course audit (course data linked under data/raw/course)"
   }
 }
