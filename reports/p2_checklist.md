@@ -15,12 +15,12 @@ README sections are in [`README.md`](../README.md). Manual semantic family valid
 
 | | Objective | README | Notebook | Still to do |
 |---|---|---|---|---|
-| ✅ | Clear project and goals | Abstract, Research questions | Ch.2 intro | None |
+| ✅ | Clear project and goals | Abstract, Research questions | Main notebook introduction and chapter questions | None |
 | ✅ | Feasibility shown | Methods | Main notebook §1–3 | None |
-| ✅ | Preprocessing | Methods: Data and sample | Pablo §3; Ch.2 §2.1 | None |
+| ✅ | Preprocessing | Methods: Data and sample | Main notebook §0: counts recomputed, snapshots replaced, five rows excluded | None |
 | ✅ | Descriptive statistics | Methods: Data and sample | Main notebook §0: all-CSV audit, galleries, quality, allocation, distributions and length–rating plot; §3 topic shares | None |
 | ✅ | Handles the data size | Methods: Data and sample | Main notebook §0; resumable feature build, local caches documented in `docs/development.md` | None |
-| ✅ | Understands formats, distributions, missing values, correlations | None needed | Pablo §1–5; Ch.2 Data | None |
+| ✅ | Understands formats, distributions, missing values, correlations | None needed | Main notebook §0: variable table, audit of missing text, distributions; §2 score correlations | None |
 | ✅ | Enrich, filter, transform | Additional datasets, Methods | Main notebook §0 and §3 | None |
 | ✅ | Methods with essential math | Methods | Main notebook §0–3: ratings and z, ICC, fixed effects, pair model, within-drawing differences | None |
 | ✅ | Alternatives dropped | Alternatives dropped | Main notebook §0.5 and §1.3: allocation scope and generic models with lexical baseline | None |
@@ -42,14 +42,14 @@ README sections are in [`README.md`](../README.md). Manual semantic family valid
 | 🟡 | Single main notebook | `results.ipynb` presents Data + Ch.1–3, executed | Human family and Chapter 3 label validation |
 | ✅ | Logic in external modules | `src/` | None |
 | ✅ | Template structure | `src/`, `notebooks/`, `reports/`, `tests/`; original examples in `archive/template/` | None |
-| ⬜ | Everything on GitHub | Repo | Commit, push, confirm the submission repo |
+| 🟡 | Everything on GitHub | Repo: `main` pushed to `origin` (6 Nov) | Confirm the official submission repo |
 
 ## TA feedback
 
 | | Feedback | Where we address it | Still to do |
 |---|---|---|---|
-| ✅ | Use MiniLM and CLIP as feature extractors only | README: Joke clusters | None |
-| ✅ | Keep TF-IDF or bag-of-words as a baseline | Pablo §6.1; Ch.2 §2.5 | None |
+| ✅ | Use MiniLM and CLIP as feature extractors only | README: Semantic families; main notebook §1 | None |
+| ✅ | Keep TF-IDF or bag-of-words as a baseline | Main notebook §1 (neighbour scores) and §2 (prediction) | None |
 | ✅ | Try CLIP on a few cartoons first | Pablo §3.3 and §6.3; README: Alternatives dropped | None |
 | ✅ | Treat voting periods separately | README: Methods | None |
 | ✅ | Show the uniform evidence and mention the label | README: Methods; main notebook §0 | None |
@@ -74,11 +74,12 @@ README sections are in [`README.md`](../README.md). Manual semantic family valid
 - [x] Include essential math and inspect grouping/coverage sensitivity; primary cut comes from similarities, not ratings
 - [x] Run the current notebooks end to end (4 Nov)
 - [x] Run All after the final Data / Ch.1 / Ch.2 visual revision (6 Nov)
-- [ ] Run All again after Chapter 3 is added (the integration run skipped only the three course-audit cells)
+- [x] Run All again after Chapter 3 and the figure/text revision (6 Nov): full run including the course audit, 0 errors, saved outputs reproduced
 - [x] Organize notebooks, P3 scripts and reports; archive the original template examples (5 Nov)
 - [x] Execute GPU preprocessing and verify all 22 contests: MiniLM, CLIP-B/32 and SmolLM2 scores; keep results in `data/interim/gpu_bundle/`, archive execution ZIPs privately in ignored `.local/`
 - [x] Adapt and execute the main notebook using the verified bundle; cache CPU neighbours/trees, compare three cuts, run held-out TF-IDF/style/LM ablation
 - [ ] Complete `reports/review/semantic_families_review.csv` with human judgments
 - [ ] Check the 877 draft Chapter 3 labels by hand (`label_check` in `data/lexicon/validation_sample.csv`)
 - [x] Add the dataset diagram, simpler plots, length/neighbour checks and opt-in reconstruction instructions
-- [ ] Commit, push and confirm the submission repo
+- [x] Commit, merge into `main` and push (6 Nov)
+- [ ] Confirm the official submission repo
