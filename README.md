@@ -77,7 +77,7 @@ Here $\alpha_j$ is a family-specific baseline. Standard errors are clustered by 
 |---|---|---|
 | Pablo | Data download and curation, sampling-era analysis, Chapter 1 EDA and pilots | Complete Chapter 1 |
 | Nathan | Dataset introduction, Chapter 2 features, models and preliminary results | Complete Chapter 2 |
-| Roger | Integrated visual EDA, pipeline checks, Chapters 1–2 review | Validate and assemble results |
+| Roger | Led Chapters 1–2 refinement: EDA, model selection, embedding pipeline, robustness and interpretation | Validate and assemble results |
 | Zhiqian | Chapter 3 EDA: Wikipedia data, topic lexicon, validation sample | Complete Chapter 3 |
 | Zhihao | Chapter 3 review and integration; notebook explanations | Review and integrate results |
 
