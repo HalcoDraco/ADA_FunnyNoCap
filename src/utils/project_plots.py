@@ -80,9 +80,9 @@ def introduction(df, cartoon=636):
     ax = axes[1]; ax.axis("off")
     for y, row, label, color in zip([.96, .64, .32], selected,
             ["HIGHER CROWD RATING", "MIDDLE CROWD RATING", "LOWER CROWD RATING"], COLORS):
-        ax.text(0, y, label, color=color, fontsize=9, weight="bold", va="top")
-        ax.text(0, y-.065, textwrap.fill(row.caption, 53), fontsize=12, va="top", linespacing=1.5)
-        ax.text(0, y-.22, f"{row.score:.2f} / 3   ·   {int(row.votes):,} ratings   ·   SE {row.se:.3f}",
+        ax.text(.24, y, label, color=color, fontsize=9, weight="bold", va="top")
+        ax.text(.24, y-.065, textwrap.fill(row.caption, 53), fontsize=12, va="top", linespacing=1.5)
+        ax.text(.24, y-.22, f"{row.score:.2f} / 3   ·   {int(row.votes):,} ratings   ·   SE {row.se:.3f}",
                 color="#596B78", fontsize=9, va="top")
     return finish(fig, "01_one_cartoon", "One drawing. Thousands of possible punchlines.")
 
