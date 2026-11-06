@@ -4,14 +4,14 @@ import os
 
 import pytest
 
-from src.data.nextml import RAW, UNIFORM, cartoon_path, read_summary
+from src.data.nextml import RAW, UNIFORM, cartoon_path, read_summary, summary_path
 
 pytestmark = pytest.mark.skipif(not os.path.isdir(os.path.join(RAW, "nextml")),
                                 reason="run src/scripts/download_data.py first")
 
 
 def _summary(stem):
-    return read_summary(os.path.join(RAW, "nextml", "summaries", stem + ".csv"))
+    return read_summary(summary_path(stem))
 
 
 @pytest.mark.parametrize("early,late", [("643", "644"), ("646", "647"), ("655", "656")])

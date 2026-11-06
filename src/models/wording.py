@@ -17,6 +17,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 
 from src.utils.text import normalize_caption
+from src.models.embeddings import MODEL_CACHE, MODEL_REVISIONS, _device
 
 GPT2 = "gpt2"
 CACHE = os.path.join("data", "interim", "wording")
@@ -71,9 +72,14 @@ def proper_name_count(captions, batch_size=512):
 def _lm(model_name):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    model = AutoModelForCausalLM.from_pretrained(model_name).to(device).eval()
-    return model, AutoTokenizer.from_pretrained(model_name), device
+    device = _device()
+    dtype = torch.float16 if device == "mps" else torch.float32
+    model = AutoModelForCausalLM.from_pretrained(
+        model_name, cache_dir=MODEL_CACHE, revision=MODEL_REVISIONS.get(model_name), dtype=dtype
+    ).to(device).eval()
+    tokenizer = AutoTokenizer.from_pretrained(model_name, cache_dir=MODEL_CACHE,
+                                               revision=MODEL_REVISIONS.get(model_name))
+    return model, tokenizer, device
 
 
 def _token_nll(texts, contexts, model_name, batch_size):
@@ -107,15 +113,26 @@ def _token_nll(texts, contexts, model_name, batch_size):
         ids, mask, scored = ids.to(device), mask.to(device), scored.to(device)
         with torch.no_grad():
             hidden = model.transformer(ids, attention_mask=mask).last_hidden_state
-            logits = model.lm_head(hidden[scored]).float()
+            selected = hidden[scored]
             targets = torch.roll(ids, -1, dims=1)[scored]
-            nll = torch.nn.functional.cross_entropy(logits, targets, reduction="none").cpu().numpy()
+            losses = []
+            # The vocabulary projection is the memory bottleneck; score 64 tokens at a time.
+            for token_start in range(0, len(targets), 64):
+                stop = token_start + 64
+                logits = model.lm_head(selected[token_start:stop]).float()
+                losses.append(torch.nn.functional.cross_entropy(
+                    logits, targets[token_start:stop], reduction="none").cpu().numpy())
+                del logits
+            nll = np.concatenate(losses)
+        del ids, mask, scored, hidden, selected, targets
+        if device == "mps":
+            torch.mps.empty_cache()
         for i, chunk in zip(batch, np.split(nll, np.cumsum([len(pairs[i][1]) for i in batch])[:-1])):
             out[i] = chunk
     return out
 
 
-def lm_features(captions, descriptions, model_name=GPT2, cache_dir=CACHE, batch_size=64):
+def lm_features(captions, descriptions, model_name=GPT2, cache_dir=CACHE, batch_size=16):
     """GPT-2 surprisal features of each caption, with and without its cartoon description.
 
     surprisal       mean token NLL of the caption alone: log-perplexity, length-normalised
@@ -144,12 +161,21 @@ def lm_features(captions, descriptions, model_name=GPT2, cache_dir=CACHE, batch_
     if path:
         os.makedirs(cache_dir, exist_ok=True)
         df.to_parquet(path)
+    if _device() == "mps":
+        import torch
+        torch.mps.empty_cache()
     return df
 
 
-def demean_within(df, groups):
+def demean_within(df, groups, weights=None):
     """Subtract the group mean from every column (the within transformation)."""
-    return df - df.groupby(np.asarray(groups)).transform("mean")
+    groups = np.asarray(groups)
+    if weights is None:
+        return df - df.groupby(groups).transform("mean")
+    weights = pd.Series(np.asarray(weights), index=df.index)
+    means = df.mul(weights, axis=0).groupby(groups).transform("sum")
+    means = means.div(weights.groupby(groups).transform("sum"), axis=0)
+    return df - means
 
 
 def within_cluster_ols(df, y, features, cluster, cartoon, weights=None):
@@ -165,12 +191,13 @@ def within_cluster_ols(df, y, features, cluster, cartoon, weights=None):
     if weights is not None:
         data["_w"] = df[weights]
     data = data[data.groupby(cluster)[y].transform("size") > 1]
-    within = demean_within(data[[y, *features]], data[cluster])
+    within = demean_within(data[[y, *features]], data[cluster], data["_w"] if weights is not None else None)
     x = within[features] / within[features].std()
     model = sm.WLS(within[y], x, weights=data["_w"] if weights is not None else 1.0)
-    fit = model.fit(cov_type="cluster", cov_kwds=dict(groups=data[cartoon].to_numpy()))
+    fit = model.fit(cov_type="cluster", cov_kwds=dict(groups=data[cartoon].to_numpy()), use_t=True)
     out = pd.DataFrame(dict(beta=fit.params, se=fit.bse, p=fit.pvalues))
-    out.attrs.update(n=len(data), clusters=data[cluster].nunique(), r2_within=fit.rsquared)
+    out.attrs.update(n=len(data), clusters=data[cluster].nunique(), r2_within=fit.rsquared,
+                     inference_df=data[cartoon].nunique() - 1)
     return out
 
 
@@ -192,13 +219,15 @@ def prepare(df):
 def within_signal_share(df, y, se, cluster):
     """Variance of ``y`` within clusters, its vote-noise part, and the share that is signal.
 
-    The within variance is the pooled ANOVA estimate; the noise is the mean squared
-    standard error. Their gap bounds what any wording feature can explain.
+    The within variance is the pooled ANOVA estimate; the noise accounts for the
+    loss from demeaning, using each group's size and each caption's standard error.
+    Their gap estimates signal under independent rating noise and the chosen grouping.
     """
     data = df[df.groupby(cluster)[y].transform("size") > 1]
     deviation = data[y] - data.groupby(cluster)[y].transform("mean")
     total = (deviation**2).sum() / (len(data) - data[cluster].nunique())
-    noise = (data[se]**2).mean()
+    sizes = data.groupby(cluster)[y].transform("size")
+    noise = ((1 - 1 / sizes) * data[se]**2).sum() / (len(data) - data[cluster].nunique())
     return dict(within_var=total, noise_var=noise, signal_share=1 - noise / total)
 
 
@@ -234,6 +263,20 @@ def tfidf_design(texts):
     def design(train_rows):
         vectorizer = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, min_df=3)
         return vectorizer.fit(texts[train_rows]).transform(texts)
+    return design
+
+
+def feature_design(df, features):
+    """Fit clipping and scaling on training cartoons only, then transform all captions."""
+    values = df[features].astype(float).copy()
+
+    def design(train_rows):
+        out = values.copy()
+        for col in set(features) & set(_CLIPPED):
+            low, high = values.loc[train_rows, col].quantile([.005, .995])
+            out[col] = out[col].clip(low, high)
+        train = out.loc[train_rows]
+        return ((out - train.mean()) / train.std().replace(0, 1)).to_numpy()
     return design
 
 
@@ -288,7 +331,8 @@ def loco_pair_accuracy(df, pairs, cartoon, design, seed=0):
     for c in np.unique(held):
         train, test = held != c, held == c
         x = design(df[cartoon].to_numpy() != c)
-        model = LogisticRegression(fit_intercept=False, C=1.0, solver="liblinear")
+        model = LogisticRegression(fit_intercept=False, C=1.0, solver="liblinear", random_state=seed)
         model.fit(x[a[train]] - x[b[train]], label[train])
         scores[c] = model.score(x[a[test]] - x[b[test]], label[test])
+        del x, model
     return pd.Series(scores)

@@ -4,13 +4,13 @@
 
 ## Abstract
 
-Every week, thousands of people caption the same cartoon and readers rate the results. Everyone starts from one image, so score differences come from the caption. We ask what separates a winner from the rest, and we split that question into three chapters: the **idea** behind the joke, the **wording** of that idea, and its **references to the outside world**. We study 22 cartoons with uniformly allocated votes (138k captions, 26.7M votes), because voting elsewhere biases scores. Early results suggest the joke explains about twice as much as the differences between its versions, and style features capture only a small part of those differences. Our story: winning depends mostly on the joke, and simple style rules won't make one.
+Every week, thousands of people caption the same cartoon and readers rate the results. This shared prompt lets us compare responses while keeping the image fixed. We ask which captions receive higher crowd ratings through three chapters: the **idea**, its **wording**, and its **references to the outside world**. We study 22 cartoons with approximately even vote exposure (138k captions, 26.7M votes); uneven exposure complicates comparisons elsewhere. Initial analyses connect textual neighbour density with ratings and suggest modest predictive value for wording features. We compare semantic families, retain a lexical baseline and test transfer to unseen cartoons. Our story follows one image from individual captions to shared ideas, while distinguishing descriptive patterns from predictive performance. We aim to identify repeatable associations and their limits, rather than claim a causal recipe for humour.
 
 ## Research questions
 
 **Chapter 1: the idea**
 1. Do isolated ideas lose, and do ideas with many distinct phrasings win?
-2. How much of a caption's score is explained by its underlying joke?
+2. How does score variation align with semantic families, and how sensitive is this to grouping?
 
 **Chapter 2: the wording**
 
@@ -26,9 +26,9 @@ Chapter 3 is the first to be cut if time runs short.
 
 ## Data
 
-**Main dataset: NextML caption contest.** It has 385 contests in about 450 MB of CSVs and images, with one row per caption and its vote counts. Our main sample is 22 curated cartoons from contests 635–659 (Oct 2018 to Apr 2019); contest 540 is a one-cartoon sanity check.
+**Main dataset: NextML caption contest.** The supplied ZIP contains 384 CSV tables (2.29M caption rows), 385 images and contest metadata. Our main sample is 22 curated cartoons from files 635–659 (Oct 2018 to Apr 2019); separately downloaded contest 540 is a one-cartoon sanity check.
 
-**Why 22 cartoons is crucial.** Most contests use a bandit algorithm that shows likely winners more often. Votes then track the score (median Gini 0.36, ρ = 0.96) and rarely shown captions get biased means. Reliability weighting reduces noise, not this selection. In 635–659, votes are nearly equal (Gini 0.04) and unrelated to score (ρ = 0.03), so every caption gets a fair test. These files are labelled KLUCB, an adaptive algorithm, and the cause is undocumented, so we rely on the evidence in our notebook. The 25 files include three duplicate snapshots, leaving 22 cartoons. Conclusions rest on few cartoons, each with thousands of captions; adaptive eras stay a separate extension.
+**Why 22 cartoons is crucial.** Adaptive allocation gives promising captions more exposure; observed votes track ratings elsewhere. Reliability weighting reduces noise without removing selection. In 635–659, exposure is nearly equal (Gini ≈ 0.04) and largely unrelated to score (ρ ≈ 0.03). Upstream files carry the adaptive algorithm label KLUCB; the mechanism is undocumented, so our selection rests on observed exposure. Three duplicate snapshots leave 22 cartoons. Conclusions concern this narrow window; other allocation periods remain a separate extension.
 
 **Additional datasets**
 - **Hessel et al. (2023) annotations.** Human descriptions of 250 contests, including all 22 of ours.
@@ -37,21 +37,21 @@ Chapter 3 is the first to be cut if time runs short.
 
 ## Methods
 
-**Target.** The score is a caption's mean rating (1–3), turned into a z-score within its cartoon. All comparisons stay within a cartoon. Score reliability is about 0.8, which caps what any feature can explain.
+**Target.** A caption's mean crowd rating (1–3), standardised within its cartoon. This differs from the magazine's official winner. We recompute ratings from category counts and retain source row identifiers.
 
-**Joke clusters (Chapters 1 and 2).** Captions are embedded with MiniLM and grouped per cartoon by average-linkage clustering at cosine distance 0.25. Pretrained models are only feature extractors, always beside a TF-IDF baseline.
+**Semantic families (Chapters 1 and 2).** MiniLM captions are grouped per cartoon by average-linkage cosine clustering. Three exploratory cuts use the 75th, 90th and 97th percentiles of an equal-cartoon nearest-neighbour sample. The primary distance cut is 0.122; it uses no ratings and is not a validated joke boundary. Human review is pending. TF-IDF is the separate lexical baseline.
 
-**Chapter 1.** Isolation is the mean similarity to a caption's 10 nearest neighbours, related to score by per-cartoon rank correlation. The variance explained by jokes is measured with the intraclass correlation (ICC), because raw η² is inflated by single-caption clusters. So far, density predicts score in 22/22 cartoons (median ρ = 0.20) and the ICC is 0.46–0.60. Next: threshold sensitivity, HDBSCAN and a mixed model with cartoon random effects.
+**Chapter 1.** Density is mean similarity to ten neighbours of the same cartoon. We compare MiniLM and TF-IDF per-cartoon correlations, checking 5/10/20 neighbours and word-count adjustment. Group summaries include resolution sensitivity, coverage and shuffled-rating diagnostics. ICC is model-dependent, not a causal share attributable to ideas. Next: blind manual family validation.
 
-**Chapter 2.** We compare versions of one joke with a fixed-effects regression:
+**Chapter 2.** We compare formulations inside provisional families with a fixed-effects regression:
 
 $$z_{ij} = \alpha_j + x_{ij}^\top \beta + \varepsilon_{ij}$$
 
-Here $\alpha_j$ absorbs the quality of joke $j$, so only differences between phrasings count. Standard errors are clustered by cartoon. Features include length, punctuation, word frequency, sentiment and GPT-2 surprisal. On 41,964 captions in 12,119 clusters, exclamation marks (β = −0.048, 22/22 cartoons) and more surprising wording (β = −0.039, 21/22) go with lower scores. On unseen cartoons, features pick the funnier version of clearly separated pairs 58.8% of the time, against 56.0% for TF-IDF. Next: non-linear length and a caption-level measure of required knowledge. These are associations, not causal effects, because nobody assigned the wording.
+Here $\alpha_j$ is a family-specific baseline. Standard errors are clustered by cartoon, with a t reference and Holm correction across 17 features: length, punctuation, word frequency, sentiment and frozen SmolLM2-135M scores. Weighting and grouping resolution are sensitivity checks. Pair prediction holds out entire cartoons; clipping, scaling and TF-IDF fitting use training cartoons only. A style-only versus style-plus-language comparison isolates the joint predictive contribution of the three language scores. These are associations: wording is not assigned and families may mix ideas.
 
-**Chapter 3.** We will tag captions referring to major events from the uniform window using lexicons and entity matching, compare them with others from the same cartoon, and test whether pageviews change the effect. Feasibility is still open: 22 cartoons cover only six months.
+**Chapter 3.** Planned extension: match event lexicons/entities to captions and test associations with pageviews. Feasibility remains open: 22 cartoons cover six months.
 
-**Alternatives dropped.** We dropped `#votes` as a target, adaptive contests for the main analysis (biased means) and η². CLIP stays a control only, as it carries little humour signal.
+**Alternatives dropped.** Vote count is not the target; allocation periods are not pooled. CLIP is a scene-alignment control. Human descriptions already cover our sample.
 
 **Communication.** The data story will walk through one cartoon, from captions to jokes and references.
 
@@ -70,6 +70,7 @@ Here $\alpha_j$ absorbs the quality of joke $j$, so only differences between phr
 |---|---|---|
 | Pablo | Data download and curation, sampling-era analysis, Chapter 1 EDA and pilots | Complete Chapter 1 |
 | Nathan | Dataset introduction, Chapter 2 features, models and preliminary results | Complete Chapter 2 |
+| Roger | Integrated visual EDA, pipeline checks, Chapters 1–2 review | Validate and assemble results |
 | *To assign* | Chapter 3 | Pilot, then full analysis |
 | *To assign* | Data story | Website and visuals |
 
@@ -78,30 +79,6 @@ Here $\alpha_j$ absorbs the quality of joke $j$, so only differences between phr
 1. Contest 540 is our only spare cartoon. Is a one-cartoon sanity check enough?
 2. Is hand-reading about 30 random clusters, plus threshold sensitivity, enough to validate them?
 
-## Quickstart
+## Setup
 
-```bash
-python3.12 -m venv .venv && source .venv/bin/activate
-pip install -r pip_requirements.txt
-python -m spacy download en_core_web_sm
-python src/scripts/download_data.py
-python src/scripts/build_wording_features.py
-pytest
-```
-
-## Project structure
-
-```
-├── data/                   <- Raw and interim data (not committed, rebuilt by the scripts)
-├── notebooks/              <- Per-person exploration and the dataset introduction
-├── reports/                <- One-page chapter reports and figures
-├── src/
-│   ├── data/               <- Loaders and curation
-│   ├── models/             <- Embeddings, Chapter 1 and Chapter 2 features and models
-│   ├── scripts/            <- Download and feature pipelines
-│   └── utils/              <- Statistics, text and plotting helpers
-├── tests/                  <- Sanity checks
-├── results_chapter2.ipynb  <- Shared results notebook (Chapters 1 and 3 reserved)
-├── results.ipynb           <- Final results notebook
-└── pip_requirements.txt
-```
+See the [executed main notebook](results.ipynb) and [development guide](docs/development.md). Prepared model features are loaded by default; rebuilding them requires explicit opt-in. LLMs assisted with debugging, presentation, and code refinement. The authors take responsibility for the final work.

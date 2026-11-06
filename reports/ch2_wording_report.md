@@ -1,7 +1,12 @@
 # Chapter 2: does the wording of a joke matter?
 
-*Preliminary results, 4 Nov 2026. Details: [`results_chapter2.ipynb`](../results_chapter2.ipynb),
+*Preliminary results, 4 Nov 2026. Details: [`nathan_ch2_wording.ipynb`](../notebooks/nathan_ch2_wording.ipynb),
 [`src/models/wording.py`](../src/models/wording.py)*
+
+**Historical pilot:** the numerical results below belong to Nathan's original GPT-2 run. The executed
+[main notebook](../results.ipynb) uses SmolLM2 scores, different provisional family cuts, train-only
+prediction preprocessing and cartoon-clustered inference. These historical numbers are not the new
+results. The 67/33 decomposition is conditional on the grouping/noise model, not a causal split.
 
 **A little.** When we compare versions of the same joke, exclamation marks and wording that surprises GPT-2 lose
 consistently. But the joke explains about twice as much as the differences between its versions (67% vs 33% of real

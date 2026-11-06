@@ -1,0 +1,91 @@
+{
+  "notebook": "results.ipynb",
+  "cells": 49,
+  "executed_code_cells": 23,
+  "notebook_code_lines": 110,
+  "errors": 0,
+  "figures": 11,
+  "captions": 137879,
+  "cartoons": 22,
+  "model_inference_default": false,
+  "tests": "36 passed",
+  "last_cached_run_seconds": 11.7,
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "pyarrow": "26.0.1",
+    "nbclient": "0.11.0"
+  },
+  "grouping": [
+    {
+      "resolution": "Broad",
+      "quantile": 0.75,
+      "similarity": 0.7896203398704529,
+      "distance": 0.21037966012954712
+    },
+    {
+      "resolution": "Primary",
+      "quantile": 0.9,
+      "similarity": 0.8781673789024353,
+      "distance": 0.12183262109756465
+    },
+    {
+      "resolution": "Strict",
+      "quantile": 0.97,
+      "similarity": 0.9385711771249771,
+      "distance": 0.06142882287502294
+    }
+  ],
+  "density_robustness": [
+    {
+      "representation": "MiniLM",
+      "neighbours": 5,
+      "median_rho": 0.2173671577277269,
+      "median_length_adjusted": 0.22448229933554886,
+      "positive_adjusted": 22
+    },
+    {
+      "representation": "MiniLM",
+      "neighbours": 10,
+      "median_rho": 0.20326806954335322,
+      "median_length_adjusted": 0.20712367720949615,
+      "positive_adjusted": 22
+    },
+    {
+      "representation": "MiniLM",
+      "neighbours": 20,
+      "median_rho": 0.1869327216020896,
+      "median_length_adjusted": 0.18918187749667936,
+      "positive_adjusted": 22
+    },
+    {
+      "representation": "TF-IDF",
+      "neighbours": 5,
+      "median_rho": 0.24696407914653906,
+      "median_length_adjusted": 0.25056390759747643,
+      "positive_adjusted": 22
+    },
+    {
+      "representation": "TF-IDF",
+      "neighbours": 10,
+      "median_rho": 0.24480638518357878,
+      "median_length_adjusted": 0.24379038600771163,
+      "positive_adjusted": 22
+    },
+    {
+      "representation": "TF-IDF",
+      "neighbours": 20,
+      "median_rho": 0.23050665593435365,
+      "median_length_adjusted": 0.2348622957916981,
+      "positive_adjusted": 22
+    }
+  ],
+  "human_family_review": "pending",
+  "chapter_3": "reserved; not yet analysed",
+  "notebook_sha256": "03b9e62d7f19fbee907719d7117d799dd419fddd95f73bff4c545de869a4b983"
+}

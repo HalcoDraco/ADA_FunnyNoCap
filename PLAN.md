@@ -22,9 +22,12 @@ Status: `todo` · `doing` · `done` · `blocked`. Owner `?` = unassigned.
 | Descriptions with source column | Pablo | done | `load_descriptions()`; all 22 uniform cartoons have human ones |
 | Validate GPT-4o vs human descriptions (only needed outside the uniform set) | ? | todo | 231 contests have both, a ready validation set |
 | EDA for Ch.2 / Ch.3 (non-overlapping with Ch.1 EDA) | ? | todo | |
-| Delete template placeholders (`some_*.py`, empty `*_utils.py`) | ? | todo | |
+| Repository layout and template archive | team | done | Working notebooks in `notebooks/`; P3 reports in `reports/p3/`, scripts in `src/scripts/p3/`; original examples in `archive/template/` |
+| Integrated Data + Ch.1 + Ch.2 notebook | Roger | done (executed) | `results.ipynb`: visual data map, 11 figures and all 22 cartoons; 5/10/20-neighbour + length checks, TF-IDF baseline, SmolLM2 scores and held-out ablation. Family validation remains open. Old personal notebook archived privately. |
+| Portable GPU preprocessing | Roger | done (results verified) | `data/interim/gpu_bundle/`: 137,879 captions, all 22 contests complete for MiniLM + CLIP-B/32 + SmolLM2-135M. Public opt-in builder: `src/models/gpu_preparation.py`; no automatic installs. CPU analysis caches: `data/interim/project/`. |
 
 ## Chapter 1: the idea (rare vs common joke). Owner: Pablo
+The chapter tables below record historical pilots; current estimates and checks are in `results.ipynb`.
 | question | status | evidence so far (`reports/ch1_eda_report.md`) |
 |---|---|---|
 | Q1 Do common or unique ideas win? | pilot done | k-NN density vs z positive in 22/22 cartoons (ρ 0.20; TF-IDF 0.25), mostly because isolated captions lose. "Common" = many distinct phrasings (the pool is de-duplicated) |
@@ -51,7 +54,7 @@ Full tracker: `reports/p2_checklist.md`.
 | item | owner | status |
 |---|---|---|
 | `README.md` proposal (≤ 1000 words: abstract, RQs, datasets, methods, timeline, team) | Nathan | doing |
-| `results.ipynb` (single notebook, pipeline + math + preliminary results): reserved for the team merge. `results_chapter2.ipynb` holds Data + Ch.2, with Ch.1 and Ch.3 sections reserved for the team | team | todo |
+| `results.ipynb`: executed main notebook for Data + Ch.1 + Ch.2; semantic family validation still pending. Historical notebooks remain under `notebooks/`; no Ch.3 analysis included | team | done (family validation open) |
 | `pip_requirements.txt` | Pablo | done |
 
 ## Open questions
@@ -60,7 +63,7 @@ Full tracker: `reports/p2_checklist.md`.
 
 ## Log (only entries whose *why* matters later)
 - 2026-11-04: Contest 540 is a sanity check only, not a replication or a basis for verdicts. One cartoon of its size gets the expected sign 100% of the time for exclamation and about 50–60% for null features, so it can't confirm or overturn much.
-- 2026-11-04: Automatic searches for caption–anomaly links found nothing; do not retry (`MS3/uncanny/findings.md`). Lead for Ch.1 Q3: middle-distance captions win in 18/22, but not on 540.
+- 2026-11-04: Automatic searches for caption–anomaly links found nothing; do not retry (`reports/p3/uncanny/findings.md`). Lead for Ch.1 Q3: middle-distance captions win in 18/22, but not on 540.
 - 2026-11-03: Ch.2 target is the z-score, not `#votes`. `end_surprisal` must drop trailing punctuation, or it
   measures the final period (first version gave a false effect).
 - 2026-11-03: Uniform set curated to 22 cartoons. Three snapshot duplicates, 657.csv belongs to image

@@ -43,6 +43,9 @@ def main():
     start = time.time()
     if torch.cuda.is_available():
         torch.cuda.set_per_process_memory_fraction(GPU_MEMORY_SHARE)
+    elif torch.backends.mps.is_available():
+        # Leave room for the user's applications on the 8 GB Mac.
+        torch.mps.set_per_process_memory_fraction(1_200_000_000 / torch.mps.recommended_max_memory())
     os.makedirs(CACHE, exist_ok=True)
     if os.path.exists(BASE):
         df = pd.read_parquet(BASE)

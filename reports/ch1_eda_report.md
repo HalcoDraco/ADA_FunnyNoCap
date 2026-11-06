@@ -2,6 +2,10 @@
 
 *Pablo · 3 Nov 2026 · code and evidence: [`notebooks/pablo_ch1_eda.ipynb`](../notebooks/pablo_ch1_eda.ipynb)*
 
+**Historical pilot.** The executed [main notebook](../results.ipynb) now uses data-derived provisional
+family resolutions and reports coverage and uncertainty separately. The values below describe the
+original run and do not establish a validated definition of the same joke.
+
 **Bottom line: Chapter 1 is feasible.** It runs on 22 uniformly voted cartoons (138k captions,
 26.7M votes), and two of its three questions show a clear, robust signal. Two things were needed to get
 there: the 635–659 files had to be repaired, and "common idea" had to be redefined, because the voting

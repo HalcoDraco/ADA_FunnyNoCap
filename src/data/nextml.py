@@ -45,11 +45,19 @@ EXTRA_UNIFORM = {540: ("540_Random", 540)}
 def list_summaries(raw=RAW):
     """One row per summary CSV: file stem, NextML contest number, algorithm label, path."""
     rows = []
-    for path in sorted(glob.glob(os.path.join(raw, "nextml", "summaries", "*.csv"))):
+    course = glob.glob(os.path.join(raw, "course", "data", "*.csv"))
+    paths = course or glob.glob(os.path.join(raw, "nextml", "summaries", "*.csv"))
+    for path in sorted(paths):
         stem = os.path.basename(path)[:-4]
         number, _, label = stem.partition("_")
         rows.append(dict(file=stem, contest=int(number), label=label or None, path=path))
     return pd.DataFrame(rows)
+
+
+def summary_path(stem, raw=RAW):
+    """Prefer the supplied course data; extra contests can come from pinned NextML files."""
+    course = os.path.join(raw, "course", "data", stem.split("_")[0] + ".csv")
+    return course if os.path.exists(course) else os.path.join(raw, "nextml", "summaries", stem + ".csv")
 
 
 def read_summary(path):
@@ -62,7 +70,11 @@ def read_summary(path):
     Whitespace is collapsed; ``multiline`` flags entries that contained line breaks (some
     pack several alternative captions into one entry).
     """
-    df = pd.read_csv(path)[["caption"] + COUNTS]
+    original = pd.read_csv(path)
+    df = original[["caption"] + COUNTS].copy()
+    df["source_row"] = np.arange(len(df))
+    for old, new in [("mean", "raw_mean"), ("votes", "raw_votes"), ("precision", "raw_precision")]:
+        df[new] = original[old]
     caption = df["caption"].astype("string")
     df.insert(1, "multiline", caption.str.contains("\n").fillna(False).astype(bool))
     df["caption"] = caption.str.replace(r"\s+", " ", regex=True).str.strip()
@@ -94,20 +106,21 @@ def load_uniform(raw=RAW, extra=False):
     sets = {**UNIFORM, **(EXTRA_UNIFORM if extra else {})}
     frames = []
     for cartoon, (stem, official) in sets.items():
-        df = read_summary(os.path.join(raw, "nextml", "summaries", stem + ".csv"))
+        df = read_summary(summary_path(stem, raw))
         frames.append(df.assign(cartoon=cartoon, official=official, file=stem))
     df = pd.concat(frames, ignore_index=True)
     df = df[df["caption"].map(has_text)].reset_index(drop=True)
     df["z"] = zscore_within(df["score"], df["cartoon"])
     df["n_words"] = df["caption"].map(n_words)
-    cols = ["cartoon", "official", "file", "caption", "multiline", "votes", *COUNTS, "score", "se",
+    cols = ["cartoon", "official", "file", "source_row", "caption", "multiline", "votes", *COUNTS, "score", "se",
             "z", "n_words"]
     return df[cols]
 
 
 def cartoon_path(cartoon, raw=RAW):
     """Path of the cartoon image (contest 890's file in the repo is a broken placeholder)."""
-    return os.path.join(raw, "nextml", "cartoons", f"{cartoon}.jpg")
+    course = os.path.join(raw, "course", "images", f"{cartoon}.jpg")
+    return course if os.path.exists(course) else os.path.join(raw, "nextml", "cartoons", f"{cartoon}.jpg")
 
 
 def load_descriptions(raw=RAW):

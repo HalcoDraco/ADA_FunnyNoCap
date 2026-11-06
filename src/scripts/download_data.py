@@ -93,7 +93,7 @@ def download_humor_in_ai(out):
     return {"repo": f"hf:{HUMOR_IN_AI}", "commit": sha, "files": 3}
 
 
-def download_hessel(out):
+def download_hessel(out, revision=None):
     """Human annotations of Hessel et al. (2023), deduplicated to one row per contest.
 
     The HF parquet files embed the images (~1 GB); reading only the text columns
@@ -103,7 +103,7 @@ def download_hessel(out):
     import pyarrow.parquet as pq
     from huggingface_hub import HfFileSystem
 
-    sha = _get_json(f"https://huggingface.co/api/datasets/{HESSEL}")["sha"]
+    sha = revision or _get_json(f"https://huggingface.co/api/datasets/{HESSEL}")["sha"]
     fs = HfFileSystem()
     files = fs.glob(f"datasets/{HESSEL}@{sha}/matching/*.parquet")
     frames = []
