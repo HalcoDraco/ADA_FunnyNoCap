@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from PIL import Image
+from matplotlib.offsetbox import AnchoredOffsetbox, TextArea, VPacker
 from matplotlib.patches import FancyBboxPatch
 from scipy.stats import t
 import seaborn as sns
@@ -181,23 +182,30 @@ def idea_patterns(df, correlation):
 def multimodal(df, cartoon=635):
     g = df[df.cartoon == cartoon]
     readable = g[g.n_words.between(4, 18) & g.caption.str.len().le(130)].sort_values("clip_sim")
-    # Low, middle and high image fit; ratings are displayed, not used for selection.
-    examples = readable.iloc[[int(.05*(len(readable)-1)), len(readable)//2, int(.95*(len(readable)-1))]]
+    # Higher, middle and lower image fit, in the introduction's order and colours.
+    # Ratings are displayed, not used for selection.
+    last = len(readable) - 1
+    examples = readable.iloc[[int(.95*last), len(readable)//2, int(.05*last)]]
     fig = plt.figure(figsize=(12.5, 6.7), layout="constrained")
     grid = fig.add_gridspec(1, 2, width_ratios=[1, 1.35])
     image = fig.add_subplot(grid[0, 0]); image.imshow(Image.open(BUNDLE/f"images/{cartoon}.jpg").convert("RGB")); image.axis("off")
-    right = grid[0, 1].subgridspec(4, 1, height_ratios=[1.5, 1, 1, 1])
+    right = grid[0, 1].subgridspec(2, 1, height_ratios=[1, 2])
     ax = fig.add_subplot(right[0, 0])
     sns.histplot(g.clip_sim, bins=35, color=TEAL, alpha=.35, ax=ax)
     for (_, row), color in zip(examples.iterrows(), COLORS):
         ax.axvline(row.clip_sim, color=color, lw=1.7)
     ax.set(xlabel="Image fit (CLIP similarity of caption and drawing)", ylabel="Number of captions")
-    for i, ((_, row), label, color) in enumerate(zip(examples.iterrows(),
-            ["LOWER IMAGE FIT", "MIDDLE IMAGE FIT", "HIGHER IMAGE FIT"], COLORS), start=1):
-        text = fig.add_subplot(right[i, 0]); text.axis("off")
-        text.text(.02, .91, f"{label}  ·  {row.clip_sim:.3f}", color=color, weight="bold", fontsize=9, va="center")
-        text.text(.02, .49, textwrap.fill(row.caption, 60), fontsize=11, va="center", linespacing=1.4)
-        text.text(.02, .10, f"Crowd rating {row.score:.2f} / 3  ·  {int(row.votes)} ratings", fontsize=9, color="#596B78", va="center")
+    # Gaps in points: tight inside an example, wider between examples.
+    blocks = [VPacker(sep=6, align="left", children=[
+                  TextArea(label, textprops={"color": color, "fontsize": 9, "weight": "bold"}),
+                  TextArea(textwrap.fill(row.caption, 55), textprops={"fontsize": 12, "linespacing": 1.5}),
+                  TextArea(f"Image fit {row.clip_sim:.3f}   ·   Crowd rating {row.score:.2f} / 3   ·   {int(row.votes):,} ratings",
+                           textprops={"fontsize": 9, "color": "#596B78"})])
+              for (_, row), label, color in zip(examples.iterrows(),
+                  ["HIGHER IMAGE FIT", "MIDDLE IMAGE FIT", "LOWER IMAGE FIT"], COLORS)]
+    text = fig.add_subplot(right[1, 0]); text.axis("off")
+    text.add_artist(AnchoredOffsetbox("center left", child=VPacker(sep=26, align="left", children=blocks), pad=0,
+                                      borderpad=0, frameon=False, bbox_to_anchor=(.02, .5), bbox_transform=text.transAxes))
     return finish(fig, "07_image_and_language", "Does fitting the picture mean being funny?")
 
 

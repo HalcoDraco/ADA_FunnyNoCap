@@ -2,6 +2,10 @@
 
 *The New Yorker Cartoon Caption Contest. ADA 2026, group 33: ThatsFunnyNoCap.*
 
+![Caption examples](reports/figures/project/01_one_cartoon.png)
+
+*One cartoon and three of its captions, ordered by crowd rating.*
+
 ## Abstract
 
 Every week, thousands of people caption the same cartoon and readers rate the results. This shared prompt lets us compare responses while keeping the image fixed. We ask which captions receive higher crowd ratings through three chapters: the **idea**, its **wording**, and its **references to the outside world**. We study 22 cartoons with approximately even vote exposure (138k captions, 26.7M votes); uneven exposure complicates comparisons elsewhere. Initial analyses link closeness to other captions with higher ratings, suggest modest predictive value for wording features, and find that topical references divide votes without raising ratings. Our story follows one image from individual captions to shared ideas and the week's news, distinguishing descriptive patterns from predictive performance. We aim to identify repeatable associations and their limits, rather than claim a causal recipe for humour.
@@ -23,7 +27,7 @@ Every week, thousands of people caption the same cartoon and readers rate the re
 5. Do captions referring to current events receive different ratings or more divided votes than comparable captions?
 6. Do such references follow the week's public attention, and does it change their ratings?
 
-Chapter 3 is the first to be cut if time runs short.
+Chapter 3 is cut first if time runs short.
 
 ## Proposed additional datasets
 
@@ -34,11 +38,15 @@ Chapter 3 is the first to be cut if time runs short.
 
 ## Methods
 
+![Data map](reports/figures/project/00_data_map.png)
+
+*One drawing, many captions, each with ratings and model features.*
+
 **Data and sample.** The course ZIP (NextML) contains 384 CSV tables (2.29M caption rows), 385 images and contest metadata. Adaptive allocation gives promising captions more exposure, so votes track ratings in most files; reliability weighting reduces noise without removing this selection. In files 635–659 (Oct 2018 to Apr 2019), exposure is nearly equal (Gini ≈ 0.04) and largely unrelated to score (ρ ≈ 0.03). Upstream files carry the adaptive label KLUCB and the mechanism is undocumented, so our selection rests on observed exposure. Three duplicate snapshots leave 22 cartoons. Conclusions concern this window; other allocation periods remain a separate extension.
 
-**Target.** A caption's mean crowd rating (1–3), standardised within its cartoon. This differs from the magazine's official winner. We recompute ratings from category counts and retain source row identifiers.
+**Target.** A caption's mean crowd rating (1–3), standardised within its cartoon. This differs from the magazine's official winner. We recompute ratings from category counts.
 
-**Semantic families (Chapters 1 and 2).** Captions are grouped per cartoon by average-linkage clustering of MiniLM vectors. Three exploratory cuts use the 75th, 90th and 97th percentiles of an equal-cartoon nearest-neighbour sample. The main similarity anchor is 0.878; it uses no ratings and is not a validated joke boundary. Human review is pending. TF-IDF is the separate lexical baseline.
+**Semantic families (Chapters 1 and 2).** Captions are grouped per cartoon by average-linkage clustering of MiniLM vectors. Three exploratory cuts use the 75th, 90th and 97th percentiles of an equal-cartoon nearest-neighbour sample. The main similarity anchor is 0.878; it uses no ratings and is not a validated joke boundary. TF-IDF is the separate lexical baseline.
 
 **Chapter 1.** The neighbour score is the mean similarity to the ten closest captions of the same cartoon. We compare MiniLM and TF-IDF per-cartoon correlations, checking 5/10/20 neighbours and word-count adjustment. Group summaries include resolution sensitivity, coverage and shuffled-rating diagnostics. ICC is model-dependent, not a causal share attributable to ideas.
 
@@ -46,7 +54,7 @@ Chapter 3 is the first to be cut if time runs short.
 
 $$z_{ij}=\alpha_j+x_{ij}^\top\beta+\varepsilon_{ij}$$
 
-Here $\alpha_j$ is a family-specific baseline. Standard errors are clustered by cartoon, with a t reference and Holm correction across 17 features: length, punctuation, word frequency, sentiment and frozen SmolLM2-135M scores. Weighting and grouping resolution are sensitivity checks. Pair prediction holds out entire cartoons; clipping, scaling and TF-IDF fitting use training cartoons only. Comparing style with style plus language scores isolates the three language scores' joint contribution. These are associations: wording is not assigned and families may mix ideas.
+Here $\alpha_j$ is a family-specific baseline. Standard errors are clustered by cartoon, with a t reference and Holm correction across 17 features: length, punctuation, word frequency, sentiment and frozen SmolLM2-135M scores. Weighting and grouping resolution are sensitivity checks. Pair prediction holds out entire cartoons; clipping, scaling and TF-IDF fitting use training cartoons only. Adding the language scores to style features tests their joint contribution. These are associations: wording is not assigned and families may mix ideas.
 
 **Chapter 3.** A frozen, word-bounded lexicon of 20 topics, including non-news controls, marks 2.6% of captions as topical, about half of them triggered by the drawing. Within cartoons we compare topical and plain captions on ratings and, at equal rating, on extreme-vote shares, and relate topic shares to weekly pageviews. Validation labels are LLM drafts awaiting human review.
 
@@ -72,7 +80,6 @@ Here $\alpha_j$ is a family-specific baseline. Standard errors are clustered by 
 | Roger | Integrated visual EDA, pipeline checks, Chapters 1–2 review | Validate and assemble results |
 | Zhiqian | Chapter 3 EDA: Wikipedia data, topic lexicon, validation sample | Complete Chapter 3 |
 | Zhihao | Chapter 3 review and integration; notebook explanations | Review and integrate results |
-| *To assign* | Data story | Website and visuals |
 
 ## Questions for TAs
 
