@@ -165,3 +165,6 @@ cython_debug/
 # Project data: raw downloads are reproducible with src/scripts/download_data.py
 data/raw/
 data/interim/
+
+# Private execution archives and local-only artifacts
+/.local/

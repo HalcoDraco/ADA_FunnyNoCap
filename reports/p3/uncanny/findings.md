@@ -11,7 +11,7 @@ to the anomaly, and it failed on contest 540.
 use them blended. These tests are the first to look at the anomaly on its own.
 
 ## First pilot: direct similarity
-Median within-cartoon Spearman ρ with the z-score (`scripts/uncanny.py`).
+Median within-cartoon Spearman ρ with the z-score (`src/scripts/p3/uncanny/uncanny.py`).
 
 | Measure | Median ρ | Positive cartoons | Contest 540 |
 |---|---:|---:|---:|
@@ -32,7 +32,7 @@ the same and never mention gloves.
 Protocol: tests fixed in advance, explored on 11 cartoons and checked on the other 11 and contest 540. A
 pattern had to keep its sign in all three and beat a control using another cartoon's anomaly, where one exists.
 Correlation tests control for length. GPT-2 uses 1,200 random captions per cartoon. Values are medians per
-half (`scripts/hidden_uncanny.py`, full table in `results/results.csv`).
+half (`src/scripts/p3/uncanny/hidden_uncanny.py`, full table in `results/results.csv`).
 
 | Test | First 11 | Held-back 11 | Contest 540 | Verdict |
 |---|---:|---:|---:|---|
@@ -46,7 +46,7 @@ half (`scripts/hidden_uncanny.py`, full table in `results/results.csv`).
 
 ## The sweet spot
 Middle-distance captions beat both extremes by about 0.18 z in 18 of 22 cartoons. The test had no built-in
-control, so these were run **after** seeing the results (`scripts/t3_control.py`). They are exploratory.
+control, so these were run **after** seeing the results (`src/scripts/p3/uncanny/t3_control.py`). They are exploratory.
 Values are unchanged in substance after controlling for length.
 
 | Distance from | Median quadratic term | Cartoons showing it | p | Contest 540 |
@@ -74,7 +74,7 @@ cartoon, but not too closely. This connects to Pablo's Ch.1 Q3 (sweet spot in cl
 From the repo root (`hidden_uncanny.py` writes to the given folder and reuses its GPT-2 files):
 
 ```bash
-python MS3/uncanny/scripts/uncanny.py
-python MS3/uncanny/scripts/hidden_uncanny.py data/interim/ms3_uncanny
-python MS3/uncanny/scripts/t3_control.py
+python src/scripts/p3/uncanny/uncanny.py
+python src/scripts/p3/uncanny/hidden_uncanny.py data/interim/ms3_uncanny
+python src/scripts/p3/uncanny/t3_control.py
 ```
