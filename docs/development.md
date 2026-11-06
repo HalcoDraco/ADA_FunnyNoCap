@@ -1,12 +1,12 @@
 # Development and reproduction
 
-The main, executed submission notebook is [results.ipynb](../results.ipynb). It covers the data audit,
-Chapter 1 and Chapter 2. The original Pablo and Nathan notebooks remain under `notebooks/` as historical
-analyses; their old cache paths and GPT-2 results are not the current pipeline.
+The main, executed submission notebook is [results.ipynb](../results.ipynb). It covers the data audit
+and Chapters 1–3. The working notebooks of Pablo, Nathan and Zhiqian remain under `notebooks/`; Pablo's
+and Nathan's old cache paths and GPT-2 results are not the current pipeline.
 
 ## Run with prepared features
 
-Use a configured Python 3.12 environment. The lighter `requirements-analysis.txt` lists the CPU analysis
+Use a configured Python 3.12 environment (3.11 also reproduces the saved outputs). The lighter `requirements-analysis.txt` lists the CPU analysis
 packages, without Torch or CUDA. Install dependencies only in a dedicated environment; do not modify
 an environment used by other experiments. No notebook cell installs packages.
 
@@ -35,9 +35,12 @@ The course dataset is not redistributed in the repository.
 | `data/interim/gpu_bundle/results/clip/` | Original 512-dimensional text/image vectors and alignment scores |
 | `data/interim/gpu_bundle/results/lm/` | SmolLM2-135M scores and truncation flags |
 | `data/interim/project/` | Input-keyed CPU neighbour/hierarchy/prediction caches and surface features |
-| `reports/figures/project/` | Eleven PNG/SVG figures, including the dataset diagram |
+| `data/lexicon/` | Frozen Chapter 3 topic lexicon, draft rules and validation sample (tracked) |
+| `data/raw/wikipedia/` | Cached Wikipedia responses for Chapter 3; ignored by Git |
+| `reports/figures/project/` | Thirteen PNG/SVG figures, including the dataset diagram |
 | `reports/review/semantic_families_review.csv` | Outcome-blind family examples; human annotations pending |
-| `src/models/project_analysis.py` | CPU analysis, family sensitivity, within-family regression and held-out prediction |
+| `src/models/project_analysis.py` | CPU analysis, family sensitivity, within-family regression, held-out prediction and Chapter 3 comparisons |
+| `src/models/world.py`, `src/data/wikipedia.py` | Chapter 3 lexicon tagging and cached Wikipedia fetchers |
 | `src/utils/project_plots.py` | Consistent Seaborn/Matplotlib figures |
 | `src/models/gpu_preparation.py` | Optional, resumable model-feature builder |
 | `.local/` | Private execution archives and old personal draft; explicitly ignored by Git |
@@ -63,6 +66,16 @@ Missing contests/stages are computed and saved independently. Existing model cac
 new weights are temporary and released after each model worker. CLIP uses a pinned safetensors
 revision. On the reported A100 run, MiniLM took about 2 minutes, CLIP 14 minutes and SmolLM2 about an
 hour; these are observed approximate timings, not runtime guarantees.
+
+## Chapter 3 data
+
+Chapter 3 needs no model. It reads the frozen lexicon `data/lexicon/world_topics_v1.json`, the draft
+lexicon and the validation sample in the same folder, and the official dates in
+`data/raw/nextml/nyc_winners2.json` (`src/scripts/download_v3_sources.py`). Pageviews for the topic
+articles come from the Wikimedia REST API through `src/data/wikipedia.py`. They are cached in
+`data/raw/wikipedia/`, so only the first run needs internet (about one minute). The full exploration that
+built the lexicon is `notebooks/zhiqian_ch3_world_eda.ipynb`; its first run crawls about 25 minutes of
+Wikipedia data. The validation labels are an LLM draft until `label_check` is filled by a person.
 
 ## CPU analysis and semantic review
 

@@ -168,3 +168,6 @@ data/interim/
 
 # Private execution archives and local-only artifacts
 /.local/
+
+# macOS Finder metadata
+.DS_Store

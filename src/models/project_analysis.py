@@ -329,6 +329,180 @@ def mean_interval(values):
     return mean, mean-error, mean+error
 
 
+# --- Chapter 3: the outside world -------------------------------------------------------------
+# Lexicon, validation sample and image cues come from Zhiqian's exploration
+# (notebooks/zhiqian_ch3_world_eda.ipynb). The lexicon was frozen before ratings were examined.
+
+LEXICON = Path("data/lexicon/world_topics_v1.json")
+LEXICON_DRAFT = Path("data/lexicon/world_topics_v1_draft.json")
+VALIDATION = Path("data/lexicon/validation_sample.csv")
+TOPICAL_KINDS = ["news_event", "persistent_politics", "persistent_issue"]
+KIND_LABELS = {"news_event": "Dated news event", "persistent_politics": "Persistent politics",
+               "persistent_issue": "Persistent issue", "pop_culture": "Control: pop culture",
+               "brand": "Control: brand"}
+WORLD_GROUPS = {"topical": "All topical", "free": "Free references", "image": "Image-triggered",
+                "control": "Controls"}
+# Words of a drawing's human description that can call a topic into the captions.
+IMAGE_CUES = {
+    "trump": [r"shredder"], "mueller_russia": [r"shredder"], "trump_taxes": [r"shredder"],
+    "banksy": [r"shredder"], "us_elections": [r"shredder"], "climate": [r"earth", r"tornado"],
+    "polar_vortex": [r"tornado"], "fake_news_media": [r"television", r"tv"], "fyre": [r"island"],
+    "anti_vax": [r"mosquito"], "amazon": [r"drones?"], "game_of_thrones": [r"armor"],
+    "dating_apps": [r"date"], "metoo": [r"date"], "kavanaugh": [r"date"], "border_wall": [r"roped off"],
+}
+# Untagged captions containing this vocabulary formed the "near" validation stratum.
+NEAR = (r"president\w*|congress\w*|senat\w*|republican\w*|democrat\w*|gop|liberals?|conservatives?|politic\w*|"
+        r"government|white house|news|media|tweet\w*|twitter|walls?|border|mexic\w*|immigra\w*|russia\w*|vot\w+|"
+        r"elections?|obama|hillary|clinton|pelosi|impeach\w*|tax\w*|weather|warm\w*|environment\w*|freez\w*|"
+        r"tidy|joy|festival|harass\w*|consent|fox|prime|dating|swip\w*|profile|dragons?|thrones?|vaccin\w*|"
+        r"brit\w*|europe\w*|shut|banks|auction\w*|donald|america\w*|fake|hoax|cnn|netflix|amazon|apps?")
+# The shutdown article was renamed; views are summed over the titles that redirect to it.
+SHUTDOWN_TITLE = "United_States_federal_government_shutdown_of_2018–2019"
+
+
+def contest_windows(df):
+    """One row per drawing in date order. Captions are assumed written in the six days before the deadline."""
+    from src.data.nextml import load_official
+    dates = load_official().set_index("official")[["issue_date", "submission_end", "voting_end"]]
+    out = df.groupby("official").agg(cartoon=("cartoon", "first"), captions=("caption", "size"))
+    out = out.join(dates, validate="one_to_one")
+    for column in ["submission_end", "voting_end"]:
+        out[column] = pd.to_datetime(out[column])
+    out["sub_start"] = out.submission_end - pd.Timedelta(days=6)
+    return out.sort_values("submission_end")
+
+
+def world_tags(df):
+    """Tag captions with the frozen lexicon; split topical references into image-triggered and free."""
+    from src.models import world
+    lexicon = world.load_lexicon(LEXICON)
+    tags = world.tag_captions(df, lexicon)
+    kinds = pd.Series({topic: spec["kind"] for topic, spec in lexicon.items()})
+    windows = contest_windows(df)
+    share = tags.groupby(df.official).mean().T[windows.index]
+    flags = world.image_triggered(share, df.groupby("official").description.first(), IMAGE_CUES, min_ratio=3)
+    pairs = {(t, c) for t in flags.index for c in flags.columns if flags.at[t, c]}
+    in_image = pd.DataFrame({t: df.official.isin([c for u, c in pairs if u == t]) for t in tags}, index=df.index)
+    topical = kinds.index[kinds.isin(TOPICAL_KINDS)]
+    out = df.copy()
+    out["topical"] = tags[topical].any(axis=1)
+    out["image"] = (tags[topical] & in_image[topical]).any(axis=1)
+    out["free"] = out.topical & ~out.image
+    out["control"] = tags.drop(columns=topical).any(axis=1) & ~out.topical
+    out["plain"] = ~tags.any(axis=1)
+    return out, dict(lexicon=lexicon, tags=tags, kinds=kinds, windows=windows, share=share,
+                     image_pairs=pairs, in_image=in_image, official=df.official)
+
+
+def topic_table(world):
+    """Captions, drawings and the image-triggered share of each topic."""
+    tags = world["tags"]
+    return pd.DataFrame({"Kind": world["kinds"].map(KIND_LABELS), "Captions": tags.sum(),
+                         "Drawings": (tags.groupby(world["official"]).sum() > 0).sum(),
+                         "Share in image-triggered drawings": (tags & world["in_image"]).sum() / tags.sum().clip(lower=1)})
+
+
+def lexicon_validation(df):
+    """Pooled precision and recall on the stratified sample, before the fixes and for the frozen lexicon."""
+    from src.models import world
+    draft = world.expand_lexicon(world.load_lexicon(LEXICON_DRAFT))
+    frozen = world.load_lexicon(LEXICON)
+    sample = pd.read_csv(VALIDATION, keep_default_na=False)
+    sample = sample[sample.label != ""]
+    first = world.tag_captions(df, draft)
+    near = world.tag_captions(df, {"near": NEAR})["near"] & ~first.any(axis=1)
+    sizes = {f"topic:{t}": int(first[t].sum()) for t in frozen}
+    sizes.update(near=int(near.sum()), rest=int((~first.any(axis=1) & ~near).sum()))
+    truth = world.labels_to_frame(sample.label, list(frozen))
+    rows = []
+    for name, lexicon in [("Before fixes", draft), ("Frozen (fixes chosen on this sample)", frozen)]:
+        result = world.precision_recall(sample.stratum, world.tag_captions(sample, lexicon), truth, sizes,
+                                        world.tag_captions(df, lexicon).sum())
+        weights = result.n_tagged
+        rows.append({"Lexicon": name, "Precision": np.average(result.precision, weights=weights),
+                     "Recall": np.average(result.recall.fillna(0), weights=weights)})
+    table = pd.DataFrame(rows).set_index("Lexicon")
+    table.attrs.update(rows=len(sample), annotators=sample.annotator.value_counts().to_dict(),
+                       checked=int((sample.label_check != "").sum()))
+    return table
+
+
+def topic_attention(world, start="2018-10-01", end="2019-04-30"):
+    """Mean daily Wikipedia views (thousands) of each topic's article in each submission window.
+
+    Requests are cached in data/raw/wikipedia; only the first run needs an internet connection.
+    """
+    from src.data.wikipedia import pageviews
+    from src.models.world import window_mean
+    windows = world["windows"].reset_index()[["official", "sub_start", "submission_end"]]
+    views = {}
+    for topic, spec in world["lexicon"].items():
+        if topic == "shutdown":
+            series = pageviews(SHUTDOWN_TITLE, start, end, redirects_too=True)
+        elif spec.get("wiki"):
+            series = pageviews(spec["wiki"], start, end)
+        else:
+            continue
+        views[topic] = window_mean(series, windows)
+    return pd.DataFrame(views).reindex(world["windows"].index) / 1e3
+
+
+def attention_table(world, attention):
+    """Spearman rho between a topic's caption share and its Wikipedia views over the 22 windows."""
+    from src.models.world import rho_table
+    table = rho_table(world["share"], attention, world["image_pairs"], world["kinds"])
+    return table.assign(kind=table.kind.map(KIND_LABELS))
+
+
+def _matched_polarization(d, group, min_n, bins=20):
+    """Topical minus plain polarization within score bins of the same drawing (no model)."""
+    rows = {}
+    for c, g in d[d[group] | d.plain].groupby("official"):
+        if g[group].sum() < min_n:
+            continue
+        b = pd.qcut(g.score.rank(method="first"), bins, labels=False)
+        means = g.groupby([b, g[group]]).polar.mean().unstack().dropna()
+        counts = g[g[group]].groupby(b[g[group]]).size().reindex(means.index).fillna(0)
+        if counts.sum() > 0:
+            rows[c] = np.average(means[True] - means[False], weights=counts)
+    return pd.Series(rows)
+
+
+def world_scores(df, min_n=5):
+    """Per drawing: each group's mean z and polarization minus those of plain captions."""
+    from src.models import world
+    d = df.copy()
+    d["polar"] = world.polarization(d)
+    d["polar_adjusted"] = world.residual_within(d, "polar", "score", degree=2)
+    rows = []
+    for group in WORLD_GROUPS:
+        for outcome in ["z", "polar_adjusted"]:
+            diff = world.diff_vs_plain(d, group, value=outcome)
+            diff = diff[diff.n_topical >= min_n]
+            rows += [dict(group=group, outcome=outcome, official=c, diff=v) for c, v in diff["diff"].items()]
+        rows += [dict(group=group, outcome="polar_matched", official=c, diff=v)
+                 for c, v in _matched_polarization(d, group, min_n).items()]
+    scores = pd.DataFrame(rows)
+    scores.attrs["spearman_score_polar"] = float(d.score.corr(d.polar, method="spearman"))
+    scores.attrs["votes"] = pd.DataFrame({g: world.vote_shares(d, g) for g in ["plain", "topical"]}).T
+    return scores
+
+
+def world_summary(scores, outcomes=("z",)):
+    """Drawings, how many are above plain captions, and the equal-drawing mean with its interval."""
+    names = {"z": "Rating z", "polar_adjusted": "Polarization · score-adjusted",
+             "polar_matched": "Polarization · score-bin matched"}
+    rows = []
+    for outcome in outcomes:
+        for group, label in WORLD_GROUPS.items():
+            values = scores.query("outcome == @outcome and group == @group")["diff"]
+            mean, low, high = mean_interval(values)
+            rows.append({"Outcome": names[outcome], "Group": label, "Drawings": len(values),
+                         "Above plain": int(values.gt(0).sum()), "Median": values.median(),
+                         "Mean": mean, "Low": low, "High": high})
+    return pd.DataFrame(rows).set_index(["Outcome", "Group"])
+
+
 def summary_tables(df, audit):
     """Compact inventory, audit and selected-sample descriptions."""
     inventory = pd.DataFrame([

@@ -35,18 +35,21 @@ The chapter tables below record historical pilots; current estimates and checks 
 | Q3 Sweet spot in closeness to the image? | pilot done (weak) | off-image captions lose (21/22), literal ones gain nothing (p 0.05–0.13) |
 | Next steps | todo | choose 2 questions (suggested: Q1 + Q2), hand-validate clusters, threshold sensitivity + HDBSCAN, replicate on cartoon 540, mixed model with cartoon random effects |
 
-## Chapter 2: the wording (same joke, which version wins?). Owner: Nathan, Zhihao
+## Chapter 2: the wording (same joke, which version wins?). Owner: Nathan
 | item | status | evidence so far (`reports/ch2_wording_report.md`) |
 |---|---|---|
 | Features + same-joke fixed-effects regression | pilot done | exclamation (−0.048, 22/22) and GPT-2 surprisal (−0.039, 21/22) lose; joke 67% vs versions 33% of real differences, and our 17 features capture 3% of the versions part |
 | Pair prediction on unseen cartoons, TF-IDF baseline | pilot done | confident pairs: features 58.8%, TF-IDF 56.0%, both 60.7% |
 | Next steps | todo | hand-validate clusters (P2 if time allows), non-linear length, caption-level required knowledge (P3) |
 
-## Chapter 3: the outside world (topical humor)
+## Chapter 3: the outside world (topical humor). Owner: Zhiqian; review and integration: Zhihao
 | item | owner | status | notes |
 |---|---|---|---|
-| Topic lexicons, bursts, Wikipedia pageviews | ? | doing | early: COVID 5.9% of captions in 2020, ρ = 0.71 with Wikipedia; topical jokes score lower |
-| Contest dates | ? | todo | use `load_official()` (official numbers); NextML numbers are shifted in 645–659 |
+| EDA: Wikipedia timeline, caption terms, frozen 20-topic lexicon | Zhiqian | done | `notebooks/zhiqian_ch3_world_eda.ipynb`, `reports/ch3_world_report.md`, `src/models/world.py`, `src/data/wikipedia.py`, `data/lexicon/` |
+| Integrate Chapter 3 into `results.ipynb` | Zhihao | done (branch `zhihao`) | topical 2.6%, 54% called by the drawing; ratings vs plain mixed (11/22); extreme-vote share higher at equal rating in 22/22 (score-bin matched) |
+| Human check of the 877 draft validation labels (`label_check`) | ? | todo | labels are an LLM draft; needed before any claim |
+| Vote-resampling check of the polarization pattern | ? | todo | rating and split share the same votes |
+| Contest dates | Zhiqian | done | `official` via `load_official()`; submission week assumed [deadline − 6 days, deadline] |
 
 ## P2 deliverables (deadline: Fri 6 Nov 2026, 23:59 CET)
 Full tracker: `reports/p2_checklist.md`.
@@ -54,7 +57,7 @@ Full tracker: `reports/p2_checklist.md`.
 | item | owner | status |
 |---|---|---|
 | `README.md` proposal (≤ 1000 words: abstract, RQs, datasets, methods, timeline, team) | Nathan | doing |
-| `results.ipynb`: executed main notebook for Data + Ch.1 + Ch.2; semantic family validation still pending. Historical notebooks remain under `notebooks/`; no Ch.3 analysis included | team | done (family validation open) |
+| `results.ipynb`: executed main notebook for Data + Ch.1 + Ch.2; semantic family validation still pending. Historical notebooks remain under `notebooks/`; Ch.3 integrated on branch `zhihao` | team | done (family validation open) |
 | `pip_requirements.txt` | Pablo | done |
 
 ## Open questions

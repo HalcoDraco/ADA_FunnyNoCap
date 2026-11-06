@@ -41,6 +41,8 @@ def finish(fig, name, title):
         "01_one_cartoon": "Illustration: higher, middle and lower ratings among captions of 4–18 words.",
         "03_distributions": "Upper 0.5% omitted for display; the analysis retains all observations.",
         "10_prediction": "Grey dots: held-out cartoons. Coloured points: equal-cartoon means with approximate 95% intervals.",
+        "11_world_topics": "Bars: share of a drawing's captions. Lines: mean daily Wikipedia views during its submission week.",
+        "12_world_scores": "Grey dots: drawings with at least five captions in the group. Teal points: equal-drawing means with approximate 95% intervals.",
     }
     if name in captions:
         fig.text(.02, -.025, captions[name], ha="left", va="top", fontsize=9, color="#596B78")
@@ -221,6 +223,59 @@ def effects(result):
     ax.scatter([], [], color=TEAL, s=30, label="Holm-adjusted p < 0.05")
     ax.legend(loc="lower right", frameon=False, fontsize=9)
     return finish(fig, "09_wording", "Within a family, which writing features go with higher ratings?")
+
+
+WORLD_EXAMPLES = {"shutdown": "Government shutdown", "kondo": "Marie Kondo", "brexit": "Brexit"}
+
+
+def world_topics(df, world, attention):
+    """Topical share per drawing over time, and three free topics against public attention."""
+    windows = world["windows"]
+    x = np.arange(len(windows))
+    labels = [f"{w:%d %b}" for w in windows.submission_end]
+    fig = plt.figure(figsize=(12, 6.4), layout="constrained")
+    grid = fig.add_gridspec(2, 3, height_ratios=[1.15, 1])
+    top = fig.add_subplot(grid[0, :])
+    shares = df.groupby("official")[["image", "free"]].mean().reindex(windows.index) * 100
+    top.bar(x, shares.free, color=TEAL, label="Free reference")
+    top.bar(x, shares.image, bottom=shares.free, color=AMBER, label="Called by the drawing")
+    top.set(xticks=x, ylabel="Topical captions (%)", xlim=(-.6, len(x)-.4))
+    top.set_xticklabels(labels, rotation=90, fontsize=8)
+    top.grid(axis="x", visible=False)
+    top.legend(frameon=False, loc="upper left")
+    for i, (topic, name) in enumerate(WORLD_EXAMPLES.items()):
+        ax = fig.add_subplot(grid[1, i])
+        share = world["share"].loc[topic] * 1000
+        ax.bar(x, share, color=TEAL, alpha=.85)
+        views = ax.twinx()
+        views.plot(x, attention[topic], color=INK, lw=1.4, marker="o", markersize=2.5)
+        views.set_ylabel("Views · thousands/day", fontsize=8)
+        views.grid(False)
+        rho = share.corr(attention[topic], method="spearman")
+        ax.set_title(f"{name} · ρ = {rho:.2f}", fontsize=11)
+        ax.set(ylabel="Captions per 1,000" if i == 0 else "", xticks=x[::5])
+        ax.set_xticklabels(labels[::5], fontsize=8)
+        ax.grid(axis="x", visible=False)
+    return finish(fig, "11_world_topics", "When does the news enter the captions?")
+
+
+def world_scores(scores):
+    """Per-drawing differences from plain captions: rating and score-matched polarization."""
+    groups = {"topical": "All topical", "free": "Free references", "image": "Called by the drawing", "control": "Controls"}
+    fig, axes = plt.subplots(1, 2, figsize=(12, 3.6), sharey=True, layout="constrained")
+    for ax, outcome, label in zip(axes, ["z", "polar_matched"],
+            ["Mean rating z − plain captions", "Extreme-vote share − plain, same rating bin"]):
+        for i, group in enumerate(groups):
+            values = scores.query("outcome == @outcome and group == @group")["diff"]
+            ax.scatter(values, i+np.random.default_rng(42).uniform(-.12, .12, len(values)), color=GRAY, s=19, alpha=.7)
+            mean, low, high = mean_interval(values)
+            ax.errorbar(mean, i, xerr=[[mean-low], [high-mean]], fmt="o", color=TEAL, capsize=4, markersize=8)
+        ax.axvline(0, color=INK, lw=1, linestyle="--")
+        ax.set(xlabel=label, yticks=range(len(groups)), yticklabels=list(groups.values()), ylim=(len(groups)-.4, -.6))
+        ax.grid(axis="y", visible=False)
+    axes[0].set_title("Rating", fontsize=11)
+    axes[1].set_title("Divided votes at the same rating", fontsize=11)
+    return finish(fig, "12_world_scores", "Do topical captions land differently?")
 
 
 def prediction(scores):
