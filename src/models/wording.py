@@ -1,7 +1,7 @@
 """Chapter 2 features and models: how a joke is written, holding the joke itself fixed.
 
-Surface features need only the caption. Language-model features use GPT-2 as a frozen
-scorer (never trained here). ``within_cluster_ols`` is the main estimator: captions are
+Surface features need only the caption. The main notebook loads frozen SmolLM2 scores;
+the original GPT-2 utilities below are retained for compatibility and are not called by it. ``within_cluster_ols`` is the main estimator: captions are
 compared only with other phrasings of the same joke, through cluster fixed effects.
 """
 

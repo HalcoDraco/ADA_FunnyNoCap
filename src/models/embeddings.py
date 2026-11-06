@@ -1,4 +1,7 @@
-"""Pretrained encoders used only as feature extractors, with an on-disk cache.
+"""Cached encoding utilities retained from the initial exploration.
+
+The main P2 workflow uses the pinned MiniLM, CLIP-B/32 and SmolLM2 stages in
+``src.models.gpu_preparation``; these earlier encoder entry points are not called by it.
 
 Caches are keyed by a hash of the inputs, so a changed caption list never reuses stale
 vectors. Default cache directory: ``data/interim/embeddings`` (gitignored).

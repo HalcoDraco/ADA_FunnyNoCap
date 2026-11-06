@@ -1,4 +1,4 @@
-"""Resumable feature preparation for the GPU notebook. Models run in isolated processes."""
+"""Resumable optional GPU feature preparation. Models run in isolated processes."""
 
 import hashlib
 import json
