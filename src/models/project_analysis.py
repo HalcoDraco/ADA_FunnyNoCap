@@ -414,28 +414,45 @@ def topic_table(world):
     return table.rename(index=TOPIC_LABELS).rename_axis("Topic")
 
 
+def pooled_precision_recall(result):
+    """Pool per-topic results: precision = ΣTP / Σtagged and recall = ΣTP / Σ(TP + FN)."""
+    tp = (result.precision * result.n_tagged).sum(min_count=1)
+    return tp / result.n_tagged[result.precision.notna()].sum(), tp / (tp + result.fn_estimate.sum())
+
+
 def lexicon_validation(df):
-    """Pooled precision and recall on the stratified sample, before the fixes and for the frozen lexicon."""
+    """Pooled precision and recall on the stratified sample, before the fixes and for the frozen lexicon.
+
+    Each lexicon is scored against the LLM draft labels (``label``) and against the blind human labels
+    (``label_check``: two annotators, disagreements adjudicated). ``attrs`` holds the per-topic table
+    for the frozen lexicon against human labels and the agreement between labellers (Cohen's kappa).
+    """
+    from sklearn.metrics import cohen_kappa_score
     from src.models import world
     draft = world.expand_lexicon(world.load_lexicon(LEXICON_DRAFT))
     frozen = world.load_lexicon(LEXICON)
     sample = pd.read_csv(VALIDATION, keep_default_na=False)
-    sample = sample[sample.label != ""]
+    sample = sample[sample.label_check != ""]
     first = world.tag_captions(df, draft)
     near = world.tag_captions(df, {"near": NEAR})["near"] & ~first.any(axis=1)
     sizes = {f"topic:{t}": int(first[t].sum()) for t in frozen}
     sizes.update(near=int(near.sum()), rest=int((~first.any(axis=1) & ~near).sum()))
-    truth = world.labels_to_frame(sample.label, list(frozen))
-    rows = []
-    for name, lexicon in [("Before fixes", draft), ("Frozen (fixes chosen on this sample)", frozen)]:
-        result = world.precision_recall(sample.stratum, world.tag_captions(sample, lexicon), truth, sizes,
-                                        world.tag_captions(df, lexicon).sum())
-        weights = result.n_tagged
-        rows.append({"Lexicon": name, "Precision": np.average(result.precision, weights=weights),
-                     "Recall": np.average(result.recall.fillna(0), weights=weights)})
-    table = pd.DataFrame(rows).set_index("Lexicon")
-    table.attrs.update(rows=len(sample), annotators=sample.annotator.value_counts().to_dict(),
-                       checked=int((sample.label_check != "").sum()))
+    rows, per_topic = [], None
+    for reference, column in [("LLM draft labels", "label"), ("Human labels", "label_check")]:
+        truth = world.labels_to_frame(sample[column], list(frozen))
+        for name, lexicon in [("Before fixes", draft), ("Frozen (fixes chosen on LLM labels)", frozen)]:
+            result = world.precision_recall(sample.stratum, world.tag_captions(sample, lexicon), truth, sizes,
+                                            world.tag_captions(df, lexicon).sum())
+            precision, recall = pooled_precision_recall(result)
+            rows.append({"Reference": reference, "Lexicon": name, "Precision": precision, "Recall": recall})
+            if column == "label_check" and lexicon is frozen:
+                per_topic = result
+    table = pd.DataFrame(rows).set_index(["Reference", "Lexicon"])
+    kappa = {"Annotator 1 vs 2": cohen_kappa_score(sample.label_check_1, sample.label_check_2),
+             "LLM vs final human": cohen_kappa_score(sample.label, sample.label_check)}
+    table.attrs.update(rows=len(sample), per_topic=per_topic, kappa=kappa,
+                       annotators_disagree=int((sample.label_check_1 != sample.label_check_2).sum()),
+                       llm_corrected=int((sample.label != sample.label_check).sum()))
     return table
 
 
