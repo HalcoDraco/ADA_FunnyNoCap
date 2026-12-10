@@ -2,8 +2,9 @@
 
 code and evidence: [`notebooks/zhiqian_ch3_world_eda.ipynb`](../notebooks/zhiqian_ch3_world_eda.ipynb) (§0–§8), logic in `src/models/world.py`, lexicon in `data/lexicon/`
 
-> **Status, 9 Dec 2026.** This report started as the P2 EDA; numbers below are updated with the blind
-> human validation (7 Dec) and the polarization checks (8 Dec, `reports/ch3_checks/summary.md`).
+> **Status, 10 Dec 2026.** This report started as the P2 EDA; numbers below are updated with the blind
+> human validation (7 Dec), the polarization checks (8 Dec, `reports/ch3_checks/summary.md`) and
+> intervals for the lexicon's precision and recall (10 Dec).
 
 **Bottom line: topical jokes are not funnier, but they divide the crowd more.** A frozen 20-topic
 lexicon finds topical captions reliably (precision 0.94, recall 0.86 against blind human labels).
@@ -26,8 +27,7 @@ votes into two halves and a simulated null with no effect.
 | Revision pinning (9 Dec) | The 212 *Current events* pages are pinned to the revision IDs current at the 5 Nov 2026 download: `data/lexicon/current_events_revisions.csv` (SHA-1 matches the cached text for 212/212). Only 15 revisions date from 2018–2019, so the pages are a retrospective record of each day. |
 
 ### Key findings
-- **Two kinds of topical captions** (§7). 54% sit in a cartoon whose image calls the topic (17
-  topic–cartoon pairs; the shredder #647, the soup tornado #653 and the Earth debate #654 hold 54% of all
+- **Two kinds of topical captions** (§7). 54% sit in a cartoon whose image calls the topic (14 topical topic–cartoon pairs, plus 3 control pairs; the shredder #647, the soup tornado #653 and the Earth debate #654 hold 54% of all
   topical captions). The rest are "free".
 - **Free topics follow the news.** Shutdown, Kondo and Brexit never have an image trigger, and their
   weekly share moves with Wikipedia views (Spearman ρ = 0.74, 0.66, 0.36; n = 22, descriptive).
@@ -41,10 +41,11 @@ votes into two halves and a simulated null with no effect.
   votes in **22/22 cartoons**: +0.014 (median +0.013), Holm-adjusted sign/Wilcoxon p = 2.4e-6. "Funny"
   and "not funny" each rise by about +0.007, so "somewhat funny" shrinks by the full 1.4 points (at
   equal mean rating this equal split is expected by construction). Without matching, plain captions
-  average 16.7% lukewarm votes and topical ones 15.9%.
+  average 16.6% lukewarm votes and topical ones 15.3% (equal cartoon weights).
   - *Same votes?* Rating and split come from the same ~194 votes per caption. With each caption's votes
     split into two disjoint halves (rating from one, split from the other) the gap is unchanged:
-    +0.0137 (the random split itself moves it only between 0.012 and 0.016), above plain in a median 21/22 cartoons (range 18–22).
+    +0.014 (the random split itself moves it only between 0.012 and 0.016), above plain in a median 21/22
+    cartoons (18–22 across replicates, from the git-ignored `replicates.csv`).
   - *Method artefact?* In 200 simulations with no topical effect, the same pipeline gives a mean of
     0.000 (95%: −0.001 to +0.001) and 11/22 cartoons above plain; none reaches the observed value
     (p = 1/201 ≈ 0.005, the smallest attainable with 200 simulations). A planted +0.014 effect is recovered (+0.0139).
@@ -52,7 +53,7 @@ votes into two halves and a simulated null with no effect.
     +0.014 (22/22); image-triggered +0.010 (8/8); without `trump`, the least precise topic (all 964 trump-tagged captions removed, including
     multi-topic ones), +0.010 (21/22).
   - *By kind*: persistent politics +0.018 (22/22), news events +0.012 (18/20), persistent issues
-    +0.005 (13/16 with matching, 11/16 with the quadratic). Controls (pop culture, brands) show a small
+    +0.005 (13/16 with matching, 11/16 with the quadratic). Free controls (pop culture, brands) show a small
     gap, +0.005 (14/16), that exceeds the simulated null but shrinks to +0.003 with split halves
     (replicate interval includes 0), so it is not robust.
 
@@ -71,8 +72,14 @@ votes into two halves and a simulated null with no effect.
    labelled by humans, so precision 0.94 / recall 0.86 are optimistic; a fresh sample would be needed for
    an unbiased estimate. `trump` is the least precise topic (0.76), hence the without-`trump` variant.
    Recall is also fragile: each "rest" caption stands for ~1,285 captions, so one missed reference there
-   would lower recall from 0.86 to 0.69 (an interval is still to be computed). Restricted to the 17
-   topical topics (no controls), pooled precision/recall are 0.92/0.82.
+   would lower recall from 0.86 to 0.69. 95% intervals (`world.pooled_interval`, 4,000 draws): stratified
+   bootstrap precision 0.90–0.97, recall 0.83–0.89, but the recall interval assumes no misses in
+   'rest' (in a simulation of this design it covers only 35–68% when the true 'rest' miss rate is
+   0.2–1%). Jeffreys posterior draws, which allow misses where none were sampled, give precision
+   0.88–0.95 and recall ≈0.52–0.86; their prior alone adds ~640 missed references in 'rest', so the
+   point estimate sits near the upper end. 0 of 100 only rules out a 'rest' miss rate above ~3%
+   (one-sided 95%), i.e. recall ≈0.50. Restricted to the 17 topical topics (no controls):
+   precision 0.92 (bootstrap 0.87–0.96), recall 0.82 (bootstrap 0.79–0.86; Jeffreys 0.46–0.83).
 2. **n = 22 cartoons.** All cartoon-level statements (timing, ρ with views) are descriptive.
 3. **Image confound.** Image-triggered references are also image jokes; we can split them off but not
    remove the image.

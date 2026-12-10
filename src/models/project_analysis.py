@@ -425,7 +425,9 @@ def lexicon_validation(df):
 
     Each lexicon is scored against the LLM draft labels (``label``) and against the blind human labels
     (``label_check``: two annotators, disagreements adjudicated). ``attrs`` holds the per-topic table
-    for the frozen lexicon against human labels and the agreement between labellers (Cohen's kappa).
+    for the frozen lexicon against human labels, the agreement between labellers (Cohen's kappa), and
+    95% intervals for that pooled precision/recall (``world.pooled_interval``), for all 20 topics and for
+    the 17 topical ones (controls excluded, as in the topical vs plain comparison).
     """
     from sklearn.metrics import cohen_kappa_score
     from src.models import world
@@ -437,7 +439,8 @@ def lexicon_validation(df):
     near = world.tag_captions(df, {"near": NEAR})["near"] & ~first.any(axis=1)
     sizes = {f"topic:{t}": int(first[t].sum()) for t in frozen}
     sizes.update(near=int(near.sum()), rest=int((~first.any(axis=1) & ~near).sum()))
-    rows, per_topic = [], None
+    rows, per_topic, intervals = [], None, {}
+    topical = [t for t, spec in frozen.items() if spec["kind"] in TOPICAL_KINDS]
     for reference, column in [("LLM draft labels", "label"), ("Human labels", "label_check")]:
         truth = world.labels_to_frame(sample[column], list(frozen))
         for name, lexicon in [("Before fixes", draft), ("Frozen (fixes chosen on LLM labels)", frozen)]:
@@ -447,10 +450,15 @@ def lexicon_validation(df):
             rows.append({"Reference": reference, "Lexicon": name, "Precision": precision, "Recall": recall})
             if column == "label_check" and lexicon is frozen:
                 per_topic = result
+                pred, n_tagged = world.tag_captions(sample, lexicon), world.tag_captions(df, lexicon).sum()
+                for scope, cols in [("All topics", list(frozen)), ("Topical only", topical)]:
+                    intervals[scope] = world.pooled_interval(sample.stratum, pred[cols], truth[cols], sizes,
+                                                             n_tagged[cols])
     table = pd.DataFrame(rows).set_index(["Reference", "Lexicon"])
     kappa = {"Annotator 1 vs 2": cohen_kappa_score(sample.label_check_1, sample.label_check_2),
              "LLM vs final human": cohen_kappa_score(sample.label, sample.label_check)}
     table.attrs.update(rows=len(sample), per_topic=per_topic, kappa=kappa,
+                       intervals=pd.concat(intervals, names=["Topics", "Method"]),
                        annotators_disagree=int((sample.label_check_1 != sample.label_check_2).sum()),
                        llm_corrected=int((sample.label != sample.label_check).sum()))
     return table

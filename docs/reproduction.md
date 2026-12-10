@@ -97,7 +97,8 @@ and a locally installed spaCy `en_core_web_sm` model; the notebook does not down
 - `src/models/project_analysis.py`: neighbours, grouping, regressions, prediction and topical comparisons.
 - `src/models/gpu_preparation.py`: optional frozen-model feature builder.
 - `src/utils/project_plots.py`: the main figures.
-- `data/lexicon/`: topic rules and provisional validation labels, with their provenance.
+- `data/lexicon/`: topic rules, blind human validation labels (with the LLM drafts they replaced) and the pinned
+  Wikipedia *Current events* revisions.
 - `reports/review/`: the outcome-blind family sample and review protocol.
 - `reports/execution_summary.json`: execution environment, notebook checksum and numerical checks.
 
@@ -106,8 +107,9 @@ mocked model and is skipped if Torch is absent; no test downloads model weights.
 Neighbour calculations use blocks; average-linkage trees still have quadratic memory costs.
 The 22 cartoons contain 137,879 usable captions and 26,690,143 ratings.
 
-The topic labels and family boundaries are provisional measurements. Their systematic human
-validation is planned for P3, as described at the end of the notebook.
+The topic lexicon was checked against blind human labels on a stratified sample (precision 0.94,
+recall 0.86). Family boundaries are still provisional; their human validation is planned for P3, as
+described at the end of the notebook.
 
 ## Publishing the repository
 
