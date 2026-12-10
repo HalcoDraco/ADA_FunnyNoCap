@@ -44,8 +44,30 @@ Chapter 3 additionally needs the official dates. This command works without an e
 python src/scripts/download_v3_sources.py --dates-only
 ```
 
-Missing Wikipedia series are downloaded on first use and cached in `data/raw/wikipedia/`.
-The official dates are pinned to a NextML revision; pageviews are historical Wikimedia API counts.
+The official dates are pinned to a NextML revision.
+
+### Wikipedia data
+
+Pageviews, redirects and the daily *Current events* pages are cached in `data/raw/wikipedia/`
+(git-ignored); missing entries are downloaded on first use. Pageviews are historical Wikimedia
+API counts. The 212 *Current events* pages (1 October 2018 to 30 April 2019) were downloaded at
+their latest revision on 5 November 2026. Their revision IDs, timestamps and SHA-1 checksums are
+recorded in `data/lexicon/current_events_revisions.csv`, whose `matches_cache` column states
+whether the cached text equals that revision. To rebuild and check this file:
+
+```bash
+python -m src.scripts.wikipedia_revisions --as-of 2026-11-05T15:28:56Z
+```
+
+Pass `--as-of` explicitly: without it the download time is read from the cache files'
+modification times, which change if `data/raw/` is copied or unzipped. With `--as-of`, `revid`, `sha1`
+and `matches_cache` are reproduced; `fetched_at` then holds that single time instead of the original
+per-batch times (15:28:50–56 UTC).
+
+An exact page version is available at
+`https://en.wikipedia.org/w/index.php?oldid=<revid>&action=raw`. Only 15 of the 212 pinned
+revisions date from 2018–2019; most are later clean-ups, so the pages are a retrospective record of
+each day rather than the text readers saw that week.
 
 ## Rebuild model features only when required
 

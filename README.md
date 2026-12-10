@@ -27,13 +27,13 @@ Every week, thousands of people caption the same cartoon and readers rate the re
 5. Do captions referring to current events receive different ratings or more divided votes than comparable captions?
 6. Do references follow public attention beyond topics prompted by the drawing?
 
-Chapter 3 remains exploratory until its labels are checked.
+Chapter 3's topic lexicon has been checked against two blind human annotators on a stratified sample of 877 captions (see Methods).
 
 ## Proposed additional datasets
 
 - **Hessel et al. (2023) annotations.** Human scene and "uncanny" descriptions for 250 course contests, including all 22 of ours (text columns of pinned Hugging Face Parquet files, a few MB).
 - **Official contest dates.** NextML's JSON of contests 615–831 dates each submission week via the magazine's numbers, which differ from file numbers in 644–659.
-- **Wikipedia (Chapter 3).** The daily *Current events* portal (MediaWiki API), daily top-1,000 articles and per-article pageviews (Wikimedia REST API), all JSON. Six months yield 3,128 news items and about 199k top-article rows; rate-limited requests are cached (first crawl about 25 minutes).
+- **Wikipedia (Chapter 3).** The daily *Current events* portal (MediaWiki API), daily top-1,000 articles and per-article pageviews (Wikimedia REST API), all JSON. Seven months (212 days) yield 3,128 news items and about 199k top-article rows; rate-limited requests are cached (first crawl about 25 minutes). The 212 daily *Current events* pages are pinned to their revision IDs in [`data/lexicon/current_events_revisions.csv`](data/lexicon/current_events_revisions.csv), so the exact versions we parsed can be re-fetched.
 
 ## Methods
 
@@ -55,7 +55,7 @@ $$z_{ij}=\alpha_j+x_{ij}^\top\beta+\varepsilon_{ij}$$
 
 Here $\alpha_j$ is a family-specific baseline. Standard errors are clustered by cartoon, with a t reference and Holm correction across 17 features: length, punctuation, word frequency, sentiment and frozen SmolLM2-135M scores. Weighting and grouping resolution are sensitivity checks. Pair prediction holds out entire cartoons; clipping, scaling and TF-IDF fitting use training cartoons only. Adding the language scores to style features tests their joint contribution. These are associations: wording is not assigned and families may mix ideas.
 
-**Chapter 3.** A frozen, word-bounded lexicon of 20 topics, including non-news controls, marks 2.6% of captions as topical; about half meet our image-trigger criteria. Within cartoons we compare ratings and extreme-vote shares at comparable ratings, and relate topic shares to weekly pageviews. Validation labels are LLM drafts awaiting human review.
+**Chapter 3.** A frozen, word-bounded lexicon of 20 topics, including non-news controls, marks 2.6% of captions as topical; about half meet our image-trigger criteria. Two annotators labelled a stratified sample of 877 captions blind (agreement κ = 0.99); against their labels the lexicon has pooled precision 0.94 and recall 0.86 (recall = ΣTP/Σ(TP+FN), weighted by stratum size). Within cartoons we compare ratings and the share of extreme votes ("not funny" or "funny") at comparable ratings, and relate topic shares to weekly pageviews. Because rating and vote split come from the same votes, we re-estimate the gap with each caption's votes split into two disjoint halves (rating from one, split from the other) and against a simulated null with no topical effect. Topical captions are not rated higher (11/22 cartoons) but get about 1.4 percentage points more extreme votes at equal rating in 22/22 cartoons. The gap keeps its size when rating and split use disjoint halves of the votes (above plain in a median 21/22 cartoons), no simulated null dataset reaches it (p = 1/201), it holds with the strict lexicon and without the three dominant cartoons, and it is largest for political topics.
 
 **Alternatives dropped.** Vote count is not the target. CLIP is a scene-alignment control. Human descriptions already cover our sample.
 
@@ -74,11 +74,11 @@ Here $\alpha_j$ is a family-specific baseline. Standard errors are clustered by 
 
 | Member | Contribution so far | Up to P3 |
 |---|---|---|
-| Pablo | Data download and curation, sampling-era analysis, Chapter 1 EDA and pilots | Complete Chapter 1 |
+| Pablo | Data download and curation, sampling-era analysis, Chapter 1 EDA and pilots; Chapter 3 blind label review (second annotator) | Complete Chapter 1 |
 | Nathan | Dataset introduction, Chapter 2 features, models and preliminary results | Complete Chapter 2 |
 | Roger | Led Chapters 1–2 refinement: EDA, model selection, embedding pipeline, robustness and interpretation | Validation and data-story integration |
-| Zhiqian | Chapter 3 EDA: Wikipedia data, topic lexicon, validation sample | Complete Chapter 3 |
-| Zhihao | Chapter 3 review and integration; notebook explanations | Review and integrate results |
+| Zhiqian | Chapter 3: Wikipedia data, topic lexicon, validation design and analysis, polarization checks | Complete Chapter 3 and its data-story section |
+| Zhihao | Chapter 3 review and integration, blind label review (first annotator); notebook explanations | Review and integrate results |
 
 ## Setup
 
