@@ -82,6 +82,17 @@ for the robustness variants and for the by-kind run) rewrite `reports/ch3_checks
 `summary.csv`, `formal_tests.csv`, the figure and the git-ignored `replicates.csv`) in about 7–15 minutes
 on a CPU. It needs the course data and the human descriptions, but not the model features or Wikipedia.
 
+Two further Chapter 3 checks run the same way:
+
+```bash
+python -m src.scripts.ch3_attention_test   # RQ6: caption shares vs Wikipedia views, rotation null (~3–6 min)
+python -m src.scripts.ch3_placebo_check    # placebo proper nouns vs topical captions (~15 min)
+```
+
+They write `reports/ch3_checks/attention/` and `reports/ch3_checks/placebo/`. The attention test needs the
+cached Wikipedia pageviews in `data/raw/wikipedia/`; the placebo check uses the frozen rules in
+`data/lexicon/placebo_names_v1.json` (`--freeze` refuses to overwrite them).
+
 ## Rebuild model features only when required
 
 For a full rebuild, first obtain the pinned annotations and additional sources:
@@ -112,7 +123,9 @@ and a locally installed spaCy `en_core_web_sm` model; the notebook does not down
 - `src/utils/project_plots.py`: the main figures.
 - `src/models/world.py`, `src/models/polarization_checks.py`, `src/models/polarization_null.py`: Chapter 3
   lexicon, validation and polarization checks; `src/scripts/ch3_polarization_checks.py` and
-  `src/scripts/wikipedia_revisions.py`: their command-line runs.
+  `src/scripts/wikipedia_revisions.py`: their command-line runs; `src/models/attention_test.py`, `src/models/placebo.py`
+  and their scripts: the RQ6 attention test and the placebo check; `src/models/ch3_results.py`: tables of the saved
+  check results for notebooks.
 - `data/lexicon/`: topic rules, blind human validation labels (with the LLM drafts they replaced) and the pinned
   Wikipedia *Current events* revisions.
 - `reports/review/`: the outcome-blind family sample and review protocol.

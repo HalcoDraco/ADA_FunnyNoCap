@@ -192,27 +192,3 @@ def summarize_null(sims, observed, outcomes=("polar_matched", "polar_adjusted", 
                      "null_pos_95": s["pos"].quantile(0.95),
                      "p_count": (1 + (s["pos"] >= o.obs_pos).sum()) / (1 + n_sim)})
     return pd.DataFrame(rows).set_index(["outcome", "group"])
-
-
-def plain_relation(data, model, seed=1):
-    """Real vs one simulated null dataset: score–polar relation and moments, by category.
-
-    Rows: Spearman of score and polar (pooled and mean within drawing), mean polar, sd and mean of score.
-    """
-    counts, clip = _draw(model, np.random.default_rng(seed))
-    groups = [g for g in GROUPS if g in data]
-    real = data.assign(polar=score_polar(data[COUNTS].to_numpy())[2])
-    sim = _fake_frame(data, counts, groups)
-    cat = _category(data)
-    rows = []
-    for name, frame in [("real", real), ("null", sim)]:
-        for k in pd.unique(cat):
-            g = frame[cat == k]
-            within = g.groupby("official")[["score", "polar"]].apply(
-                lambda h: h.score.corr(h.polar, method="spearman"))
-            rows.append({"data": name, "category": k, "spearman": g.score.corr(g.polar, method="spearman"),
-                         "spearman_within": within.mean(), "mean_polar": g.polar.mean(),
-                         "sd_score": g.score.std(), "mean_score": g.score.mean()})
-    table = pd.DataFrame(rows).set_index(["category", "data"]).sort_index()
-    table.attrs["clipped"] = clip
-    return table

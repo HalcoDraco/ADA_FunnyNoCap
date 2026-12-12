@@ -178,3 +178,4 @@ data/interim/
 
 # Chapter 3 checks: per-replicate table (~1 MB), rebuilt by src/scripts/ch3_polarization_checks.py
 reports/ch3_checks/replicates.csv
+reports/ch3_checks/placebo/replicates.csv

@@ -121,3 +121,24 @@ def test_world_groups_splits_controls_by_image(monkeypatch):
     assert (out.control_free | out.control_image).eq(out.control).all()
     assert out.topical.sum() == 1 and out.free.sum() == 1
     assert out.news_event.sum() == 1 and out[list(pc.KINDS)].any(axis=1).eq(out.topical).all()
+
+
+def test_world_tags_flags_match_world_groups(monkeypatch):
+    texts = {1: ["Amazon delivered it.", "Tinder date", "Brexit means Brexit.", "Plain words here."],
+             2: ["Trump shredded his taxes.", "Trump again.", "Brexit chaos.", "Plain."],
+             3: ["Plain text.", "Amazon prime delivery order", "Still plain.", "Calm."]}
+    rows = [(o, t) for o, captions in texts.items() for t in captions]
+    df = pd.DataFrame(rows, columns=["official", "caption"])
+    df["description"] = df.official.map({1: "A man with drones.", 2: "A paper shredder.", 3: "A table."})
+    windows = pd.DataFrame(index=pd.Index([1, 2, 3], name="official"))
+    monkeypatch.setattr(analysis, "contest_windows", lambda d: windows)
+    original = df.copy()
+    tagged, tag_world = analysis.world_tags(df)
+    grouped, group_world = pc.world_groups(df)
+    flags = ["topical", "image", "free", "control", "plain"]
+    assert list(tagged.columns) == [*df.columns, *flags]
+    pd.testing.assert_frame_equal(tagged[flags], grouped[flags])
+    pd.testing.assert_frame_equal(tagged[list(df.columns)], df)
+    pd.testing.assert_frame_equal(df, original)  # the caller's frame gets no new columns
+    assert tag_world["image_pairs"] == group_world["image_pairs"]
+    assert tagged.image.any() and tagged.free.any() and tagged.control.any() and tagged.plain.any()

@@ -22,36 +22,14 @@ KINDS = tuple(analysis.TOPICAL_KINDS)
 
 
 def world_groups(df, variant="default"):
-    """``analysis.world_tags`` for any lexicon variant, plus controls split into free / image-triggered.
+    """``analysis.world_tags`` for any lexicon variant, with every flag of ``analysis.world_flags``.
 
-    The default variant reproduces ``world_tags`` exactly; 'strict' keeps only unambiguous
-    patterns, and the image-triggered flags are rebuilt from the strict topic shares. The columns
-    named in ``KINDS`` flag captions tagged with any topic of that kind (kinds may overlap).
+    Adds topical, image, free, control (as in ``world_tags``), control_image, control_free, plain and
+    the ``KINDS`` columns (kinds may overlap) to df without copying it. 'strict' keeps only unambiguous
+    patterns, and the image-triggered flags are rebuilt from the strict topic shares.
     """
-    from src.models import world
-    lexicon = world.load_lexicon(analysis.LEXICON)
-    tags = world.tag_captions(df, lexicon, variant=variant)
-    kinds = pd.Series({topic: spec["kind"] for topic, spec in lexicon.items()})
-    windows = analysis.contest_windows(df)
-    share = tags.groupby(df.official).mean().T[windows.index]
-    flags = world.image_triggered(share, df.groupby("official").description.first(), analysis.IMAGE_CUES,
-                                  min_ratio=3)
-    pairs = {(t, c) for t in flags.index for c in flags.columns if flags.at[t, c]}
-    in_image = pd.DataFrame({t: df.official.isin([c for u, c in pairs if u == t]) for t in tags}, index=df.index)
-    topical = kinds.index[kinds.isin(analysis.TOPICAL_KINDS)]
-    other = kinds.index.difference(topical)
-    out = df.copy()
-    out["topical"] = tags[topical].any(axis=1)
-    out["image"] = (tags[topical] & in_image[topical]).any(axis=1)
-    out["free"] = out.topical & ~out.image
-    out["control"] = tags[other].any(axis=1) & ~out.topical
-    out["control_image"] = out.control & (tags[other] & in_image[other]).any(axis=1)
-    out["control_free"] = out.control & ~out.control_image
-    out["plain"] = ~tags.any(axis=1)
-    for kind in KINDS:
-        out[kind] = tags[kinds.index[kinds == kind]].any(axis=1)
-    return out, dict(lexicon=lexicon, tags=tags, kinds=kinds, windows=windows, share=share,
-                     image_pairs=pairs, in_image=in_image, official=df.official)
+    flags, details = analysis.world_flags(df, variant)
+    return analysis.add_columns(df, flags), details
 
 
 def score_polar(counts):

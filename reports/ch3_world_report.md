@@ -2,16 +2,19 @@
 
 code and evidence: [`notebooks/zhiqian_ch3_world_eda.ipynb`](../notebooks/zhiqian_ch3_world_eda.ipynb) (§0–§8), logic in `src/models/world.py`, lexicon in `data/lexicon/`
 
-> **Status, 11 Dec 2026.** This report started as the P2 EDA; numbers below are updated with the blind
+> **Status, 12 Dec 2026.** This report started as the P2 EDA; numbers below are updated with the blind
 > human validation (7 Dec), the polarization checks (8 Dec, `reports/ch3_checks/summary.md`),
-> intervals for the lexicon's precision and recall (10 Dec) and the by-kind tests (11 Dec).
+> intervals for the lexicon's precision and recall (10 Dec), the by-kind tests (11 Dec), and the
+> attention test and placebo check (12 Dec, `reports/ch3_checks/attention/`, `reports/ch3_checks/placebo/`).
 
 **Bottom line: topical jokes are not rated higher, but they divide the crowd more (fewer lukewarm
 votes).** A frozen 20-topic lexicon finds topical captions reliably (precision 0.94, recall 0.86 against
 blind human labels, both in-sample). They are rare (2.6% of the 138k captions), and about half of them sit
 in a cartoon whose image calls the topic. Their ratings do not differ from plain captions (P1: 11/22 cartoons). At equal rating they get
 **about 1.4 points more extreme votes in 22 of 22 cartoons** (P2), and this survives splitting the
-votes into two halves and a simulated null with no effect.
+votes into two halves and a simulated null with no effect. Captions naming evergreen references that are
+not news (myths, fairy tales, classic films) show only +0.2 points, so the effect is specific to topical
+content rather than to naming something.
 
 ### What was done
 | step | result |
@@ -29,9 +32,16 @@ votes into two halves and a simulated null with no effect.
 ### Key findings
 - **Two kinds of topical captions** (§7). 54% sit in a cartoon whose image calls the topic (14 topical topic–cartoon pairs, plus 3 control pairs; the shredder #647, the soup tornado #653 and the Earth debate #654 hold 54% of all
   topical captions). The rest are "free".
-- **Some free topics follow the news.** Shutdown, Kondo and Brexit never have an image trigger; the
-  weekly share of the first two moves with Wikipedia views, Brexit's only weakly (Spearman ρ = 0.74, 0.66,
-  0.36; n = 22, descriptive).
+- **Free topics only partly follow the news.** Shutdown, Kondo and Brexit never have an image trigger;
+  their weekly share moves with Wikipedia views (Spearman ρ = 0.74, 0.66, 0.36; n = 22). Tested against
+  a null that rotates each daily pageview series (it keeps the series' autocorrelation; the naive test
+  gives 15–17% false positives, the rotation 4–6%), the five testable news events together follow
+  attention (mean ρ = 0.39, one-sided p = 0.014), but no single topic survives Holm (shutdown p = 0.08,
+  Kondo 0.09: a single January episode cannot do better with 22 windows), dropping one of border wall,
+  Kondo or Brexit lifts the pooled p to 0.08–0.10, persistent topics show nothing (all topical pooled
+  p = 0.10), and the control Amazon also passes (ρ = 0.51, p = 0.014) through drawings that invite
+  delivery jokes (#648, #650), not attention to Amazon. So: suggestive co-movement with the news cycle,
+  not topic-by-topic tracking (`reports/ch3_checks/attention/summary.md`).
   Image-triggered topics do not (Mueller peaks in #647, two months before his report).
 - **Trump is persistent**: present in all 22 cartoons, about 0.4% of captions in a median week, no news-driven "Trump week" (the 6.3% peak in the shredder cartoon #647 is image-triggered).
 - **Scores (P1)**: topical − plain mean z per cartoon is positive in 11/22 cartoons (mean +0.06,
@@ -60,7 +70,10 @@ votes into two halves and a simulated null with no effect.
     replicate intervals above 0) and exceed the simulated null (p = 1/101, 100 simulations). Ratings do
     not differ by kind (z: politics +0.06, news −0.00, issues −0.18; Holm p ≥ 0.48). Free controls (pop culture, brands) show a small
     gap, +0.005 (14/16; 12/16 and Holm p = 0.07 with the quadratic), that exceeds the simulated null but shrinks to +0.003 with split halves
-    (replicate interval includes 0), so it is not robust.
+    (replicate interval includes 0). Part of that shrinkage is an artefact: on null data the split
+    estimator is biased downward for groups rated above plain (free controls −0.0015 over 30 null datasets,
+    `reports/ch3_checks/placebo/split_null_bias.csv`; topical −0.0003). Corrected, the control gap is about
+    +0.004: small and uncertain rather than clearly absent.
 
 ### Methods used for P1 and P2
 - **P1**: $\Delta_c = \bar z_{c,\text{topical}} - \bar z_{c,\text{plain}}$ per cartoon; sign test and Wilcoxon
@@ -71,8 +84,19 @@ votes into two halves and a simulated null with no effect.
   split-vote and simulated-null checks above.
 - **Length**: topical captions are longer, but the P2 gap is unchanged after also removing a
   within-cartoon quadratic in word count (notebook §8.3: +0.014, 22/22).
-- **Not done**: placebo proper nouns. The stratified within-cartoon permutation planned in P2 was
-  replaced by the simulated null.
+- **Placebo** (`src/scripts/ch3_placebo_check.py` → `reports/ch3_checks/placebo/`): plain captions
+  naming evergreen references that are not news, with rules frozen before any rating was read: a curated
+  canon of myths, fairy tales, history, composers, writers and classic films (precision 0.98 on 60
+  captions, LLM-labelled) and a broad automatic rule for capitalized names (precision 0.85). They are
+  compared with plain' (plain minus all named captions; the topical gap moves from +0.0139 to +0.0142)
+  exactly as topical captions are. Canon: +0.0024 (95% CI 0.0006–0.0042, 18/22); automatic rule +0.0028;
+  both far below topical (paired per cartoon, topical − canon +0.0118, CI 0.0083–0.0153, 19/22; with
+  split votes +0.010) and like free controls (canon − free controls −0.003, CI −0.008 to +0.003). A planted
+  topical-size effect in the canon group was recovered every time, so the small placebo gap is not a lack
+  of power. Reading fixed in advance: "current events" in all 12 cells (3 outcomes × 2 rules × all/free).
+  Caveats: the placebo has almost no politics, so it cannot separate "current" from "political"; canon
+  captions are rated lower than plain (z −0.13), so the comparison leans on matching at equal rating.
+- The stratified within-cartoon permutation planned in P2 was replaced by the simulated null.
 
 ### Caveats
 1. **In-sample validation.** The lexicon fixes were chosen on the same 877 captions that were later
@@ -95,6 +119,9 @@ votes into two halves and a simulated null with no effect.
    lukewarm votes, not a split between identifiable groups of voters. The null model is a model:
    it is calibrated on plain captions but cannot rule out every alternative explanation.
 6. The submission window is assumed to be [submission_end − 6, submission_end].
+7. **Lexicon slips seen in the attention test.** "Trip to the Amazon" (#650) is tagged as the company, and
+   the image cues for `amazon` only list drones, so delivery-themed drawings count as free. Left as frozen
+   (changing them now would be a post-hoc choice).
 
 ![Topics over time](figures/ch3_c_topics_over_time.png)
 ![z by cartoon](figures/ch3_c_z_by_cartoon.png)
