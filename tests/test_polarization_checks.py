@@ -120,3 +120,4 @@ def test_world_groups_splits_controls_by_image(monkeypatch):
     assert out.control_free.tolist() == [False] * 3 + [True] + [False, True] + [False] * 6
     assert (out.control_free | out.control_image).eq(out.control).all()
     assert out.topical.sum() == 1 and out.free.sum() == 1
+    assert out.news_event.sum() == 1 and out[list(pc.KINDS)].any(axis=1).eq(out.topical).all()

@@ -17,13 +17,16 @@ OUTCOMES = ["polar_matched", "polar_adjusted"]
 # Controls (pop culture, brands) are split like topical captions: about half of them sit in the two
 # drawings whose image calls their topic (dating apps on a date, Amazon by delivery drones).
 GROUPS = ("topical", "free", "image", "control_free", "control_image")
+# One column per topical kind: captions tagged with any topic of that kind (a caption may be in two).
+KINDS = tuple(analysis.TOPICAL_KINDS)
 
 
 def world_groups(df, variant="default"):
     """``analysis.world_tags`` for any lexicon variant, plus controls split into free / image-triggered.
 
     The default variant reproduces ``world_tags`` exactly; 'strict' keeps only unambiguous
-    patterns, and the image-triggered flags are rebuilt from the strict topic shares.
+    patterns, and the image-triggered flags are rebuilt from the strict topic shares. The columns
+    named in ``KINDS`` flag captions tagged with any topic of that kind (kinds may overlap).
     """
     from src.models import world
     lexicon = world.load_lexicon(analysis.LEXICON)
@@ -45,6 +48,8 @@ def world_groups(df, variant="default"):
     out["control_image"] = out.control & (tags[other] & in_image[other]).any(axis=1)
     out["control_free"] = out.control & ~out.control_image
     out["plain"] = ~tags.any(axis=1)
+    for kind in KINDS:
+        out[kind] = tags[kinds.index[kinds == kind]].any(axis=1)
     return out, dict(lexicon=lexicon, tags=tags, kinds=kinds, windows=windows, share=share,
                      image_pairs=pairs, in_image=in_image, official=df.official)
 

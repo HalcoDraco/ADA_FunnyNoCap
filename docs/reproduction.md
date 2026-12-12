@@ -69,6 +69,19 @@ An exact page version is available at
 revisions date from 2018–2019; most are later clean-ups, so the pages are a retrospective record of
 each day rather than the text readers saw that week.
 
+### Chapter 3 polarization checks
+
+The split-vote and simulated-null checks run outside the notebook. From the repository root:
+
+```bash
+python -m src.scripts.ch3_polarization_checks
+```
+
+The defaults (seed 0; 200 split-vote replicates and 200 null simulations for the main analysis, 100 each
+for the robustness variants and for the by-kind run) rewrite `reports/ch3_checks/` (`summary.md`,
+`summary.csv`, `formal_tests.csv`, the figure and the git-ignored `replicates.csv`) in about 7–15 minutes
+on a CPU. It needs the course data and the human descriptions, but not the model features or Wikipedia.
+
 ## Rebuild model features only when required
 
 For a full rebuild, first obtain the pinned annotations and additional sources:
@@ -97,6 +110,9 @@ and a locally installed spaCy `en_core_web_sm` model; the notebook does not down
 - `src/models/project_analysis.py`: neighbours, grouping, regressions, prediction and topical comparisons.
 - `src/models/gpu_preparation.py`: optional frozen-model feature builder.
 - `src/utils/project_plots.py`: the main figures.
+- `src/models/world.py`, `src/models/polarization_checks.py`, `src/models/polarization_null.py`: Chapter 3
+  lexicon, validation and polarization checks; `src/scripts/ch3_polarization_checks.py` and
+  `src/scripts/wikipedia_revisions.py`: their command-line runs.
 - `data/lexicon/`: topic rules, blind human validation labels (with the LLM drafts they replaced) and the pinned
   Wikipedia *Current events* revisions.
 - `reports/review/`: the outcome-blind family sample and review protocol.
@@ -108,7 +124,8 @@ Neighbour calculations use blocks; average-linkage trees still have quadratic me
 The 22 cartoons contain 137,879 usable captions and 26,690,143 ratings.
 
 The topic lexicon was checked against blind human labels on a stratified sample (precision 0.94,
-recall 0.86). Family boundaries are still provisional; their human validation is planned for P3, as
+recall 0.86 over all 20 topics; measured on the sample used to fix the rules, so optimistic, and recall
+could be much lower; see the README). Family boundaries are still provisional; their human validation is planned for P3, as
 described at the end of the notebook.
 
 ## Publishing the repository

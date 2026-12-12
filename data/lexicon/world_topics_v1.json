@@ -2,7 +2,7 @@
  "version": "v1",
  "frozen": true,
  "frozen_on": "2026-11-05",
- "validation": "data/lexicon/validation_sample.csv (draft labels by draft_llm; second annotator pending)",
+ "validation": "data/lexicon/validation_sample.csv (frozen against LLM draft labels in `label`; blind human labels by two annotators, adjudicated, added in `label_check` on 2026-12-07)",
  "note": "Chapter 3 topic lexicon. Variants: strict = include; default = include + ambiguous&context; broad = default + broad. Patterns are case-insensitive and word-bounded.",
  "topics": {
   "shutdown": {

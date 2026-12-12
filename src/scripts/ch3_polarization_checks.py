@@ -6,11 +6,15 @@ the same drawing) this runs
   b) the split-vote check (rating from one half of the votes, extreme share from the other);
   c) the parametric null simulation, plus a positive control with a planted topical effect;
   d) (a), (b) and the topical null again without the three drawings holding most topical captions,
-     without captions tagged 'trump', and with the 'strict' lexicon variant.
+     without captions tagged 'trump', and with the 'strict' lexicon variant;
+  e) (a), (b) and (c) by topical kind (news events, persistent politics, persistent issues), with Holm
+     across the three kinds (variant 'main_by_kind'; a caption tagged with two kinds counts in both).
 Writes summary.csv/.md, formal_tests.csv, replicates.csv and ch3_polarization_checks.png to --out.
 
 Usage (from the repo root):
-    python src/scripts/ch3_polarization_checks.py [--n-rep 200] [--n-sim 200] [--seed 0] [--out reports/ch3_checks]
+    python src/scripts/ch3_polarization_checks.py [--n-rep 200] [--n-sim 200] [--n-rep-robust 100]
+        [--n-sim-robust 100] [--n-rep-kind 100] [--n-sim-kind 100] [--no-by-kind] [--min-n 5] [--seed 0]
+        [--out reports/ch3_checks]
 """
 
 import argparse
@@ -111,7 +115,8 @@ def summary_table(tests, split, null):
     full = tests.assign(check="full", p=tests.p_wilcoxon_holm)[
         ["variant", "check", "outcome", "group", "drawings", "mean", "low", "high", "above", "p"]]
     sv = split.rename(columns={"mode": "check", "above_median": "above"})[
-        ["variant", "check", "outcome", "group", "drawings", "mean", "low", "high", "above"]]
+        ["variant", "check", "outcome", "group", "drawings", "mean", "low", "high", "above", "above_min",
+         "above_max"]]
     nl = null.rename(columns={"null_mean": "mean", "null_low": "low", "null_high": "high",
                               "null_pos_median": "above", "p_mean": "p"})[
         ["variant", "check", "outcome", "group", "drawings", "mean", "low", "high", "above", "p", "p_count"]]
@@ -176,6 +181,10 @@ def main():
     parser.add_argument("--n-sim", type=int, default=200, help="null simulations (main analysis)")
     parser.add_argument("--n-rep-robust", type=int, default=100, help="split-vote replicates per robustness variant")
     parser.add_argument("--n-sim-robust", type=int, default=100, help="topical null simulations per robustness variant")
+    parser.add_argument("--n-rep-kind", type=int, default=100, help="split-vote replicates for the by-kind run")
+    parser.add_argument("--n-sim-kind", type=int, default=100, help="null simulations for the by-kind run")
+    parser.add_argument("--by-kind", action=argparse.BooleanOptionalAction, default=True,
+                        help="also test each topical kind separately")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--min-n", type=int, default=5, help="minimum group captions for a drawing to count")
     parser.add_argument("--out", default="reports/ch3_checks")
@@ -196,6 +205,9 @@ def main():
     for name in ["no_dominant", "no_trump", "strict"]:
         results.append(run_variant(name, tables[name], args, GROUPS, ("topical",),
                                    args.n_rep_robust, args.n_sim_robust))
+    if args.by_kind:  # its own Holm family: the three kinds
+        results.append(run_variant("main_by_kind", tables["main"], args, pc.KINDS, pc.KINDS,
+                                   args.n_rep_kind, args.n_sim_kind))
     tests, split, null, reps = (pd.concat(parts, ignore_index=True) for parts in zip(*results))
     first = ["variant", "outcome", "group"]
     tests = tests[first + [c for c in tests if c not in first]]
@@ -211,11 +223,13 @@ def main():
     sections = [
         "# Chapter 3 polarization checks",
         f"Seed {args.seed}; split-vote replicates {args.n_rep} (robustness {args.n_rep_robust}); null simulations "
-        f"{args.n_sim} (robustness {args.n_sim_robust}, topical only); positive control {EFFECT:+.3f}; "
+        f"{args.n_sim} (robustness {args.n_sim_robust}, topical only); by kind {args.n_rep_kind}/{args.n_sim_kind} "
+        f"(on: {args.by_kind}); positive control {EFFECT:+.3f}; "
         f"min_n {args.min_n}; runtime {minutes:.1f} min.",
         "Differences are group minus plain captions of the same drawing, averaged with equal drawing weights. "
         "`full`: observed; `p` = Holm-adjusted Wilcoxon (two-sided, across the five groups within an outcome). "
-        "`split`/`same_half`: mean and 2.5–97.5 percentiles over replicates, `above` = median drawings > 0. "
+        "`split`/`same_half`: mean and 2.5–97.5 percentiles over replicates, `above` = median drawings > 0 "
+        "(`above_min`–`above_max` over replicates). `main_by_kind`: Holm across the three topical kinds. "
         "`null_model`: null distribution of the mean (`null_planted`: with the planted topical effect); "
         "`p` = one-sided share of null means ≥ observed, `p_count` the same for drawings above plain.",
         "## Caption counts", markdown(sizes.reset_index(names="variant"), 0),
@@ -225,6 +239,8 @@ def main():
         "## Topical captions: all checks", markdown(topical),
         "## All groups, main variant", markdown(summary.query("variant == 'main'")),
     ]
+    if args.by_kind:
+        sections += ["## By topical kind (main variant)", markdown(summary.query("variant == 'main_by_kind'"))]
     (out / "summary.md").write_text("\n\n".join(sections) + "\n")
     print(f"total: {minutes:.1f} min -> {out}")
 
