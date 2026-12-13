@@ -1,0 +1,10 @@
+,value
+core_rows,137879
+ext_rows,137879
+ids_found,1.0
+max_score_gap,0.0
+max_cartoon_gap,3.469446951953614e-18
+s4_equals_captions_pkl,True
+q2_dropped_contests,511 512 513 515 516 517 606 690 695 730 850
+q3_sample_captions,2158419
+runtime_s,18

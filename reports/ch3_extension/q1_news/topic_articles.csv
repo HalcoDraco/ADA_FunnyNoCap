@@ -1,0 +1,186 @@
+topic,wiki_title,w2_article,source,fetched_resolved,n_titles,status,error,duplicate_titles_skipped_in_topic
+shutdown,2018–2019_United_States_federal_government_shutdown,2018–2019_United_States_federal_government_shutdown,W2 daily_views.csv,,36.0,ok,,0
+shutdown,January_2018_United_States_federal_government_shutdown,,fetched,January_2018_United_States_federal_government_shutdown,4.0,ok,,0
+border_wall,Mexico–United_States_barrier,Mexico–United_States_border_wall,W2 daily_views.csv,,74.0,ok,,0
+us_elections,2016_United_States_presidential_election,2016_United_States_presidential_election,W2 daily_views.csv,,67.0,ok,,0
+us_elections,2018_United_States_elections,2018_United_States_elections,W2 daily_views.csv,,29.0,ok,,0
+us_elections,2020_United_States_presidential_election,2020_United_States_presidential_election,W2 daily_views.csv,,70.0,ok,,0
+us_elections,2022_United_States_elections,,fetched,2022_United_States_elections,21.0,ok,,0
+us_elections,2024_United_States_presidential_election,,fetched,2024_United_States_presidential_election,43.0,ok,,0
+kavanaugh,Brett_Kavanaugh,Brett_Kavanaugh,W2 daily_views.csv,,19.0,ok,,0
+kondo,Marie_Kondo,Marie_Kondo,W2 daily_views.csv,,13.0,ok,,0
+fyre,Fyre_Festival,Fyre_Festival,W2 daily_views.csv,,10.0,ok,,0
+polar_vortex,Polar_vortex,Polar_vortex,W2 daily_views.csv,,10.0,ok,,0
+brexit,Brexit,Brexit,W2 daily_views.csv,,61.0,ok,,0
+banksy,Banksy,Banksy,W2 daily_views.csv,,28.0,ok,,0
+anti_vax,Vaccine_hesitancy,,fetched,Vaccine_hesitancy,35.0,ok,,0
+anti_vax,Measles,Measles,W2 daily_views.csv,,11.0,ok,,0
+trump,Donald_Trump,Donald_Trump,W2 daily_views.csv,,249.0,ok,,0
+mueller_russia,Robert_Mueller,Robert_Mueller,W2 daily_views.csv,,15.0,ok,,0
+trump_taxes,Tax_returns_of_Donald_Trump,Tax_returns_of_Donald_Trump,W2 daily_views.csv,,16.0,ok,,0
+fake_news_media,Fake_news,Fake_news,W2 daily_views.csv,,37.0,ok,,0
+climate,Global_warming,Climate_change,W2 daily_views.csv,,99.0,ok,,0
+metoo,Me_Too_movement,MeToo_movement,W2 daily_views.csv,,27.0,ok,,0
+game_of_thrones,Game_of_Thrones,Game_of_Thrones,W2 daily_views.csv,,29.0,ok,,0
+dating_apps,Tinder_(app),Tinder_(app),W2 daily_views.csv,,8.0,ok,,0
+amazon,Amazon_(company),Amazon_(company),W2 daily_views.csv,,136.0,ok,,0
+covid,COVID-19_pandemic,COVID-19_pandemic,W2 daily_views.csv,,207.0,ok,,0
+covid,COVID-19_lockdowns,COVID-19_lockdowns,W2 daily_views.csv,,34.0,ok,,0
+covid,Social_distancing,Social_distancing,W2 daily_views.csv,,17.0,ok,,0
+covid,Face_masks_during_the_COVID-19_pandemic,Face_masks_during_the_COVID-19_pandemic,W2 daily_views.csv,,47.0,ok,,0
+covid_vaccine,COVID-19_vaccine,COVID-19_vaccine,W2 daily_views.csv,,72.0,ok,,0
+covid_vaccine,COVID-19_vaccination_in_the_United_States,,fetched,COVID-19_vaccination_in_the_United_States,8.0,ok,,0
+remote_work,Zoom_Video_Communications,Zoom_Communications,W2 daily_views.csv,,10.0,ok,,0
+remote_work,Remote_work,Remote_work,W2 daily_views.csv,,65.0,ok,,0
+remote_work,Impact_of_the_COVID-19_pandemic_on_education,,fetched,Impact_of_the_COVID-19_pandemic_on_education,13.0,ok,,0
+karen,Karen_(slang),Karen_(slang),W2 daily_views.csv,,15.0,ok,,0
+biden,Joe_Biden,Joe_Biden,W2 daily_views.csv,,164.0,ok,,0
+biden,Kamala_Harris,Kamala_Harris,W2 daily_views.csv,,80.0,ok,,0
+biden,Presidency_of_Joe_Biden,,fetched,Presidency_of_Joe_Biden,34.0,ok,,0
+clinton_2016,Hillary_Clinton,Hillary_Clinton,W2 daily_views.csv,,97.0,ok,,0
+clinton_2016,Hillary_Clinton_email_controversy,,fetched,Hillary_Clinton_email_controversy,35.0,ok,,0
+sanders,Bernie_Sanders,Bernie_Sanders,W2 daily_views.csv,,23.0,ok,,0
+health_care_repeal,Efforts_to_repeal_the_Affordable_Care_Act,,fetched,Efforts_to_repeal_the_Affordable_Care_Act,11.0,ok,,0
+health_care_repeal,American_Health_Care_Act_of_2017,American_Health_Care_Act_of_2017,W2 daily_views.csv,,36.0,ok,,0
+pruitt_epa,Scott_Pruitt,Scott_Pruitt,W2 daily_views.csv,,5.0,ok,,0
+tax_reform_2017,Tax_Cuts_and_Jobs_Act,,fetched,Tax_Cuts_and_Jobs_Act,20.0,ok,,0
+united_airlines,United_Express_Flight_3411_incident,,fetched,2017_United_Express_passenger_removal,16.0,ok,,0
+solar_eclipse,"Solar_eclipse_of_August_21,_2017",,fetched,"Solar_eclipse_of_August_21,_2017",34.0,ok,,0
+solar_eclipse,"Solar_eclipse_of_October_14,_2023",,fetched,"Solar_eclipse_of_October_14,_2023",6.0,ok,,0
+solar_eclipse,"Solar_eclipse_of_April_8,_2024","Solar_eclipse_of_April_8,_2024",W2 daily_views.csv,,31.0,ok,,0
+impeachment,First_impeachment_of_Donald_Trump,First_impeachment_of_Donald_Trump,W2 daily_views.csv,,7.0,ok,,0
+impeachment,Second_impeachment_of_Donald_Trump,Second_impeachment_of_Donald_Trump,W2 daily_views.csv,,16.0,ok,,0
+capitol_attack,January_6_United_States_Capitol_attack,January_6_United_States_Capitol_attack,W2 daily_views.csv,,234.0,ok,,0
+capitol_attack,United_States_House_Select_Committee_on_the_January_6_Attack,,fetched,January_6th_Committee,75.0,ok,,0
+blm_protests,George_Floyd_protests,George_Floyd_protests,W2 daily_views.csv,,33.0,ok,,0
+blm_protests,Black_Lives_Matter,Black_Lives_Matter,W2 daily_views.csv,,25.0,ok,,0
+murder_hornets,Asian_giant_hornet,Asian_giant_hornet,W2 daily_views.csv,,38.0,ok,,0
+tiger_king,Tiger_King,,fetched,Tiger_King,14.0,ok,,0
+stimulus,Economic_Impact_Payment,,fetched,,0.0,failed,"LookupError(""'Economic_Impact_Payment' does not exist on English Wikipedia"")",0
+stimulus,CARES_Act,,fetched,CARES_Act,16.0,ok,,0
+space_billionaires,Blue_Origin_NS-16,,fetched,Blue_Origin_NS-16,3.0,ok,,0
+space_billionaires,Virgin_Galactic_Unity_22,,fetched,Virgin_Galactic_Unity_22,4.0,ok,,0
+space_billionaires,Space_tourism,,fetched,Space_tourism,18.0,ok,,0
+crypto,Bitcoin,Bitcoin,W2 daily_views.csv,,48.0,ok,,0
+crypto,Cryptocurrency_bubble,,fetched,Cryptocurrency_bubble,8.0,ok,,0
+crypto,Non-fungible_token,Non-fungible_token,W2 daily_views.csv,,20.0,ok,,0
+crypto,Bankruptcy_of_FTX,,fetched,Bankruptcy_of_FTX,8.0,ok,,0
+supply_chain,2021–2023_global_supply_chain_crisis,2021–2023_global_supply_chain_crisis,W2 daily_views.csv,,11.0,ok,,0
+inflation,2021–2023_inflation_surge,2021–2023_inflation_surge,W2 daily_views.csv,,34.0,ok,,0
+inflation,2022–2023_United_States_egg_shortage,,fetched,,0.0,failed,"LookupError(""'2022–2023_United_States_egg_shortage' does not exist on English Wikipedia"")",0
+ukraine_war,Russian_invasion_of_Ukraine,Russo-Ukrainian_war_(2022–present),W2 daily_views.csv,,55.0,ok,,0
+ukraine_war,Vladimir_Putin,,fetched,Vladimir_Putin,67.0,ok,,0
+ukraine_war,Volodymyr_Zelenskyy,Volodymyr_Zelenskyy,W2 daily_views.csv,,63.0,ok,,0
+musk_twitter,Acquisition_of_Twitter_by_Elon_Musk,Acquisition_of_Twitter_by_Elon_Musk,W2 daily_views.csv,,34.0,ok,,0
+musk_twitter,Elon_Musk,Elon_Musk,W2 daily_views.csv,,47.0,ok,,0
+wordle,Wordle,Wordle,W2 daily_views.csv,,13.0,ok,,0
+oscars_slap,Will_Smith–Chris_Rock_slapping_incident,Will_Smith–Chris_Rock_slapping_incident,W2 daily_views.csv,,57.0,ok,,0
+roe_dobbs,Dobbs_v._Jackson_Women's_Health_Organization,Dobbs_v._Jackson_Women's_Health_Organization,W2 daily_views.csv,,13.0,ok,,0
+roe_dobbs,Roe_v._Wade,Roe_v._Wade,W2 daily_views.csv,,25.0,ok,,0
+british_royals,Death_and_state_funeral_of_Elizabeth_II,,fetched,Death_and_state_funeral_of_Elizabeth_II,72.0,ok,,0
+british_royals,Coronation_of_Charles_III_and_Camilla,,fetched,Coronation_of_Charles_III_and_Camilla,44.0,ok,,0
+british_royals,Wedding_of_Prince_Harry_and_Meghan_Markle,,fetched,Wedding_of_Prince_Harry_and_Meghan_Markle,16.0,ok,,0
+british_royals,Spare_(memoir),,fetched,Spare_(memoir),2.0,ok,,0
+ai_chatbots,ChatGPT,ChatGPT,W2 daily_views.csv,,44.0,ok,,0
+ai_chatbots,Generative_artificial_intelligence,,fetched,Generative_AI,27.0,ok,,0
+ai_chatbots,OpenAI,,fetched,OpenAI,23.0,ok,,0
+taylor_swift,Taylor_Swift,Taylor_Swift,W2 daily_views.csv,,41.0,ok,,0
+taylor_swift,The_Eras_Tour,The_Eras_Tour,W2 daily_views.csv,,7.0,ok,,0
+barbenheimer,Barbenheimer,Barbenheimer,W2 daily_views.csv,,17.0,ok,,0
+barbenheimer,Barbie_(film),Barbie_(film),W2 daily_views.csv,,14.0,ok,,0
+barbenheimer,Oppenheimer_(film),Oppenheimer_(film),W2 daily_views.csv,,9.0,ok,,0
+ozempic,Semaglutide,Semaglutide,W2 daily_views.csv,,33.0,ok,,0
+trump_indictments,Indictments_against_Donald_Trump,Indictments_against_Donald_Trump,W2 daily_views.csv,,13.0,ok,,0
+trump_indictments,Stormy_Daniels–Donald_Trump_scandal,,fetched,Stormy_Daniels–Donald_Trump_scandal,21.0,ok,,0
+super_bowl,Super_Bowl_LI,,fetched,Super_Bowl_LI,28.0,ok,,0
+super_bowl,Super_Bowl_LII,,fetched,Super_Bowl_LII,23.0,ok,,0
+super_bowl,Super_Bowl_LIII,,fetched,Super_Bowl_LIII,18.0,ok,,0
+super_bowl,Super_Bowl_LIV,,fetched,Super_Bowl_LIV,14.0,ok,,0
+super_bowl,Super_Bowl_LV,,fetched,Super_Bowl_LV,24.0,ok,,0
+super_bowl,Super_Bowl_LVI,,fetched,Super_Bowl_LVI,13.0,ok,,0
+super_bowl,Super_Bowl_LVII,,fetched,Super_Bowl_LVII,17.0,ok,,0
+super_bowl,Super_Bowl_LVIII,,fetched,Super_Bowl_LVIII,24.0,ok,,0
+olympics,2016_Summer_Olympics,,fetched,2016_Summer_Olympics,47.0,ok,,0
+olympics,2018_Winter_Olympics,,fetched,2018_Winter_Olympics,44.0,ok,,0
+olympics,2020_Summer_Olympics,,fetched,2020_Summer_Olympics,119.0,ok,,0
+olympics,2022_Winter_Olympics,,fetched,2022_Winter_Olympics,63.0,ok,,0
+pokemon_go,Pokémon_Go,Pokémon_Go,W2 daily_views.csv,,34.0,ok,,0
+spy_balloon,2023_Chinese_balloon_incident,,fetched,2023_Chinese_balloon_incident,57.0,ok,,0
+space_force,United_States_Space_Force,,fetched,United_States_Space_Force,28.0,ok,,0
+tiktok_social,TikTok,TikTok,W2 daily_views.csv,,41.0,ok,,0
+tiktok_social,Instagram,,fetched,Instagram,50.0,ok,,0
+tiktok_social,Influencer_marketing,,fetched,Influencer_marketing,2.0,ok,,0
+streaming,Netflix,,fetched,Netflix,42.0,ok,,0
+rideshare,Uber,,fetched,Uber,43.0,ok,,0
+coffee_chains,Starbucks,,fetched,Starbucks,44.0,ok,,0
+food_fads,Gluten-free_diet,,fetched,Gluten-free_diet,11.0,ok,,0
+food_fads,Veganism,,fetched,Veganism,57.0,ok,,0
+isis_syria,Islamic_State,,fetched,Islamic_State,111.0,ok,,0
+isis_syria,Syrian_civil_war,,fetched,Syrian_civil_war,38.0,ok,,0
+north_korea,North_Korea,,fetched,North_Korea,95.0,ok,,0
+north_korea,Kim_Jong_Un,Kim_Jong_Un,W2 daily_views.csv,,46.0,ok,,0
+obama,Barack_Obama,,fetched,Barack_Obama,190.0,ok,,0
+israel_gaza,Gaza_war,,fetched,Gaza_war,182.0,ok,,0
+israel_gaza,Gaza_Strip,,fetched,Gaza_Strip,64.0,ok,,0
+zika,Zika_virus,,fetched,Zika_virus,9.0,ok,,0
+guns,Mass_shooting,,fetched,Mass_shooting,12.0,ok,,0
+mpox,Mpox,,fetched,Mpox,10.0,ok,,0
+trade_war,China–United_States_trade_war,,fetched,China–United_States_trade_war,39.0,ok,,0
+epstein,Jeffrey_Epstein,,fetched,Jeffrey_Epstein,44.0,ok,,0
+qanon,QAnon,QAnon,W2 daily_views.csv,,42.0,ok,,0
+supreme_court,Supreme_Court_of_the_United_States,,fetched,Supreme_Court_of_the_United_States,52.0,ok,,0
+supreme_court,Ruth_Bader_Ginsburg,,fetched,Ruth_Bader_Ginsburg,40.0,ok,,0
+supreme_court,Amy_Coney_Barrett,,fetched,Amy_Coney_Barrett,16.0,ok,,0
+chernobyl,Chernobyl_disaster,,fetched,Chernobyl_disaster,44.0,ok,,0
+world_cup,2018_FIFA_World_Cup,,fetched,2018_FIFA_World_Cup,37.0,ok,,0
+world_cup,2022_FIFA_World_Cup,,fetched,2022_FIFA_World_Cup,34.0,ok,,0
+millennials,Millennials,,fetched,Millennials,57.0,ok,,0
+facebook,Facebook,,fetched,Facebook,100.0,ok,,0
+star_wars,Star_Wars,,fetched,Star_Wars,27.0,ok,,0
+afghanistan_war,Taliban,,fetched,Taliban,43.0,ok,,0
+afghanistan_war,War_in_Afghanistan_(2001–2021),,fetched,War_in_Afghanistan_(2001–2021),113.0,ok,,0
+afghanistan_war,Afghan_conflict,,fetched,Afghan_conflict,23.0,ok,,0
+depp_heard,Johnny_Depp,,fetched,Johnny_Depp,32.0,ok,,0
+depp_heard,Amber_Heard,,fetched,Amber_Heard,8.0,ok,,0
+david_bowie,David_Bowie,,fetched,David_Bowie,28.0,ok,,0
+muhammad_ali,Muhammad_Ali,,fetched,Muhammad_Ali,62.0,ok,,0
+alexandria_ocasio_cortez,Alexandria_Ocasio-Cortez,,fetched,Alexandria_Ocasio-Cortez,28.0,ok,,0
+elton_john,Elton_John,,fetched,Elton_John,43.0,ok,,0
+kanye_west,Kanye_West,,fetched,Kanye_West,69.0,ok,,0
+kim_kardashian,Kim_Kardashian,,fetched,Kim_Kardashian,34.0,ok,,0
+lady_gaga,Lady_Gaga,,fetched,Lady_Gaga,36.0,ok,,0
+leonardo_dicaprio,Leonardo_DiCaprio,,fetched,Leonardo_DiCaprio,29.0,ok,,0
+lionel_messi,Lionel_Messi,,fetched,Lionel_Messi,36.0,ok,,0
+tom_brady,Tom_Brady,,fetched,Tom_Brady,23.0,ok,,0
+tom_cruise,Tom_Cruise,,fetched,Tom_Cruise,33.0,ok,,0
+queens_gambit,The_Queen's_Gambit_(miniseries),,fetched,The_Queen's_Gambit_(miniseries),4.0,ok,,0
+walking_dead,The_Walking_Dead_(TV_series),,fetched,The_Walking_Dead_(TV_series),18.0,ok,,0
+westworld,Westworld_(TV_series),,fetched,Westworld_(TV_series),16.0,ok,,0
+handmaids_tale,The_Handmaid's_Tale_(TV_series),,fetched,The_Handmaid's_Tale_(TV_series),11.0,ok,,0
+godzilla_vs_kong,Godzilla_vs._Kong,,fetched,Godzilla_vs._Kong,12.0,ok,,0
+it_2017,It_(2017_film),,fetched,It_(2017_film),10.0,ok,,0
+marvel_mcu,Marvel_Cinematic_Universe,,fetched,Marvel_Cinematic_Universe,66.0,ok,,0
+marvel_mcu,Marvel_Cinematic_Universe:_Phase_Four,,fetched,Marvel_Cinematic_Universe:_Phase_Four,11.0,ok,,0
+marvel_mcu,Avengers:_Endgame,,fetched,Avengers:_Endgame,42.0,ok,,0
+marvel_mcu,Avengers:_Infinity_War,,fetched,Avengers:_Infinity_War,47.0,ok,,0
+marvel_mcu,Black_Panther_(film),,fetched,Black_Panther_(film),12.0,ok,,0
+marvel_mcu,Black_Panther:_Wakanda_Forever,,fetched,Black_Panther:_Wakanda_Forever,17.0,ok,,0
+marvel_mcu,Black_Widow_(2021_film),,fetched,Black_Widow_(2021_film),6.0,ok,,0
+marvel_mcu,Captain_America:_Civil_War,,fetched,Captain_America:_Civil_War,24.0,ok,,0
+marvel_mcu,Captain_Marvel_(film),,fetched,Captain_Marvel_(film),2.0,ok,,0
+marvel_mcu,Doctor_Strange_in_the_Multiverse_of_Madness,,fetched,Doctor_Strange_in_the_Multiverse_of_Madness,17.0,ok,,0
+marvel_mcu,Eternals_(film),,fetched,Eternals_(film),9.0,ok,,0
+marvel_mcu,Shang-Chi_and_the_Legend_of_the_Ten_Rings,,fetched,Shang-Chi_and_the_Legend_of_the_Ten_Rings,14.0,ok,,0
+marvel_mcu,Spider-Man:_Far_From_Home,,fetched,Spider-Man:_Far_From_Home,21.0,ok,,0
+marvel_mcu,Spider-Man:_No_Way_Home,,fetched,Spider-Man:_No_Way_Home,21.0,ok,,0
+marvel_mcu,Thor:_Love_and_Thunder,,fetched,Thor:_Love_and_Thunder,8.0,ok,,0
+marvel_mcu,WandaVision,,fetched,WandaVision,13.0,ok,,0
+dc_films,Batman_v_Superman:_Dawn_of_Justice,,fetched,Batman_v_Superman:_Dawn_of_Justice,61.0,ok,,0
+dc_films,Suicide_Squad_(film),,fetched,Suicide_squad,5.0,ok,,0
+dc_films,The_Suicide_Squad_(film),,fetched,The_Suicide_Squad_(film),10.0,ok,,0
+dc_films,Justice_League_(film),,fetched,Justice_League_(film),36.0,ok,,0
+dc_films,Zack_Snyder's_Justice_League,,fetched,Zack_Snyder's_Justice_League,26.0,ok,,0
+dc_films,Black_Adam_(film),,fetched,Black_Adam_(film),2.0,ok,,0
+stranger_things,Stranger_Things,,fetched,Stranger_Things,15.0,ok,,15
+stranger_things,Stranger_Things_(TV_series),,fetched,Stranger_Things,15.0,ok,,15
+stranger_things,Stranger_Things_(season_4),,fetched,Stranger_Things_season_4,11.0,ok,,15

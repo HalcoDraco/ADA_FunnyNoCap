@@ -1,0 +1,2 @@
+rule,mean,low,high,stands
+no higher rating stands if the top-decile interval includes 0 or is negative,-0.00823066,-0.0144144,-0.00204693,True

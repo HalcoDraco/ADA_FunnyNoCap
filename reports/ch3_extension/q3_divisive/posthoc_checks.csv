@@ -1,0 +1,4 @@
+check,cartoons,value,low,high
+"matched, 40 bins (topical, >= 20 votes)",366.0,0.00793669394947291,0.007232839284265847,0.008640548614679973
+"top 5% bin: raw topical - plain, mean over cartoons",316.0,0.02493642756773288,,
+top 5% bin: topical coefficient with linear score adjustment (contest FE),366.0,0.018583541476888732,,

@@ -1,0 +1,649 @@
+official,rank,text,contest_in_data,matched,n_rows,topical,plain,topical_any
+615,1,"First, I set the mood.",True,True,1,False,True,False
+615,2,Throw it back—we're fishing for mid-century modern.,True,True,1,False,True,False
+615,3,Looks like the wealth is starting to trickle downstream.,True,True,1,False,True,False
+616,1,"His words, not mine.",True,True,1,False,True,False
+616,2,I’m the new micromanager.,True,True,1,False,True,False
+616,3,We demand time and a half.,True,True,1,False,True,False
+617,1,He makes us watch this fire-safety video once a year.,True,True,1,False,True,False
+617,2,The only other channel is brimstone.,True,True,2,False,True,False
+617,3,I understand this is just until the boiler gets fixed.,True,True,1,False,True,False
+618,1,"Well, of course they don’t exist. Now.",True,True,1,False,True,False
+618,2,I’m still cleaning the glitter out of the truck.,True,True,1,False,True,False
+618,3,"I also have a centaur, but it makes people uncomfortable.",True,True,1,False,True,False
+619,1,At least you didn't get the axe.,True,True,2,False,True,False
+619,2,"No, not the sword. The test is to pull out the middle drawer.",True,True,1,False,True,False
+619,3,"Arthur, if you can get it out by noon, that'd be great.",True,True,1,False,True,False
+620,1,Most of them have candy. This one's filled with nuts.,True,False,0,,,False
+620,2,Are you sure the boss is cool with this? It took him six days to make.,True,True,1,False,True,False
+620,3,"At this rate, mankind will beat us to it.",True,True,1,False,True,False
+621,1,It’s off the rack. The guy on the rack doesn’t need it anymore.,True,True,1,False,True,False
+621,2,"Will you be billing this to the E.P.A. as well, sir?",True,True,1,False,True,False
+621,3,I haven't sold one of these in ages.,True,True,1,False,True,False
+622,1,It sends the other rats a message.,True,True,1,False,True,False
+622,2,"It’s New York, buddy. I can make it anywhere.",True,True,1,False,True,False
+622,3,You used to be able to smoke down here.,True,True,1,False,True,False
+623,1,"Sir, I don't make the laws of gravity, I just enforce them.",True,True,1,False,True,False
+623,2,Does he know ‘down’?,True,False,0,,,False
+623,3,Can I borrow that? I’ve got to get a cat out of a tree.,True,True,1,False,True,False
+624,1,"Please, I need time to decompose myself.",True,True,1,False,True,False
+624,2,"Well, so much for resting in peace.",True,True,1,False,True,False
+624,3,"I’m sorry, but I just got out of a relationship.",True,True,1,False,True,False
+625,1,A lot has happened since your last at-bat.,True,True,1,False,True,False
+625,2,"Yeah, I hate the throwback uniforms, too.",True,True,1,False,True,False
+625,3,This explains the art work in the dugout.,True,False,0,,,False
+626,1,I’m in the air right now—let me call you back after I land.,True,True,1,False,True,False
+626,2,"Actually, this is my first rodeo.",True,True,1,False,True,False
+626,3,"No, I can’t hold on.",True,True,1,False,True,False
+627,1,"Ignore the screams, sir. I’ll get you a new fork.",True,True,1,False,True,False
+627,2,Would you care to hear about our tipping policy?,True,True,1,False,True,False
+627,3,"If you feel a draft, I can close the window.",True,True,1,False,True,False
+628,1,"Yeah? Well, I’m also a fish out of Scotch.",True,True,1,False,True,False
+628,2,Then one day you wake up and you have ten thousand children and a mortgage that’s underwater.,True,False,0,,,False
+628,3,I’ve been told I should go with the white wine.,True,True,1,False,True,False
+629,1,I wouldn’t. It’s a toupee.,True,True,1,False,True,False
+629,2,Sorry I’ve been so hard to get a hold of.,True,True,1,False,True,False
+629,3,Please tell the manager I’ve had an accident on the trapeze in the next room.,True,True,1,False,True,False
+630,1,"Trust me, come low tide everyone will want these seats.",True,True,1,False,True,False
+630,2,"Well, at least no one can see your Speedo.",True,True,1,False,True,False
+630,3,"On the other hand, we only need half as much sunscreen.",True,True,1,False,True,False
+631,1,"Ideally, you want the dough to rise to about thirty-five thousand feet.",True,False,0,,,False
+631,2,You can either complain about airline food or do something about it.,True,True,1,False,True,False
+631,3,I call it New York-to-Chicago style.,True,True,1,False,True,False
+632,1,Looks like an inside inside inside inside inside job.,True,True,1,False,True,False
+632,2,We gotta get the short one to open up.,True,True,1,False,True,False
+632,3,What makes you think the Russians were involved?,True,True,1,False,True,False
+633,1,"Sorry, kid, but this is the corporate ladder.",True,True,1,False,True,False
+633,2,Stop calling me Dad—you're embarrassing me in front of my friends.,True,False,0,,,False
+633,3,Did your taxes pay for this playground?,True,True,1,False,True,False
+634,1,I think it’s safe to assume it contains preservatives.,True,True,1,False,True,False
+634,2,Pretty steep for just a hot dog.,True,False,0,,,False
+634,3,No one knows how they’re made.,True,True,1,False,True,False
+635,1,"Well, I'm sort of between quests at the moment.",True,True,1,False,True,False
+635,2,"It’s not ye, it’s me.",True,True,1,False,True,False
+635,3,You didn’t mention you wear glasses.,True,True,1,False,True,False
+636,1,"I hope you’re on a break, too.",True,True,1,False,True,False
+636,2,Look down—you just missed him.,True,True,1,False,True,False
+636,3,"Honestly, we didn’t think much of it until you showed up.",True,True,1,False,True,False
+637,1,I'm here to review the fall collection.,True,False,0,,,False
+637,2,When can I let the next batch of leaves in?,True,True,1,False,True,False
+637,3,"While it's technically proficient, I find his work predictable and repetitive.",True,False,0,,,False
+638,1,You must be the fellow who ordered a friend on Amazon.,True,True,1,False,False,False
+638,2,It’s the convenience of suspenders without the ridiculous look.,True,True,1,False,True,False
+638,3,First time in the Bay Area?,True,True,1,False,True,False
+639,1,"It is I, Manbunzel.",True,True,1,False,True,False
+639,2,"No, seriously, let down my hair.",True,True,1,False,True,False
+639,3,The real prison is gender roles.,True,True,1,False,True,False
+640,1,Listen to this baby purr.,True,True,1,False,True,False
+640,2,My other cat is a jaguar.,True,True,1,False,True,False
+640,3,It's easy until someone points a laser at the floor.,True,True,1,False,True,False
+641,1,I don't know how many there are. I'm trying to stay awake.,True,True,1,False,True,False
+641,2,I’m more of a sheep hoarder.,True,True,1,False,True,False
+641,3,Could I interest you in three bags full?,True,True,1,False,True,False
+642,1,Vinnie would appreciate it if you reconsidered that Yelp rating.,True,True,1,False,True,False
+642,2,Psst . . . two thousand calories . . . no kale.,True,True,1,False,False,False
+642,3,Of course it’s hot. It’s stollen.,True,True,1,False,True,False
+643,1,And now—I've got an old score to settle.,True,True,1,False,True,False
+643,2,My next piece may sound a little bit like the last one.,True,True,1,False,True,False
+643,3,We'll have a brief intermission while I make a pretty big career decision.,True,True,1,False,True,False
+644,1,"If we time it right, I can get you in this house today.",True,True,1,False,True,False
+644,2,"It's pricier than the clown's mouth, but you save on energy costs.",True,True,1,False,True,False
+644,3,Here we just call it golf.,True,True,1,False,True,False
+645,1,"Don’t bring a camera, you said. Just enjoy the experience, you said.",True,True,1,False,True,False
+645,2,"I'm sorry, Todd. But he just seems better prepared for what's ahead.",True,True,1,False,True,False
+645,3,He says the real abomination is your cargo pants.,True,True,1,False,True,False
+646,1,I choose to remember Aspen as it was.,False,False,0,,,
+646,2,I still say separate vacations would have been a better idea.,False,False,0,,,
+646,3,My summer body isn’t ready.,False,False,0,,,
+647,1,Watch as I transform this ordinary magician's assistant into an accomplice to a federal crime.,True,True,1,False,True,False
+647,2,Now I'll try paper. I apologize about the rabbit.,True,True,1,False,True,False
+647,3,Here's a trick I learned from my lawyer.,True,True,1,False,True,False
+648,1,It all started when we adopted a highway.,True,True,1,False,True,False
+648,2,So how did you and Thomas meet?,True,True,1,False,True,False
+648,3,It doesn't even stop here.,True,True,1,False,True,False
+649,1,We'll pick this up next week.,True,True,1,False,True,False
+649,2,Seems to me that you're the underlying issue.,True,True,1,False,True,False
+649,3,And you say it was a gift from your mother.,True,True,1,False,True,False
+650,1,Any tightness or difficulty breathing?,True,True,1,False,True,False
+650,2,"Yeah, it’s going around.",True,True,1,False,True,False
+650,3,O.K. Now you stick out your tongue.,True,False,0,,,False
+651,1,I wish we’d seen that before we ate Dave.,True,True,1,False,True,False
+651,2,"Looking back, we had it pretty good there.",True,True,1,False,True,False
+651,3,I'll bet it's crawling with ants.,True,True,1,False,True,False
+652,1,"Tell them what happened in the lab, Harry.",True,True,1,False,True,False
+652,2,Who are you drinking?,True,True,1,False,True,False
+652,3,And she has hundreds of sons about the same age as your daughter.,True,True,1,False,True,False
+653,1,"Before you go, describe the iceberg salad.",True,True,1,False,True,False
+653,2,You know what? Just bring me back the one with the fly in it.,True,True,1,False,True,False
+653,3,Any chance you could turn down the celling fan?,True,True,1,False,True,False
+654,1,I guarantee in twelve hours we'll see a completely different side of my opponent.,True,True,1,False,True,False
+654,2,Don't be fooled by her 4.5 billion years of experience.,True,True,1,False,True,False
+654,3,And what makes you the expert on global warming?,True,True,1,True,False,True
+655,1,"Who is ‘coming around the mountain,’ John? Could it be your mother?",True,False,0,,,False
+655,2,We’ll end on that note.,True,True,1,False,True,False
+655,3,"There are cheaper ways to find an audience, Jim.",True,True,1,False,True,False
+656,1,He gets so dramatic when I lower the thermostat.,False,False,0,,,
+656,2,It was his choice. I wanted cremation.,False,False,0,,,
+656,3,Don't let him fool you. He can't read.,False,False,0,,,
+657,1,Want to go for a w-a-l-k?,True,True,1,False,True,False
+657,2,All my evaluation said was ‘Good girl.’,True,False,0,,,False
+657,3,"Once you tell them to sit and stay, they actually get a lot of work done.",True,True,1,False,True,False
+658,1,"We had a good run, Ted, but I simply don’t have the counter space.",True,True,1,False,True,False
+658,2,What turns you off?,True,True,1,False,True,False
+658,3,I’ll date anyone with a pulse.,True,True,1,False,True,False
+659,1,Are you here about the sublet?,False,False,0,,,
+659,2,"If you're going out, we need eggs.",False,False,0,,,
+659,3,Can you believe someone just left it here?,False,False,0,,,
+660,1,Worse than a cold. It's a common cold.,True,True,1,False,True,False
+660,2,"On the bright side, I've got some good news for the Prince.",True,True,1,False,True,False
+660,3,The robe is supposed to open in the back.,True,True,1,False,True,False
+661,1,Workplace morale hasn't been this high since we introduced whistling.,True,True,1,False,True,False
+661,2,"I mean, it's not like mining jobs are ever coming back.",True,True,1,False,True,False
+661,3,Let’s keep Clumsy in our prayers.,True,True,1,False,True,False
+662,1,It’s about time they settled down and razed a village.,True,True,1,False,True,False
+662,2,Did you see the rock he gave her?,True,True,1,False,True,False
+662,3,I love that no one wears the pants in their relationship.,True,True,1,False,True,False
+663,1,"Well, you're not what we ordered, either.",True,True,1,False,True,False
+663,2,Remember us from your wedding cake?,True,True,1,False,True,False
+663,3,Please say you're vegetarian.,True,True,1,False,True,False
+664,1,When was the last time you saw either half of her?,True,True,1,False,True,False
+664,2,And stop referring to the prosecuting attorney as ‘my lovely assistant.’,True,False,0,,,False
+664,3,We know you're guilty. Now we want to know how you did it.,True,True,1,False,True,False
+665,1,How about some help carrying the groceries?,True,True,1,False,True,False
+665,2,Once I gave him a name I didn’t have the heart to eat him.,True,True,1,False,True,False
+665,3,"Well, that's embarrassing. How long has it been there?",True,True,1,False,True,False
+666,1,Shouldn’t you be sitting in an ear?,True,True,1,False,True,False
+666,2,Mother wore this color.,True,True,1,False,True,False
+666,3,How do I explain lipstick on my entire suit?,True,True,1,False,True,False
+667,1,Let's just go with the open floor plan.,True,True,1,False,True,False
+667,2,They’re not testing our intelligence. They’re testing our marriage.,True,True,1,False,True,False
+667,3,It's been tested on humans.,True,True,1,False,True,False
+668,1,I’m sorry. I’ve been burned too many times.,True,True,1,False,True,False
+668,2,"Look, damsels say all sorts of things in distress.",True,True,1,False,True,False
+668,3,"I only like you as a friend, weapon, and means of travel.",True,True,1,False,True,False
+669,1,I love his bedtime routine.,True,True,1,False,True,False
+669,2,He sounds so much better live than on the baby monitor.,True,True,1,False,True,False
+669,3,Now we just need to neglect him so he'll have lots of material.,True,True,1,False,True,False
+670,1,It started as a crusade. Now it's just a commute.,True,True,1,False,True,False
+670,2,It’s just until I can afford health insurance.,True,True,1,False,True,False
+670,3,"On thy left, fair maiden.",True,True,1,False,True,False
+671,1,It didn’t really bother me until they discovered fire.,True,True,1,False,True,False
+671,2,We never had this problem with the gatherers.,True,True,1,False,True,False
+671,3,The doctor says they’ll be gone in a few million years.,True,True,1,False,True,False
+672,1,Don't worry. I wouldn't prescribe anything I haven't tested on myself.,True,True,1,False,True,False
+672,2,"Trust me, I know the plague when I see it.",True,True,1,False,True,False
+672,3,I’m a rat. What you need is an ophthalmologist.,True,True,1,False,True,False
+673,1,"For God's sake, Dave, you're thirty-five—just use the stairs.",True,False,0,,,False
+673,2,I'd get out of there before the humidity picks up.,True,True,1,False,True,False
+673,3,"If you were on time, it wouldn't be this long.",True,True,1,False,True,False
+674,1,Let's let him keep your ball.,True,True,1,False,True,False
+674,2,You could at least bark.,True,True,1,False,True,False
+674,3,"Kinda puts going to the vet in perspective, doesn't it?",True,True,1,False,True,False
+675,1,You two seem oddly suited.,True,True,1,False,True,False
+675,2,Didn’t I say you wouldn’t be the only one wearing a suit?,True,True,1,False,True,False
+675,3,"Yeah, I didn't have time to change clothes after work, either.",True,True,1,False,True,False
+676,1,I don't tell you how to gather.,True,True,1,False,True,False
+676,2,Rare? It's nearly extinct.,True,False,0,,,False
+676,3,I just invented leftovers.,True,True,1,False,True,False
+677,1,The ahi. Not the canned.,True,True,1,False,True,False
+677,2,"You will obey my every whim. Oh, wait—you already do.",True,True,1,False,True,False
+677,3,Look what I dragged in.,True,True,1,False,True,False
+678,1,I always knew we'd wind up together.,True,True,1,False,True,False
+678,2,"If this shows up in National Geographic, we'll never hear the end of it.",True,True,1,False,True,False
+678,3,I'm trying to see it from your point of view.,True,True,1,False,True,False
+679,1,"Well, after you beheaded the groundskeeper, we had to go with something low-maintenance.",True,True,1,False,True,False
+679,2,"My liege, Albuquerque is yours.",True,True,1,False,True,False
+679,3,"Yes, Your Highness. The greatest threat is overwatering.",True,True,1,False,True,False
+680,1,"Well, don't put it on the menu if you can't catch one.",True,True,1,False,True,False
+680,2,Is it too late to cancel the salmon?,True,True,1,False,True,False
+680,3,Aren't you going to write this down?,True,True,1,False,True,False
+681,1,You pinch me one more time and you’re going to find yourself in hot water.,True,False,0,,,False
+681,2,I can’t believe you wore shorts. Everyone was staring.,True,True,1,False,True,False
+681,3,Yeah. Like you’re such a great catch.,True,True,1,False,True,False
+682,1,It’s not you. It’s November.,True,True,1,False,True,False
+682,2,I'll wait for you on the car.,True,True,1,False,True,False
+682,3,Seems to me you have problems letting go.,True,True,1,False,True,False
+683,1,I guarantee he brings up the whole discovering-fire thing within the first five minutes.,True,True,1,False,True,False
+683,2,"Four-story brownstones? They’ll never catch on, not in a million years.",True,False,0,,,False
+683,3,It scrape sky.,True,True,1,False,True,False
+684,1,"Publicly, we’re still saying there are no side effects.",True,True,1,False,True,False
+684,2,"Good, Human Resources is here.",True,True,1,False,True,False
+684,3,So the board still has no women?,True,True,1,False,True,False
+685,1,"Oh, no. I have its little one in my backpack.",True,False,0,,,False
+685,2,Stay calm. I think it just wants to be squeezed.,True,True,1,False,True,False
+685,3,I think we’re O.K.—honey doesn’t go bad.,True,False,0,,,False
+686,1,I don’t know how to tell him it’s not his.,True,True,1,False,True,False
+686,2,He’s brooding again.,True,True,1,False,True,False
+686,3,But will he lift a finger after it hatches?,True,True,1,False,True,False
+687,1,How much did you spend at Macy’s this year?,True,False,0,,,False
+687,2,I’d hate to be on the third floor.,True,True,1,False,True,False
+687,3,"It’s a perfect likeness, George. Right down to the hot air.",True,True,1,False,True,False
+688,1,I was stationed at CVS during the war on drugs.,True,True,1,False,True,False
+688,2,It’s the price of freedom.,True,True,1,False,True,False
+688,3,I got tired of explaining each one.,True,True,1,False,True,False
+689,1,"Yes, but just a couple of meads, probably more than an hour ago.",True,False,0,,,False
+689,2,"But, officer, he did not yield!",True,True,1,False,True,False
+689,3,It used to be chivalrous to open doors for people.,True,True,1,False,True,False
+690,1,Please watch your small step.,True,True,1,False,True,False
+690,2,"I'm sorry, I just assumed you'd want to go up.",True,True,1,False,True,False
+690,3,"After the top floor, you're on your own.",True,True,1,False,True,False
+691,1,"Great, now they all want a scarf.",True,True,1,False,True,False
+691,2,Invite them in if you want to get rid of them.,True,True,1,False,True,False
+691,3,"Well, he did say he’d be back again someday.",True,False,0,,,False
+692,1,I'll take this and the granny dress.,True,True,1,False,True,False
+692,2,Perfect! I'm surprising someone for dinner.,True,True,1,False,True,False
+692,3,"This is more practical for work, but the zebra is just so fun.",True,True,1,False,True,False
+693,1,Let’s just give him the damn cheese.,True,True,1,False,True,False
+693,2,"Yes, that's cool. But it's not statistically significant.",True,True,1,False,True,False
+693,3,Exhibits inability to understand maze exercise.,True,True,1,False,True,False
+694,1,I didn’t say I would help. I said I’d accompany you.,True,True,1,False,True,False
+694,2,This one’s about a man who wouldn’t buy a snowblower.,True,True,1,False,True,False
+694,3,It’s like you’re not even trying to shovel on beat.,True,True,1,False,True,False
+695,1,You’re in luck. A slot for you just opened up in our kitchen.,True,True,1,False,True,False
+695,2,"I’m sorry, sir. We no longer serve bread.",True,True,1,False,True,False
+695,3,"Yes, we seated a potato, but he had a jacket.",True,True,1,False,True,False
+696,1,"If there’s a ring in here, Hank, I swear to God . . .",True,True,1,False,True,False
+696,2,Don’t ask for a spoon—he’ll know we’re tourists.,True,True,1,False,True,False
+696,3,I have a feeling I’m not going to like the suggested wine pairing.,True,True,1,False,True,False
+697,1,No one crosses the Pirates of Penn Station.,True,True,1,False,True,False
+697,2,Wait till he finds out this isn't his stop.,True,True,1,False,True,False
+697,3,Transfer to the F train and that’ll take you right to the ocean. Then jump in that.,True,True,1,False,True,False
+698,1,"Harry, the whole point of leaving England was to blend in.",True,True,1,True,False,True
+698,2,"They weren’t usurpers, dear. They just had a reservation.",True,True,1,False,True,False
+698,3,So this is your idea of treating me like a queen?,True,True,1,False,True,False
+699,1,And how do you feel about how she feels about how he feels?,True,True,1,False,True,False
+699,2,"Today, we’re going to work on your codependence issues, your separation anxiety, and your fear of heights.",True,True,1,False,True,False
+699,3,Trust me. You're not alone.,True,True,1,False,True,False
+700,1,Looks like you’re already familiar with the side effects.,True,True,1,False,True,False
+700,2,"They didn’t specify which one, but your insurance will only cover half.",True,True,1,False,True,False
+700,3,"Use caution when pulling a wagon, a plow, or other machinery while you’re on this medication.",True,False,0,,,False
+701,1,"I know I don’t look familiar, but, believe me, I eat here all the time.",True,True,1,False,True,False
+701,2,"The last time I was here, I swear they tried to poison me.",True,True,1,False,True,False
+701,3,There’ll be several hundred of us.,True,True,1,False,True,False
+702,1,Could you trim the sides but leave it feathered on top?,True,True,1,False,True,False
+702,2,"When you wear a baseball cap, everyone knows you’re just covering a bald spot.",True,True,1,False,True,False
+702,3,Just be glad I didn’t come here when I had a ponytail.,True,False,0,,,False
+703,1,"Past the alligator, through the ring of fire, first door on your left.",True,False,0,,,False
+703,2,Let’s just say he’ll have what you’re having.,True,True,1,False,True,False
+703,3,We’re trying to teach him not to beg at the table.,True,True,1,False,True,False
+704,1,"No, you come in on four.",True,True,1,False,True,False
+704,2,Don’t worry. We know how to conduct ourselves.,True,True,1,False,True,False
+704,3,We promise there will be no awkward silence.,True,True,1,False,True,False
+705,1,Decaf. They can’t be far away.,True,True,1,False,True,False
+705,2,Americanos.,True,True,1,False,True,False
+705,3,Grounds still warm . . .,True,True,1,False,True,False
+706,1,"Of course—we wait forever, then two come at the same time.",True,True,1,False,True,False
+706,2,"Apparently, they wouldn't ask for directions, either.",True,True,1,False,True,False
+706,3,"Of all the things we packed, I didn't think to bring my MetroCard.",True,True,1,False,True,False
+707,1,"Next week, I'll move Heaven for you.",True,True,1,False,True,False
+707,2,It’s mostly water weight.,True,True,1,False,True,False
+707,3,I'm not bringing work home anymore.,True,True,1,False,True,False
+708,1,Fine—next time you slay the dragon and I'll cook.,True,True,1,False,True,False
+708,2,I heard dinner needed rescuing.,True,True,1,False,True,False
+708,3,The round table is set.,True,True,1,False,True,False
+709,1,Try the stairs. This takes an eternity.,True,True,1,False,True,False
+709,2,We’re temps―the eternally damned are back Monday.,True,True,1,False,True,False
+709,3,So now we know what the ‘FIRE’ button does.,True,True,1,False,True,False
+710,1,"I can usually identify a bird by the song, but I think he’s doing a cover.",True,True,1,False,True,False
+710,2,Remember when he was just a humming bird?,True,True,1,False,True,False
+710,3,A group of them is called a band.,True,True,1,False,True,False
+711,1,All his pitches have been inside.,True,True,1,False,True,False
+711,2,"Seriously, you wouldn’t believe my seats.",True,True,1,False,True,False
+711,3,I have to hang up. I’m on deck.,True,True,1,False,True,False
+712,1,Tell me about a time you identified a problem that others didn’t see coming.,True,True,1,False,True,False
+712,2,"I don’t know about you, but I can’t wait for this day to end.",True,True,1,False,True,False
+712,3,One last thing ...,True,True,1,False,True,False
+713,1,I found something serious under the hood.,True,True,1,False,True,False
+713,2,Who’s the clown in the suit?,True,True,1,False,True,False
+713,3,Looks like one of them has bad timing.,True,True,1,False,True,False
+714,1,You’re right. It is easier with the ball.,True,True,1,False,True,False
+714,2,He just loves finding new ways to be indifferent.,True,True,1,False,True,False
+714,3,"Remember, whoever drops him gets to dry him off.",True,True,1,False,True,False
+715,1,And then I find out all the king’s horses and all the king’s men are out-of-network.,True,True,1,False,True,False
+715,2,It’s never over easy.,True,True,1,False,True,False
+715,3,"No, actually I fell off the wagon.",True,True,1,False,True,False
+716,1,He could have just written his name on his yogurt.,True,True,1,False,True,False
+716,2,Do you think we should add a password?,True,True,1,False,True,False
+716,3,Damn. Now I’m kinda hungry.,True,True,1,False,True,False
+717,1,"I know it’s not an elephant, but we still need to talk about it.",True,True,1,False,True,False
+717,2,"Well, who ever reads the entire lease?",True,True,1,False,True,False
+717,3,But they don’t allow dogs?,True,True,1,False,True,False
+718,1,I don’t need your approval. I just need you to tie the laces.,True,True,1,False,True,False
+718,2,I don’t think ‘dressage’ means what you think it means.,True,True,1,False,True,False
+718,3,"Because they don’t need to be nailed to my feet, that’s why.",True,True,1,False,True,False
+719,1,"Between you and me, the owner can’t unload this fast enough.",True,True,1,False,True,False
+719,2,You pay rent quarterly.,True,True,1,False,True,False
+719,3,"And, for your convenience, there’s an apartment within walking distance.",True,True,1,False,True,False
+720,1,Do you struggle endlessly through here often?,True,True,1,False,True,False
+720,2,You think that’s punishment? Try an eternity of listening to pickup lines.,True,False,0,,,False
+720,3,"Sorry, I said hold the rocks.",True,True,1,False,True,False
+721,1,I’m starting to regret that haircut.,True,True,1,False,True,False
+721,2,This is why nobody likes to play with you.,True,True,1,False,True,False
+721,3,How’s that door coming along?,True,False,0,,,False
+722,1,"The piano's in tune, but the house is a little flat.",True,True,1,False,True,False
+722,2,"Amazon drone delivery,' you said. 'It’s so convenient,' you said.",True,False,0,,,False
+722,3,"In 2019, I would have been both confused and alarmed by this.",True,True,1,False,True,False
+723,1,"We should be able to finish the album today, as long as no one rings the doorbell.",True,True,1,False,True,False
+723,2,Less woofer?,True,True,1,False,True,False
+723,3,That’s perfect. Get out the treats.,True,True,1,False,True,False
+724,1,"To Archaeopteryx, spelled just like it sounds.",True,False,0,,,False
+724,2,"I couldn’t put it down. In fact, I couldn’t pick it up.",True,True,1,False,True,False
+724,3,I’m also a voracious reader.,True,True,1,False,True,False
+725,1,"I’m just saying, after this haircut, it’s difficult to trust you.",True,True,1,False,True,False
+725,2,I now see why you only get me every other weekend.,True,True,1,False,True,False
+725,3,"You know, pumpkins are in season, too.",True,True,1,False,True,False
+726,1,"To be fair, Martha, you did just kill one of their kids.",True,True,1,False,True,False
+726,2,"It’s odd, you know. They never seem to bother me.",True,True,1,False,True,False
+726,3,"If you ignore them, they go away.",True,True,1,False,True,False
+727,1,It’s the closest you’ll get to Manhattan in your price range.,True,True,1,False,True,False
+727,2,Keep in mind the neighborhood is expanding.,True,True,1,False,True,False
+727,3,"And, if you open the window, the view will take your breath away.",True,True,1,False,True,False
+728,1,Thank you for agreeing to meet remotely.,True,True,1,False,True,False
+728,2,"Relax, take off your shoe.",True,True,1,False,True,False
+728,3,All my co-workers think this is just a virtual Zoom background.,True,False,0,,,False
+729,1,"We can’t be overthrown, but we can be swayed.",True,True,1,False,True,False
+729,2,We’ll show those Ottomans.,True,True,1,False,True,False
+729,3,How long can we maintain this balance of power?,True,True,1,False,True,False
+730,1,"And, when you get hungry, the cafeteria is to your right, left, left, right, left, straight, right, straight, left, and then you push on the big lever.",True,True,1,False,True,False
+730,2,They tell me your family has been doing lab work for generations.,True,True,1,False,True,False
+730,3,I bet you also had to be twice as smart as the men.,True,True,1,False,True,False
+731,1,"During next week’s session, we’ll have you paint yourself into a corner.",True,True,1,False,True,False
+731,2,"No, by all means—I want to see where you’re going with this.",True,True,1,False,True,False
+731,3,"Welcome to Canada—we’ve been expecting you, have a seat.",True,True,1,False,True,False
+732,1,Where were you between the hours of beddy-bye and nighty-night?,True,True,1,False,True,False
+732,2,The defense can’t rest without this witness.,True,True,1,False,True,False
+732,3,We demand blanket immunity.,True,True,1,False,True,False
+733,1,"It seems you promised them herd immunity, sir.",True,True,1,True,False,True
+733,2,"Every time we attempt a recount, we fall asleep.",True,False,0,,,True
+733,3,They found out we've been fleecing them.,True,True,1,False,True,False
+734,1,"Stop fighting it, kid—everyone eventually sings in the shower.",True,True,1,False,True,False
+734,2,"Are you gonna talk, or am I gonna have to flush the toilet again?",True,True,1,False,True,False
+734,3,I don’t have to. Your neighbor downstairs is going to kill you.,True,True,1,False,True,False
+735,1,I can keep it together during the ceremony. The reception is where I fall to pieces.,True,True,1,False,True,False
+735,2,You are a lot bigger in person.,True,True,1,False,True,False
+735,3,Great wedding—what’s for dessert?,True,True,1,False,True,False
+736,1,Your meal came with a toy?,True,True,1,False,True,False
+736,2,Evolve already.,True,True,1,False,True,False
+736,3,"If that’s a courtship display, I think I know how we go extinct.",True,True,1,False,True,False
+737,1,I thought you said the cloud was secure.,True,True,1,False,True,False
+737,2,Keep climbing—you’ve only reached middle management.,True,True,1,False,True,False
+737,3,Growth has exceeded our projections.,True,True,1,False,True,False
+738,1,Can’t wait to see the look on his face when we put these back on the tree.,True,True,1,False,True,False
+738,2,"As long as we’re up here, we should do the gutters.",True,True,1,False,True,False
+738,3,A friendly gesture can make first contact go a lot better.,True,True,1,False,True,False
+739,1,"Once tax season is over, you can go back to being the only child.",True,True,1,False,True,False
+739,2,"When you’re best in show, you can have nice clothes, too.",True,True,1,False,True,False
+739,3,He said you ate his homework.,True,True,1,False,True,False
+740,1,You were right—putting him on commission changed his attitude.,True,True,1,False,True,False
+740,2,He doesn’t charge as much as he used to.,True,True,1,False,True,False
+740,3,Now he breaks stereotypes instead.,True,True,1,False,True,False
+741,1,I think it’s just a phase.,True,True,1,False,True,False
+741,2,Remind me to close the curtains tonight.,True,True,1,False,True,False
+741,3,"Wow, it's a rare full-of-himself moon.",True,True,1,False,True,False
+742,1,That’s a rare medium. Well done.,True,True,1,False,True,False
+742,2,"Fine, but no flash photography.",True,True,1,False,True,False
+742,3,I could’ve made that!,True,True,1,False,True,False
+743,1,Still not level.,True,True,1,False,True,False
+743,2,"Yes, it does look more realistic that way.",True,True,1,False,True,False
+743,3,Maybe it would go better in the den.,True,True,1,False,True,False
+744,1,I could never pull that off.,True,True,1,False,True,False
+744,2,You should see how my owner wears his mask.,True,True,1,True,False,True
+744,3,He said I had to wear it. He didn't say how.,True,True,1,False,True,False
+745,1,I told you we should have salted the roads.,True,False,0,,,False
+745,2,"Quick, stroll for cover.",True,True,1,False,True,False
+745,3,"If you turn the binoculars around, the problem pretty much goes away.",True,True,1,False,True,False
+746,1,So that’s where all the furniture went.,True,True,1,False,True,False
+746,2,Don’t make me come up there.,True,True,1,False,True,False
+746,3,Just as I thought. There’s nothing going on upstairs.,True,True,1,False,True,False
+747,1,I’m always afraid he will drop in unexpectedly.,True,True,1,False,True,False
+747,2,"We don’t discuss politics, religion, or gravity.",True,True,1,False,True,False
+747,3,I just hope they don’t put in a pool.,True,True,1,False,True,False
+748,1,Not the return to inside dining I was expecting.,True,True,1,False,True,False
+748,2,I guess it’s just us for dinner.,True,False,0,,,False
+748,3,I don’t like to cook in an empty stomach.,True,True,1,False,True,False
+750,1,"Every night, when I try to sleep, I can’t stop thinking about work.",True,True,1,False,True,False
+750,2,Half the flock is still grazing remotely.,True,True,1,False,True,False
+750,3,I think I see the one who’s going to be a problem.,True,True,1,False,True,False
+751,1,I want one that snows.,True,True,1,False,True,False
+751,2,And to think—a year ago we were all stuck inside.,True,True,1,False,True,False
+751,3,Should we get rolling?,True,True,1,False,True,False
+752,1,The classics can be so intimidating.,True,True,1,False,True,False
+752,2,I wish the library would just go back to charging late fees.,True,True,1,False,True,False
+752,3,"Normally, I like when books come to life.",True,True,1,False,True,False
+753,1,"Oh, hey, I almost didn’t recognize you outside of work.",True,True,1,False,True,False
+753,2,Hit me again with your cart and I’ll hunt you down until the day I die.,True,True,1,False,True,False
+753,3,"Yeah, well, these are my obsession now.",True,True,1,False,True,False
+754,1,Since when did the pizza delivery guy get his own pole?,True,True,1,False,True,False
+754,2,Is the fire in Times Square or Columbus Circle?,True,True,1,False,True,False
+754,3,"Apparently, the one you use says a lot about your personality.",True,True,1,False,True,False
+755,1,"If you’re so civilized, why don’t you use a coaster?",True,True,1,False,True,False
+755,2,I can evolve.,True,True,1,False,True,False
+755,3,I just can’t get past the difference in our ages.,True,True,1,False,True,False
+756,1,"So, you’re saying you didn’t miss your last two appointments?",True,True,1,False,True,False
+756,2,Hmm. I’m beginning to see a pattern.,True,True,1,False,True,False
+756,3,Let’s see how you feel on the curtains.,True,True,1,False,True,False
+757,1,"Don’t worry, it’s just a front.",True,True,2,False,True,False
+757,2,I think the weather’s turning on us.,True,True,1,False,True,False
+757,3,"Apparently, climate change is getting more serious.",True,True,1,True,False,True
+758,1,"Honey, can you close the door? I’m in a meeting.",True,True,1,False,True,False
+758,2,Our company is going public.,True,True,1,False,True,False
+758,3,I’m working my way to a nice corner office.,True,True,1,False,True,False
+759,1,They call it kitsch and release.,True,True,1,False,True,False
+759,2,I guess it could be worse. Larry got breaded and fried.,True,True,1,False,True,False
+759,3,I’m a throwback.,True,True,1,False,True,False
+760,1,It’s curb to table.,True,True,1,False,True,False
+760,2,"I’m sorry, sir, but we do reserve the right to serve refuse to anyone.",True,True,1,False,True,False
+760,3,Define fresh.,True,True,1,False,True,False
+761,1,He says making lemonade is not an option.,True,True,1,False,True,False
+761,2,They can’t be any worse than the ones life gave us.,True,True,1,False,True,False
+761,3,I do love a good twist.,True,True,1,False,True,False
+762,1,We’re really looking for someone with more lab experience.,True,True,1,False,True,False
+762,2,Do you have any experience working in a fast-paced environment?,True,True,1,False,True,False
+762,3,You will still get nowhere—it will just take longer.,True,True,1,False,True,False
+763,1,"So, when did the ‘check mustard’ light come on?",True,True,1,False,True,False
+763,2,You can use the loaner corn dog while you wait. Can you drive a stick?,True,True,1,False,True,False
+763,3,"Yeah, they’re great cars, but you don’t want to see how they get made.",True,True,1,False,True,False
+764,1,I hope you’ve come to change the water.,True,True,1,False,True,False
+764,2,The key to happiness? A three-second memory span.,True,True,1,False,True,False
+764,3,"If I had the answers, you think I’d be in this bowl?",True,True,1,False,True,False
+765,1,I know how you feel. This used to be Florida.,True,True,1,False,True,False
+765,2,At least you get to travel.,True,True,1,False,True,False
+765,3,Tell me you’ve already eaten.,True,True,1,False,True,False
+766,1,I sent my wife up an hour ago about the noise. Have you seen her?,True,True,1,False,True,False
+766,2,What a coincidence! I couldn’t sleep either!,True,True,1,False,True,False
+766,3,Do you mind? I’m trying to play the drums downstairs.,True,True,1,False,True,False
+767,1,"Now, if you'll just yank away the tablecloth.",True,True,1,False,True,False
+767,2,I think I got the waiter's attention.,True,True,1,False,True,False
+767,3,My last boyfriend died in a tragic dining accident.,True,True,1,False,True,False
+768,1,Winner gets the knight.,True,True,1,False,True,False
+768,2,"Fine, we can play doubles, but I’m not getting stuck with the horse again!",True,True,1,False,True,False
+768,3,"You know that, no matter which one of us wins, this won't be how he tells the story.",True,True,1,False,True,False
+769,1,"His favorite book is 'A Farewell to Arms,' so don't get too close.",True,False,0,,,False
+769,2,Clyde here handles returns.,True,True,1,False,True,False
+769,3,"Go ahead, ask him anything. He's a voracious reader.",True,True,1,False,True,False
+770,1,I guess I misunderstood when you said your legal problems were behind you.,True,True,1,False,True,False
+770,2,He’s a trail attorney.,True,True,1,False,True,False
+770,3,My husband will never find out about us. He’s on a business trip.,True,True,1,False,True,False
+771,1,Don’t worry about it—I wasn't going to say yes anyway.,True,False,0,,,False
+771,2,"Honey, the remote is in your hand.",True,True,1,False,True,False
+771,3,"You looked under the cushions, right?",True,True,1,False,True,False
+772,1,This isn’t what I meant when I said to go toward the light.,True,False,0,,,False
+772,2,Turns out expiration dates do matter.,True,True,1,False,True,False
+772,3,"Oh, go ahead, live a little.",True,True,1,False,True,False
+773,1,We should’ve ordered our drinks straight up.,True,True,1,False,True,False
+773,2,They forgot the little umbrellas.,True,True,1,False,True,False
+773,3,These drinks go right to my head.,True,True,1,False,True,False
+774,1,"By any chance, are you sitting on a large X?",True,True,1,False,True,False
+774,2,Did you get my bottle?,True,True,1,False,True,False
+774,3,I’d like to report a mutiny.,True,True,1,False,True,False
+775,1,Can’t believe we’re opening for Genesis.,True,True,1,False,True,False
+775,2,Face it. It’ll be millions of years before we’re discovered.,True,True,1,False,True,False
+775,3,They’ll never know what we used our tiny arms for.,True,True,1,False,True,False
+776,1,Most people only have roadside assistance.,True,True,1,False,True,False
+776,2,"He hasn’t proposed yet, but he did give me a written estimate.",True,True,1,False,True,False
+776,3,I said I wanted it out of the yard.,True,True,1,False,True,False
+777,1,It works fine—we’re just no longer a nuclear family.,True,True,1,False,True,False
+777,2,"Yeah, and you never took a pen home from the office?",True,True,1,False,True,False
+777,3,A minivan just makes more sense for us right now.,True,True,1,False,True,False
+778,1,Don't sell him short. He did solve that crossing-the-road thing.,True,True,1,False,True,False
+778,2,We can't seem to establish a timeline of events.,True,True,1,False,True,False
+778,3,The cold-case squad says the picture on the left is what our killer might look like today.,True,False,0,,,False
+779,1,"Technically, the fish is still in the bowl.",True,True,1,False,True,False
+779,2,"At first, I just wanted a sip of water. Then things got out of hand.",True,True,1,False,True,False
+779,3,I want to speak with my lawyer.,True,True,1,False,True,False
+780,1,"Apparently, I was mistaken. He’s not in over his head.",True,True,1,False,True,False
+780,2,He was skating on thin ice for some time.,True,False,0,,,False
+780,3,How soon can you start?,True,True,1,False,True,False
+781,1,I so rarely meet a person of your calibre.,True,False,0,,,False
+781,2,Please text me to let me know you got home O.K.,True,False,0,,,False
+781,3,Will I see you again?,True,True,1,False,True,False
+782,1,Just pretend to give them your wallet.,True,True,1,False,True,False
+782,2,You had to insist on a quiet neighborhood.,True,True,1,False,True,False
+782,3,"No, it is not better than being broken up with in a text.",True,True,1,False,True,False
+783,1,And how did being left on the plate make you feel?,True,True,1,False,True,False
+783,2,Maybe it’s time for you to stop being so good for everyone else and just be good for yourself.,True,True,1,False,True,False
+783,3,"So, tell me, do you get steamed easily?",True,True,1,False,True,False
+784,1,Mind if I read over your shoulder? I have trouble turning pages.,True,True,1,False,True,False
+784,2,"Stuffed? No, actually I’m quite famished.",True,True,1,False,True,False
+784,3,I also love to unwind.,True,True,1,False,True,False
+785,1,Looks like somebody needs to be taught a lesson.,True,True,1,False,True,False
+785,2,"Come out with your hands up, wrists straight, fingers gently curved!",True,True,1,False,True,False
+785,3,I thought this was an upright establishment.,True,True,1,False,True,False
+786,1,My client is prepared to walk.,True,True,1,False,True,False
+786,2,"He’ll negotiate, but he won’t beg.",True,True,1,False,True,False
+786,3,"He may be your best friend, but I am his lawyer.",True,True,1,False,True,False
+787,1,These should help me approach your father on his own level.,True,True,1,False,True,False
+787,2,I’ve been packed for ages.,True,True,1,False,True,False
+787,3,"If we forget anything, we can just invent it when we get there.",True,True,1,False,True,False
+788,1,Ideal for parties with no atmosphere.,True,True,1,False,True,False
+788,2,You're my fifth middle-school teacher this week.,True,True,1,False,True,False
+788,3,I love that people are getting dressed up to fly again.,True,True,1,False,True,False
+789,1,Do you have to come in here every time I turn on the light?,True,True,1,False,True,False
+789,2,You know I can’t stand it when you hover.,True,True,1,False,True,False
+789,3,You’re not the caterpillar I married.,True,True,1,False,True,False
+790,1,The dealer said it scored high in crash tests.,True,True,1,False,True,False
+790,2,I wanted a car that would make me feel young again.,True,True,1,False,True,False
+790,3,My other car is a teacup.,True,True,1,False,True,False
+791,1,It’s got an indoor tree.,True,True,1,False,True,False
+791,2,Don’t you ever feel like they wanted a bigger dog?,True,True,1,False,True,False
+791,3,I'm part Great Dane.,True,True,1,False,True,False
+792,1,"So far, it looks like no one is coming to the recital.",True,True,1,False,True,False
+792,2,Most fans sympathize with our decision to eat the cellist.,True,True,1,False,True,False
+792,3,"O.K., we have a catchy theme song. Now let’s work on food and shelter.",True,False,0,,,False
+793,1,No bag. Just toss it in the air.	,True,True,1,False,True,False
+793,2,"I thought you should know, someone left a big mess in the honey aisle.",True,True,1,False,True,False
+793,3,It’s an appetizer. I’m having people for dinner tonight.,True,True,1,False,True,False
+794,1,"Oh, no! They’re returning him.",True,True,1,False,True,False
+794,2,"I was expecting the invasion, but not the audit.",True,True,1,False,True,False
+794,3,I think they want to settle.,True,True,1,False,True,False
+795,1,From the gentleman at the bar.,True,True,1,False,True,False
+795,2,"Shall I serve your husband first, madame?",True,True,1,False,True,False
+795,3,I believe you’re familiar with tonight’s entrée.,True,True,1,False,True,False
+796,1,Turns out they only check to see if you return the shoes.,True,True,1,False,True,False
+796,2,The downstairs neighbors? What is it this time?,True,True,1,False,True,False
+796,3,Or we could get a burglar alarm.,True,True,1,False,True,False
+797,1,"We can all hear you snoring in there, Steve.",True,True,1,False,True,False
+797,2,Your horse is in my parking spot again.,True,True,1,False,True,False
+797,3,You clanked?,True,True,1,False,True,False
+798,1,"Don’t worry, you'll be running in no time.",True,True,1,False,True,False
+798,2,That’s gonna cost you an arm and a leg.,True,True,1,False,True,False
+798,3,"Good news, your car troubles are over.",True,True,1,False,True,False
+799,1,"I thought you’d like to try it, instead of just knocking it off the counter.",True,True,1,False,True,False
+799,2,I hope it pairs well with whatever you dragged in.,True,True,1,False,True,False
+799,3,Are you ignoring anyone else?,True,True,1,False,True,False
+800,1,Now they’ll never know who’s on first.,True,True,1,False,True,False
+800,2,How did they find this guy?,True,True,1,False,True,False
+800,3,I don’t think you understand fantasy baseball.,True,True,1,False,True,False
+801,1,I thought you’d be better at the endgame.,True,True,1,False,True,False
+801,2,"You can take my soul, but not before I take your queen.",True,True,1,False,True,False
+801,3,I’ll remember this for the rest of my life.,True,True,1,False,True,False
+802,1,We usually don’t deliver above Eighty-second Street.,True,False,0,,,False
+802,2,"Actually, I’d rather you not tip me.",True,True,1,False,True,False
+802,3,This pizza’s on me if you never order from us again.,True,True,1,False,True,False
+803,1,"O.K., I’ll grab some crayons and get started on the paperwork.",True,False,0,,,False
+803,2,Your decision. I’m not going to push you.,True,True,1,False,True,False
+803,3,"This one is great, but your kids will want to borrow it all the time.",True,True,1,False,True,False
+804,1,You really want to add a kid to all this?,True,True,1,False,True,False
+804,2,"See, I do things around the house.",True,True,1,False,True,False
+804,3,I don’t usually do this on a first date.,True,True,1,False,True,False
+805,1,I think he's been seeing the woman upstairs.,True,True,1,False,True,False
+805,2,Let's end here. I know you have a plane to catch.,True,True,1,False,True,False
+805,3,"He’s shown growth, but can he evolve?",True,True,1,False,True,False
+806,1,Don’t you hate it when sand gets in your suit?,True,True,1,False,True,False
+806,2,Could you put polish on my back?,True,True,1,False,True,False
+806,3,I'll cover the moat if you cover the ocean.,True,True,1,False,True,False
+807,1,The hardest part was teaching him to use the hedge trimmers.,True,True,1,False,True,False
+807,2,The real scientific breakthrough was developing tiny corn.,True,True,1,False,True,False
+807,3,It’s how we tell the city mice from the country mice.,True,True,1,False,True,False
+808,1,We thought we’d try a flying object they could identify.,True,True,1,False,True,False
+808,2,We can comfortably abduct a family of four.,True,True,1,False,True,False
+808,3,You miss so much at light speed.,True,True,1,False,True,False
+809,1,Why don’t you ever leave the house?,True,True,1,False,True,False
+809,2,Did we forget anything?,True,True,1,False,True,False
+809,3,Thanks for helping me move.,True,True,1,False,True,False
+810,1,"Actually, everybody wants to talk about it.",True,True,1,False,True,False
+810,2,There’s a mouse on the stairs.,True,True,1,False,True,False
+810,3,"No, it’s going down. Trust me.",True,True,1,False,True,False
+811,1,"A few more years, and all this will be ours.",True,True,1,False,True,False
+811,2,The key is to stay hydrated.,True,True,1,False,True,False
+811,3,And you wanted to go to the mountains.,True,True,1,False,True,False
+812,1,You wouldn’t understand. I need people to like me.,True,True,1,False,True,False
+812,2,This is the only place I'm allowed on the couch.,True,True,1,False,True,False
+812,3,What happened to the mouse that came in before me?,True,True,1,False,True,False
+813,1,I will give you no quarter.,True,True,1,False,True,False
+813,2,Look both ways before you cross the Alps.,True,True,1,False,True,False
+813,3,"If we leave now, I’ll get you a treaty.",True,True,1,False,True,False
+814,1,I haven’t heard from you since we were kids!,True,False,0,,,False
+814,2,I’m on my landline.,True,True,1,False,True,False
+814,3,Try using a different can.,True,True,1,False,True,False
+815,1,Elbows on the table. Another reason I don’t like broccoli.,True,True,1,False,True,False
+815,2,"On the other hand, wouldn’t it be weirder if they had ordered salad?",True,True,1,False,True,False
+815,3,"I’d eat like that, too, if I had no arteries.",True,True,1,False,True,False
+816,1,Do you mind if I bounce something off you?,True,True,1,False,True,False
+816,2,I almost didn’t recognize you without the graffiti.,True,True,1,False,True,False
+816,3,Can I offer you some constructive criticism?,True,True,1,False,True,False
+817,1,You just don’t see stars like this in the city.,True,True,1,False,True,False
+817,2,"If three wise, angry men come by, you haven’t seen me.",True,True,1,False,True,False
+817,3,Stop asking for the moon.,True,True,1,False,True,False
+818,1,Your downstairs neighbors sent us.,True,True,1,False,True,False
+818,2,I told you I’ve been juggling a lot lately.,True,True,1,False,True,False
+818,3,You need to get your act together.,True,True,1,False,True,False
+819,1,I only knew about the moral code.,True,True,1,False,True,False
+819,2,Says the guy who's probably not even wearing pants.,True,True,1,False,True,False
+819,3,"O.K., I took two risks today.",True,False,0,,,False
+820,1,It leaves me feeling empty.,True,True,1,False,True,False
+820,2,I see a lot of myself in this one.,True,True,1,False,True,False
+820,3,Leave my mother out of this.,True,True,1,False,True,False
+821,1,You shoulda heard the mockingbirds this morning.,True,False,0,,,False
+821,2,He looks ten years less endangered.,True,True,1,False,True,False
+821,3,It’ll fly off when he does.,True,True,1,False,True,False
+822,1,"Goodnight, trees, goodnight, dirt. Goodnight, human race on the earth.",True,True,1,False,True,False
+822,2,"O.K., time to go to sleep. We’ve got a long trip ahead of us tomorrow.",True,False,0,,,False
+822,3,Would you like me to read it or just implant it in your head?,True,True,1,False,True,False
+823,1,Think of a delay between one and ten hours.,True,True,1,False,True,False
+823,2,"We’ve overbooked, so I am going to make six of you disappear.",True,True,1,False,False,False
+823,3,Will you be having the rabbit or the dove?,True,True,1,False,True,False
+824,1,Your stomach is growling.,True,True,1,False,True,False
+824,2,You have something in your teeth.,True,True,1,False,True,False
+824,3,I thought we were going to grab something together.,True,True,1,False,True,False
+825,1,Thanks for carving out a little face time.,True,True,1,False,True,False
+825,2,"Just remember, you can be empty-headed and orange and still succeed in America.",True,True,1,False,True,False
+825,3,So where do you see yourselves three days from now?,True,True,1,False,True,False
+826,1,The patient has requested ‘Stayin’ Alive.,True,False,0,,,False
+826,2,I'm detecting a beat.,True,True,1,False,True,False
+826,3,He’s going to need more drugs.,True,True,1,False,True,False
+827,1,How do you kill your lunch with that thing?,True,True,1,False,True,False
+827,2,You won't believe how long I've been waiting for this train.,True,True,1,False,True,False
+827,3,I gave you the wheel and this is what you did with it?,True,True,1,False,True,False
+828,1,Everyone’s landing on the green but you.,True,True,1,False,True,False
+828,2,They said they can see the kink in your backswing from space.,True,True,1,False,True,False
+828,3,"They want me to take them to our leader. You’re winning, right?",True,True,1,False,True,False
+829,1,You always think everything is about you.,True,True,1,False,True,False
+829,2,It's a trick. Remember what happened to the deer?,True,True,1,False,True,False
+829,3,"I don't know who he is, but his signs are everywhere.",True,True,1,False,True,False
+830,1,"Well, of course I'm being defensive.",True,True,1,False,True,False
+830,2,My biggest fear is sudden death.,True,True,1,False,True,False
+830,3,Are our ninety minutes about up?,True,False,0,,,False
+831,1,Any happily married people here tonight?,True,True,1,False,True,False
+831,2,Was it funny for you?,True,True,1,False,True,False
+831,3,"So, relationships—am I right?",True,True,1,False,True,False
