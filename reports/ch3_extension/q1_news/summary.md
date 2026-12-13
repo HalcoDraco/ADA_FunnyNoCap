@@ -262,24 +262,25 @@ Attention percentile of the image-pair contests among the topic's contests (0.5 
 ## Reading
 
 - **Do captions follow the news? Yes, as a family; not reliably topic by topic.**
-  - Over the 48 testable confirmatory topical topics, contests whose submission window had more Wikipedia attention to a topic have a higher caption share for it: mean Spearman ρ = 0.314, rotation-null 95% quantile 0.062 (p = 0.0026); 45 of 48 topics positive.
+  - Over the 48 testable confirmatory topical topics, contests whose submission window had more Wikipedia attention to a topic have a higher caption share for it: mean Spearman ρ = 0.314, rotation-null 95% quantile 0.062 (p = 0.0026); 45 of 48 topics positive. The pooled p-values here sit near their resolution floor (see Caveats), so the size reading is the mean ρ against the null 95% point, not the p.
+  - ρ is computed over each topic's analysis range (active ± 8 weeks; the whole archive for persistent topics and controls) and the rotation runs within that range, not within an epoch. For persistent topics and controls ρ's size therefore includes slow co-trends over the years as well as week-to-week tracking.
   - It survives dropping image-pair contests (0.314, p = 0.0026), the hand-added `wiki` topics (0.325, p = 0.0029) and the hand-map promotions british_royals, musk_twitter, tiger_king (0.311, p = 0.0032).
   - Stronger for dated news events (0.352) than for persistent politics and issues (0.222).
 - **The link is specific to the topic's own attention.**
   - Pairing each topic's shares with another topic's views gives mean ρ −0.008; the matched 0.314 is above all 999 derangements (p = 0.001).
   - The lag profile peaks when views are taken the week before or the week of the submission window (0.315 / 0.314) and fades for later weeks (0.162 at +4): the association is strongest with attention in the week before or during the submission window.
   - Around each topic's three largest attention weeks the caption share rises: relative share +1.30 higher in weeks 0..+3 than in weeks −4..−1 (random peaks: 95% point 0.45; p = 0.001). The mean is skewed by a few topics (median per-peak difference +0.36; 61% of peaks positive).
-- **Per topic.** After Holm with the primary rotation test no single topic is significant (best musk_twitter 0.064): short ranges give a coarse rotation p and Holm runs over 48 topics. With the secondary IAAFT null plus Holm, 8 confirmatory topics pass (trump, covid, ukraine_war, roe_dobbs, brexit, north_korea, obama, alexandria_ocasio_cortez); IAAFT is liberal for trending series (covid: rotation p 0.055 vs IAAFT 0.0005), so it is not primary. Several long-running topics do not track attention at all: border_wall, trump_taxes, anti_vax, climate (ρ ≤ 0.05).
+- **Per topic.** After Holm with the primary rotation test no single topic is significant (best musk_twitter 0.064): short ranges give a coarse rotation p and Holm runs over 48 topics. With the secondary IAAFT null plus Holm, 8 confirmatory topics pass (trump, covid, ukraine_war, roe_dobbs, brexit, north_korea, obama, alexandria_ocasio_cortez), but only after the surrogates were raised from 499 to 1,999 post-run, and IAAFT is liberal for trending series (covid: rotation p 0.055 vs IAAFT 0.0005): secondary, not per-topic evidence. Several long-running topics do not track attention at all: border_wall, trump_taxes, anti_vax, climate (ρ ≈ 0.05 or below).
 - **Controls.** Pop-culture and brand controls also track their own attention a little (mean ρ 0.082, p = 0.005): film releases and celebrity news are attention events too. Topical topics track attention about 4× more (**post hoc** contrast 0.232, null 95% point 0.071, p = 0.003). Controls show no event-study rise (p = 0.65).
 - **Exploratory topics** (burst-found, never in the headline) behave like the confirmatory ones (0.380, p = 0.003); not used as evidence because of how they were selected.
 - **Image vs free.** Image-pair contests sit at ordinary attention weeks (mean attention percentile 0.54); removing them changes nothing.
-- **Compared with the core chapter** (22 contests, weak and not significant after Holm): the whole archive gives a clear family-level association.
+- **Compared with the core chapter** (a pilot on 22 contests: news events mean ρ 0.39, pooled p = 0.014 uncorrected and fragile; no topic after Holm): the whole archive gives a clear family-level association.
 
 ## Caveats
 
 - **Association, not causation.** Attention and captions may both respond to the same events; Wikipedia views measure reader attention, not "the news" itself.
-- **Recall** ≈ 0.58 (LLM validation): shares use lexicon matches at any date and miss some topical captions, attenuating ρ.
-- Rotation p-values are conservative: shifts of 1–3 days are part of the null and barely change weekly means, which floors per-topic p near (a few days)/(range days) and is part of why no topic passes Holm; the pooled p = 0.0026 is 8/3104 for the same reason. Valid as pre-registered.
+- **Recall** ≈ 0.58 (LLM validation): shares use lexicon matches at any date and miss some topical captions. This mostly limits the scope (captions that name a topic explicitly); a miss rate that is constant over a topic's range scales its share and leaves the rank correlation ρ unchanged; only a miss rate that varies with attention would move ρ.
+- Rotation p-values are conservative: shifts of 1–3 days are part of the null and barely change weekly means, which floors per-topic p near (a few days)/(range days) and is part of why no topic passes Holm; the pooled p = 0.0026 is 8/3104 for the same reason, i.e. near the resolution floor of the test. Valid as pre-specified, but compare the mean ρ with the null 95% point for size.
 - Pop-culture control topics have low LLM-validation precision (film controls 0.00–0.38), so their attention ρ is a rough reference.
 - Many contests in range have zero matches, so ρ is driven by contests with matches and ties are frequent.
 - The rotation null assumes the attention series is circularly stationary within the range; multi-segment ranges add a few artificial seams.

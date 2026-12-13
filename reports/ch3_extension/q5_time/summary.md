@@ -39,7 +39,7 @@ S4 is identical, caption by caption, to `topical`/`plain` in captions.pkl. Capti
 
 The out-of-window captions are mostly us_elections (321 of 403 matches outside the election windows) and banksy (148 of 158), plus matches of later news topics before their window: ai_chatbots 88, ukraine_war 68, clinton_2016 67, zika 57, muhammad_ali 43, covid 40 (`core_window_topics.csv`).
 
-**Reading.** The code check passes. With the extension lexicon the window gives +1.37 pp [1.04, 1.69], 22/22 cartoons above 0, vs +1.39 pp in the core. The −0.03 pp gap is a sum of small moves: extended v1 patterns −0.003 pp; date gating removes 417 matches from topical without putting them in plain (+0.007 pp); new confirmatory topics and a stricter `plain` −0.034 pp; exploratory matches out of plain +0.003 pp; the control definition does not touch topical or plain. In the core window, the core result does not depend on lexicon v1's choices.
+**Reading.** The code check passes. With the extension lexicon the window gives +1.37 pp [1.04, 1.69], 22/22 cartoons above 0, vs +1.39 pp in the core. The −0.03 pp gap is a sum of small moves: extended v1 patterns −0.003 pp; date gating moves 430 captions from topical to neither group without putting them in plain (+0.007 pp; topical 3,610 → 3,180, neither 1,037 → 1,467 in `core_path_steps.csv`); new confirmatory topics and a stricter `plain` −0.034 pp; exploratory matches out of plain +0.003 pp; the control definition does not touch topical or plain. In the core window, the core result does not depend on lexicon v1's choices.
 
 ## 2. Time
 
@@ -78,7 +78,7 @@ Regime U here is 26 cartoons (635–659, 540, 514, 518, 519), not the anchor.
 | P5 × A3 | 36 | 0.53 [0.33, 0.73] | 0.69 [0.48, 0.91] | 36 | −1.98 [−3.34, −0.62] |
 | P6 × A3 | 63 | 0.51 [0.40, 0.62] | 0.51 [0.39, 0.63] | 63 | −3.04 [−4.37, −1.72] |
 
-Within the same regime (A2), Q3 falls from 1.02–1.10 pp in P1–P2 to 0.47 pp in P3; without COVID captions P3 stays at 1.19 pp. After 741 (A3), even without COVID, the effect is lower: 0.84 → 0.69 → 0.51 pp in P4–P6.
+Within the same regime (A2), Q3 falls from 1.02–1.10 pp in P1–P2 to 0.47 pp in P3; without COVID captions P3 stays at 1.19 pp. After 741 (A3), even without COVID, the effect is lower: 0.84 → 0.69 → 0.51 pp in P4–P6 (whole column post hoc; P4 also equals the planned P4 COVID row, 0.84).
 
 ### Old (v1) vs new topics, Q3 (each vs plain; a caption in both counts in both)
 
@@ -189,15 +189,15 @@ Top 5 confirmatory topical topics per epoch, by in-window captions (`top_topics_
 
 - **Core reproduced.** The extension code gives exactly the core +1.39 pp on 635–659 with lexicon v1; the extension lexicon gives +1.37 pp there (22/22 positive).
 - **The Q3 effect is positive in every epoch and regime but smaller later:** about 1.1–1.3 pp in P0–P2 (2016 to early 2020), about 0.4–0.5 pp in P3–P6; archive mean 0.79 pp [0.72, 0.86], 332/366 cartoons above 0.
-- **Part of the drop is composition.** From P3 on, COVID captions are about 70% of topical captions and their extra extreme-vote share is small (0.23 pp; 0.73 pp below other topical captions at equal rating). Without them P3 is +1.19 pp, like P0–P2, and this P2→P3 drop happens within one regime (A2). v1 topics keep a larger effect than new topics in every epoch (1.05 vs 0.55 pp over the archive).
-- **A smaller decline remains in P4–P6 (all A3)**, also without COVID: 0.84, 0.69, 0.51 pp. The timing matches the start of A3 (floor + boosted top) but also the change of news era; the two cannot be separated here. In the post hoc meta-regression without COVID the time slope with regime indicators is about 0 (−0.03 pp/yr) while A3 vs U is −0.55 pp: consistent with a step at 741 rather than a smooth trend, still descriptive. The Q4 replay of an A3-like allocator gives a ratio of 0.97 (no attenuation in the replay).
-- **Q2 changes sign between periods.** Overall topical captions are slightly less often in the top 10% (−0.82 pp [−1.44, −0.20]: "no higher rating" stands); more often in P2 (+3.3 pp) and P3 without COVID (+3.6 pp), less often in P0 (−4.1) and P4–P6 (−2.0 to −3.0). New topics are less often at the top than v1 topics in every epoch. Descriptive.
+- **The 2020 drop is composition.** In P3–P4, COVID captions are about 70% of topical captions and their extra extreme-vote share is small (0.23 pp; 0.73 pp below other topical captions at equal rating). Without them P3 is +1.19 pp, like P0–P2, and this P2→P3 drop happens within one regime (A2). Persistent politics stays at +1.13 to +1.75 pp in every epoch (Q3); the drop is in news events and issues. v1 topics keep a larger effect than new topics in every epoch (1.05 vs 0.55 pp over the archive).
+- **From 2021 a smaller decline remains (P4–P6, all A3)**, also without COVID: 0.84 pp in P4 (planned COVID row), 0.69 and 0.51 pp in P5–P6 (post hoc series). The timing matches the start of A3 (floor + boosted top) but also the change of news era; the two cannot be separated here. In the post hoc meta-regression without COVID the time slope with regime indicators is about 0 (−0.03 pp/yr) while A3 vs U is −0.55 pp: consistent with a step at 741 rather than a smooth trend, still descriptive. The Q4 replay of an A3-like allocator gives a ratio of 0.97 (no attenuation in the replay).
+- **Q2 changes sign between periods.** Overall topical captions are slightly less often in the top 10% (−0.82 pp [−1.44, −0.20]: "no higher rating" stands); more often in P2 (+3.3 pp) and P3 without COVID (+3.6 pp), less often in P0 (−4.1) and P4–P6 (−2.0 to −3.0). New topics are less often at the top than v1 topics in every epoch. Descriptive. The significantly lower overall share depends on COVID composition: COVID captions rank low (P3–P4: −1.92 pp vs other topical captions in the top-10% share) and the human-check sensitivity without covid gives −0.17 [−0.88, +0.55] pp (post hoc, `../validation/human_sensitivity/`).
 
 ## Caveats
 
 - Descriptive only: epoch, regime and news era are confounded (P3 all A2; P4–P6 all A3; U and A1 only before mid-2019).
 - **Post hoc:** the "topical without COVID" series (all epochs and the meta-regression) was added after seeing the COVID table; flagged `post_hoc = True` in `effects_by_time.csv` and labelled in `time_trend.csv`. The P3–P4 with/without COVID rows were planned.
 - The ≥ 20-vote sample keeps 95.7% of captions; under adaptive allocation the dropped ones are mostly low-scored, and the share dropped differs by regime (see Q3).
-- Lexicon recall ≈ 0.58 (LLM validation, not human): some topical captions sit in `plain`, attenuating every difference; recall may differ by epoch.
+- Lexicon recall ≈ 0.58 (LLM validation, not human): mostly a limit of scope (captions that name a topic explicitly); the missed topical captions are about 1–4% of the plain group by epoch, so they shrink differences by only about that fraction; recall may differ by epoch.
 - Dates: the time axis uses `submission_end` (New York Sunday deadlines; exact, derived or from archived New Yorker pages; no usable contest has an interpolated date). Epochs come from contest numbers.
 - Q2 per-cartoon SEs use the pooled proportion (current `ch3x_effects.top_share_diffs`); outputs were regenerated after that change (t-means unchanged).

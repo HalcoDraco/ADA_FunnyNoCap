@@ -15,7 +15,8 @@ Steps:
       95% intervals -> reports/ch3_extension/validation/{per_topic.csv,pooled.csv,summary.md}
 
 Labels are LLM labels (Claude subagents, instructions in docs/ch3_extension_validation_prompt.md).
-`label_check_1/2` stay empty for the later human check.
+`label_check_1/2` were empty for the later human check; they were filled on 13 Dec 2026
+(``ch3x_human import``). ``score`` keeps the hand-written part of summary.md after ``MARKER``.
 """
 
 import argparse
@@ -93,6 +94,9 @@ def _norm(label):
     return ";".join(parts) or "none"
 
 
+MARKER = "<!-- reading: written by hand after the run; kept when `score` regenerates the part above -->"
+
+
 def _passes():
     s = pd.read_csv(SAMPLE, keep_default_na=False)
     for p in ["A", "B"]:
@@ -158,19 +162,25 @@ def score():
                                                    "scope": name}])])
     pooled.to_csv(os.path.join(OUT, "pooled.csv"), index=False)
     kappa = cohen_kappa_score(full.label_A, full.label_B)
-    with open(os.path.join(OUT, "summary.md"), "w") as f:
+    path = os.path.join(OUT, "summary.md")
+    kept = ""
+    if os.path.exists(path):  # the hand-written reading / human check after the marker survives a rerun
+        old = open(path).read()
+        kept = old[old.index(MARKER):] if MARKER in old else ""
+    with open(path, "w") as f:
         f.write("# Extension lexicon: LLM validation\n\n")
         f.write(f"- Sample: {len(full)} captions ({PER_TOPIC} per topic, {N_NEAR} near, {N_REST} rest, "
                 f"{PER_TOPIC} more in-window per news_event topic; seed {SEED}). Recall uses the main strata only.\n")
         f.write(f"- Two blind LLM passes: Cohen's kappa {kappa:.3f} on the full label; "
                 f"{int((full.label_A != full.label_B).sum())} disagreements adjudicated by a third pass.\n")
-        f.write("- These are LLM labels, not human labels; `label_check_1/2` are left for the human check.\n\n")
+        f.write("- These are LLM labels, not human labels; `label_check_1/2` hold the human labels (filled 13 Dec 2026; "
+                "see Human check).\n\n")
         cols = list(pooled.columns)
         f.write("| " + " | ".join(cols) + " |\n|" + "---|" * len(cols) + "\n")
         for row in pooled.itertuples(index=False):
             f.write("| " + " | ".join(f"{v:.3f}" if isinstance(v, float) else ("" if v is None else str(v)) for v in row) + " |\n")
-        f.write("\n")
-    print(open(os.path.join(OUT, "summary.md")).read())
+        f.write("\n" + (kept or MARKER + "\n"))
+    print(open(path).read())
 
 
 def main():

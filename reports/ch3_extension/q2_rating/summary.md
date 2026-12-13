@@ -72,8 +72,11 @@ Finalist texts matched with `normalize_caption` to captions of the same contest 
 | Permutation null SD (10,000 permutations, seed 2026) | 0.73 pp |
 | Two-sided permutation p | 0.0013 |
 | Post hoc: unmatched finalists tagged with the lexicon (all 639) | 6 / 21.1, −2.37 pp, p = 0.0007 |
+| Post hoc: without covid (removed from the lexicon; its captions become plain) | 3 / 11.7, p = 0.0095 |
+| Post hoc: without covid (covid-matched captions excluded) | 3 / 11.5, p = 0.0105 |
+| Post hoc: without covid and covid_vaccine (removed / excluded) | 3 / 10.8, p = 0.014 / 3 / 10.6, p = 0.022 |
 
-The null shuffles the topical label among each contest's captions (an exact hypergeometric draw per contest). By regime (descriptive): A2 2 topical finalists / 10.0 expected, A3 2 / 8.0, U 1 / 1.7.
+The null shuffles the topical label among each contest's captions (an exact hypergeometric draw per contest). By regime (descriptive): A2 2 topical finalists / 10.0 expected, A3 2 / 8.0, U 1 / 1.7. By epoch block: P3–P4 3 / 11.9, other epochs 2 / 7.9; without covid (post hoc) P3–P4 1 / 4.5, other epochs 2 / 7.2. The post hoc rows (`finalists_no_covid_post_hoc.csv`, `python -m src.scripts.ch3x_posthoc finalists`) use the same permutation test (10,000 draws, seed 2026); the finalist deficit does not depend on COVID.
 
 ## Secondary 2: rating z on the uniform anchor
 
@@ -86,11 +89,11 @@ The null shuffles the topical label among each contest's captions (an exact hype
 
 ## Confirmation
 
-Topical top-decile difference −0.82 pp, interval [−1.44, −0.20], entirely negative: **"no higher rating" stands** (`confirmation.csv`), in every pre-registered sensitivity, on the anchor and for the finalists.
+Topical top-decile difference −0.82 pp, interval [−1.44, −0.20], entirely negative: **"no higher rating" stands** (`confirmation.csv`), in every pre-specified sensitivity, on the anchor and for the finalists. ("pre-registered" in the tables above and in `sensitivity.csv` means fixed in the design file before outcomes, with a dated change log; there is no external registry.)
 
 ## Reading
 
-Across the whole archive, topical captions are not rated higher than plain captions of the same drawing: they reach the top 10% slightly less often (9.2% vs 10.0%) and are clearly rarer among the official finalists (5 where about 20 would be expected from their share). On the uniform anchor the z difference is about 0, as in the core chapter.
+Across the whole archive, topical captions are **not rated higher** than plain captions of the same drawing (the robust reading): they reach the top 10% slightly less often (9.2% vs 10.0%), but that significantly lower share depends on COVID captions (human-check sensitivity, post hoc: without covid −0.17 [−0.88, +0.55] pp). This is composition, not mis-tagging: COVID captions rank low (P3–P4: COVID vs other topical captions −1.92 pp in the top-10% share, `../q5_time/covid.csv`), and dividing by the human precision keeps −0.84 to −0.91 pp. They are clearly rarer among the official finalists (5 where about 20 would be expected from their share), and that deficit stays without covid (post hoc: 3 vs 11.7, p = 0.0095). On the uniform anchor the z difference is about 0 (interval includes 0), as in the core chapter.
 
 The overall result hides differences between periods: topical captions did slightly better in A2 / P2 (late Trump years) and worse in A1 / P0 (2016) and in A3 / P4–P6 (2021–24). Political captions (persistent_politics) are slightly more often at the top; captions about news events, persistent issues and the topics new to the extension less often. These differences are descriptive: epoch and allocation regime overlap (the P3/P4 break coincides with the A2/A3 change), and under adaptive allocation the vote counts, and so the shrinkage, depend on early ratings. We do not attribute them to the news or to the algorithm.
 
@@ -98,6 +101,10 @@ The overall result hides differences between periods: topical captions did sligh
 
 - **Adaptive allocation.** Captions that look weak early get fewer votes and are shrunk harder toward the contest mean. No claim of random vote assignment; weighting does not remove adaptive selection.
 - **Random-effects SE.** The first run used an unpooled per-cartoon SE that is ~0 when no group caption reaches the top, which biased the random-effects means. The shared `top_share_diffs` now uses a pooled-proportion SE (13 Dec, after this agent's report); the RE means above are from the rerun. The confirmation rule uses the t-interval and was not affected. The `ph_re_*` columns (the agent's post hoc pooled-SE version) now equal `re_*`.
-- **Lexicon recall** ≈ 0.58 (LLM labels, not human validation): some topical captions sit in plain, pulling differences toward 0.
+- **Lexicon recall** ≈ 0.58 (LLM labels, not human validation): mostly a limit of scope (captions that name a topic explicitly); the missed topical captions are about 2% of the plain group, so they shrink differences by only about that fraction.
 - **Finalists** are chosen by the editors (how far crowd ratings inform that choice is not documented here): this result describes editorial selection, not crowd ratings alone. 7.7% of finalists are unmatched; tagging them post hoc does not change the result.
-- Top 5% / 25% cut-offs are not pre-registered; post hoc outputs are labelled in file and column names.
+- Top 5% / 25% cut-offs are not pre-specified; post hoc outputs are labelled in file and column names.
+
+## Human check of the lexicon (post hoc, 13 Dec 2026)
+
+Two reviewers checked the in-window matches of the news_event topics, their disagreements adjudicated by the team (`../validation/summary.md`, "Human check"). Rerunning Q2 without the topics rejected in the adjudicated label (`../validation/human_sensitivity/`, all post hoc): "no higher rating" stands in every variant (no interval above 0), but the significantly **lower** top-10% share depends on COVID. Without ukraine_war (adjudicated precision < 0.75): −0.80 [−1.42, −0.18] pp, p = 0.012; without the 9 topics with at least one adjudicated rejection: −0.03 [−0.77, +0.72] pp, p = 0.94; without covid only: −0.17 [−0.88, +0.55] pp, p = 0.64; without the other 8 topics, covid kept: −0.70 [−1.33, −0.07] pp, p = 0.031. The earlier strict-label run (11 topics: −0.01 [−0.75, +0.74] pp, p = 0.99) reads the same. The split into covid / other topics was added after seeing the first (strict) result. The pre-specified `topical_all` variant above (−0.37 pp [−0.98, +0.24]) already included 0. Read the negative difference as "not higher, possibly lower because of COVID captions", not as a robust penalty.

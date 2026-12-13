@@ -98,6 +98,8 @@ core: "a cue in the drawing AND an unusual share of captions"), fixed before out
 
 ## Validation (LLM-based for now; human check later)
 
+*(Note added 13 Dec 2026: the human check of the news_event in-window precision was done on 13 Dec 2026; see the change log entries "Human check" and "Human check, adjudication".)*
+
 Stratified sample of about 800 captions from all usable contests (seed 2026): 8 per
 topic (see change log), `near` stratum (untagged captions with political/news vocabulary), `rest` stratum.
 Labelled blind to the lexicon by two independent LLM passes (Claude subagents, instructions
@@ -234,6 +236,8 @@ that LLM labels equal human validation.
     supplement of in-window captions for news_event topics; Putin is `mueller_russia` before
     Feb 2022 and `ukraine_war` after in the labelling instructions. Pooled recall ≈ 0.5 means
     about half of the topical captions sit in `plain`: an attenuation, stated with the results.
+    (Note added 13 Dec 2026: the final validation on 1,413 captions gives recall ≈ 0.58 for the
+    confirmatory topical topics; see the change log entry "Post hoc checks after verification".)
 - 13 Dec 2026 (written Wikipedia rule applied, before any outcome): all 630 unmapped top-60
   rows (346 articles) classified (`wikipedia_skip_table.csv`); 22 topics pass support
   (source `wiki_rule`: 5 topical — afghanistan_war, depp_heard, david_bowie, muhammad_ali,
@@ -245,7 +249,8 @@ that LLM labels equal human validation.
   redone on the final lexicon (round 1, on 78 topics, archived in
   `reports/ch3_extension/validation/round1/`): 8 per topic, 88 near, 88 rest and 8 more
   in-window matches per news_event topic (1,413 captions).
-- 14 Dec 2026 (Phase 3, recorded for the verifier):
+- 13 Dec 2026 (Phase 3, recorded for the verifier; this entry was first dated "14 Dec 2026" by mistake,
+  corrected on 13 Dec 2026):
   - Counts: 2,255,867 caption rows in the usable files; 146 rows with no caption text are
     dropped when loading (`ch3x_contests.load_all`), leaving 2,255,721 analysed captions.
     16 topics have source `wiki` (17 hand additions; squid_game failed support).
@@ -258,3 +263,59 @@ that LLM labels equal human validation.
     from 499 to 1,999 for p-value resolution (no threshold or sample changed).
   - Q4 ran `null_check` on the 366 estimable cartoons (plain, topical, control captions):
     `fit_null_model` fails on contest 850 (one caption with ≥ 20 votes).
+- Human check (headline rule superseded by the adjudication entry below) (13 Dec 2026; rules written after reading the workbook's change counts and a
+  provisional pooled precision, before any scored output or sensitivity run):
+  - Scope: two human reviewers checked the 437 `inwin:<topic>` rows (8 in-window matches per
+    news_event topic, 55 topics), in a workbook pre-filled with the LLM label (possible
+    anchoring towards the LLM; reviewer names not recorded). Imported with
+    `python -m src.scripts.ch3x_human import <workbook>` into `label_check_1/2` and
+    `label_check` (agreed label; empty for the 9 rows where the reviewers disagree, left for a
+    third human). No human recall, no human check of persistent or control topics: those stay
+    LLM-only.
+  - A row is correct if its stratum topic is in the human label. The 9 unresolved rows give
+    bounds: strict (both reviewers keep the topic; headline, conservative) and lenient (either
+    keeps it). Pooled in-window precision uses the same weights as the LLM score (in-window
+    tagged count per topic) and is also given unweighted; 95% interval by stratified
+    bootstrap over rows within topic (2,000 draws, seed 2026). The LLM labels of the same 437
+    rows are scored with the same estimator for comparison. Agreement: Cohen's κ on the full
+    label (reviewer 1 vs 2, each vs LLM) and on "topic kept".
+  - Sensitivity (post hoc, labelled as such; no threshold was pre-registered): (a) Q3 and Q2
+    topical − plain differences divided by the human precision (assumes wrongly tagged
+    captions behave like plain ones; a bound, not a correction of recall); (b) Q3 and Q2
+    rerun without topics whose strict human precision is < 0.75; (c) without every topic with
+    at least one human-rejected match. Outputs in `reports/ch3_extension/validation/human/`.
+  - After scoring (post hoc): the sensitivity outputs were written to
+    `reports/ch3_extension/validation/human_sensitivity/` (not `human/`). After seeing variant (c) move the Q2
+    top-10% difference to about 0, its largest topic was split off: (c) without covid only, and (c) without the
+    other topics with covid kept. This decomposition was not planned; it is labelled as such in `sensitivity.csv`.
+    No threshold, sample or primary estimate changed.
+- Human check, adjudication (13 Dec 2026): the team adjudicated the 9 reviewer disagreements
+  in the workbook's `NO_COINCIDEN` sheet (imported by `ch3x_human import`; 0 unresolved rows).
+  As planned for a third human, the headline human precision is now the **adjudicated**
+  label (`label_check`); strict and lenient stay as bounds of the reviewer disagreement. The
+  post hoc sensitivity drop sets are recomputed on the adjudicated label ((b) precision
+  < 0.75; (c) at least one adjudicated rejection); the earlier strict-label runs are kept as
+  separate rows for transparency. No threshold or estimator changed.
+- Post hoc checks after verification (13 Dec 2026; after all outcomes were read, so **post hoc**:
+  no decision rule was pre-specified; `src/scripts/ch3x_posthoc.py`, outputs end in `_post_hoc.csv`):
+  - Q2 finalists without COVID: the secondary-1 permutation test (same code path, 10,000 draws,
+    seed 2026) with `covid` removed from the lexicon (its captions become plain, as in the
+    human-check sensitivity) and with covid-matched captions excluded from the pool; also with
+    `covid_vaccine` (the Q4/Q5 COVID definition); observed vs expected by regime, epoch and
+    P3–P4 vs other epochs (`q2_rating/finalists_no_covid_post_hoc.csv`). Result: 3 topical
+    finalists vs 11.7 expected (p = 0.0095) without covid; the finalist deficit does not depend
+    on COVID, unlike the top-10% share.
+  - Captions in no group: a confirmatory control match plus an exploratory topical match and no
+    confirmatory topical match puts a caption in no group of `caption_flags` (not control, not
+    exploratory_only, not plain). Counted, not changed: 102 captions (101 with ≥ 20 votes); also the
+    news_event topics with no in-window match (chernobyl, david_bowie, muhammad_ali)
+    (`topics/group_gaps_post_hoc.csv`).
+  - Wording after verification (no number changed): "pre-registered" now reads "pre-specified" in
+    the texts (the design is fixed in this file with a dated change log, not in an external
+    registry; CSV note columns keep "pre-registered" in that sense); the Q4 confirmation is read
+    with its limits (criterion 4 checks test calibration; split votes give the sign only); the
+    placebo reading "partial" applies the core grid post hoc (the design gives the placebo no
+    decision rule); the Q5 "without COVID" values for P5–P6 come from the post hoc series; low
+    recall is described as a limit of scope plus a small dilution (missed topical captions are
+    about 2% of the plain group at recall 0.58); `src/scripts/ch3x_validation.py score` now keeps
+    the hand-written part of `validation/summary.md` after a marker (not rerun).
