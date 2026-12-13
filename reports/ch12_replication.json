@@ -1,0 +1,367 @@
+{
+  "status": "Executed CH1\u2013CH2 analysis with author-confirmed semantic audit",
+  "course_pools": 381,
+  "additional_random_pools": 1,
+  "captions": 2279945,
+  "neighbours": [
+    {
+      "cohort": "Approximately uniform exposure",
+      "representation": "MiniLM",
+      "pools": 22,
+      "rho": 0.2032689055,
+      "length_adjusted": 0.2071245394,
+      "fluency_adjusted": 0.2035979958,
+      "positive": 22
+    },
+    {
+      "cohort": "Approximately uniform exposure",
+      "representation": "TF-IDF",
+      "pools": 22,
+      "rho": 0.2448064458,
+      "length_adjusted": 0.2437903403,
+      "fluency_adjusted": 0.2197458649,
+      "positive": 22
+    },
+    {
+      "cohort": "Predominantly uneven exposure",
+      "representation": "MiniLM",
+      "pools": 359,
+      "rho": 0.133396424,
+      "length_adjusted": 0.1278898308,
+      "fluency_adjusted": 0.1238266778,
+      "positive": 352
+    },
+    {
+      "cohort": "Predominantly uneven exposure",
+      "representation": "TF-IDF",
+      "pools": 359,
+      "rho": 0.1583857079,
+      "length_adjusted": 0.1500857169,
+      "fluency_adjusted": 0.132006049,
+      "positive": 353
+    },
+    {
+      "cohort": "Random sampling \u00b7 Contest 540",
+      "representation": "MiniLM",
+      "pools": 1,
+      "rho": 0.4296112043,
+      "length_adjusted": 0.4226293242,
+      "fluency_adjusted": 0.3928990202,
+      "positive": 1
+    },
+    {
+      "cohort": "Random sampling \u00b7 Contest 540",
+      "representation": "TF-IDF",
+      "pools": 1,
+      "rho": 0.4030236105,
+      "length_adjusted": 0.3951247082,
+      "fluency_adjusted": 0.3504463732,
+      "positive": 1
+    }
+  ],
+  "families": [
+    {
+      "cohort": "Approximately uniform exposure",
+      "resolution": "Broader",
+      "pools": 22,
+      "families": 9835,
+      "members": 31694,
+      "captions": 137879,
+      "largest": 124,
+      "coverage": 0.2298682178
+    },
+    {
+      "cohort": "Approximately uniform exposure",
+      "resolution": "Main",
+      "pools": 22,
+      "families": 4887,
+      "members": 13236,
+      "captions": 137879,
+      "largest": 37,
+      "coverage": 0.0959972149
+    },
+    {
+      "cohort": "Approximately uniform exposure",
+      "resolution": "Stricter",
+      "pools": 22,
+      "families": 1825,
+      "members": 4322,
+      "captions": 137879,
+      "largest": 19,
+      "coverage": 0.0313463254
+    },
+    {
+      "cohort": "Predominantly uneven exposure",
+      "resolution": "Broader",
+      "pools": 359,
+      "families": 152290,
+      "members": 485020,
+      "captions": 2137591,
+      "largest": 468,
+      "coverage": 0.2269002817
+    },
+    {
+      "cohort": "Predominantly uneven exposure",
+      "resolution": "Main",
+      "pools": 359,
+      "families": 78177,
+      "members": 210655,
+      "captions": 2137591,
+      "largest": 125,
+      "coverage": 0.0985478513
+    },
+    {
+      "cohort": "Predominantly uneven exposure",
+      "resolution": "Stricter",
+      "pools": 359,
+      "families": 35888,
+      "members": 83908,
+      "captions": 2137591,
+      "largest": 104,
+      "coverage": 0.0392535335
+    },
+    {
+      "cohort": "Random sampling \u00b7 Contest 540",
+      "resolution": "Broader",
+      "pools": 1,
+      "families": 363,
+      "members": 1118,
+      "captions": 4475,
+      "largest": 26,
+      "coverage": 0.2498324022
+    },
+    {
+      "cohort": "Random sampling \u00b7 Contest 540",
+      "resolution": "Main",
+      "pools": 1,
+      "families": 184,
+      "members": 466,
+      "captions": 4475,
+      "largest": 8,
+      "coverage": 0.1041340782
+    },
+    {
+      "cohort": "Random sampling \u00b7 Contest 540",
+      "resolution": "Stricter",
+      "pools": 1,
+      "families": 64,
+      "members": 138,
+      "captions": 4475,
+      "largest": 4,
+      "coverage": 0.0308379888
+    }
+  ],
+  "mean_family_icc": [
+    {
+      "cohort": "Approximately uniform exposure",
+      "resolution": "Broad",
+      "icc": 0.5780865487,
+      "null_icc": 0.0193233257
+    },
+    {
+      "cohort": "Approximately uniform exposure",
+      "resolution": "Primary",
+      "icc": 0.661980032,
+      "null_icc": 0.0384690054
+    },
+    {
+      "cohort": "Approximately uniform exposure",
+      "resolution": "Strict",
+      "icc": 0.7150059521,
+      "null_icc": 0.0898573498
+    },
+    {
+      "cohort": "Predominantly uneven exposure",
+      "resolution": "Broad",
+      "icc": 0.1284231291,
+      "null_icc": 0.030773352
+    },
+    {
+      "cohort": "Predominantly uneven exposure",
+      "resolution": "Primary",
+      "icc": 0.1482062611,
+      "null_icc": 0.052276865
+    },
+    {
+      "cohort": "Predominantly uneven exposure",
+      "resolution": "Strict",
+      "icc": 0.1994405424,
+      "null_icc": 0.0926799437
+    },
+    {
+      "cohort": "Random sampling \u00b7 Contest 540",
+      "resolution": "Broad",
+      "icc": 0.5689411173,
+      "null_icc": 0.0189193459
+    },
+    {
+      "cohort": "Random sampling \u00b7 Contest 540",
+      "resolution": "Primary",
+      "icc": 0.6398416343,
+      "null_icc": 0.0549371878
+    },
+    {
+      "cohort": "Random sampling \u00b7 Contest 540",
+      "resolution": "Strict",
+      "icc": 0.7045993486,
+      "null_icc": 0.0203282385
+    }
+  ],
+  "wording_fits": [
+    {
+      "cohort": "Approximately uniform exposure",
+      "captions": 13236,
+      "families": 4887,
+      "r2": 0.0169111934,
+      "inference_groups": 22
+    },
+    {
+      "cohort": "Predominantly uneven exposure",
+      "captions": 209546,
+      "families": 77743,
+      "r2": 0.004445595,
+      "inference_groups": 357
+    }
+  ],
+  "prediction": [
+    {
+      "cohort": "Approximately uniform exposure",
+      "model": "TF-IDF",
+      "accuracy": 0.5064087989,
+      "pools": 22,
+      "pairs": 11137
+    },
+    {
+      "cohort": "Approximately uniform exposure",
+      "model": "Style",
+      "accuracy": 0.5118150773,
+      "pools": 22,
+      "pairs": 11137
+    },
+    {
+      "cohort": "Approximately uniform exposure",
+      "model": "Style + LM",
+      "accuracy": 0.5375380009,
+      "pools": 22,
+      "pairs": 11137
+    },
+    {
+      "cohort": "Predominantly uneven exposure",
+      "model": "TF-IDF",
+      "accuracy": 0.5093234596,
+      "pools": 356,
+      "pairs": 169089
+    },
+    {
+      "cohort": "Predominantly uneven exposure",
+      "model": "Style",
+      "accuracy": 0.5211695757,
+      "pools": 356,
+      "pairs": 169089
+    },
+    {
+      "cohort": "Predominantly uneven exposure",
+      "model": "Style + LM",
+      "accuracy": 0.5239211958,
+      "pools": 356,
+      "pairs": 169089
+    },
+    {
+      "cohort": "Random sampling \u00b7 Contest 540",
+      "model": "TF-IDF",
+      "accuracy": 0.5258397933,
+      "pools": 1,
+      "pairs": 387
+    },
+    {
+      "cohort": "Random sampling \u00b7 Contest 540",
+      "model": "Style",
+      "accuracy": 0.5452196382,
+      "pools": 1,
+      "pairs": 387
+    },
+    {
+      "cohort": "Random sampling \u00b7 Contest 540",
+      "model": "Style + LM",
+      "accuracy": 0.4754521964,
+      "pools": 1,
+      "pairs": 387
+    }
+  ],
+  "methods": {
+    "neighbour_sizes": [
+      5,
+      10,
+      20
+    ],
+    "controls": [
+      "word count",
+      "mean LM surprise"
+    ],
+    "cuts": "75th/90th/97th reference-sample nearest-neighbour percentiles, frozen across pools",
+    "original_prediction": "leave one drawing out",
+    "extension_prediction": "five grouped folds",
+    "random_540_prediction": "train on original sample only",
+    "known_identical_images": "shared inference/test group",
+    "features": "frozen pretrained models; missing values not imputed"
+  },
+  "family_review": {
+    "families": 24,
+    "captions": 78,
+    "human_confirmed": 24,
+    "path": "reports/review/family_review.csv",
+    "visual_appendix": "notebooks/family_review.ipynb",
+    "protocol": "reports/review/protocol.json",
+    "sampling": "reports/review/sampling.json",
+    "proposed_counts": {
+      "same_punchline": 19,
+      "shared_topic_only": 3,
+      "uncertain": 2
+    },
+    "cuts_changed": false,
+    "rating_results_changed": false,
+    "confirmation": "Author acceptance of assisted assessments; see reports/review/protocol.json",
+    "distinct_texts": 71,
+    "all_78_source_rows_preserved": true
+  },
+  "fp16_comparison_reproduced": true,
+  "hf_publication": {
+    "status": "published",
+    "repository": "thatsfunnynocap/newyorker-caption-features",
+    "revision": "e32047dfeece097a5b53bcb8905dfab9ce60eada",
+    "tag": "v1.0"
+  },
+  "chapter3_scope": "original 22 drawings; analysis unchanged",
+  "repeated_text_sensitivity": {
+    "scope": "Predominantly uneven exposure. Keep the first row for each exact cleaned caption within each drawing, retaining the original family assignments.",
+    "wording_r2_main": 0.004445595043688466,
+    "wording_r2_one_row_per_text": 0.005143551566797577,
+    "surprisal_beta_one_row_per_text": -0.02614761496395342,
+    "exclamation_beta_one_row_per_text": -0.028956346602205002,
+    "same_text_test_pairs_main": 8682,
+    "pairs_main": 169089,
+    "prediction_one_row_per_text": [
+      {
+        "cohort": "Predominantly uneven exposure",
+        "model": "TF-IDF",
+        "accuracy": 0.51052454701,
+        "pools": 356.0,
+        "pairs": 155760.0
+      },
+      {
+        "cohort": "Predominantly uneven exposure",
+        "model": "Style",
+        "accuracy": 0.523307639832,
+        "pools": 356.0,
+        "pairs": 155760.0
+      },
+      {
+        "cohort": "Predominantly uneven exposure",
+        "model": "Style + LM",
+        "accuracy": 0.52779346909,
+        "pools": 356.0,
+        "pairs": 155760.0
+      }
+    ]
+  }
+}

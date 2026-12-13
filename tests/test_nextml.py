@@ -4,7 +4,7 @@ import os
 
 import pytest
 
-from src.data.nextml import RAW, UNIFORM, cartoon_path, read_summary, summary_path
+from src.data.nextml import RAW, EVEN_EXPOSURE_CONTESTS, cartoon_path, read_summary, summary_path
 
 pytestmark = pytest.mark.skipif(not os.path.isdir(os.path.join(RAW, "nextml")),
                                 reason="run src/scripts/download_data.py first")
@@ -24,7 +24,7 @@ def test_duplicate_files_are_cumulative_snapshots(early, late):
 
 
 def test_uniform_set_is_complete():
-    assert len(UNIFORM) == 22
-    for cartoon, (stem, _) in UNIFORM.items():
+    assert len(EVEN_EXPOSURE_CONTESTS) == 22
+    for cartoon, (stem, _) in EVEN_EXPOSURE_CONTESTS.items():
         assert os.path.exists(cartoon_path(cartoon))
         assert len(_summary(stem)) > 1000

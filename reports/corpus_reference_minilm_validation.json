@@ -1,0 +1,140 @@
+{
+  "captions": 137879,
+  "minimum_same_caption_cosine": 0.9999996423721313,
+  "whitespace_normalisation_differences": 15,
+  "scope": "Recomputed P3 MiniLM FP16 vs saved P2 MiniLM FP32",
+  "per_cartoon": [
+    {
+      "cartoon": 635,
+      "rows": 7793,
+      "minimum_same_caption_cosine": 0.9999996423721313,
+      "maximum_absolute_coordinate_difference": 0.00010293722152709961
+    },
+    {
+      "cartoon": 636,
+      "rows": 2930,
+      "minimum_same_caption_cosine": 0.9999997615814209,
+      "maximum_absolute_coordinate_difference": 0.00011545419692993164
+    },
+    {
+      "cartoon": 637,
+      "rows": 3795,
+      "minimum_same_caption_cosine": 0.9999997019767761,
+      "maximum_absolute_coordinate_difference": 9.575486183166504e-05
+    },
+    {
+      "cartoon": 638,
+      "rows": 5423,
+      "minimum_same_caption_cosine": 0.9999997019767761,
+      "maximum_absolute_coordinate_difference": 0.00011488795280456543
+    },
+    {
+      "cartoon": 639,
+      "rows": 4586,
+      "minimum_same_caption_cosine": 0.9999997615814209,
+      "maximum_absolute_coordinate_difference": 0.00011104345321655273
+    },
+    {
+      "cartoon": 640,
+      "rows": 4931,
+      "minimum_same_caption_cosine": 0.9999997615814209,
+      "maximum_absolute_coordinate_difference": 0.0001195669174194336
+    },
+    {
+      "cartoon": 641,
+      "rows": 9061,
+      "minimum_same_caption_cosine": 0.9999997019767761,
+      "maximum_absolute_coordinate_difference": 0.00011876225471496582
+    },
+    {
+      "cartoon": 642,
+      "rows": 3503,
+      "minimum_same_caption_cosine": 0.9999997615814209,
+      "maximum_absolute_coordinate_difference": 0.0001150667667388916
+    },
+    {
+      "cartoon": 643,
+      "rows": 5707,
+      "minimum_same_caption_cosine": 0.9999996423721313,
+      "maximum_absolute_coordinate_difference": 0.00011348724365234375
+    },
+    {
+      "cartoon": 645,
+      "rows": 7565,
+      "minimum_same_caption_cosine": 0.9999997615814209,
+      "maximum_absolute_coordinate_difference": 0.00011277198791503906
+    },
+    {
+      "cartoon": 646,
+      "rows": 6076,
+      "minimum_same_caption_cosine": 0.9999996423721313,
+      "maximum_absolute_coordinate_difference": 0.00012034177780151367
+    },
+    {
+      "cartoon": 648,
+      "rows": 4246,
+      "minimum_same_caption_cosine": 0.9999997019767761,
+      "maximum_absolute_coordinate_difference": 8.091330528259277e-05
+    },
+    {
+      "cartoon": 649,
+      "rows": 7500,
+      "minimum_same_caption_cosine": 0.9999996423721313,
+      "maximum_absolute_coordinate_difference": 0.00011664628982543945
+    },
+    {
+      "cartoon": 650,
+      "rows": 7591,
+      "minimum_same_caption_cosine": 0.9999996423721313,
+      "maximum_absolute_coordinate_difference": 0.00010120868682861328
+    },
+    {
+      "cartoon": 651,
+      "rows": 9250,
+      "minimum_same_caption_cosine": 0.9999997615814209,
+      "maximum_absolute_coordinate_difference": 0.00011768937110900879
+    },
+    {
+      "cartoon": 652,
+      "rows": 10024,
+      "minimum_same_caption_cosine": 0.9999996423721313,
+      "maximum_absolute_coordinate_difference": 9.760260581970215e-05
+    },
+    {
+      "cartoon": 653,
+      "rows": 6071,
+      "minimum_same_caption_cosine": 0.9999996423721313,
+      "maximum_absolute_coordinate_difference": 0.00011718273162841797
+    },
+    {
+      "cartoon": 654,
+      "rows": 6873,
+      "minimum_same_caption_cosine": 0.9999996423721313,
+      "maximum_absolute_coordinate_difference": 0.0001119375228881836
+    },
+    {
+      "cartoon": 655,
+      "rows": 5278,
+      "minimum_same_caption_cosine": 0.9999996423721313,
+      "maximum_absolute_coordinate_difference": 9.870529174804688e-05
+    },
+    {
+      "cartoon": 656,
+      "rows": 7083,
+      "minimum_same_caption_cosine": 0.9999996423721313,
+      "maximum_absolute_coordinate_difference": 6.577372550964355e-05
+    },
+    {
+      "cartoon": 658,
+      "rows": 5683,
+      "minimum_same_caption_cosine": 0.9999997615814209,
+      "maximum_absolute_coordinate_difference": 0.00012037158012390137
+    },
+    {
+      "cartoon": 659,
+      "rows": 6910,
+      "minimum_same_caption_cosine": 0.9999997019767761,
+      "maximum_absolute_coordinate_difference": 0.0001188516616821289
+    }
+  ]
+}

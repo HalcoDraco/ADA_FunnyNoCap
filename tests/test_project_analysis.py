@@ -10,8 +10,8 @@ from src.models import project_analysis as analysis
 
 
 def test_missing_bundle_requires_explicit_opt_in(tmp_path):
-    with pytest.raises(FileNotFoundError, match="BUILD_MISSING_FEATURES"):
-        analysis.load_data(False, tmp_path / "missing")
+    with pytest.raises(FileNotFoundError, match="ensure_features"):
+        analysis.load_data(tmp_path / "missing")
 
 
 def test_calibration_ignores_ratings():
@@ -22,6 +22,13 @@ def test_calibration_ignores_ratings():
     pd.testing.assert_frame_equal(first, analysis.calibration(df))
     assert first.loc["Primary", "distance"] == pytest.approx(1-first.loc["Primary", "similarity"])
     assert first.loc["Broad", "distance"] > first.loc["Strict", "distance"]
+
+
+def test_pooled_precision_recall_uses_estimated_counts():
+    result = pd.DataFrame(dict(precision=[1., .5], n_tagged=[1, 9], fn_estimate=[9., 0.]))
+    precision, recall = analysis.pooled_precision_recall(result)
+    assert precision == pytest.approx(5.5 / 10)
+    assert recall == pytest.approx(5.5 / 14.5)
 
 
 def test_saved_hierarchy_matches_original_average_linkage(tmp_path, monkeypatch):
@@ -125,34 +132,54 @@ def test_density_checks_distinguish_length_from_neighbour_association(tmp_path, 
     pd.testing.assert_frame_equal(out, analysis.density_checks(df, {}))
 
 
-def test_complete_bundle_does_not_run_models_when_opted_in(tmp_path, monkeypatch):
-    import json
-    from src.models import gpu_preparation as prep
-    inputs = pd.DataFrame(dict(caption_id=["1:0", "1:1"], cartoon=1, file="1", source_row=[0, 1],
-        caption=["First", "Second"], score=[1.2, 1.8], se=.1))
-    inputs.to_parquet(tmp_path/"inputs.parquet")
-    (tmp_path/"manifest.json").write_text(json.dumps({"parts":[{"cartoon":1,"rows":2,"captions":"inputs.parquet"}]}))
-    for stage in ["clip", "lm"]:
-        folder=tmp_path/f"results/{stage}/1";folder.mkdir(parents=True)
-        features=inputs[["caption_id","cartoon","file","source_row"]].copy()
-        features[stage+"_value"]=0.
-        features.to_parquet(folder/"features.parquet")
-    monkeypatch.setattr(prep,"status",lambda _:pd.DataFrame({"minilm":[True],"clip":[True],"lm":[True]}))
-    def must_not_run(*args,**kwargs):
-        raise AssertionError("A complete bundle must not execute model workers")
-    monkeypatch.setattr(prep,"run_stage",must_not_run)
-    data, _=analysis.load_data(True,tmp_path)
-    assert data.caption_id.tolist()==["1:0","1:1"]
+def test_block_cosine_distances_match_scipy_across_block_edges():
+    from scipy.spatial.distance import pdist
+    x = np.random.default_rng(42).normal(size=(27, 16)).astype("float16")
+    actual = analysis.cosine_distances(x, block=5)
+    np.testing.assert_allclose(actual, pdist(x.astype("float64"), metric="cosine"), atol=2e-15, rtol=0)
 
 
-def test_rebuild_checks_descriptions_before_model_workers(tmp_path, monkeypatch):
-    import json
-    from src.models import gpu_preparation as prep
-    pd.DataFrame({"description":[None]}).to_parquet(tmp_path/"inputs.parquet")
-    (tmp_path/"manifest.json").write_text(json.dumps({"parts":[{"cartoon":1,"captions":"inputs.parquet"}]}))
-    monkeypatch.setattr(prep,"status",lambda _:pd.DataFrame({"minilm":[False],"clip":[False],"lm":[False]}))
-    def must_not_run(*args,**kwargs):
-        raise AssertionError("Missing descriptions must be caught before model inference")
-    monkeypatch.setattr(prep,"run_stage",must_not_run)
-    with pytest.raises(ValueError,match="human scene descriptions"):
-        analysis.load_data(True,tmp_path)
+def test_grouped_prediction_keeps_repeated_images_in_one_test_fold(tmp_path, monkeypatch):
+    monkeypatch.setattr(analysis, "CACHE", tmp_path)
+    monkeypatch.setattr(analysis, "_key", lambda manifest, tag: "grouped-toy")
+    rng = np.random.default_rng(42)
+    df = pd.DataFrame(rng.normal(size=(240, len(analysis.FEATURES))), columns=analysis.FEATURES)
+    df["cartoon"] = np.repeat(np.arange(4), 60)
+    df["drawing_group"] = df.cartoon.replace({1: 0})
+    df["cluster"] = np.repeat(np.arange(60), 4)
+    df["caption"] = [f"same caption joke number {i%8}" for i in range(len(df))]
+    df["caption_id"] = df.index.astype(str)
+    df["z"], df["se_z"] = df.surprisal, .1
+    original = analysis.feature_design
+    checked = []
+    def design(frame, columns):
+        transform = original(frame, columns)
+        def run(train):
+            assert set(frame.loc[train, "drawing_group"]).isdisjoint(frame.loc[~train, "drawing_group"])
+            checked.append(True)
+            return transform(train)
+        return run
+    monkeypatch.setattr(analysis, "feature_design", design)
+    result = analysis.prediction(df, {}, folds=2)
+    folds = result.groupby("cartoon").fold.first()
+    assert folds[0] == folds[1]
+    assert result.groupby("cartoon").fold.nunique().eq(1).all()
+    assert len(checked) == 4
+
+
+def test_surface_cache_computes_missing_rows_without_losing_known_rows(tmp_path, monkeypatch):
+    columns = [c for c in analysis.STYLE_FEATURES if c != "log_words"]
+    cached = pd.DataFrame({"caption_id": ["1:0"], "caption": ["Existing caption"]})
+    cached[columns] = 1.
+    seed = tmp_path / "seed.parquet"
+    cached.to_parquet(seed)
+    frame = pd.DataFrame({"caption_id": ["1:0", "1:1"], "caption": ["Existing caption", "New caption"], "n_words": 2})
+    seen = []
+    def features(texts):
+        seen.extend(texts)
+        return pd.DataFrame({c: [2.] * len(texts) for c in ["n_words", *columns] if c != "names"})
+    monkeypatch.setattr(analysis, "surface_features", features)
+    monkeypatch.setattr(analysis, "proper_name_count", lambda texts: np.ones(len(texts)) * 2)
+    result = analysis.add_surface_features(frame, cache_path=tmp_path/"pool.parquet", seed_cache=seed)
+    assert seen == ["New caption"]
+    assert result.names.tolist() == [1., 2.]

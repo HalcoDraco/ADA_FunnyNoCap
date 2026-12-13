@@ -3,7 +3,7 @@
 Identifiers used across the project:
   file       stem of a NextML vote-summary CSV, ``summaries/<n>[_<algorithm>].csv``.
   cartoon    NextML number of the cartoon *image*; also the key of the Hessel et al. and
-             GPT-4o descriptions. Equal to the file number except where noted in UNIFORM.
+             GPT-4o descriptions. Equal to the file number except where noted in EVEN_EXPOSURE_CONTESTS.
   official   The New Yorker's contest number (needed for dates). It differs from the NextML
              number for files 644-659 (verified by locating the official finalists).
 """
@@ -22,13 +22,14 @@ from src.utils.text import has_text, n_words
 RAW = os.path.join("data", "raw")
 COUNTS = ["not_funny", "somewhat_funny", "funny"]
 
-# Caption sets collected with uniform (non-adaptive) vote allocation, keyed by cartoon:
+# P2 reference sets with approximately even observed exposure, keyed by cartoon.
+# The upstream KLUCB labels do not establish a uniform allocation mechanism.
 # cartoon -> (summary file stem, official contest number).
 # - 644/647/656 are later cumulative snapshots of 643/646/655 (same captions, every count
 #   >= the earlier file), so the later, larger snapshot is used for those cartoons.
 # - 657.csv holds the captions of cartoon 656; the image 657.jpg has no caption data.
 # - Official contests 646, 656 and 659 have no caption data in the repo.
-UNIFORM = {
+EVEN_EXPOSURE_CONTESTS = {
     635: ("635_lil-KLUCB", 635), 636: ("636_lil-KLUCB", 636), 637: ("637_lil-KLUCB", 637),
     638: ("638_lil-KLUCB", 638), 639: ("639_lil-KLUCB", 639), 640: ("640_lil-KLUCB", 640),
     641: ("641_lil-KLUCB", 641), 642: ("642_lil-KLUCB", 642), 643: ("644_lil-KLUCB", 643),
@@ -39,7 +40,7 @@ UNIFORM = {
     659: ("659_lil-KLUCB", 658),
 }
 # Contest 540 was run with random sampling only and has a full caption pool.
-EXTRA_UNIFORM = {540: ("540_Random", 540)}
+RANDOM_CONTESTS = {540: ("540_Random", 540)}
 
 
 def list_summaries(raw=RAW):
@@ -81,9 +82,13 @@ def read_summary(path):
     n = df[COUNTS].sum(axis=1)
     s1 = df["not_funny"] + 2 * df["somewhat_funny"] + 3 * df["funny"]
     s2 = df["not_funny"] + 4 * df["somewhat_funny"] + 9 * df["funny"]
-    df["votes"] = n
-    df["score"] = s1 / n
-    df["se"] = np.sqrt(np.maximum(1, s2 - s1**2 / n) / ((n - 1) * n))
+    valid = (df[COUNTS].notna().all(axis=1) & np.isfinite(df[COUNTS]).all(axis=1)
+             & df[COUNTS].ge(0).all(axis=1) & df[COUNTS].mod(1).eq(0).all(axis=1))
+    df["votes"] = n.where(valid)
+    df["score"] = (s1 / n.where(n > 0)).where(valid)
+    # A single rating defines a mean, but cannot estimate its standard error.
+    denominator = ((n - 1) * n).where(valid & n.gt(1))
+    df["se"] = np.sqrt(np.maximum(1, s2 - s1**2 / n.where(n > 0)) / denominator)
     return df
 
 
@@ -97,13 +102,13 @@ def allocation_table(raw=RAW):
     return pd.concat([files.drop(columns="path"), pd.DataFrame(stats)], axis=1)
 
 
-def load_uniform(raw=RAW, extra=False):
-    """Caption-level table of the uniform-sampling cartoons.
+def load_even_exposure(raw=RAW, extra=False):
+    """Caption-level table of the approximately even-exposure reference cartoons.
 
     Drops captions without any letter or digit, and adds the within-cartoon z-score of the
     score (``z``) and the number of words (``n_words``). ``extra=True`` adds contest 540.
     """
-    sets = {**UNIFORM, **(EXTRA_UNIFORM if extra else {})}
+    sets = {**EVEN_EXPOSURE_CONTESTS, **(RANDOM_CONTESTS if extra else {})}
     frames = []
     for cartoon, (stem, official) in sets.items():
         df = read_summary(summary_path(stem, raw))

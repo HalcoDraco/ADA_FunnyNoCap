@@ -12,6 +12,8 @@ from matplotlib.patches import FancyBboxPatch
 from scipy.stats import t
 import seaborn as sns
 
+from src.data.eda import REFERENCE, EXTENSION, rating_curves
+from src.data.nextml import cartoon_path
 from src.models.project_analysis import BUNDLE, CUT_LABELS, deciles, mean_interval
 
 INK, TEAL, AMBER, LILAC, GRAY = "#233342", "#147D83", "#C87835", "#786699", "#A4AFB8"
@@ -28,6 +30,7 @@ LABELS = {"log_words": "Length · log words", "mean_word_len": "Mean word length
 
 
 def style():
+    """Set the shared palette, fonts and layout for notebook figures."""
     sns.set_theme(style="whitegrid", context="notebook", palette=COLORS,
         rc={"font.family": "DejaVu Sans", "font.size": 10, "axes.labelcolor": INK,
             "text.color": INK, "axes.edgecolor": "#DCE1E5", "axes.titleweight": "bold",
@@ -37,14 +40,14 @@ def style():
 
 
 def finish(fig, name, title):
+    """Apply the common title, optional footnote and PNG/SVG export."""
     fig.suptitle(title, x=.02, ha="left", fontsize=17, fontweight="bold")
     captions = {
         "01_one_cartoon": "Illustration: higher, middle and lower ratings among captions of 4–18 words.",
-        "03_distributions": "Upper 0.5% omitted for display; the analysis retains all observations.",
-        "04_relationships": "Groups are tenths of each drawing's captions. Grey lines: single drawings. Teal: mean of the 22 drawings with approximate 95% intervals.",
+        "04_relationships": "Lines show averages across pools. Shading shows the middle 50% of pool means at each point.",
         "06_density": "Left: means of the 22 drawings with approximate 95% intervals. Right: one dot per drawing; on the dashed line both methods agree.",
         "08_grouping": "Grey dots: single drawings. Teal points: mean of the 22 drawings with approximate 95% intervals.",
-        "09_wording": "Dots: estimated effects. Lines: 95% intervals before the Holm adjustment.",
+        "09_wording": "Dots: estimated coefficients. Lines: 95% intervals before the Holm adjustment.",
         "10_prediction": "Grey dots: single test drawings. Coloured points: mean of the 22 drawings with approximate 95% intervals. Dashed line: guessing (50%).",
         "11_world_topics": "Bars: share of a drawing's captions. Lines: mean daily Wikipedia views during its submission week.",
         "12_world_scores": "Grey dots: drawings with at least five captions in the group. Teal points: equal-drawing means with approximate 95% intervals.",
@@ -58,31 +61,34 @@ def finish(fig, name, title):
 
 
 def data_map():
+    """Show the observation, its scene and the two kinds of measurements attached to it."""
     fig, ax = plt.subplots(figsize=(12, 3.1), layout="constrained")
     ax.set(xlim=(0, 1), ylim=(0, 1)); ax.axis("off")
-    boxes = [(.02, .34, .23, .34, "One drawing", "Image + human description", "#EDF6F5"),
+    boxes = [(.02, .34, .23, .34, "Shared scene", "Image + available description", "#EDF6F5"),
              (.37, .34, .25, .34, "Many captions", "Caption ID = source file + row", "#F1F4F7"),
-             (.76, .60, .23, .32, "Crowd response", "Three counts → mean rating\nand uncertainty", "#F8F1E9"),
-             (.76, .08, .23, .32, "Model features", "Text/image vectors\nand language scores", "#F2EFF6")]
+             (.75, .60, .23, .32, "Crowd response", "Three counts → mean rating\nand uncertainty", "#F8F1E9"),
+             (.75, .08, .23, .32, "Model features", "Text/image vectors\nand language scores", "#F2EFF6")]
     for x, y, w, h, title, label, color in boxes:
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.012,rounding_size=0.025",
                                   facecolor=color, edgecolor="#D9E1E7", linewidth=1))
         ax.text(x+w/2, y+h*.68, title, ha="center", va="center", fontsize=12, weight="bold")
         ax.text(x+w/2, y+h*.32, label, ha="center", va="center", fontsize=9, color="#596B78", linespacing=1.5)
-    for start, end in [((.265, .51), (.35, .51)), ((.635, .59), (.745, .76)), ((.635, .43), (.745, .24))]:
+    for start, end in [((.265, .51), (.35, .51)), ((.635, .59), (.735, .76)), ((.635, .43), (.735, .24))]:
         ax.annotate("", xy=end, xytext=start, arrowprops={"arrowstyle": "->", "color": GRAY, "lw": 1.7})
     ax.text(.305, .62, "cartoon ID", ha="center", fontsize=8, color="#596B78")
-    ax.text(.495, .19, "Each caption belongs to one drawing.\nIts ID keeps every result attached to the right row.",
+    ax.text(.495, .19, "File, image and official contest IDs can differ.\nCorrected links are recorded in the source register.",
             ha="center", va="center", fontsize=9, color="#596B78", linespacing=1.5)
     return finish(fig, "00_data_map", "How the pieces fit together")
 
 
-def introduction(df, cartoon=636):
+def introduction(df, cartoon=636, raw="data/raw"):
+    """Introduce one scene with three observed ratings, without requiring neural features."""
     g = df[df.cartoon == cartoon]
     readable = g[g.n_words.between(4, 18)].sort_values(["score", "caption_id"])
     selected = [readable.iloc[-1], readable.iloc[len(readable)//2], readable.iloc[0]]
     fig, axes = plt.subplots(1, 2, figsize=(12.5, 5.1), gridspec_kw={"width_ratios": [1, 1.25]}, layout="constrained")
-    axes[0].imshow(Image.open(BUNDLE / f"images/{cartoon}.jpg").convert("RGB"))
+    with Image.open(cartoon_path(cartoon, raw)) as image:
+        axes[0].imshow(image.convert("RGB"))
     axes[0].axis("off")
     ax = axes[1]; ax.axis("off")
     for y, row, label, color in zip([.96, .64, .32], selected,
@@ -95,12 +101,13 @@ def introduction(df, cartoon=636):
 
 
 def allocation(audit):
-    selected = "Selected files (635–659)"
-    d = audit.reset_index().assign(sample=lambda x: np.where(x.cartoon.between(635, 659), selected, "Other files"))
+    """Diagnose exposure by source export without inferring its allocation algorithm."""
+    selected = "Approximately uniform (635–659)"
+    d = audit.reset_index().assign(sample=lambda x: np.where(x.source_id.between(635, 659), selected, "Other exposure regimes"))
     fig, axes = plt.subplots(1, 2, figsize=(12, 3.7), layout="constrained")
     for ax, y, title, label in zip(axes, ["gini", "rho"], ["How unequal is exposure?", "Does exposure follow the rating?"],
                                    ["Gini (0 = equal exposure)", "Spearman ρ (exposure vs rating)"]):
-        sns.scatterplot(data=d, x="cartoon", y=y, hue="sample", hue_order=["Other files", selected],
+        sns.scatterplot(data=d, x="source_id", y=y, hue="sample", hue_order=["Other exposure regimes", selected],
                         palette=[GRAY, TEAL], alpha=.8, s=23, linewidth=0, ax=ax)
         ax.axvspan(635, 659, alpha=.08, color=TEAL)
         ax.set(xlabel="Source file number", ylabel=label)
@@ -111,34 +118,67 @@ def allocation(audit):
 
 
 def distributions(df):
-    fig, axes = plt.subplots(1, 3, figsize=(12, 3.3), layout="constrained")
+    """Describe all course captions with the original three-histogram visual style."""
+    fig, axes = plt.subplots(1, 3, figsize=(12, 3.5), layout="constrained")
+    course = df.loc[df.cohort.isin([REFERENCE, EXTENSION]), ["score", "n_words", "votes"]]
     for ax, col, label, color in zip(axes, ["score", "n_words", "votes"],
-            ["Mean crowd rating · 1–3 scale", "Words per caption", "Ratings per caption"], COLORS):
-        upper = df[col].quantile(.995)
-        values = df.loc[df[col] <= upper, col]
-        sns.histplot(values, bins=35, stat="percent", color=color, edgecolor="white", linewidth=.5, ax=ax)
-        median = df[col].median()
+            ["Mean crowd rating · 1–3 scale", "Words per caption", "Ratings per caption · log scale"], COLORS):
+        values = course.loc[course[col].le(course[col].quantile(.995)), col]
+        if col == "votes":
+            bins = np.geomspace(values.min(), values.max(), 36)
+        elif col == "n_words":
+            bins = np.arange(values.min() - .5, values.max() + 1.5)
+        else:
+            bins = 35
+        counts, edges = np.histogram(values, bins=bins)
+        # Percentages retain the full denominator, including the hidden display tail.
+        ax.bar(edges[:-1], 100 * counts / len(course), width=np.diff(edges), align="edge",
+               color=color, alpha=.75, edgecolor="white", linewidth=.5)
+        median = course[col].median()
         ax.axvline(median, color=INK, lw=1, linestyle="--")
         ax.set(xlabel=label, ylabel="Captions (%)")
         ax.set_title(f"Median {median:.2f}" if col == "score" else f"Median {median:g}", fontsize=11)
-    return finish(fig, "03_distributions", "What varies inside the 22-cartoon sample?")
+        if col == "votes":
+            ax.set_xscale("log")
+    return finish(fig, "03_distributions", "A first look at all the data")
 
 
 def relationships(df):
-    fig, axes = plt.subplots(1, 2, figsize=(12, 3.5), layout="constrained")
-    for ax, col, label in zip(axes, ["n_words", "votes"], ["Length group (1 = shortest, 10 = longest)",
-                                                          "Exposure group (1 = fewest ratings, 10 = most)"]):
-        curves = deciles(df, col)
-        for _, row in curves.iterrows():
-            ax.plot(np.arange(1, 11), row, color=GRAY, alpha=.35, lw=.8)
-        error = t.ppf(.975, len(curves)-1)*curves.sem()
-        ax.errorbar(np.arange(1, 11), curves.mean(), yerr=error, color=TEAL, fmt="o-", capsize=3, lw=2, markersize=4)
-        ax.axhline(0, color=INK, lw=.7)
-        ax.set(xlabel=label, ylabel="Mean rating (z)", xticks=[1, 5, 10])
-    return finish(fig, "04_relationships", "Are length and exposure associated with rating?")
+    """Plot equal-pool means with interquartile bands for variation across pools."""
+    fig, (length_ax, exposure_ax) = plt.subplots(1, 2, figsize=(12, 3.7), layout="constrained")
+    course = df.loc[df.cohort.isin([REFERENCE, EXTENSION]), ["file", "cohort", "n_words", "votes", "z"]]
+    cohorts = course.groupby("file", observed=True).cohort.first()
+    length = rating_curves(course, "n_words")
+    exposure = rating_curves(course, "votes")
+    groups = np.arange(1, 11)
+
+    series = [
+        (length_ax, length, "All data", "#405C97", "-", "o"),
+        (exposure_ax, exposure.loc[cohorts.eq(REFERENCE)], f"Approximately uniform exposure ({cohorts.eq(REFERENCE).sum()})",
+         "#28746A", "--", "s"),
+        (exposure_ax, exposure.loc[cohorts.eq(EXTENSION)], f"Predominantly uneven exposure ({cohorts.eq(EXTENSION).sum()})",
+         "#A34B66", "-", "o"),
+    ]
+    for ax, curves, label, color, line, marker in series:
+        lower, upper = curves.quantile([.25, .75]).to_numpy()
+        ax.fill_between(groups, lower, upper, color=color, alpha=.18, linewidth=0)
+        ax.plot(groups, curves.mean(), color=color, label=label, linestyle=line,
+                marker=marker, markersize=4, linewidth=2.2)
+
+    for ax, title, xlabel, ticks in [
+        (length_ax, f"Caption length · All data ({len(length)} pools)", "Length group", ["1 · Shortest", "5", "10 · Longest"]),
+        (exposure_ax, "Ratings received", "Exposure group", ["1 · Fewest", "5", "10 · Most"]),
+    ]:
+        ax.axhline(0, color=INK, alpha=.55, lw=.8)
+        ax.grid(axis="x", visible=False)
+        ax.set(xlabel=xlabel, ylabel="Mean rating (z)", xticks=[1, 5, 10], xticklabels=ticks, xlim=(.3, 10.7))
+        ax.set_title(title, fontsize=12)
+    exposure_ax.legend(frameon=False, fontsize=9, loc="upper left")
+    return finish(fig, "04_relationships", "How do length and exposure relate to ratings?")
 
 
 def similarity(df, random_pairs, cuts):
+    """Contrast random-pair and nearest-neighbour similarities within drawings."""
     fig, axes = plt.subplots(1, 2, figsize=(12, 3.5), layout="constrained")
     sample = df.groupby("cartoon", group_keys=False).sample(n=1000, random_state=42)
     # Shared bins, so both histograms read as "% of pairs" on one scale.
@@ -160,10 +200,11 @@ def similarity(df, random_pairs, cuts):
 
 
 def idea_patterns(df, correlation):
+    """Show original-sample neighbour-score curves and lexical/semantic correlations."""
     fig, axes = plt.subplots(1, 2, figsize=(12, 3.7), layout="constrained")
     for col, label, color in [("density", "MiniLM", TEAL), ("tfidf_density", "TF-IDF", AMBER)]:
         curves = deciles(df, col)
-        error = t.ppf(.975, len(curves)-1)*curves.sem()
+        error = t.ppf(.975, curves.count()-1)*curves.sem()
         axes[0].errorbar(np.arange(1, 11), curves.mean(), yerr=error, fmt="o-", color=color,
                         capsize=2, markersize=4, label=label)
     axes[0].axhline(0, color=INK, lw=.7)
@@ -180,6 +221,7 @@ def idea_patterns(df, correlation):
 
 
 def multimodal(df, cartoon=635):
+    """Relate caption/image similarity to three rating-blind examples."""
     g = df[df.cartoon == cartoon]
     readable = g[g.n_words.between(4, 18) & g.caption.str.len().le(130)].sort_values("clip_sim")
     # Higher, middle and lower image fit, in the introduction's order and colours.
@@ -210,6 +252,7 @@ def multimodal(df, cartoon=635):
 
 
 def grouping(summary, cuts):
+    """Show per-drawing coverage and ICC at the three frozen cuts."""
     fig, axes = plt.subplots(1, 2, figsize=(12, 3.4), layout="constrained")
     ticks = [f"{CUT_LABELS[name]}\n{cuts.at[name, 'similarity']:.2f}" for name in cuts.index]
     for ax, metric, label in zip(axes, ["coverage", "icc"], ["Captions in a family (%)", "Rating similarity (ICC)"]):
@@ -228,20 +271,27 @@ def grouping(summary, cuts):
     return finish(fig, "08_grouping", "What changes when we tighten the groups?")
 
 
-def effects(result):
-    d = result.sort_values("beta")
-    fig, ax = plt.subplots(figsize=(10, 6.4), layout="constrained")
-    ax.axvline(0, color=INK, lw=.8)
-    for i, (name, row) in enumerate(d.iterrows()):
-        color = TEAL if row.p_holm < .05 else GRAY
-        ax.plot([row.low, row.high], [i, i], color=color, lw=2)
-        ax.scatter(row.beta, i, color=color, s=34, zorder=3)
-    ax.set(yticks=range(len(d)), yticklabels=[LABELS[n] for n in d.index],
-           xlabel="Change in rating (z) for one within-family SD more of the feature")
-    ax.grid(axis="y", visible=False)
-    ax.scatter([], [], color=TEAL, s=30, label="Significant after Holm adjustment")
-    ax.scatter([], [], color=GRAY, s=30, label="Not significant")
-    ax.legend(loc="lower right", frameon=False, fontsize=9)
+def effects(result, replication=None):
+    """Within-family coefficients and unadjusted 95% intervals, separated by cohort."""
+    order = result.sort_values("beta").index
+    panels = [("Approximately uniform exposure", result)]
+    if replication is not None:
+        panels.append(("Predominantly uneven exposure", replication))
+    fig, axes = plt.subplots(1, len(panels), figsize=(12 if replication is not None else 10, 6.4),
+                             sharex=True, sharey=True, squeeze=False, layout="constrained")
+    for ax, (title, table) in zip(axes[0], panels):
+        ax.axvline(0, color=INK, lw=.8)
+        for i, (name, row) in enumerate(table.reindex(order).iterrows()):
+            color = TEAL if row.p_holm < .05 else GRAY
+            ax.plot([row.low, row.high], [i, i], color=color, lw=2)
+            ax.scatter(row.beta, i, color=color, s=34, zorder=3)
+        ax.set(yticks=range(len(order)), yticklabels=[LABELS[n] for n in order],
+               xlabel="Rating change (z) per within-family SD")
+        ax.set_title(title, fontsize=11)
+        ax.grid(axis="y", visible=False)
+    axes[0, -1].scatter([], [], color=TEAL, s=30, label="Significant after Holm adjustment")
+    axes[0, -1].scatter([], [], color=GRAY, s=30, label="Not significant")
+    axes[0, -1].legend(loc="lower right", frameon=False, fontsize=9)
     return finish(fig, "09_wording", "Within a family, which writing features go with higher ratings?")
 
 
@@ -302,6 +352,7 @@ def world_scores(scores):
 
 
 def prediction(scores):
+    """Summarise held-out pair accuracy and drawing-level uncertainty."""
     names = ["TF-IDF", "Style", "Style + LM"]
     fig, axes = plt.subplots(1, 2, figsize=(12, 3.5), sharex=True, sharey=True, layout="constrained")
     for ax, subset in zip(axes, ["All pairs", "Clearer pairs"]):

@@ -1,0 +1,43 @@
+{
+  "selection": "Size-weighted, stratified sampling without replacement; fixed seed 42",
+  "quotas": {
+    "predominantly_uneven": 20,
+    "approximately_uniform": 2,
+    "random_540": 2
+  },
+  "review_unit": "All captions in a selected main-cut family, together with its drawing",
+  "reviewer_provenance": "Initial image/text assessments produced by an LLM assistant; Roger Baiges explicitly accepted the proposed judgements in the project discussion on 12 December 2026.",
+  "human_confirmed": 24,
+  "proposed_counts": {
+    "same_punchline": 19,
+    "shared_topic_only": 3,
+    "uncertain": 2
+  },
+  "families": 24,
+  "captions": 78,
+  "cartoons": 22,
+  "exact_duplicate_excess": 7,
+  "shared_punchline_families_split_by_stricter_cut": 18,
+  "flagged_families_split_by_stricter_cut": 5,
+  "main_cut_changed": false,
+  "family_assignments_changed": false,
+  "limitations": "Assisted author confirmation is not independent blind validation. Deliberate group quotas and unequal selection weights prevent interpreting unweighted counts as population purity.",
+  "csv_sha256": "e45ca2b4cadf6ed4b1469fdaa9b68d57000c6e32a0426c7d19a7f333eef5caa9",
+  "outcomes_hidden_during_initial_assessment": true,
+  "confirmation_method": "Author acceptance of assisted assessments; no separate independent annotation pass was performed.",
+  "confirmation_date": "2026-12-12",
+  "distinct_texts": 71,
+  "display": "Repeated text appears once per family, with its source-row multiplicity. All original rows and IDs remain in the CSV and analyses.",
+  "duplicate_check": {
+    "distinct_caption_ids": 78,
+    "distinct_texts": 71,
+    "families_with_exact_repetitions": [
+      6,
+      14,
+      17,
+      20
+    ],
+    "repetitions_verified_in_original_csv": true,
+    "duplicate_join_rows": 0
+  }
+}

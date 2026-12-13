@@ -1,0 +1,27 @@
+{
+  "pools": 382,
+  "captions": 2279945,
+  "files": 6882,
+  "bytes": 5259638855,
+  "status": "validated",
+  "completed_at": "2026-12-11T21:14:54.188953+01:00",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "gpu_count": 1,
+  "approximate_stage_minutes": {
+    "minilm": 4.9,
+    "clip": 17.2,
+    "lm": 51.5
+  },
+  "local_bundle": "data/interim/corpus_bundle",
+  "hugging_face_status": {
+    "status": "published",
+    "repository": "thatsfunnynocap/newyorker-caption-features",
+    "revision": "e32047dfeece097a5b53bcb8905dfab9ce60eada",
+    "tag": "v1.0"
+  },
+  "transfer_verification": "Every received file matched its remote SHA256 before final local validation",
+  "fp16_reference_check": "reports/fp16_storage_validation.json",
+  "minilm_reference_check": "reports/corpus_reference_minilm_validation.json",
+  "tests": "64 passed",
+  "cluster_cleanup": "Completed: this ADA run's Home and Scratch folders and its jobs removed; all logs and reports saved locally"
+}

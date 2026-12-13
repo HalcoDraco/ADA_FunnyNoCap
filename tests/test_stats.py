@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from src.utils.stats import allocation_stats, gini, icc_oneway, reliability, zscore_within
 from src.utils.text import has_text, normalize_caption
@@ -42,3 +43,28 @@ def test_zscore_within_groups():
 def test_text_helpers():
     assert normalize_caption("Wait—WAIT… don’t tell me!") == "wait wait don't tell me"
     assert not has_text("...") and has_text("?ok")
+
+
+def test_partial_spearman_can_control_length_and_fluency_together():
+    from src.utils.stats import partial_spearman
+    from scipy.stats import rankdata
+    rng = np.random.default_rng(42)
+    length, fluency = rng.normal(size=(2, 4000))
+    x = length + fluency + rng.normal(0, .2, 4000)
+    y = length + fluency + rng.normal(0, .2, 4000)
+    assert partial_spearman(x, y, length) > .8
+    ranks = np.column_stack([rankdata(v) for v in [x, y, length, fluency]])
+    precision = np.linalg.inv(np.corrcoef(ranks.T))
+    expected = -precision[0, 1] / np.sqrt(precision[0, 0] * precision[1, 1])
+    assert partial_spearman(x, y, np.column_stack([length, fluency])) == pytest.approx(expected)
+
+
+def test_binned_means_keep_ties_independent_of_source_row_order():
+    import pandas as pd
+    from src.utils.stats import binned_means
+    x = np.repeat([1, 2, 3, 4], 10)
+    y = np.arange(40.)
+    order = np.random.default_rng(42).permutation(40)
+    first = binned_means(x, y, np.ones(40))
+    second = binned_means(x[order], y[order], np.ones(40))
+    pd.testing.assert_frame_equal(first, second)
