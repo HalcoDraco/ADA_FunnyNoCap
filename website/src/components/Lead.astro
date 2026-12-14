@@ -1,0 +1,7 @@
+---
+// Lead: the first <= 2 sentences of a scene body, verbatim (R1 §0.2). The rest goes in <Prose>.
+import StoryText from './StoryText.astro';
+interface Props { text: string; class?: string }
+const { text, class: cls } = Astro.props;
+---
+<p class:list={['lead', cls]}><StoryText text={text} /></p>

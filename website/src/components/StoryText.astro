@@ -1,0 +1,17 @@
+---
+// Renders one story.md string (verbatim) with {{fact}} -> <Fact>, "caption" -> <q class="cq">, **x** -> <strong>.
+import Fact from './Fact.astro';
+import { tokenize, type FactId } from '../utils/facts';
+interface Props { text: string }
+const toks = tokenize(Astro.props.text);
+// group into a flat render list with strong spans
+type Node = { k: 'text' | 'fact' | 'cq'; v: string; strong: boolean };
+const nodes: Node[] = []; let strong = false;
+for (const t of toks) {
+  if (t.t === 'strong-open') strong = true; else if (t.t === 'strong-close') strong = false;
+  else nodes.push({ k: t.t as Node['k'], v: t.v, strong });
+}
+---
+{nodes.map((n) => n.strong
+  ? <strong>{n.k === 'fact' ? <Fact id={n.v as FactId} /> : n.k === 'cq' ? <q class="cq">{n.v}</q> : n.v}</strong>
+  : n.k === 'fact' ? <Fact id={n.v as FactId} /> : n.k === 'cq' ? <q class="cq">{n.v}</q> : n.v)}

@@ -1,0 +1,7 @@
+---
+// A caption always looks like a caption (AGENTS §7): Newsreader italic, curly quotes from CSS, text exact.
+// `text` is the data string WITHOUT surrounding quotes. Inside prose use StoryText's "..." instead.
+interface Props { text: string; size?: 'sm' | 'md' | 'lg'; class?: string }
+const { text, size = 'md', class: cls } = Astro.props;
+---
+<q class:list={['cq', `cq--${size}`, cls]}>{text}</q>

@@ -1,0 +1,51 @@
+---
+// One v1 scene = one <section class="scene" id="sNN">. Tones sit on the blocks, not the section, so a scene
+// can be cinema then light (s05/s07/s09 openers; s11 board then limits, X3 §5) without a "light" override.
+//   head  : kicker + SplitHeadline (+ Lead, guess controls). opener=true -> cinema band + chapter eyebrow.
+//   body  : default slot, painted with `tone`.
+//   stage : optional full-bleed block between head and body with its own tone (default cinema), e.g. D21's s01
+//           dark zoom stage inside a light section. Holds its own .wrap if it needs a measure.
+//   tail  : optional slot after the body, no tone (follows the viewer), e.g. s11 limits + caveat + bridge.
+//   sources: Sources.astro, rendered at the very end of the scene (tail if present, else body).
+import StoryText from './StoryText.astro';
+import { CHAPTERS } from '../utils/chapters';
+interface Props {
+  id: string;
+  chapter: 'contest' | 'idea' | 'wording' | 'world' | 'verdicts' | 'methods';
+  tone?: 'default' | 'alt' | 'cinema';
+  opener?: boolean;
+  kicker?: string;
+  width?: 'wide' | 'media';
+  /** tone of the optional `stage` slot (D21) */
+  stageTone?: 'default' | 'alt' | 'cinema';
+}
+const { id, chapter, tone = 'default', opener = false, kicker, width = 'wide', stageTone = 'cinema' } = Astro.props;
+const ch = CHAPTERS.find((c) => c.key === chapter)!;
+const hasTail = Astro.slots.has('tail');
+const wrap = ['wrap', { 'wrap--media': width === 'media' }];
+---
+<section id={id} class="scene" data-chapter={chapter} aria-labelledby={`${id}-title`}>
+  <header class:list={['scene__head', { 'scene__head--band': opener }]} data-tone={opener ? 'cinema' : tone}>
+    <div class:list={wrap}>
+      {opener && <p class="eyebrow">{ch.label}</p>}
+      {kicker && <p class="kicker"><StoryText text={kicker} /></p>}
+      <slot name="head" />
+    </div>
+  </header>
+  {Astro.slots.has('stage') && (
+    <div class="scene__stage" data-tone={stageTone}>
+      <slot name="stage" />
+    </div>
+  )}
+  <div class="scene__body" data-tone={tone}>
+    <div class:list={wrap}>
+      <slot />
+      {!hasTail && <slot name="sources" />}
+    </div>
+  </div>
+  {hasTail && (
+    <div class="scene__tail" data-tone="default">
+      <div class:list={wrap}><slot name="tail" /><slot name="sources" /></div>
+    </div>
+  )}
+</section>

@@ -1,0 +1,79 @@
+---
+// s03 · How the contest works. Owner B2. Spec: X2 card s03; D21 light; D23 Title-size headline, no split;
+// D24 (v1's number tick restored). v1: site/src/scenes/s03.{html,js}.
+//  - MiniContest island (client:near): ballot of three 636 captions (v1 order: examples 1, 2, 0) + z ladder.
+//  - Glossary aside = v1 s03-gloss (story.md glossary block), "z within drawing" open, the rest in <details>.
+import Section from '../components/Section.astro';
+import SplitHeadline from '../components/SplitHeadline.astro';
+import Lead from '../components/Lead.astro';
+import Prose from '../components/Prose.astro';
+import Caveat from '../components/Caveat.astro';
+import Bridge from '../components/Bridge.astro';
+import Sources from '../components/Sources.astro';
+import StoryText from '../components/StoryText.astro';
+import MiniContest from '../charts/s03/MiniContest.svelte';
+import c636 from '../data/cartoon_636.json';
+import { factPairs } from '../utils/facts';
+
+const ex = c636.examples;
+// v1 s03.html static crowd lines (C's line carries a fact, rendered in the island)
+const CROWD = [
+  'The crowd: right about average for this drawing.',
+  "The crowd: far below average, near the very bottom of the drawing's captions.",
+  '',
+];
+const examples = [1, 2, 0].map((i, k) => ({
+  tag: (['A', 'B', 'C'] as const)[k], caption: ex[i].caption, nf: ex[i].not_funny, sf: ex[i].somewhat_funny, f: ex[i].funny,
+  votes: ex[i].votes, z: ex[i].z, mean: ex[i].mean, crowd: CROWD[k],
+}));
+---
+
+<Section id="s03" chapter="contest">
+  <Fragment slot="head">
+    <SplitHeadline id="s03-title" text="Winning means beating the other captions written for the same drawing." size="title" />
+    <Lead class="s03-lead" text="Voters press 'not funny', 'somewhat funny' or 'funny'; a caption's score is the average. On the Reaper drawing the typical caption collected {{a2_c636_median_votes}} votes, so one extra vote barely moves it." />
+  </Fragment>
+
+  <Prose paras={["Try it: vote on three captions, then compare with the crowd. Some drawings are simply funnier, so we only compare a caption with its own drawing's average. \"Yes, we all had the potato salad. Why?\" sits far above; \"The Grim Reaper is not allowed!!!\" far below."]} />
+
+  <div data-reveal>
+    <MiniContest client:near examples={examples} spread={ex[0].mean - ex[2].mean} sd={c636.rating.sd} mean={c636.rating.mean}
+      hist={{ edges: c636.rating_hist.edges, counts: c636.rating_hist.counts }} nCaptions={c636.n_captions} f={factPairs(['a2_c636_captions'])} />
+  </div>
+
+  <aside class="tile s03-gloss" aria-labelledby="s03-gloss-title">
+    <h3 id="s03-gloss-title">How to read the numbers</h3>
+    <dl>
+      <dt>z within drawing</dt>
+      <dd><StoryText text="How far a caption's average rating sits above or below the other captions for the same drawing, in units of that drawing's usual spread (shown as SD). Zero means exactly average; negative means below it. It lets us compare a caption on a hard drawing with one on an easy drawing." /></dd>
+    </dl>
+    <details class="disclosure s03-more">
+      <summary>pp, ρ, likely range and post hoc</summary>
+      <dl>
+        <dt>pp (percentage points)</dt>
+        <dd><StoryText text="The plain difference between two percentages. When news captions get {{a7_matched_topical_somewhat_funny}} 'somewhat funny' votes and plain ones {{a7_matched_plain_somewhat_funny}}, the difference is {{a7_extreme_gap_pp}}." /></dd>
+        <dt>ρ (rho)</dt>
+        <dd><StoryText text="A rank correlation: zero means no link, one a perfect match in rank order, negative values opposite directions. We report the typical ρ across drawings." /></dd>
+        <dt>Likely range</dt>
+        <dd><StoryText text="A conventional confidence interval: the range of values compatible with the data, given how much results vary across drawings or contests." /></dd>
+        <dt>Post hoc</dt>
+        <dd><StoryText text="An analysis added after we had seen the results. Treat it as a lead, not a finding." /></dd>
+      </dl>
+    </details>
+  </aside>
+
+  <Caveat text="On the Reaper drawing every caption got roughly the same number of votes; most contests were not run that way, as the next scene shows." />
+  <Bridge text="So we checked whether the votes themselves can be trusted." />
+  <Sources slot="sources" ids={['a2_c636_median_votes', 'a2_c636_captions', 'a7_matched_topical_somewhat_funny', 'a7_matched_plain_somewhat_funny', 'a7_extreme_gap_pp']} />
+</Section>
+
+<style>
+  :global(#s03 .s03-lead) { margin-top: 1.5rem; }
+  .s03-gloss { max-width: var(--measure); display: grid; gap: 1rem; }
+  .s03-gloss h3 { font-size: var(--fs-lead); line-height: 1.3; font-weight: 600; }
+  .s03-gloss dl { margin: 0; display: grid; gap: 0.35rem; }
+  .s03-gloss dt { font-weight: 650; margin-top: 0.6rem; }
+  .s03-gloss dt:first-child { margin-top: 0; }
+  .s03-gloss dd { margin: 0; }
+  .s03-more dl { margin-top: 0.75rem; }
+</style>

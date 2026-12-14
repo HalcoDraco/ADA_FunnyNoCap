@@ -1,0 +1,11 @@
+---
+// v1 badge functions, restyled (R1 §0.4). Text is v1's own; only `extension` takes a fact for the years.
+import Fact from './Fact.astro';
+import type { FactId } from '../utils/facts';
+interface Props { kind: 'posthoc' | 'recompute' | 'fragile' | 'illustration' | 'extension'; years?: FactId }
+const { kind, years = 'a10_ext_years' } = Astro.props;
+const TEXT = { posthoc: 'post hoc', recompute: 'website recomputation', fragile: 'weak, fragile', illustration: 'illustration · uneven-exposure contest' } as const;
+---
+{kind === 'extension'
+  ? <span class="ribbon">{'Extension · '}<Fact id={years} />{' · different voting regimes'}</span>
+  : <span class:list={['badge', { 'badge--ph': kind === 'posthoc' }]}>{TEXT[kind]}</span>}

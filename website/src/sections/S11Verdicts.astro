@@ -1,0 +1,132 @@
+---
+// s11 · Verdicts (owner B5). Spec: X3 §5, D17 (closing reveal = clip-path wipe, no 3D), D21 (cinema board + score,
+// then a light tail for the limits), D23 (inline key line, baseline numbers at the same weight). v1: s11.{html,js}.
+import Section from '../components/Section.astro';
+import SplitHeadline from '../components/SplitHeadline.astro';
+import StoryText from '../components/StoryText.astro';
+import Lead from '../components/Lead.astro';
+import Prose from '../components/Prose.astro';
+import Caveat from '../components/Caveat.astro';
+import Bridge from '../components/Bridge.astro';
+import Sources from '../components/Sources.astro';
+import VerdictCard, { type Meter } from './s11/VerdictCard.astro';
+import { fact, factPairs, type FactId } from '../utils/facts';
+import ScoreRace from '../charts/s08/ScoreRace.svelte';
+import gp from '../data/game_pairs.json';
+const f = factPairs(['a6_acc_stylelm_orig', 'a6_acc_stylelm_orig_ci', 'a6_pairs_orig', 'a6_chance']);
+
+const val = (id: FactId) => {
+  const v = fact(id).value;
+  if (typeof v !== 'number') throw new Error(`[s11] fact ${id} has no numeric value for its meter`);
+  return v;
+};
+// v1 METERS (s11.js:28-36), from fact values at build time
+const meters: Record<string, Meter> = {
+  short: { lo: 0, hi: 100, v: (100 * val('a2_longest_below_avg')) / val('a2_course_pools'), base: 50, baseLab: 'half' },
+  original: { lo: -0.5, hi: 0.5, v: val('a3_rho_minilm_uniform22'), base: 0, baseLab: 'no link', zero: true },
+  wording: { lo: 0, hi: 100, v: val('a6_acc_stylelm_orig'), base: val('a6_chance'), baseLab: 'the Coin' },
+  news: { lo: 0, hi: Math.ceil(val('a8_fin_expected') / 5) * 5, v: val('a8_fin_observed'), base: val('a8_fin_expected'), baseLab: 'random draw' },
+};
+---
+
+<Section id="s11" chapter="verdicts" tone="cinema">
+  <Fragment slot="head">
+    <SplitHeadline id="s11-title" text="Four verdicts for the contestant." />
+    <Lead class="s11-lede" text="Flip each card to compare your opening guess with what the votes say." />
+  </Fragment>
+
+  <div class="s11-tools js-only"><button class="btn btn--ghost" type="button" id="s11-all">Flip all four</button></div>
+
+  <ol class="s11-board">
+    <VerdictCard k="short" dir="hurts" no="Verdict 1" noBack="Verdict 1: keep it short" title="Keep it short" prompt="Writing a long caption…"
+      verdict="**Long captions go with lower ratings.** The longest tenth sits below its drawing's average in {{a2_longest_below_avg}} of {{a2_course_pools}} pools, while the shortest tenth is no better than average (below it in {{a10_shortest_below_uniform}} even contests)."
+      keyLine="**{{a2_longest_below_avg}} of {{a2_course_pools}}** pools, baseline: about half if length told nothing"
+      caveat="we compared different captions; trimming one was never tested." meter={meters.short} />
+    <VerdictCard k="original" dir="hurts" no="Verdict 2" noBack="Verdict 2: be original" title="Be original" prompt="Writing an idea few others had…"
+      verdict="**Isolated captions rate lowest; a familiar idea is no handicap, and on average goes with slightly higher ratings** ({{a3_positive_minilm_uniform22}} even contests)."
+      keyLine="**{{a3_rho_minilm_uniform22}}** typical correlation, baseline: zero, no link"
+      caveat="crowded means common, not better; copying was never tested." meter={meters.original} />
+    <VerdictCard k="wording" dir="none helps" no="Verdict 3" noBack="Verdict 3: polish the wording" title="Polish the wording" prompt="Plainer, calmer phrasing (no '!')…"
+      verdict="**Tiny differences.** Plainer phrasing without '!' goes with slightly higher ratings, consistent in direction but weak in strength; wording explains {{a5_orig_r2}} of the differences within a family."
+      keyLine="**{{a6_acc_stylelm_orig}}** the Model, baseline: the Coin, {{a6_chance}}"
+      caveat="families are provisional, and vote noise is bigger than the association." meter={meters.wording} />
+    <VerdictCard k="news" dir="none" no="Verdict 4" noBack="Verdict 4: joke about the news" title="Joke about the news" prompt="Naming a current news topic…"
+      verdict="**No more points, but it splits the crowd.** News captions are ahead in only {{a7_rating_above}} contests, and across {{a10_ext_years}} they do no better with the crowd either ({{a8_q2_top10_share_topical}} vs {{a8_q2_top10_share_plain}} reach the top tenth), while the split ({{a7_extreme_gap_above}} core contests, {{a8_q3_all_above}} across the extension) passes all {{a8_q4_checks_passed}} planned checks (extension). Editors shortlisted them less often than chance: {{a8_fin_observed}} against {{a8_fin_expected}} (extension: the {{a8_fin_contests}} contests numbered {{a10_fin_range}})."
+      keyLine="**{{a8_fin_observed}}** finalists, baseline: {{a8_fin_expected}} by a random draw (extension)"
+      caveat="we only catch captions that name a topic." meter={meters.news} />
+  </ol>
+  <p class="sr-only" id="s11-live" aria-live="polite" aria-atomic="true"></p>
+
+  <!-- "The votes say" lines (story.md s11, v1 VOTES_SAY), cloned into each card's match line by board.ts -->
+  <template id="s11-says-short"><StoryText text="a long caption goes with lower ratings ({{a2_longest_below_avg}} of {{a2_course_pools}} pools); the shortest are only average." /></template>
+  <template id="s11-says-original"><StoryText text="an idea few others had goes with lower ratings, as far as 'unlike the others' can be measured: isolated captions rate lowest, often typos." /></template>
+  <template id="s11-says-wording"><StoryText text="plainer, calmer phrasing goes with slightly higher ratings, but the difference is tiny, so 'no difference' and 'higher' both count." /></template>
+  <template id="s11-says-news"><StoryText text="no detectable difference in the crowd's rating. If you said 'lower': editors shortlist news captions less often (extension), but the crowd does not rate them lower." /></template>
+
+  <section class="s11-score" aria-labelledby="s11-score-title">
+    <h3 id="s11-score-title" class="s11-h3"><StoryText text="Final score: you vs the Model vs the Coin." /></h3>
+    <Prose paras={["Your game score out of {{a6_game_vs_pairs}}, the Model at {{a6_acc_stylelm_orig}}, the Coin at {{a6_chance}}, and your four predictions against the verdicts."]} />
+    <ScoreRace client:near context="s11" showCoins={false} total={gp.vs_model_pairs.length}
+      bench={{ model: gp.model_benchmarks.style_lm_original.value, ci: [gp.model_benchmarks.style_lm_original_ci95.value[0] / 100, gp.model_benchmarks.style_lm_original_ci95.value[1] / 100], chance: gp.model_benchmarks.chance.value }}
+      facts={{ model: f.a6_acc_stylelm_orig, ci: f.a6_acc_stylelm_orig_ci, pairs: f.a6_pairs_orig, chance: f.a6_chance }} />
+    <p class="s11-calls js-only" id="s11-calls"></p>
+  </section>
+
+  <p class="s11-punch"><StoryText text="Our reading: in past contests the crowd favoured captions that were not long-winded and were easy to place, and topical ones split the room." /></p>
+
+  <Fragment slot="tail">
+    <section class="s11-limits tile" aria-labelledby="s11-limits-title">
+      <h3 id="s11-limits-title" class="s11-h3">What this can't tell you</h3>
+      <Prose paras={["**Limits.** These are associations in past contests, not recipes. Votes are anonymous totals, and the crowd is not the editors. The core is one season of {{a2_uniform_pools}} contests with approximately even exposure. Joke families are provisional. The news lists miss allusions (recall possibly {{a10_core_recall_floor}} in the core, about {{a8_llm_recall}} in the extension, whose voting rules changed over time)."]} />
+    </section>
+    <Caveat text="These verdicts describe past contests, not your next caption." />
+    <Bridge text="How did we get these numbers? Here is the short version." />
+  </Fragment>
+  <Sources slot="sources" ids={['a2_longest_below_avg', 'a2_course_pools', 'a10_shortest_below_uniform', 'a3_positive_minilm_uniform22', 'a3_rho_minilm_uniform22', 'a5_orig_r2', 'a6_acc_stylelm_orig', 'a6_chance', 'a6_game_vs_pairs', 'a7_rating_above', 'a7_extreme_gap_above', 'a10_ext_years', 'a8_q2_top10_share_topical', 'a8_q2_top10_share_plain', 'a8_q3_all_above', 'a8_q4_checks_passed', 'a8_fin_observed', 'a8_fin_expected', 'a8_fin_contests', 'a10_fin_range', 'a2_uniform_pools', 'a10_core_recall_floor', 'a8_llm_recall']} />
+</Section>
+
+<script>
+  import { initBoard } from './s11/board';
+  const root = document.getElementById('s11');
+  if (root) initBoard(root);
+</script>
+
+<style is:global>
+  #s11 .s11-tools { display: flex; justify-content: flex-end; }
+  #s11 .s11-board {
+    list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2vw, 1.5rem);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 768px) { #s11 .s11-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* both faces keep their place in the card, so the card height never jumps on reveal */
+  #s11 .verdict__face[hidden] { display: grid; visibility: hidden; }
+  #s11 .verdict__back { background: var(--surface-2); }
+  /* no JS: the front header and the back stack (v1: both visible) */
+  .no-js #s11 .verdict__face { grid-area: auto; }
+  .no-js #s11 .verdict__front { padding-bottom: 0; }
+  #s11 .verdict__flip { justify-self: start; align-self: end; block-size: 44px; margin: 0 clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 3vw, 2.25rem); position: relative; z-index: 1; }
+  #s11 .verdict__prompt { font-size: var(--fs-body); }
+  /* D23: the key line stays one inline line; key and baseline facts share size and weight */
+  #s11 .s11-key__line { font-size: var(--fs-body); line-height: 1.45; color: var(--ink); }
+  #s11 .verdict__key .s11-key__line b, #s11 .verdict__key .s11-key__line strong {
+    display: inline; font-size: inherit; line-height: inherit; letter-spacing: 0; margin: 0; font-weight: 650;
+  }
+  #s11 .s11-key__line .fact { font-weight: 650; font-size: 1.15em; white-space: nowrap; }
+  #s11 .s11-key__line strong { white-space: nowrap; }
+  #s11 .s11-meter { position: relative; height: 34px; margin-top: 0.5rem; }
+  #s11 .s11-meter::before { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 8px; border-radius: 4px; background: var(--grid); }
+  #s11 .s11-meter__bar { position: absolute; top: 7px; height: 8px; border-radius: 4px; background: var(--ink); }
+  #s11 .s11-meter__base { position: absolute; top: 0; height: 22px; border-left: 1.5px dashed var(--c-coin); }
+  #s11 .s11-meter__base--solid { border-left: 1.5px solid var(--axis); }
+  #s11 .s11-meter__lab { position: absolute; top: 20px; transform: translateX(-50%); font-size: var(--fs-chart); color: var(--ink-2); white-space: nowrap; }
+  #s11 .s11-meter__lab--r { transform: translateX(-100%); }
+  #s11 .verdict__match { font-size: var(--fs-small); line-height: 1.5; color: var(--ink); }
+  #s11 .verdict__match:empty { display: none; }
+  #s11 .verdict__icon { display: inline-block; width: 18px; height: 18px; vertical-align: -4px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  #s11 .s11-score { display: grid; gap: 1.25rem; }
+  #s11 .s11-h3 { font-size: var(--fs-title); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; max-width: 30ch; }
+  #s11 .s11-calls { font-weight: 600; max-width: var(--measure); }
+  #s11 .s11-punch { font-size: var(--fs-lead); line-height: 1.35; font-weight: 500; color: var(--ink); max-width: var(--measure); }
+  #s11 .s11-limits { display: grid; gap: 1rem; max-width: var(--wide); }
+  #s11 .s11-lede { margin-top: 2rem; }
+</style>

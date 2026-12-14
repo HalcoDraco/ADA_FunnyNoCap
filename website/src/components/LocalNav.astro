@@ -1,0 +1,29 @@
+---
+// AGENTS §7 local nav + D3 six chapters + v1 reader badge. 56px, translucent, hairline, progress line.
+// Sticky only >= 900px (v1 W3_G2 I15). >= 1100px: title + chapters + badge. < 1100px: current chapter + Menu.
+import { CHAPTERS, SCENE_LABELS } from '../utils/chapters';
+import ReaderBadge from '../charts/ReaderBadge.svelte';
+import { factPair } from '../utils/facts';
+const duelN = factPair('a6_game_hook_pairs'), gameN = factPair('a6_game_vs_pairs');
+---
+<nav class="local-nav" data-nav aria-label="Chapters" id="cw-nav" data-tone="cinema">
+  <div class="wrap nav__row">
+    <a class="nav__title" href="#top">What makes a caption win?</a>
+    <ol class="nav__chapters" id="cw-nav-links">
+      {CHAPTERS.map((c) => <li><a href={`#${c.scenes[0]}`} data-chapter={c.key}>{c.label}</a></li>)}
+    </ol>
+    <details class="nav__menu" id="cw-nav-menu">
+      <summary><span class="nav__current" data-nav-current>Chapters</span><span aria-hidden="true">·</span> Menu</summary>
+      <div class="nav__menu-panel" data-lenis-prevent>
+        <ol>
+          {CHAPTERS.map((c) => (
+            <li><a href={`#${c.scenes[0]}`} data-chapter={c.key}>{c.label}</a>
+              {c.scenes.length > 1 && <ol class="nav__scenes">{c.scenes.map((s) => <li><a href={`#${s}`}>{SCENE_LABELS[s]}</a></li>)}</ol>}
+            </li>))}
+        </ol>
+      </div>
+    </details>
+    <ReaderBadge client:load duel={duelN} game={gameN} />
+  </div>
+  <div class="nav__progress" aria-hidden="true"></div>
+</nav>

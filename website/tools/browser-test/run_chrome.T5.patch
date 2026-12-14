@@ -1,0 +1,94 @@
+--- ../../../../design/test/run_chrome.mjs	2026-12-14 01:04:18
++++ run_chrome.mjs	2026-12-14 13:33:45
+@@ -161,7 +161,22 @@
+     const fs = parseFloat(getComputedStyle(el).fontSize); if (fs && fs < 13) small.add(d(el) + ' ' + fs + 'px');
+     if (small.size > 6) break;
+   }
+-  return { W, scrollWidth: de.scrollWidth, height: de.scrollHeight, overflow: bad.slice(0, 8).map(b => b.s), nOverflow: bad.length,
++  // T5: text that stays invisible after a full scroll (opacity 0 / visibility hidden / clipped away)
++  const hidden = [];
++  const main = document.querySelector('main') || document.body;
++  for (const el of main ? main.querySelectorAll('h1,h2,h3,p,li,figcaption,blockquote,td,button,svg') : []) {
++    if (!el.textContent.trim() || el.closest('[hidden],[aria-hidden=true],details:not([open]),.sr-only,[inert]')) continue;
++    let e = el, why = '';
++    while (e && e !== document.body) { const c = getComputedStyle(e);
++      if (+c.opacity < 0.05) { why = 'opacity ' + c.opacity; break; }
++      if (c.visibility === 'hidden') { why = 'visibility hidden'; break; }
++      if (c.clipPath && c.clipPath !== 'none' && c.clipPath.includes('100%')) { why = 'clip-path ' + c.clipPath; break; }
++      e = e.parentElement; }
++    if (why) { hidden.push(d(el) + ' (' + why + ' on ' + d(e) + ')'); if (hidden.length > 7) break; }
++  }
++  const nText = (main ? main.innerText : '').length;
++  const nFacts = document.querySelectorAll('[data-fact]').length, nSvg = document.querySelectorAll('main svg').length, nImg = document.images.length;
++  return { hidden, nText, nFacts, nSvg, nImg, W, scrollWidth: de.scrollWidth, height: de.scrollHeight, overflow: bad.slice(0, 8).map(b => b.s), nOverflow: bad.length,
+            broken, small: [...small], theme: de.getAttribute('data-theme'),
+            scheme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+            reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+@@ -170,11 +185,12 @@
+ 
+ async function runOne(b, spec) {
+   const [w, theme = 'light', ...flags] = spec.split(':');
+-  const width = +w, rm = flags.includes('rm'), nostore = flags.includes('nostore');
+-  const height = +(process.env.VH || (width < 600 ? 780 : 900));
++  const [wPart, hPart] = w.split('x');                      // T5: "390x844" sets width AND height
++  const width = +wPart, rm = flags.includes('rm'), nostore = flags.includes('nostore'), nojs = flags.includes('nojs');
++  const height = +(hPart || process.env.VH || (width < 600 ? 780 : 900));
+   const attrTheme = theme.startsWith('none') ? null : theme;
+   const scheme = theme.endsWith('dark') ? 'dark' : 'light';
+-  const tag = `w${width}_${theme}${flags.filter(f => f === 'rm' || f === 'nostore').map(f => '_' + f).join('')}`;
++  const tag = `w${width}_${theme}${flags.filter(f => ['rm', 'nostore', 'nojs'].includes(f)).map(f => '_' + f).join('')}`;
+   const R = { run: tag, errors: [], warnings: [], requests: 0, shots: [] };
+ 
+   const { targetId } = await b.send('Target.createTarget', { url: 'about:blank' });
+@@ -239,6 +255,7 @@
+       { name: 'prefers-color-scheme', value: scheme },
+       { name: 'prefers-reduced-motion', value: rm ? 'reduce' : 'no-preference' }] });
+     await s('Page.addScriptToEvaluateOnNewDocument', { source: prelude({ theme: attrTheme, nostore }) });
++    if (nojs) await s('Emulation.setScriptExecutionDisabled', { value: true });   // T5: page scripts off
+     const nav = await s('Page.navigate', { url: URL_ });
+     if (nav.errorText) throw new Error('navigation failed: ' + nav.errorText);
+     const t0 = Date.now();
+@@ -246,7 +263,10 @@
+     if (!loaded) R.errors.push('load event did not fire within 20 s');
+     while ((inflight.size || Date.now() - lastNet < 500) && Date.now() - t0 < 25000) await sleep(100);
+     await sleep(SETTLE);
+-    await evalJS(s, SCROLL_THROUGH);                 // trigger IntersectionObserver / lazy content
++    // T5: with JS off, promises/timers in the page never run, so scroll from node with sync evaluates
++    const syncScroll = async y => { await evalJS(s, `window.scrollTo(0, ${y}); 0`); await sleep(120); return evalJS(s, 'Math.round(scrollY)'); };
++    if (nojs) { let last = -1; for (let i = 0; i < 400; i++) { const y = await syncScroll((i + 1) * Math.round(height * 0.7)); if (y === last) break; last = y; } await syncScroll(0); }
++    else await evalJS(s, SCROLL_THROUGH);            // trigger IntersectionObserver / lazy content
+     while (inflight.size && Date.now() - t0 < 30000) await sleep(100);
+     await sleep(300);
+     const L = await evalJS(s, LAYOUT_PROBE);
+@@ -255,9 +275,11 @@
+     if (L.nOverflow) R.warnings.push(`${L.nOverflow} element(s) stick out past the ${L.W}px viewport (maybe hidden by overflow-x:clip on body): ${L.overflow.join(', ')}`);
+     for (const u of L.broken) R.errors.push(`broken <img>: ${short(u)}`);
+     // W3 T-2: the page must not hardcode data-theme; the probe must see exactly what was requested
+-    if ((L.theme || null) !== attrTheme) R.errors.push(`data-theme is ${JSON.stringify(L.theme)} but the run asked for ${JSON.stringify(attrTheme)} (do not hardcode data-theme)`);
++    if (nojs) R.warnings.push(`nojs: ${L.nText} chars of text in <main>, ${L.nFacts} fact span(s), ${L.nSvg} svg, ${L.nImg} img`);
++    for (const h of L.hidden) (nojs || rm ? R.errors : R.warnings).push(`text hidden at rest (${nojs ? 'JS off' : rm ? 'reduced motion' : 'after scroll'}): ${h}`);
++    if (!nojs && (L.theme || null) !== attrTheme) R.errors.push(`data-theme is ${JSON.stringify(L.theme)} but the run asked for ${JSON.stringify(attrTheme)} (do not hardcode data-theme)`);
+     // W3 T-4: CLICKS=1 clicks every visible, enabled <button> once (DOM order) and collects errors
+-    if (process.env.CLICKS) {
++    if (process.env.CLICKS && !nojs) {
+       const n = await evalJS(s, `(async () => { const sl = ms => new Promise(r => setTimeout(r, ms)); let n = 0;
+         for (const b of [...document.querySelectorAll('main button, main [role=button]')]) {
+           const r = b.getBoundingClientRect(); if (!r.width || !r.height || b.disabled) continue;
+@@ -275,7 +297,7 @@
+       const f = path.join(OUT, `${tag}_${name}.png`); fs.writeFileSync(f, Buffer.from(data, 'base64')); R.shots.push(path.basename(f));
+     };
+     if (!flags.includes('notiles')) {
+-      if (process.env.FOCUS) {
++      if (process.env.FOCUS && !nojs) {
+         const n = await evalJS(s, `document.querySelectorAll(${JSON.stringify(process.env.FOCUS)}).length`);
+         if (!n) R.warnings.push(`FOCUS selector matched nothing: ${process.env.FOCUS}`);
+         for (let i = 0; i < Math.min(n, MAX_TILES); i++) {
+@@ -286,7 +308,7 @@
+       } else {
+         const max = flags.includes('top') ? 1 : MAX_TILES; let prev = -1;
+         for (let i = 0; i < max; i++) {
+-          const y = await evalJS(s, `(async()=>{window.scrollTo({top:${i}*innerHeight,behavior:'instant'}); await new Promise(r=>setTimeout(r,350)); return Math.round(scrollY)})()`);
++          const y = nojs ? await syncScroll(i * height) : await evalJS(s, `(async()=>{window.scrollTo({top:${i}*innerHeight,behavior:'instant'}); await new Promise(r=>setTimeout(r,350)); return Math.round(scrollY)})()`);
+           if (y === prev) break; prev = y;
+           await shot(`${String(i).padStart(2, '0')}_y${y}`);
+         }

@@ -1,0 +1,96 @@
+---
+// Page shell (owner: B1; X1 §3.1). Head order is binding:
+//  1. charset, <title>, then the claude:search meta DIRECTLY after </title> (package-artifact.mjs checks it)
+//  2. viewport, color-scheme
+//  3. inline classic bootstrap: no-js -> js before first paint (R5 G1) + the D15a watchdog: data-boot is
+//     "wait" until the module bootstrap sets "ok"; a failed <script> load, or no boot within 8 s (opaque-origin
+//     frame), sets "failed" and reverts to no-js, so the <details> answers show again (I3 I-2, tested)
+//  4. Inter latin preload (same specifier as the @font-face url(), so one download; D7)
+// No favicon and no <link rel=icon> (I3 M-6).
+import '../styles/global.css';
+import 'lenis/dist/lenis.css';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
+import LocalNav from '../components/LocalNav.astro';
+import { popoverFacts } from '../utils/facts';
+
+interface Props {
+  title?: string;
+  search?: string;
+}
+// v1's search text minus its "Blue-pencil look" sentence (X1 §3.1). Not visible copy.
+const {
+  title = 'What makes a caption win?',
+  search = "An interactive data story that tests four pieces of advice caption-contest entrants always hear (keep it short, be original, polish the wording, joke about the news) against the crowd's own votes. You play a caption duel, make predictions, then play against a model and a coin, with every number linked to its source. Also: caption contest analysis, humour data visualisation, cartoon caption votes.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title><meta name="claude:search" content={search} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      (function (d) {
+        d.classList.replace('no-js', 'js');
+        d.dataset.boot = 'wait';
+        function back() {
+          if (d.dataset.boot !== 'ok') {
+            d.dataset.boot = 'failed';
+            d.classList.replace('js', 'no-js');
+          }
+        }
+        addEventListener(
+          'error',
+          function (e) {
+            var t = e.target;
+            if (t && t.tagName === 'SCRIPT') back();
+          },
+          true,
+        );
+        setTimeout(back, 8000);
+      })(document.documentElement);
+    </script>
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#s00">Skip to the first game</a>
+    <LocalNav />
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer" data-tone="alt">
+      <div class="wrap">
+        <p class="ft-title">What makes a caption win?</p>
+        <p>
+          A data story by team ThatsFunnyNoCap (Roger Baiges, Pablo, Nathan, Zhihao Chen, Zhiqian Zhou) for EPFL's
+          Applied Data Analysis course. Every number on the page links to its source; the full list is in <a
+            href="#s12">Sources</a
+          >.
+        </p>
+        <p><a href="#top">Back to the top</a></p>
+      </div>
+    </footer>
+    <div id="cw-pop" class="cw-pop" role="dialog" aria-modal="false" aria-labelledby="cw-pop-title" hidden></div>
+    <script type="application/json" id="cw-facts" set:html={popoverFacts()} />
+    <script>
+      // Module bootstrap. FIRST: mark the boot and restore `js` in case a slow network tripped the 8 s
+      // watchdog (D15a). Everything after is enhancement; each init guards itself.
+      document.documentElement.dataset.boot = 'ok';
+      document.documentElement.classList.replace('no-js', 'js');
+      import { setupMotion, revealBatch, maskedLines, litParagraph } from '../motion';
+      import { initProvenance } from '../scripts/provenance';
+      import { initNav } from '../scripts/nav';
+      import { attachHotReload } from '../state/reader.svelte';
+      attachHotReload();
+      initProvenance();
+      initNav();
+      setupMotion();
+      revealBatch(document.body);
+      document.querySelectorAll<HTMLElement>('[data-split]').forEach(maskedLines);
+      document.querySelectorAll<HTMLElement>('[data-lit]').forEach(litParagraph);
+    </script>
+  </body>
+</html>

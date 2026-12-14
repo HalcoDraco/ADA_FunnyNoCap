@@ -1,0 +1,41 @@
+---
+// s07 contrast pair (owner B4): families are not perfect. Build-time HTML, v1 s07.html:58-70 + s07.js:365-384.
+// "False friend": the reviewed family whose human label is not "same punchline" (no drawing shown, as v1).
+// "Meanwhile, on the Reaper": drawing 636's closest pair by meaning, chosen rating-blind (v1 rule).
+import CaptionQuote from '../../components/CaptionQuote.astro';
+import { num } from '../../utils/format';
+import fe from '../../data/families_examples.json';
+
+const ff = fe.families.filter((f) => f.human_label !== 'same_punchline')[0];
+const rp = fe.extras.drawing_636_neighbour_pairs.pairs.slice().sort((a, b) => b.similarity - a.similarity)[0];
+const meta = (m: { mean_rating: number; votes: number }) => `rating ${num(m.mean_rating, 2)}, ${num(m.votes, 0)} votes`;
+---
+<div class="s07-album">
+  <div class="tile s07-mini">
+    <p class="s07-mini__k">False friend <span class="badge">uneven-exposure contest</span></p>
+    <p class="s07-mini__lead">Close in words, opposite in meaning: the machine put these two together, a human reviewer marked them 'shared topic only'.</p>
+    <ul class="s07-slips">
+      {ff.members.map((m) => <li><CaptionQuote text={m.caption} size="md" /><span class="s07-slip__meta" data-datum>{meta(m)}</span></li>)}
+    </ul>
+  </div>
+  <div class="tile s07-mini s07-mini--reaper">
+    <p class="s07-mini__k">Meanwhile, on the Reaper <span class="badge">nearest twins, family not verified</span></p>
+    <p class="s07-mini__lead">The Reaper drawing's closest pair of captions by meaning, picked without looking at ratings.</p>
+    <ul class="s07-slips">
+      {rp.captions.map((c) => <li><CaptionQuote text={c.caption} size="md" /><span class="s07-slip__meta" data-datum>{meta(c)}</span></li>)}
+    </ul>
+    <p class="note"><span data-datum>{`Meaning similarity ${num(rp.similarity, 2)} of 1.`}</span></p>
+  </div>
+</div>
+
+<style>
+  .s07-album { display: grid; gap: var(--gap); }
+  @media (min-width: 768px) { .s07-album { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .s07-mini { display: grid; gap: 0.9rem; align-content: start; }
+  .s07-mini--reaper { box-shadow: inset 0 0 0 2px var(--c-mark); }
+  .s07-mini__k { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; font-size: 0.9375rem; font-weight: 600; color: var(--ink); }
+  .s07-mini__lead { color: var(--ink); }
+  .s07-slips { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .s07-slips li { display: grid; gap: 0.3rem; padding: 0.8rem 1rem; border-radius: 14px; background: var(--surface); }
+  .s07-slip__meta { font-size: var(--fs-small); color: var(--ink-2); }
+</style>

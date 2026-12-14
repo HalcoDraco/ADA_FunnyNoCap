@@ -1,0 +1,6 @@
+---
+// story.md (d) caveat, verbatim, directly under its claim. "Caveat. " label comes from CSS (v1 base.css:109). Ink (D1b).
+import StoryText from './StoryText.astro';
+interface Props { text: string }
+---
+<p class="caveat"><StoryText text={Astro.props.text} /></p>

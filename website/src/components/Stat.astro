@@ -1,0 +1,12 @@
+---
+// Big number from a fact. The label MUST be a verbatim story fragment (D18: no new tile labels).
+import Fact from './Fact.astro';
+import StoryText from './StoryText.astro';
+import type { FactId } from '../utils/facts';
+interface Props { id: FactId; label: string; countUp?: boolean }
+const { id, label, countUp = false } = Astro.props;
+---
+<div class="stat">
+  <p class="stat__value" data-countup={countUp ? id : undefined}><Fact id={id} /></p>
+  <p class="stat__label"><StoryText text={label} /></p>
+</div>

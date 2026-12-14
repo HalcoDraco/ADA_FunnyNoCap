@@ -1,0 +1,9 @@
+---
+// Body paragraphs, verbatim. `lit` = Apple emphasis paragraph (ink-2 with **phrases** in ink), max one per chapter.
+import StoryText from './StoryText.astro';
+interface Props { paras: string[]; lit?: boolean; class?: string }
+const { paras, lit = false, class: cls } = Astro.props;
+---
+<div class:list={['prose', cls]}>
+  {paras.map((p) => <p class:list={{ lit }} data-lit={lit ? '' : undefined}><StoryText text={p} /></p>)}
+</div>

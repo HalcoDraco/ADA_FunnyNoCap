@@ -1,0 +1,25 @@
+---
+// AGENTS §9 figure anatomy: title (what it shows) · controls row · plot · one-line caption · table view.
+// Title/caption: v1's own panel text where it exists; any NEW string goes to COPY_ADDITIONS (D2), no numbers.
+// Slots: badges, controls (one row ABOVE the plot, class js-only if the controls need JS), default (plot or island),
+//        caption (if it needs facts), table (<table class="data-table"> with EVERY state of every toggle).
+// main: the scene's main figure (D22): full wide measure, plot area >= 55svh on desktop (use --plot-h: var(--plot-h-main)).
+interface Props { id: string; title?: string; caption?: string; tableLabel?: string; tableMode?: 'details' | 'sr' | 'none'; class?: string; main?: boolean }
+const { id, title, caption, tableLabel = 'Show the numbers as a table', tableMode = 'details', class: cls, main = false } = Astro.props;
+const hasCap = Astro.slots.has('caption') || caption;
+---
+<figure id={id} class:list={['fig', { 'fig--main': main }, cls]} aria-labelledby={title ? `${id}-t` : undefined}>
+  {(title || Astro.slots.has('badges')) && (
+    <div class="fig__head">{title && <p class="fig__title" id={`${id}-t`}>{title}</p>}<slot name="badges" /></div>
+  )}
+  {Astro.slots.has('controls') && <div class="fig__controls controls"><slot name="controls" /></div>}
+  <div class="fig__plot"><slot /></div>
+  {hasCap && <figcaption class="fig__caption">{caption}<slot name="caption" /></figcaption>}
+  {tableMode === 'details' && Astro.slots.has('table') && (
+    <details class="table-view">
+      <summary>{tableLabel}</summary>
+      <div class="scroll" data-lenis-prevent tabindex="0" role="region" aria-label={title ? `${title}: table` : tableLabel}><slot name="table" /></div>
+    </details>
+  )}
+  {tableMode === 'sr' && <div class="sr-only"><slot name="table" /></div>}
+</figure>

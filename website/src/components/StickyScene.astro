@@ -1,0 +1,12 @@
+---
+// Scrollytelling shell (AGENTS §8, T3 contract). Sticky only >= 1024px with motion allowed (CSS section 6).
+// Below that, or reduced motion, or JS off: the stage stacks ABOVE the steps and the stage's own pills
+// drive the state (v1 rule: every state reachable by a button). Islands call
+//   scrollySteps(root.closest('[data-sticky-scene]'), e => story.sNN = e.index)
+interface Props { id: string; sceneH?: string; stage?: 'right' | 'left' }
+const { id, sceneH = '240svh', stage = 'right' } = Astro.props;
+---
+<div id={id} class:list={['scrolly', 'scene--tall', { 'scrolly--stage-left': stage === 'left' }]} data-sticky-scene style={`--scene-h:${sceneH}`}>
+  <div class="scrolly__stage stage--sticky"><slot name="stage" /></div>
+  <div class="scrolly__steps"><slot /></div>
+</div>

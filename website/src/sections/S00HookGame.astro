@@ -1,0 +1,106 @@
+---
+// s00 · Hook game ("Warm-up round"). Owner B2. Spec: X2 card s00; D21 cinema; D22 (duel cards = main figure).
+// v1: site/src/scenes/s00.{html,js}. Rounds in v1 order: hook_pairs ids 1, 2, 3, 0 (drawings 635, 654, 659, 636).
+//  - JS: HookGame island (client:load, first scene under a type-only header) inside .js-only.
+//  - No JS / boot failure: all four rounds stacked, each with a closed "Show the crowd's pick" <details>
+//    holding v1's reveal sentence + the vote counts only (R5 G2, I1 §4), plus v1's static progress line.
+import Section from '../components/Section.astro';
+import SplitHeadline from '../components/SplitHeadline.astro';
+import Lead from '../components/Lead.astro';
+import Prose from '../components/Prose.astro';
+import Caveat from '../components/Caveat.astro';
+import Bridge from '../components/Bridge.astro';
+import Sources from '../components/Sources.astro';
+import StoryText from '../components/StoryText.astro';
+import CartoonCard from '../components/CartoonCard.astro';
+import CaptionQuote from '../components/CaptionQuote.astro';
+import DetailsReveal from '../components/DetailsReveal.astro';
+import HookGame from '../charts/s00/HookGame.svelte';
+import games from '../data/game_pairs.json';
+import { cartoonProps } from '../utils/cartoons';
+import { factPair } from '../utils/facts';
+import { num } from '../utils/format';
+
+type Side = { text: string; mean: number; votes_1_not_funny: number; votes_2_somewhat: number; votes_3_funny: number };
+type Pair = { id: number; cartoon: number; display_order: ['winner' | 'loser', 'winner' | 'loser']; mean_gap: number; winner: Side; loser: Side };
+const ORDER = [1, 2, 3, 0];                                 // v1 s00.html data-pair per round
+const V1_WIN = ['B', 'A', 'B', 'A'];                        // v1 static data-win, cross-checked below
+const pairs = (games as unknown as { hook_pairs: Pair[] }).hook_pairs;
+const votes = (s: Side) => ({ n1: s.votes_1_not_funny, n2: s.votes_2_somewhat, n3: s.votes_3_funny, mean: s.mean,
+  total: s.votes_1_not_funny + s.votes_2_somewhat + s.votes_3_funny });
+const rounds = await Promise.all(ORDER.map(async (id, i) => {
+  const p = pairs.find((q) => q.id === id);
+  if (!p) throw new Error(`[s00] no hook pair ${id}`);
+  const [sa, sb] = p.display_order;
+  const win = sa === 'winner' ? 'A' : 'B';
+  if (win !== V1_WIN[i]) throw new Error(`[s00] round ${i}: data says ${win}, v1 says ${V1_WIN[i]}`);
+  return { c: await cartoonProps(p.cartoon, 'md'), cartoon: p.cartoon, a: p[sa].text, b: p[sb].text, win: win as 'A' | 'B',
+    gap: p.mean_gap, votes: { A: votes(p[sa]), B: votes(p[sb]) } };
+}));
+const islandRounds = rounds.map(({ cartoon: _c, ...r }) => r);
+const sentence = (v: { n1: number; n2: number; n3: number }) => `${num(v.n1)} not funny, ${num(v.n2)} somewhat funny and ${num(v.n3)} funny votes.`;
+---
+
+<Section id="s00" chapter="contest" tone="cinema" kicker="Warm-up round">
+  <Fragment slot="head">
+    <div class="s00-intro">
+      <SplitHeadline id="s00-title" text="Before we explain anything: || which caption did the crowd prefer?" rest="soft" />
+      <div class="s00-intro__text">
+        <Lead text="You are a contestant. Every week The New Yorker Cartoon Caption Contest runs a cartoon without words; thousands send captions and thousands more vote online." />
+        <Prose paras={["Test your instincts first: here are {{a6_game_hook_pairs}} pairs of real captions, each pair written for the same drawing. Tap the one you think the crowd rated higher. These verdicts were clear-cut. Later in the story you will play again, on much harder pairs, against a computer model and a coin."]} />
+      </div>
+    </div>
+  </Fragment>
+
+  <div class="s00-game">
+    <div class="js-only">
+      <HookGame client:load rounds={islandRounds} total={factPair('a6_game_hook_pairs')} />
+    </div>
+
+    <div class="nojs-only s00-static">
+      <p class="s00-static__progress"><StoryText text="{{a6_game_hook_pairs}} pairs, each written for one drawing. The crowd's pick is named under each pair." /></p>
+      <ol class="s00-static__rounds">
+        {rounds.map((r) => (
+          <li class="tile s00-static__round">
+            <CartoonCard id={r.cartoon} size="md" />
+            <div class="s00-static__pair">
+              <p class="s00-static__ask">Which caption did the crowd rate higher?</p>
+              <div class="s00-static__opt"><span class="option__tag" aria-hidden="true">A</span><CaptionQuote text={r.a} size="md" /></div>
+              <div class="s00-static__opt"><span class="option__tag" aria-hidden="true">B</span><CaptionQuote text={r.b} size="md" /></div>
+              <DetailsReveal>
+                <p>The crowd preferred {r.win}, by <span data-datum>{num(r.gap, 2)}</span> points.</p>
+                <p>A: <span data-datum>{sentence(r.votes.A)}</span></p>
+                <p>B: <span data-datum>{sentence(r.votes.B)}</span></p>
+              </DetailsReveal>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+
+  <Caveat text="These pairs were hand-picked to be clear-cut, and 'preferred' means a higher average crowd rating, not the contest's official winner." />
+  <Bridge text="So we started with one drawing, the one where the Grim Reaper joins the lunch break." />
+  <Sources slot="sources" ids={['a6_game_hook_pairs']} />
+</Section>
+
+<style>
+  /* intro as a split (D22): headline left, lead + body right, so the duel starts in the first screens */
+  .s00-intro { display: grid; gap: 2rem; }
+  .s00-intro__text { display: grid; gap: 1.5rem; }
+  @media (min-width: 1024px) {
+    .s00-intro { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2rem, 4vw, 4rem); align-items: end; }
+  }
+  .s00-static { display: grid; gap: 1rem; }
+  .s00-static__progress { color: var(--ink-2); font-size: var(--fs-small); font-weight: 600; }
+  .s00-static__rounds { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+  .s00-static__round { display: grid; gap: 1.5rem; align-items: start; }
+  .s00-static__round :global(.cartoon) { max-width: 360px; }
+  .s00-static__pair { display: grid; gap: 0.75rem; }
+  .s00-static__ask { font-size: var(--fs-lead); font-weight: 600; }
+  .s00-static__opt { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; padding: 1.1rem 1.25rem; border-radius: 20px; background: var(--surface); }
+  @media (min-width: 1024px) {
+    .s00-static__round { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .s00-static__round :global(.cartoon) { max-width: none; }
+  }
+</style>

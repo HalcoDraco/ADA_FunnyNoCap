@@ -1,0 +1,7 @@
+---
+// No-JS answer for a guess/game unit (R5 G2, D12). Visible only without JS (.nojs-only); the JS layer is .js-only.
+// Content: v1's reveal line + vote counts only, never "winner" (I1 §4).
+interface Props { summary?: string }
+const { summary = "Show the crowd's pick" } = Astro.props;
+---
+<details class="reveal nojs-only"><summary>{summary}</summary><div class="reveal__body"><slot /></div></details>

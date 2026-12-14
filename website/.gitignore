@@ -1,0 +1,14 @@
+# dependencies and generated files (AGENTS §4: the root .gitignore does not cover these)
+node_modules/
+.astro/
+dist/
+# environment variables
+.env*
+# test output and screenshots
+test-results/
+playwright-report/
+# packaging list written by `npm run artifact` (machine-specific absolute paths)
+artifact-files.json
+# OS / editor
+.DS_Store
+.idea/

@@ -1,0 +1,22 @@
+---
+// Drawing on a white paper card + credit line beneath (AGENTS §7, D4, D6). Never filtered or clipped.
+//   size  : 'lg' (636/635 at 480+720 srcset) | 'md' (480) | 'thumb' (480 file, <= 120px box; credit in label)
+//   label : optional v1 figcaption text shown above the credit (e.g. "The Reaper, drawing 636" built from facts)
+//   decorative : alt="" (only s00 summary thumbs and s09 tiles, R5 §2)
+import { cartoonProps } from '../utils/cartoons';
+interface Props { id: string | number; size?: 'lg' | 'md' | 'thumb'; priority?: boolean; decorative?: boolean; credit?: boolean; class?: string }
+const { id, size = 'md', priority = false, decorative = false, credit = true, class: cls } = Astro.props;
+const c = await cartoonProps(id, size === 'lg' ? 'lg' : 'md', decorative);
+---
+<figure class:list={['cartoon', `cartoon--${size}`, cls]} data-cartoon={c.id}>
+  <div class="paper" data-zoom-card>
+    <img src={c.src} srcset={c.srcset} sizes={c.sizes} width={c.width} height={c.height} alt={c.alt}
+      loading={priority ? 'eager' : 'lazy'} decoding="async" fetchpriority={priority ? 'high' : undefined} />
+  </div>
+  {credit && (
+    <figcaption class="cartoon__cap">
+      <slot name="label" />
+      <span class="paper-credit" data-datum>{size === 'thumb' ? c.label : c.credit}</span>
+    </figcaption>
+  )}
+</figure>
