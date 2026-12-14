@@ -1,0 +1,17 @@
+,value
+observed,-0.024447172919010003
+null_mean,-0.00013653129146696397
+null_sd,0.007337800763801576
+p,0.0012998700129987
+n_perm,10000.0
+contests,213.0
+finalists,590.0
+topical_finalists,5.0
+expected_topical,19.743345838862624
+contests_with_data,213.0
+finalists_in_data,639.0
+matched_total,590.0
+match_rate,0.9233176838810642
+contests_full_match,167.0
+share_all_mean,0.033054371667053814
+share_finalists_mean,0.008607198748043818

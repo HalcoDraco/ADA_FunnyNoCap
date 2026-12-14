@@ -1,0 +1,15 @@
+{
+ "runtime_min": 53.42344634583278,
+ "n_surrogates": 1999,
+ "reps": 999,
+ "seed": 2026,
+ "quick": false,
+ "n_contests": 378,
+ "n_rows": 2255721,
+ "dates": {
+  "exact": 212,
+  "external": 91,
+  "derived": 74,
+  "corrected": 1
+ }
+}

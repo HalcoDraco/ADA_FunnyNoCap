@@ -8,7 +8,6 @@ from time import monotonic
 import numpy as np
 import pandas as pd
 from scipy.cluster.hierarchy import fcluster, linkage
-from scipy.spatial.distance import pdist
 from scipy.stats import t
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -19,46 +18,46 @@ from src.models.wording import (FEATURES, feature_design, same_joke_pairs,
                                surface_features, proper_name_count, within_cluster_ols)
 from src.utils.stats import binned_means, icc_oneway, partial_spearman
 
-BUNDLE = Path("data/interim/gpu_bundle")
-CACHE = Path("data/interim/project")
+BUNDLE = Path("data/interim/corpus_bundle")
+CACHE = Path("data/interim/project_p3")
 LM_FEATURES = ["surprisal", "end_surprisal", "scene_fit"]
 STYLE_FEATURES = [f for f in FEATURES if f not in LM_FEATURES]
 
 
-def load_data(build_missing=False, bundle=BUNDLE):
-    """Load exact observation IDs; model inference requires explicit opt-in."""
-    from src.models import gpu_preparation as prep
-    bundle = Path(bundle)
+def load_data(bundle=None, cartoons=None, lean=False):
+    """Load saved features only; downloading and inference are handled before this step."""
+    bundle = Path(bundle) if bundle is not None else BUNDLE
     if not (bundle / "manifest.json").exists():
-        if not build_missing:
-            raise FileNotFoundError("Missing GPU bundle. See docs/development.md; alternatively set BUILD_MISSING_FEATURES=True on a configured CUDA machine.")
-        prep.prepare_data(bundle, scope="uniform")
+        raise FileNotFoundError("Missing features. Use expanded_analysis.ensure_features first; see docs/reproduction.md.")
     manifest = json.loads((bundle / "manifest.json").read_text())
-    status = prep.status(bundle)
-    if not status[["minilm", "clip", "lm"]].all().all():
-        if not build_missing:
-            raise FileNotFoundError("Incomplete feature bundle. Restore the prepared results or explicitly enable BUILD_MISSING_FEATURES.")
-        for part in manifest["parts"]:
-            scene = pd.read_parquet(bundle / part["captions"], columns=["description"]).description
-            if scene.isna().any() or scene.str.strip().eq("").any():
-                raise ValueError("Prepared inputs need human scene descriptions. Add the pinned annotations with src/scripts/download_v3_sources.py and rerun prepare_data before model stages.")
-        for stage in ["minilm", "clip", "lm"]:
-            prep.run_stage(bundle, stage)
-        prep.export_tables(bundle)
-    frames = []
-    for part in manifest["parts"]:
-        frame = pd.read_parquet(bundle / part["captions"])
-        for stage in ["clip", "lm"]:
-            features = pd.read_parquet(bundle / "results" / stage / str(part["cartoon"]) / "features.parquet")
-            frame = frame.merge(features, on=["caption_id", "cartoon", "file", "source_row"],
-                                validate="one_to_one", sort=False)
-        assert len(frame) == part["rows"] and frame.caption_id.is_unique
-        frames.append(frame)
+    frames = [load_pool(part, bundle, lean) for part in manifest["parts"]
+              if cartoons is None or part["cartoon"] in cartoons]
     df = pd.concat(frames, ignore_index=True)
     if not df.caption_id.is_unique:
         raise ValueError("Caption IDs must be unique across the bundle.")
     df["se_z"] = df.se / df.groupby("cartoon").score.transform("std")
     return df, manifest
+
+
+def load_pool(part, bundle=None, lean=True):
+    """Load one pool's saved features with exact source-row joins."""
+    bundle = Path(bundle) if bundle is not None else BUNDLE
+    from src.data.eda import label_cohorts
+    frame = label_cohorts(pd.read_parquet(bundle / part["captions"]))
+    if lean:
+        keep = ["caption_id", "cartoon", "official", "file", "source_row", "caption", "votes", "score",
+                "se", "z", "n_words", "cohort", "description", "description_source", "image_link_checked", "shared_image"]
+        frame = frame[[c for c in keep if c in frame]]
+        for column in ["caption_id", "caption", "description"]:
+            if column in frame:
+                frame[column] = frame[column].astype("string[pyarrow]")
+    for stage in ["clip", "lm"]:
+        features = pd.read_parquet(bundle / "results" / stage / str(part["cartoon"]) / "features.parquet")
+        frame = frame.merge(features, on=["caption_id", "cartoon", "file", "source_row"],
+                            validate="one_to_one", sort=False)
+    assert len(frame) == part["rows"] and frame.caption_id.is_unique
+    frame["se_z"] = frame.se / frame.score.std()
+    return frame
 
 
 def _key(manifest, tag):
@@ -68,34 +67,48 @@ def _key(manifest, tag):
 
 
 def geometry(df, manifest, k=10):
-    """Blockwise cosine neighbours; each cartoon is saved independently."""
-    folder = CACHE / ("geometry_" + _key(manifest, f"blocks-v2-k{k}"))
+    """Blockwise FP32 cosine neighbours; save 5/10/20 scores in one pass per pool."""
+    from scipy.sparse import load_npz
+    maximum = max(20, k)
+    folder = CACHE / ("geometry_" + _key(manifest, f"blocks-v3-top{maximum}-fp32"))
     folder.mkdir(parents=True, exist_ok=True)
     frames, pairs = [], []
-    with threadpool_limits(limits=1):
+    with threadpool_limits(limits=2):
         for c, g in df.groupby("cartoon", sort=False):
             start = monotonic()
             path, pair_path = folder / f"{c}.parquet", folder / f"{c}_pairs.parquet"
             if not path.exists():
-                x = np.load(BUNDLE / f"results/minilm/{c}/text.npy")
+                x = np.load(BUNDLE / f"results/minilm/{c}/text.npy").astype("float32")
                 if len(x) != len(g):
                     raise ValueError("Embedding/input row mismatch")
                 x = x / np.linalg.norm(x, axis=1, keepdims=True)
-                tfidf = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True).fit_transform(g.caption)
-                near, nearest, lexical, lexical_nearest = [], [], [], []
+                lexical_path = BUNDLE / f"results/tfidf/{c}/matrix.npz"
+                tfidf = load_npz(lexical_path) if lexical_path.exists() else TfidfVectorizer(
+                    ngram_range=(1, 2), sublinear_tf=True).fit_transform(g.caption)
+                if tfidf.shape[0] != len(g):
+                    raise ValueError("TF-IDF/input row mismatch")
+                counts = sorted({5, 10, 20, k})
+                near, lexical = {n: [] for n in counts}, {n: [] for n in counts}
+                nearest, lexical_nearest = [], []
                 for a in range(0, len(g), 256):
                     b = min(a + 256, len(g))
                     sim = x[a:b] @ x.T
                     sim[np.arange(b-a), np.arange(a, b)] = -np.inf
                     nearest.extend(sim.argmax(axis=1))
-                    near.extend(np.partition(sim, -k, axis=1)[:, -k:].mean(axis=1))
+                    top = min(maximum, len(g)-1)
+                    best = np.sort(np.partition(sim, -top, axis=1)[:, -top:], axis=1)[:, ::-1]
+                    for n in counts:
+                        near[n].extend(best[:, :min(n, top)].mean(axis=1))
                     sim = (tfidf[a:b] @ tfidf.T).toarray().astype("float32")
                     sim[np.arange(b-a), np.arange(a, b)] = -np.inf
                     lexical_nearest.extend(sim.max(axis=1))
-                    lexical.extend(np.partition(sim, -k, axis=1)[:, -k:].mean(axis=1))
+                    best = np.sort(np.partition(sim, -top, axis=1)[:, -top:], axis=1)[:, ::-1]
+                    for n in counts:
+                        lexical[n].extend(best[:, :min(n, top)].mean(axis=1))
                 nearest = np.asarray(nearest)
                 f = g[["caption_id"]].copy()
-                f["density"], f["tfidf_density"] = near, lexical
+                for n in counts:
+                    f[f"density_{n}"], f[f"tfidf_density_{n}"] = near[n], lexical[n]
                 f["nearest_row"] = nearest
                 f["nearest_similarity"] = np.einsum("ij,ij->i", x, x[nearest])
                 f["nearest_tfidf_similarity"] = lexical_nearest
@@ -108,7 +121,9 @@ def geometry(df, manifest, k=10):
                 print(f"Neighbours {c}: {len(g):,} captions, {monotonic()-start:.1f}s", flush=True)
             frames.append(pd.read_parquet(path))
             pairs.append(pd.read_parquet(pair_path))
-    return df.merge(pd.concat(frames), on="caption_id", validate="one_to_one", sort=False), pd.concat(pairs, ignore_index=True)
+    out = df.merge(pd.concat(frames), on="caption_id", validate="one_to_one", sort=False)
+    out["density"], out["tfidf_density"] = out[f"density_{k}"], out[f"tfidf_density_{k}"]
+    return out, pd.concat(pairs, ignore_index=True)
 
 
 # Display names of the three cuts, matching family_counts and the notebook text.
@@ -173,26 +188,51 @@ def families(df, manifest, cuts):
     folder = CACHE / ("trees_" + _key(manifest, "scipy-average-cosine-v1"))
     folder.mkdir(parents=True, exist_ok=True)
     labels = {name: np.empty(len(df), dtype="int64") for name in cuts.index}
-    with threadpool_limits(limits=1):
+    with threadpool_limits(limits=2):
         for c, g in df.groupby("cartoon", sort=False):
             path = folder / f"{c}.npy"
             if path.exists():
-                tree = np.load(path)
+                try:
+                    tree = np.load(path)
+                    if tree.shape != (len(g)-1, 4):
+                        raise ValueError("Incomplete saved hierarchy")
+                except (ValueError, EOFError):
+                    path.unlink()
             else:
+                tree = None
+            if not path.exists():
                 start = monotonic()
-                x = np.load(BUNDLE / f"results/minilm/{c}/text.npy")
-                distances = np.maximum(pdist(x, metric="cosine"), 0)
+                x = np.load(BUNDLE / f"results/minilm/{c}/text.npy").astype("float32")
+                distances = cosine_distances(x)
                 tree = linkage(distances, method="average")
-                np.save(path, tree)
+                temporary = path.with_suffix(".npy.tmp")
+                with temporary.open("wb") as handle:
+                    np.save(handle, tree)
+                temporary.replace(path)
                 print(f"Families {c}: {len(g):,} captions, {monotonic()-start:.1f}s; saved", flush=True)
                 del distances
             for name, cut in cuts.iterrows():
                 labels[name][g.index] = int(c)*1_000_000 + fcluster(tree, cut.distance, criterion="distance")
-    out = df.copy()
+    out = df.copy(deep=False)
     for name, values in labels.items():
         out["cluster_" + name.lower()] = values
     out["cluster"] = out.cluster_primary
     return out
+
+
+def cosine_distances(vectors, block=256):
+    """Condensed float64 cosine distances, using bounded BLAS matrix products."""
+    x = np.asarray(vectors, dtype="float64")
+    x = x / np.linalg.norm(x, axis=1, keepdims=True)
+    n = len(x)
+    distances = np.empty(n*(n-1)//2, dtype="float64")
+    for start in range(0, n, block):
+        stop = min(start+block, n)
+        similarity = x[start:stop] @ x[start+1:].T
+        for local, row in enumerate(range(start, stop)):
+            offset = n*row-row*(row+1)//2
+            distances[offset:offset+n-row-1] = np.clip(1-similarity[local, local:], 0, 2)
+    return distances
 
 
 def family_summary(df, cuts):
@@ -203,97 +243,98 @@ def family_summary(df, cuts):
         for c, g in df.groupby("cartoon"):
             sizes = g.groupby(col).size()
             rng = np.random.default_rng(42 + int(c))
-            null = [icc_oneway(rng.permutation(g.z), g[col])["icc"] for _ in range(10)]
+            has_families = sizes.gt(1).any()
+            null = [icc_oneway(rng.permutation(g.z), g[col])["icc"] for _ in range(10)] if has_families else [np.nan]
             rows.append(dict(resolution=name, cartoon=c, similarity=cut.similarity,
                 coverage=float(g[col].map(sizes).gt(1).mean()), groups=len(sizes),
-                max_size=int(sizes.max()), icc=icc_oneway(g.z, g[col])["icc"], null_icc=np.mean(null)))
+                max_size=int(sizes.max()), icc=icc_oneway(g.z, g[col])["icc"] if has_families else np.nan,
+                null_icc=np.mean(null)))
     return pd.DataFrame(rows)
 
 
-def review_examples(df, number=24):
-    """Write an outcome-blind review sheet without overwriting human annotations."""
-    sizes = df.groupby("cluster").size()
-    chosen = sizes[sizes > 1].sample(min(number, (sizes > 1).sum()), random_state=42).index
-    rows = []
-    for label in chosen:
-        g = df[df.cluster == label]
-        rows.append(dict(cartoon=int(g.cartoon.iloc[0]), cluster=int(label), size=len(g),
-            captions="\n".join(g.sample(min(4, len(g)), random_state=42).caption),
-            same_joke="", reviewer=""))
-    table = pd.DataFrame(rows)
-    folder = Path("reports/review")
-    folder.mkdir(parents=True, exist_ok=True)
-    path = folder / "semantic_families_review.csv"
-    if not path.exists():
-        table.to_csv(path, index=False)
-    return table
-
-
-def add_surface_features(df):
-    """Reuse prior text-only features only after validating IDs and exact caption text."""
+def add_surface_features(df, cache_path=None, seed_cache=None):
+    """Validate cached text and compute only missing or whitespace-repaired observations."""
     path = Path("data/interim/wording/ch2_base.parquet")
     columns = [f for f in STYLE_FEATURES if f != "log_words"]
-    cached = CACHE / "surface_features.parquet"
-    source = cached if cached.exists() else path
+    cached = Path(cache_path) if cache_path is not None else CACHE / "surface_features.parquet"
+    source = cached if cached.exists() else Path(seed_cache) if seed_cache is not None else path
     if source.exists():
         base = pd.read_parquet(source)
         if "caption_id" not in base:
             base["caption_id"] = base.file + ":" + base.source_row.astype(str)
         base = base.set_index("caption_id").reindex(df.caption_id)
-        mismatch = base.caption.to_numpy() != df.caption.to_numpy()
+        missing = base.caption.isna().to_numpy()
+        mismatch = (~missing) & base.caption.fillna("").ne(df.caption.to_numpy()).to_numpy()
         if mismatch.any():
             normalise = lambda text: " ".join(str(text).split())
-            if base.caption.isna().any() or not np.array_equal(base.caption.map(normalise), df.caption.map(normalise)):
+            if not np.array_equal(base.caption.iloc[np.flatnonzero(mismatch)].map(normalise),
+                                  df.caption.iloc[np.flatnonzero(mismatch)].map(normalise)):
                 raise ValueError("Surface features do not match the captions. Remove only the stale surface cache.")
-            # Unicode whitespace differs in a few exports. Recompute only those rows.
-            texts = df.loc[mismatch, "caption"]
+        update = missing | mismatch
+        if update.any():
+            texts = df.loc[update, "caption"]
             corrected = surface_features(texts).drop(columns="n_words")
             corrected["names"] = proper_name_count(texts)
-            base.loc[mismatch, columns] = corrected[columns].to_numpy()
-        out = df.copy()
+            base.loc[update, columns] = corrected[columns].to_numpy()
+        out = df.copy(deep=False)
         out[columns] = base[columns].to_numpy()
     else:
         f = surface_features(df.caption)
         f["names"] = proper_name_count(df.caption)
         out = pd.concat([df.reset_index(drop=True), f.drop(columns="n_words")], axis=1)
-        CACHE.mkdir(parents=True, exist_ok=True)
-        out[["caption_id", "caption", *columns]].to_parquet(cached, index=False)
-    CACHE.mkdir(parents=True, exist_ok=True)
+    cached.parent.mkdir(parents=True, exist_ok=True)
     out[["caption_id", "caption", *columns]].to_parquet(cached, index=False)
     return out.assign(log_words=np.log(out.n_words.clip(lower=1)))
 
 
 def wording_effects(df, cluster="cluster", weighted=False):
     """Exploratory within-family associations, with cartoon-clustered uncertainty."""
-    data = df.copy()
-    data["cluster"] = data[cluster]
+    grouping = "drawing_group" if "drawing_group" in df else "cartoon"
+    columns = list(dict.fromkeys(["z", "se_z", *FEATURES, cluster, grouping]))
+    data = df[columns].copy()
+    data["cluster"] = df[cluster]
     data["weight"] = 1 / data.se_z.pow(2)
-    result = within_cluster_ols(data, "z", FEATURES, "cluster", "cartoon",
+    data = data.replace([np.inf, -np.inf], np.nan).dropna(subset=["z", *FEATURES, grouping])
+    if weighted:
+        data = data.dropna(subset=["weight"])
+    result = within_cluster_ols(data, "z", FEATURES, "cluster", grouping,
                                 weights="weight" if weighted else None)
-    result["p_holm"] = multipletests(result.p, method="holm")[1]
+    result["p_holm"] = np.nan
+    estimated = result.p.notna()
+    result.loc[estimated, "p_holm"] = multipletests(result.loc[estimated, "p"], method="holm")[1]
     critical = t.ppf(.975, result.attrs["inference_df"])
     result["low"] = result.beta - critical*result.se
     result["high"] = result.beta + critical*result.se
     return result
 
 
-def prediction(df, manifest):
+def prediction(df, manifest, folds=None, test_cartoons=None):
     """Three simple models on identical pairs; all learned preprocessing is fold-specific."""
-    signature = _key(manifest, "prediction-v2-" + hashlib.sha256(
+    from sklearn.model_selection import GroupKFold
+    signature = _key(manifest, f"prediction-v3-{folds}-{test_cartoons}-" + hashlib.sha256(
         pd.util.hash_pandas_object(df[["caption_id", "cluster", *FEATURES]], index=False).values.tobytes()).hexdigest())
     path = CACHE / f"prediction_{signature}.parquet"
     if path.exists():
         return pd.read_parquet(path)
-    eligible = df[df.groupby("cluster").cluster.transform("size") > 1].reset_index(drop=True)
+    complete = np.isfinite(df[["z", "se_z", *FEATURES]].to_numpy(dtype=float)).all(axis=1)
+    eligible = df.loc[complete & df.groupby("cluster").cluster.transform("size").gt(1)].reset_index(drop=True)
     pairs = same_joke_pairs(eligible, "cluster", "z", "se_z", max_per_cluster=10, seed=42)
     a, b = pairs.win.to_numpy(), pairs.lose.to_numpy()
     held = eligible.cartoon.to_numpy()[a]
+    grouping = eligible.drawing_group.to_numpy() if "drawing_group" in eligible else eligible.cartoon.to_numpy()
+    if folds is None:
+        selected = sorted(set(held)) if test_cartoons is None else test_cartoons
+        splits = [(np.flatnonzero(~np.isin(grouping, grouping[eligible.cartoon.eq(c)])),
+                   np.flatnonzero(np.isin(grouping, grouping[eligible.cartoon.eq(c)]))) for c in selected]
+    else:
+        splits = list(GroupKFold(n_splits=folds).split(eligible, groups=grouping))
     confident = (eligible.z.to_numpy()[a]-eligible.z.to_numpy()[b]) > 2*np.hypot(eligible.se_z.to_numpy()[a], eligible.se_z.to_numpy()[b])
     rows = []
     with threadpool_limits(limits=1):
-        for c in np.unique(held):
-            train_rows = eligible.cartoon.ne(c).to_numpy()
-            train, test = held != c, held == c
+        for fold, (train_positions, test_positions) in enumerate(splits):
+            train_rows = np.zeros(len(eligible), dtype=bool)
+            train_rows[train_positions] = True
+            train, test = train_rows[a], ~train_rows[a]
             vec = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, min_df=3, max_features=12000)
             lexical = vec.fit(eligible.caption[train_rows]).transform(eligible.caption)
             designs = {"TF-IDF": lexical,
@@ -308,10 +349,12 @@ def prediction(df, manifest):
                 model.fit(training, labels)
                 decision = model.decision_function(delta[test])
                 hit = (decision > 0).astype(float) + .5*(decision == 0)
-                for kind, mask in [("All pairs", np.ones(test.sum(), dtype=bool)), ("Clearer pairs", confident[test])]:
-                    rows.append(dict(cartoon=int(c), model=name, subset=kind,
-                        accuracy=float(hit[mask].mean()) if mask.any() else np.nan, pairs=int(mask.sum())))
-            print(f"Prediction {c}: {test.sum():,} held-out pairs; three models complete", flush=True)
+                for c in np.unique(held[test]):
+                    for kind, clear in [("All pairs", np.ones(test.sum(), dtype=bool)), ("Clearer pairs", confident[test])]:
+                        mask = (held[test] == c) & clear
+                        rows.append(dict(cartoon=int(c), model=name, subset=kind, fold=fold,
+                            accuracy=float(hit[mask].mean()) if mask.any() else np.nan, pairs=int(mask.sum())))
+            print(f"Prediction fold {fold+1}/{len(splits)}: {test.sum():,} held-out pairs; three models complete", flush=True)
     result = pd.DataFrame(rows)
     result.to_parquet(path, index=False)
     return result
@@ -383,26 +426,61 @@ def contest_windows(df):
     return out.sort_values("submission_end")
 
 
-def world_tags(df):
-    """Tag captions with the frozen lexicon; split topical references into image-triggered and free."""
+def add_columns(df, columns):
+    """``df`` plus ``columns`` (name -> values, or a frame on df's index), without copying df's own columns.
+
+    Unlike ``df.copy()`` or, before pandas 3, ``df.assign``, the result shares df's data: only the new
+    columns are allocated, and df itself is left unchanged.
+    """
+    out = df.copy(deep=False)
+    for name, values in columns.items():
+        out[name] = values
+    return out
+
+
+def world_flags(df, variant="default"):
+    """Boolean caption groups from the lexicon (``variant``: 'default' or 'strict'), on df's index.
+
+    topical: any news-event / persistent-politics / persistent-issue topic; image: a topical topic in a
+    drawing whose description calls it (``IMAGE_CUES``, share at least 3x the other drawings'); free:
+    topical but not image; control: only pop-culture or brand topics, split the same way into
+    control_image / control_free; plain: no topic; then one column per topical kind (kinds may overlap).
+    Returns (flags, details); ``details`` holds lexicon, tags (caption x topic), kinds, windows,
+    share (topic x drawing), image_pairs {(topic, official)}, in_image (caption x topic) and official.
+    """
     from src.models import world
     lexicon = world.load_lexicon(LEXICON)
-    tags = world.tag_captions(df, lexicon)
+    tags = world.tag_captions(df, lexicon, variant=variant)
     kinds = pd.Series({topic: spec["kind"] for topic, spec in lexicon.items()})
     windows = contest_windows(df)
     share = tags.groupby(df.official).mean().T[windows.index]
-    flags = world.image_triggered(share, df.groupby("official").description.first(), IMAGE_CUES, min_ratio=3)
-    pairs = {(t, c) for t in flags.index for c in flags.columns if flags.at[t, c]}
+    triggered = world.image_triggered(share, df.groupby("official").description.first(), IMAGE_CUES, min_ratio=3)
+    pairs = {(t, c) for t in triggered.index for c in triggered.columns if triggered.at[t, c]}
     in_image = pd.DataFrame({t: df.official.isin([c for u, c in pairs if u == t]) for t in tags}, index=df.index)
     topical = kinds.index[kinds.isin(TOPICAL_KINDS)]
-    out = df.copy()
-    out["topical"] = tags[topical].any(axis=1)
-    out["image"] = (tags[topical] & in_image[topical]).any(axis=1)
-    out["free"] = out.topical & ~out.image
-    out["control"] = tags.drop(columns=topical).any(axis=1) & ~out.topical
-    out["plain"] = ~tags.any(axis=1)
-    return out, dict(lexicon=lexicon, tags=tags, kinds=kinds, windows=windows, share=share,
-                     image_pairs=pairs, in_image=in_image, official=df.official)
+    other = kinds.index.difference(topical)
+    flags = pd.DataFrame(index=df.index)
+    flags["topical"] = tags[topical].any(axis=1)
+    flags["image"] = (tags[topical] & in_image[topical]).any(axis=1)
+    flags["free"] = flags.topical & ~flags.image
+    flags["control"] = tags[other].any(axis=1) & ~flags.topical
+    flags["control_image"] = flags.control & (tags[other] & in_image[other]).any(axis=1)
+    flags["control_free"] = flags.control & ~flags.control_image
+    flags["plain"] = ~tags.any(axis=1)
+    for kind in TOPICAL_KINDS:
+        flags[kind] = tags[kinds.index[kinds == kind]].any(axis=1)
+    return flags, dict(lexicon=lexicon, tags=tags, kinds=kinds, windows=windows, share=share,
+                       image_pairs=pairs, in_image=in_image, official=df.official)
+
+
+def world_tags(df):
+    """Tag captions with the frozen lexicon; split topical references into image-triggered and free.
+
+    Returns (df plus the boolean columns topical, image, free, control and plain; the ``details`` dict
+    of ``world_flags``). The new columns are added without copying df (see ``add_columns``).
+    """
+    flags, details = world_flags(df)
+    return add_columns(df, flags[["topical", "image", "free", "control", "plain"]]), details
 
 
 def topic_table(world):
@@ -414,28 +492,53 @@ def topic_table(world):
     return table.rename(index=TOPIC_LABELS).rename_axis("Topic")
 
 
+def pooled_precision_recall(result):
+    """Pool per-topic results: precision = ΣTP / Σtagged and recall = ΣTP / Σ(TP + FN)."""
+    tp = (result.precision * result.n_tagged).sum(min_count=1)
+    return tp / result.n_tagged[result.precision.notna()].sum(), tp / (tp + result.fn_estimate.sum())
+
+
 def lexicon_validation(df):
-    """Pooled precision and recall on the stratified sample, before the fixes and for the frozen lexicon."""
+    """Pooled precision and recall on the stratified sample, before the fixes and for the frozen lexicon.
+
+    Each lexicon is scored against the LLM draft labels (``label``) and against the blind human labels
+    (``label_check``: two annotators, disagreements adjudicated). ``attrs`` holds the per-topic table
+    for the frozen lexicon against human labels, the agreement between labellers (Cohen's kappa), and
+    95% intervals for that pooled precision/recall (``world.pooled_interval``), for all 20 topics and for
+    the 17 topical ones (controls excluded, as in the topical vs plain comparison).
+    """
+    from sklearn.metrics import cohen_kappa_score
     from src.models import world
     draft = world.expand_lexicon(world.load_lexicon(LEXICON_DRAFT))
     frozen = world.load_lexicon(LEXICON)
     sample = pd.read_csv(VALIDATION, keep_default_na=False)
-    sample = sample[sample.label != ""]
+    sample = sample[sample.label_check != ""]
     first = world.tag_captions(df, draft)
     near = world.tag_captions(df, {"near": NEAR})["near"] & ~first.any(axis=1)
     sizes = {f"topic:{t}": int(first[t].sum()) for t in frozen}
     sizes.update(near=int(near.sum()), rest=int((~first.any(axis=1) & ~near).sum()))
-    truth = world.labels_to_frame(sample.label, list(frozen))
-    rows = []
-    for name, lexicon in [("Before fixes", draft), ("Frozen (fixes chosen on this sample)", frozen)]:
-        result = world.precision_recall(sample.stratum, world.tag_captions(sample, lexicon), truth, sizes,
-                                        world.tag_captions(df, lexicon).sum())
-        weights = result.n_tagged
-        rows.append({"Lexicon": name, "Precision": np.average(result.precision, weights=weights),
-                     "Recall": np.average(result.recall.fillna(0), weights=weights)})
-    table = pd.DataFrame(rows).set_index("Lexicon")
-    table.attrs.update(rows=len(sample), annotators=sample.annotator.value_counts().to_dict(),
-                       checked=int((sample.label_check != "").sum()))
+    rows, per_topic, intervals = [], None, {}
+    topical = [t for t, spec in frozen.items() if spec["kind"] in TOPICAL_KINDS]
+    for reference, column in [("LLM draft labels", "label"), ("Human labels", "label_check")]:
+        truth = world.labels_to_frame(sample[column], list(frozen))
+        for name, lexicon in [("Before fixes", draft), ("Frozen (fixes chosen on LLM labels)", frozen)]:
+            result = world.precision_recall(sample.stratum, world.tag_captions(sample, lexicon), truth, sizes,
+                                            world.tag_captions(df, lexicon).sum())
+            precision, recall = pooled_precision_recall(result)
+            rows.append({"Reference": reference, "Lexicon": name, "Precision": precision, "Recall": recall})
+            if column == "label_check" and lexicon is frozen:
+                per_topic = result
+                pred, n_tagged = world.tag_captions(sample, lexicon), world.tag_captions(df, lexicon).sum()
+                for scope, cols in [("All topics", list(frozen)), ("Topical only", topical)]:
+                    intervals[scope] = world.pooled_interval(sample.stratum, pred[cols], truth[cols], sizes,
+                                                             n_tagged[cols])
+    table = pd.DataFrame(rows).set_index(["Reference", "Lexicon"])
+    kappa = {"Annotator 1 vs 2": cohen_kappa_score(sample.label_check_1, sample.label_check_2),
+             "LLM vs final human": cohen_kappa_score(sample.label, sample.label_check)}
+    table.attrs.update(rows=len(sample), per_topic=per_topic, kappa=kappa,
+                       intervals=pd.concat(intervals, names=["Topics", "Method"]),
+                       annotators_disagree=int((sample.label_check_1 != sample.label_check_2).sum()),
+                       llm_corrected=int((sample.label != sample.label_check).sum()))
     return table
 
 
@@ -459,13 +562,6 @@ def topic_attention(world, start="2018-10-01", end="2019-04-30"):
     return pd.DataFrame(views).reindex(world["windows"].index) / 1e3
 
 
-def attention_table(world, attention):
-    """Spearman rho between a topic's caption share and its Wikipedia views over the 22 windows."""
-    from src.models.world import rho_table
-    table = rho_table(world["share"], attention, world["image_pairs"], world["kinds"])
-    return table.assign(kind=table.kind.map(KIND_LABELS))
-
-
 def _matched_polarization(d, group, min_n, bins=20):
     """Topical minus plain polarization within score bins of the same drawing (no model)."""
     rows = {}
@@ -481,10 +577,16 @@ def _matched_polarization(d, group, min_n, bins=20):
 
 
 def world_scores(df, min_n=5):
-    """Per drawing: each group's mean z and polarization minus those of plain captions."""
+    """Per drawing and group of ``WORLD_GROUPS``: group minus plain captions, in tidy rows.
+
+    Outcomes: rating z, extreme-vote share adjusted for rating ('polar_adjusted', quadratic within the
+    drawing) and within rating bins ('polar_matched'); drawings with < ``min_n`` group captions are
+    dropped. ``attrs``: Spearman rho of score and extreme share, vote shares of plain and topical captions.
+    """
     from src.models import world
-    d = df.copy()
-    d["polar"] = world.polarization(d)
+    # Only the columns used below: the row subsets taken per group then stay narrow.
+    cols = ["official", "plain", *WORLD_GROUPS, "z", "score", "votes", *world.VOTE_COLS]
+    d = add_columns(df[cols], {"polar": world.polarization(df)})
     d["polar_adjusted"] = world.residual_within(d, "polar", "score", degree=2)
     rows = []
     for group in WORLD_GROUPS:
@@ -515,13 +617,3 @@ def world_summary(scores, outcomes=("z",)):
     return pd.DataFrame(rows).set_index(["Outcome", "Group"])
 
 
-def summary_tables(df, audit):
-    """Compact inventory, audit and selected-sample descriptions."""
-    inventory = pd.DataFrame([
-        ["Course archive", len(audit), int(audit.captions.sum()), int(audit.raw_votes.sum())],
-        ["Main sample", df.cartoon.nunique(), len(df), int(df.votes.sum())]],
-        columns=["Scope", "CSV sets / cartoons", "Caption rows", "Recorded ratings"])
-    issues = audit[["null_captions", "blank_captions", "repeated_text", "repeated_rows", "votes_off", "large_mean_difference"]].sum()
-    issues.index = ["Missing text", "Blank text", "Repeated text within a file", "Repeated rows (excluding rank)",
-                    "Stored vote totals disagree with counts", "Stored mean differs by >0.05"]
-    return inventory.set_index("Scope"), issues.to_frame("Rows (overlapping categories)")

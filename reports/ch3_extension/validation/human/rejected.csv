@@ -1,0 +1,16 @@
+sample_id,topic,set,month,caption,label_llm,label_check_1,label_check_2,label_adjudicated,rejected_by,rejected_adjudicated,llm_keeps
+140,ai_chatbots,confirmatory,2023-04,It's canine AI dude!,none,none,none,none,both,True,False
+684,clinton_2016,confirmatory,2016-12,give me the glass ceiling anytime.,none,none,none,none,both,True,False
+742,covid,confirmatory,2021-05,"No, not rain clouds - the social distance enforcer clouds.",covid,none,none,none,both,True,True
+644,isis_syria,confirmatory,2016-04,Take it off before you take the stand unless you want the jury to think you're a thug or a jihadist.,none,none,none,none,both,True,False
+229,kavanaugh,confirmatory,2018-10,Is this boofing?,kavanaugh,none,kavanaugh,none,reviewer 1 only,True,True
+712,kavanaugh,confirmatory,2018-10,So THAT's the devil's triangle!,kavanaugh,kavanaugh,none,kavanaugh,reviewer 2 only,False,True
+1137,kavanaugh,confirmatory,2018-10,"Wine is fine, but I like beer. I REALLY like beer. Do you like beer?",kavanaugh,kavanaugh,none,kavanaugh,reviewer 2 only,False,True
+468,solar_eclipse,exploratory,2023-09,"I KNEW SHE HAD A DARK SIDE, BUT I WASN'T READY FOR A COMPLETE ECLIPSE.",none,none,none,none,both,True,False
+993,supply_chain,exploratory,2022-05,No chip shortage here.,supply_chain,supply_chain,none,supply_chain,reviewer 2 only,False,True
+807,taylor_swift,confirmatory,2024-03,She’s a ‘Swiftie’ and Shake It Off just came on.,taylor_swift,taylor_swift,none,taylor_swift,reviewer 2 only,False,True
+949,ukraine_war,confirmatory,2022-08,You can invade Russia but I'm going home.,none,none,none,none,both,True,False
+960,ukraine_war,confirmatory,2022-08,Are you done invading Russia?,none,none,none,none,both,True,False
+1150,ukraine_war,confirmatory,2022-08,Finish your chores; then we'll see about invading Russia.,none,none,none,none,both,True,False
+630,united_airlines,exploratory,2017-05,I regret to inform you that we are overbooked.,united_airlines,none,united_airlines,none,reviewer 1 only,True,True
+626,us_elections,confirmatory,2016-04,I'm voting for Hillary.,clinton_2016,clinton_2016,clinton_2016,clinton_2016,both,True,False

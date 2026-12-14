@@ -1,0 +1,418 @@
+{
+  "comparison": "FP32 vectors vs FP16 storage and FP32 cosine arithmetic",
+  "scope": "Existing P2 vectors",
+  "summary": {
+    "minilm": {
+      "cartoons": 22,
+      "anchors": 2200,
+      "max_cosine_error": 8.191168308258057e-05,
+      "mean_top10_overlap": 0.999909090909091,
+      "max_neighbour_score_error": 1.9609928131103516e-05
+    },
+    "clip": {
+      "cartoons": 22,
+      "anchors": 2200,
+      "max_cosine_error": 0.0002468228340148926,
+      "mean_top10_overlap": 0.9986363636363635,
+      "max_neighbour_score_error": 0.00010973215103149414
+    }
+  },
+  "per_cartoon": [
+    {
+      "model": "minilm",
+      "cartoon": 635,
+      "anchors": 100,
+      "max_cosine_error": 8.191168308258057e-05,
+      "mean_cosine_error": 1.1846404959214851e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.2159347534179688e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 636,
+      "anchors": 100,
+      "max_cosine_error": 7.439777255058289e-05,
+      "mean_cosine_error": 1.183332278742455e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.5676021575927734e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 637,
+      "anchors": 100,
+      "max_cosine_error": 7.61318951845169e-05,
+      "mean_cosine_error": 1.178474303742405e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.5944242477416992e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 638,
+      "anchors": 100,
+      "max_cosine_error": 7.683038711547852e-05,
+      "mean_cosine_error": 1.1995146451226901e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.609325408935547e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 639,
+      "anchors": 100,
+      "max_cosine_error": 7.104501128196716e-05,
+      "mean_cosine_error": 1.183043968921993e-05,
+      "mean_top10_overlap": 0.9990000000000001,
+      "max_neighbour_score_error": 1.9609928131103516e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 640,
+      "anchors": 100,
+      "max_cosine_error": 6.67572021484375e-05,
+      "mean_cosine_error": 1.1864437510666903e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.1920928955078125e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 641,
+      "anchors": 100,
+      "max_cosine_error": 7.053464651107788e-05,
+      "mean_cosine_error": 1.1888547305716202e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.3828277587890625e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 642,
+      "anchors": 100,
+      "max_cosine_error": 7.024407386779785e-05,
+      "mean_cosine_error": 1.170771247416269e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.7762184143066406e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 643,
+      "anchors": 100,
+      "max_cosine_error": 7.329881191253662e-05,
+      "mean_cosine_error": 1.1784516573243309e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.3887882232666016e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 645,
+      "anchors": 100,
+      "max_cosine_error": 7.525831460952759e-05,
+      "mean_cosine_error": 1.1873689800268039e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.52587890625e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 646,
+      "anchors": 100,
+      "max_cosine_error": 6.745755672454834e-05,
+      "mean_cosine_error": 1.1963075849052984e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.5914440155029297e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 648,
+      "anchors": 100,
+      "max_cosine_error": 6.946176290512085e-05,
+      "mean_cosine_error": 1.1850397640955634e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.4662742614746094e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 649,
+      "anchors": 100,
+      "max_cosine_error": 8.159782737493515e-05,
+      "mean_cosine_error": 1.193858861370245e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.3232231140136719e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 650,
+      "anchors": 100,
+      "max_cosine_error": 7.428973913192749e-05,
+      "mean_cosine_error": 1.172738029708853e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.6033649444580078e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 651,
+      "anchors": 100,
+      "max_cosine_error": 6.89774751663208e-05,
+      "mean_cosine_error": 1.182520281872712e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.5556812286376953e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 652,
+      "anchors": 100,
+      "max_cosine_error": 7.2479248046875e-05,
+      "mean_cosine_error": 1.1740524314518552e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.8835067749023438e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 653,
+      "anchors": 100,
+      "max_cosine_error": 6.817281246185303e-05,
+      "mean_cosine_error": 1.1767885553126689e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.5854835510253906e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 654,
+      "anchors": 100,
+      "max_cosine_error": 7.739663124084473e-05,
+      "mean_cosine_error": 1.1550862836884335e-05,
+      "mean_top10_overlap": 0.9990000000000001,
+      "max_neighbour_score_error": 1.1563301086425781e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 655,
+      "anchors": 100,
+      "max_cosine_error": 7.699429988861084e-05,
+      "mean_cosine_error": 1.1721408554876689e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.609325408935547e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 656,
+      "anchors": 100,
+      "max_cosine_error": 7.306039333343506e-05,
+      "mean_cosine_error": 1.1816001460829284e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.2695789337158203e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 658,
+      "anchors": 100,
+      "max_cosine_error": 6.818026304244995e-05,
+      "mean_cosine_error": 1.1748019460355863e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.58846378326416e-05
+    },
+    {
+      "model": "minilm",
+      "cartoon": 659,
+      "anchors": 100,
+      "max_cosine_error": 7.223337888717651e-05,
+      "mean_cosine_error": 1.169392817246262e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 1.2367963790893555e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 635,
+      "anchors": 100,
+      "max_cosine_error": 0.0002053976058959961,
+      "mean_cosine_error": 3.800883860094473e-05,
+      "mean_top10_overlap": 0.998,
+      "max_neighbour_score_error": 5.799531936645508e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 636,
+      "anchors": 100,
+      "max_cosine_error": 0.00020271539688110352,
+      "mean_cosine_error": 3.9230108086485416e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 8.893013000488281e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 637,
+      "anchors": 100,
+      "max_cosine_error": 0.00021785497665405273,
+      "mean_cosine_error": 4.0528229874325916e-05,
+      "mean_top10_overlap": 0.996,
+      "max_neighbour_score_error": 8.13603401184082e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 638,
+      "anchors": 100,
+      "max_cosine_error": 0.0002053380012512207,
+      "mean_cosine_error": 3.874585308949463e-05,
+      "mean_top10_overlap": 0.998,
+      "max_neighbour_score_error": 5.4001808166503906e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 639,
+      "anchors": 100,
+      "max_cosine_error": 0.00023615360260009766,
+      "mean_cosine_error": 3.6914716474711895e-05,
+      "mean_top10_overlap": 0.998,
+      "max_neighbour_score_error": 8.296966552734375e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 640,
+      "anchors": 100,
+      "max_cosine_error": 0.00021386146545410156,
+      "mean_cosine_error": 4.0607465052744374e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 7.200241088867188e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 641,
+      "anchors": 100,
+      "max_cosine_error": 0.00019866228103637695,
+      "mean_cosine_error": 4.047384936711751e-05,
+      "mean_top10_overlap": 0.9990000000000001,
+      "max_neighbour_score_error": 6.753206253051758e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 642,
+      "anchors": 100,
+      "max_cosine_error": 0.00019180774688720703,
+      "mean_cosine_error": 4.082471423316747e-05,
+      "mean_top10_overlap": 0.998,
+      "max_neighbour_score_error": 6.586313247680664e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 643,
+      "anchors": 100,
+      "max_cosine_error": 0.0002468228340148926,
+      "mean_cosine_error": 3.896365888067521e-05,
+      "mean_top10_overlap": 0.998,
+      "max_neighbour_score_error": 8.153915405273438e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 645,
+      "anchors": 100,
+      "max_cosine_error": 0.00022262334823608398,
+      "mean_cosine_error": 4.057375917909667e-05,
+      "mean_top10_overlap": 0.996,
+      "max_neighbour_score_error": 9.042024612426758e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 646,
+      "anchors": 100,
+      "max_cosine_error": 0.00020563602447509766,
+      "mean_cosine_error": 3.713422120199539e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 4.5239925384521484e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 648,
+      "anchors": 100,
+      "max_cosine_error": 0.00021767616271972656,
+      "mean_cosine_error": 4.239448389853351e-05,
+      "mean_top10_overlap": 0.9969999999999999,
+      "max_neighbour_score_error": 6.35981559753418e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 649,
+      "anchors": 100,
+      "max_cosine_error": 0.00022745132446289062,
+      "mean_cosine_error": 3.690583980642259e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 6.93202018737793e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 650,
+      "anchors": 100,
+      "max_cosine_error": 0.00019174814224243164,
+      "mean_cosine_error": 3.251980888308026e-05,
+      "mean_top10_overlap": 0.9990000000000001,
+      "max_neighbour_score_error": 7.18235969543457e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 651,
+      "anchors": 100,
+      "max_cosine_error": 0.0001957416534423828,
+      "mean_cosine_error": 3.6980374716222286e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 5.5909156799316406e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 652,
+      "anchors": 100,
+      "max_cosine_error": 0.0002275705337524414,
+      "mean_cosine_error": 3.799377736868337e-05,
+      "mean_top10_overlap": 0.9990000000000001,
+      "max_neighbour_score_error": 6.496906280517578e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 653,
+      "anchors": 100,
+      "max_cosine_error": 0.0002232193946838379,
+      "mean_cosine_error": 4.20489304815419e-05,
+      "mean_top10_overlap": 0.998,
+      "max_neighbour_score_error": 7.987022399902344e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 654,
+      "anchors": 100,
+      "max_cosine_error": 0.00019669532775878906,
+      "mean_cosine_error": 4.0651757444720715e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 7.432699203491211e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 655,
+      "anchors": 100,
+      "max_cosine_error": 0.00020599365234375,
+      "mean_cosine_error": 3.361507333465852e-05,
+      "mean_top10_overlap": 0.9990000000000001,
+      "max_neighbour_score_error": 0.00010973215103149414
+    },
+    {
+      "model": "clip",
+      "cartoon": 656,
+      "anchors": 100,
+      "max_cosine_error": 0.00021880865097045898,
+      "mean_cosine_error": 3.487193680484779e-05,
+      "mean_top10_overlap": 1.0,
+      "max_neighbour_score_error": 4.667043685913086e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 658,
+      "anchors": 100,
+      "max_cosine_error": 0.00020778179168701172,
+      "mean_cosine_error": 3.843362719635479e-05,
+      "mean_top10_overlap": 0.998,
+      "max_neighbour_score_error": 7.009506225585938e-05
+    },
+    {
+      "model": "clip",
+      "cartoon": 659,
+      "anchors": 100,
+      "max_cosine_error": 0.00019758939743041992,
+      "mean_cosine_error": 3.450119766057469e-05,
+      "mean_top10_overlap": 0.9990000000000001,
+      "max_neighbour_score_error": 4.6193599700927734e-05
+    }
+  ]
+}

@@ -135,30 +135,3 @@ def test_heterogeneous_noise_accounts_for_group_sizes():
     df = pd.DataFrame(dict(y=[0., 1., 2., 3., 5.], se=[1., 1., 2., 2., 2.], cluster=[0, 0, 1, 1, 1]))
     expected = ((1 - 1/2) * 2 + (1 - 1/3) * 12) / 3
     assert within_signal_share(df, "y", "se", "cluster")["noise_var"] == pytest.approx(expected)
-
-
-def test_token_loss_chunks_preserve_caption_boundaries(monkeypatch):
-    from types import SimpleNamespace
-    torch = pytest.importorskip("torch")
-    import src.models.wording as wording
-
-    class Tokenizer:
-        bos_token_id = 0
-
-        def __call__(self, text):
-            return {"input_ids": [ord(c) % 6 + 1 for c in text]}
-
-    tokenizer = Tokenizer()
-    model = SimpleNamespace(config=SimpleNamespace(n_positions=32),
-        transformer=lambda ids, attention_mask: SimpleNamespace(
-            last_hidden_state=torch.nn.functional.one_hot(ids, num_classes=7).float()),
-        lm_head=lambda hidden: 2 * hidden)
-    monkeypatch.setattr(wording, "_lm", lambda name: (model, tokenizer, "cpu"))
-    texts = ["abcdef" * n for n in [1, 3, 2, 4, 1, 2, 3, 4]]
-    contexts = ["", "xy"] * 4
-    actual = wording._token_nll(texts, contexts, "toy", batch_size=16)
-    for loss, text, context in zip(actual, texts, contexts):
-        tail = tokenizer(" " + text)["input_ids"][:16]
-        previous = [tokenizer(context)["input_ids"][-1] if context else 0, *tail[:-1]]
-        expected = np.log(np.exp(2) + 6) - 2 * (np.array(previous) == tail)
-        np.testing.assert_allclose(loss, expected, atol=1e-6)

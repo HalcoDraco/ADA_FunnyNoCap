@@ -1,33 +1,26 @@
 """Chapter 2 features and models: how a joke is written, holding the joke itself fixed.
 
-Surface features need only the caption. The main notebook loads frozen SmolLM2 scores;
-the original GPT-2 utilities below are retained for compatibility and are not called by it. ``within_cluster_ols`` is the main estimator: captions are
+Surface features need only the caption. Language scores come from the frozen SmolLM2
+feature bundle. ``within_cluster_ols`` is the main estimator: captions are
 compared only with other phrasings of the same joke, through cluster fixed effects.
 """
 
-import hashlib
-import os
 import re
 from functools import lru_cache
 
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
-from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 
 from src.utils.text import normalize_caption
-from src.models.embeddings import MODEL_CACHE, MODEL_REVISIONS, _device
 
-GPT2 = "gpt2"
-CACHE = os.path.join("data", "interim", "wording")
 CONTENT = ["log_words", "mean_word_len", "mean_zipf", "min_zipf", "personal", "question", "quote",
            "sentiment", "names", "surprisal", "end_surprisal", "scene_fit"]
 POLISH = ["exclamation", "no_end_punct", "lower_start", "all_caps", "unknown_words"]
 FEATURES = CONTENT + POLISH
 _CLIPPED = ["log_words", "mean_word_len", "mean_zipf", "min_zipf", "names", "surprisal",
             "end_surprisal", "scene_fit"]
-_TRAILING = re.compile(r"[\W_]+$")
 _PERSONAL = {"i", "me", "my", "mine", "we", "us", "our", "you", "your", "yours"}
 
 
@@ -62,109 +55,14 @@ def surface_features(captions):
 
 def proper_name_count(captions, batch_size=512):
     """Number of named entities per caption (spaCy small English model)."""
-    import spacy
-    nlp = spacy.load("en_core_web_sm", disable=["lemmatizer", "attribute_ruler"])
-    docs = nlp.pipe(map(str, captions), batch_size=batch_size)
+    docs = _name_pipeline().pipe(map(str, captions), batch_size=batch_size)
     return np.array([len(doc.ents) for doc in docs], dtype=np.int32)
 
 
 @lru_cache(maxsize=1)
-def _lm(model_name):
-    import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer
-    device = _device()
-    dtype = torch.float16 if device == "mps" else torch.float32
-    model = AutoModelForCausalLM.from_pretrained(
-        model_name, cache_dir=MODEL_CACHE, revision=MODEL_REVISIONS.get(model_name), dtype=dtype
-    ).to(device).eval()
-    tokenizer = AutoTokenizer.from_pretrained(model_name, cache_dir=MODEL_CACHE,
-                                               revision=MODEL_REVISIONS.get(model_name))
-    return model, tokenizer, device
-
-
-def _token_nll(texts, contexts, model_name, batch_size):
-    """Per-token negative log-likelihood of each text after its context (nats).
-
-    Returns one array per text. Without a context, the end-of-text token is the context,
-    so that the first word of the caption is also scored. The vocabulary projection runs
-    only on the positions that predict the text: on all positions it dominates GPU memory.
-    """
-    import torch
-    model, tokenizer, device = _lm(model_name)
-    bos, max_len = tokenizer.bos_token_id, model.config.n_positions
-    pairs = []
-    for text, context in zip(texts, contexts):
-        tail = tokenizer(" " + text.strip())["input_ids"][:max_len // 2]
-        head = tokenizer(context.strip())["input_ids"] if context else []
-        pairs.append(([bos] + head[-(max_len - len(tail) - 1):], tail))
-    order = np.argsort([len(h) + len(t) for h, t in pairs])  # similar lengths, little padding
-    out = [None] * len(pairs)
-    for start in range(0, len(order), batch_size):
-        batch = order[start:start + batch_size]
-        width = max(len(pairs[i][0]) + len(pairs[i][1]) for i in batch)
-        ids = torch.full((len(batch), width), bos, dtype=torch.long)
-        mask = torch.zeros((len(batch), width), dtype=torch.long)
-        scored = torch.zeros((len(batch), width), dtype=torch.bool)  # positions predicting the text
-        for row, i in enumerate(batch):
-            head, tail = pairs[i]
-            ids[row, :len(head) + len(tail)] = torch.tensor(head + tail)
-            mask[row, :len(head) + len(tail)] = 1
-            scored[row, len(head) - 1:len(head) + len(tail) - 1] = True
-        ids, mask, scored = ids.to(device), mask.to(device), scored.to(device)
-        with torch.no_grad():
-            hidden = model.transformer(ids, attention_mask=mask).last_hidden_state
-            selected = hidden[scored]
-            targets = torch.roll(ids, -1, dims=1)[scored]
-            losses = []
-            # The vocabulary projection is the memory bottleneck; score 64 tokens at a time.
-            for token_start in range(0, len(targets), 64):
-                stop = token_start + 64
-                logits = model.lm_head(selected[token_start:stop]).float()
-                losses.append(torch.nn.functional.cross_entropy(
-                    logits, targets[token_start:stop], reduction="none").cpu().numpy())
-                del logits
-            nll = np.concatenate(losses)
-        del ids, mask, scored, hidden, selected, targets
-        if device == "mps":
-            torch.mps.empty_cache()
-        for i, chunk in zip(batch, np.split(nll, np.cumsum([len(pairs[i][1]) for i in batch])[:-1])):
-            out[i] = chunk
-    return out
-
-
-def lm_features(captions, descriptions, model_name=GPT2, cache_dir=CACHE, batch_size=16):
-    """GPT-2 surprisal features of each caption, with and without its cartoon description.
-
-    surprisal       mean token NLL of the caption alone: log-perplexity, length-normalised
-    end_surprisal   NLL of the last token minus the mean NLL of the others, on the caption
-                    without trailing punctuation (a final "." is near-certain, so it would
-                    measure punctuation): is the least predictable word saved for the end?
-    scene_fit       mean token log p(c | description) - log p(c | nothing): how much the
-                    scene makes the caption more likely (pointwise mutual information)
-    """
-    captions = [str(c) for c in captions]
-    descriptions = [str(d) for d in descriptions]
-    key = "\n".join(c + "\t" + d for c, d in zip(captions, descriptions))
-    digest = hashlib.md5(key.encode()).hexdigest()[:12]
-    path = os.path.join(cache_dir, f"{model_name}_v2_{digest}.parquet") if cache_dir else None
-    if path and os.path.exists(path):
-        return pd.read_parquet(path)
-    alone = _token_nll(captions, [""] * len(captions), model_name, batch_size)
-    bare = _token_nll([_TRAILING.sub("", c) or c for c in captions], [""] * len(captions),
-                      model_name, batch_size)
-    scene = _token_nll(captions, [d + "\nCaption:" for d in descriptions], model_name, batch_size)
-    df = pd.DataFrame(dict(
-        surprisal=[a.mean() for a in alone],
-        end_surprisal=[b[-1] - b[:-1].mean() if len(b) > 1 else 0.0 for b in bare],
-        scene_fit=[a.mean() - s.mean() for a, s in zip(alone, scene)],
-    )).astype("float32")
-    if path:
-        os.makedirs(cache_dir, exist_ok=True)
-        df.to_parquet(path)
-    if _device() == "mps":
-        import torch
-        torch.mps.empty_cache()
-    return df
+def _name_pipeline():
+    import spacy
+    return spacy.load("en_core_web_sm", disable=["lemmatizer", "attribute_ruler"])
 
 
 def demean_within(df, groups, weights=None):
@@ -192,10 +90,12 @@ def within_cluster_ols(df, y, features, cluster, cartoon, weights=None):
         data["_w"] = df[weights]
     data = data[data.groupby(cluster)[y].transform("size") > 1]
     within = demean_within(data[[y, *features]], data[cluster], data["_w"] if weights is not None else None)
-    x = within[features] / within[features].std()
+    scale = within[features].std()
+    used = scale[scale.gt(0)].index
+    x = within[used] / scale[used]
     model = sm.WLS(within[y], x, weights=data["_w"] if weights is not None else 1.0)
     fit = model.fit(cov_type="cluster", cov_kwds=dict(groups=data[cartoon].to_numpy()), use_t=True)
-    out = pd.DataFrame(dict(beta=fit.params, se=fit.bse, p=fit.pvalues))
+    out = pd.DataFrame(dict(beta=fit.params, se=fit.bse, p=fit.pvalues)).reindex(features)
     out.attrs.update(n=len(data), clusters=data[cluster].nunique(), r2_within=fit.rsquared,
                      inference_df=data[cartoon].nunique() - 1)
     return out
@@ -254,16 +154,6 @@ def per_cartoon_betas(df, y, features, cluster, cartoon):
         used = sd[sd > 0].index  # a rare flag can be constant within all clusters of a cartoon
         rows[name] = sm.OLS(within[y], within[used] / sd[used]).fit().params
     return pd.DataFrame(rows).T.reindex(columns=features)
-
-
-def tfidf_design(texts):
-    """``design`` for ``loco_pair_accuracy``: word uni+bigram TF-IDF fitted on the training rows."""
-    texts = pd.Series(texts).reset_index(drop=True)
-
-    def design(train_rows):
-        vectorizer = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, min_df=3)
-        return vectorizer.fit(texts[train_rows]).transform(texts)
-    return design
 
 
 def feature_design(df, features):

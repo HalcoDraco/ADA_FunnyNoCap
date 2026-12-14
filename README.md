@@ -1,85 +1,79 @@
 # What makes a caption win?
 
-*The New Yorker Cartoon Caption Contest. ADA 2026, group 33: ThatsFunnyNoCap.*
+*The New Yorker Cartoon Caption Contest · ADA 2026 · Group 33, ThatsFunnyNoCap*
 
-![Caption examples](reports/figures/project/01_one_cartoon.png)
+![One drawing and three captions](reports/figures/project/01_one_cartoon.png)
 
 *One cartoon and three of its captions, ordered by crowd rating.*
 
-## Abstract
+Every week, thousands of readers write punchlines for the same *New Yorker* cartoon, and the crowd rates each caption as *not funny* (1), *somewhat funny* (2), or *funny* (3). Because every writer responds to the exact same drawing, we can ask what separates higher-rated captions from the rest.
 
-Every week, thousands of people caption the same cartoon and readers rate the results. This shared prompt lets us compare responses while keeping the image fixed. We ask which captions receive higher crowd ratings through three chapters: the **idea**, its **wording**, and its **references to the outside world**. We study 22 cartoons with approximately even vote exposure (138k captions, 26.7M votes); uneven exposure complicates comparisons elsewhere. Initial analyses link closeness to other captions with higher ratings, suggest modest predictive value for wording features, and associate topical references with more divided votes, with no clear rating difference. Our story follows one image from individual captions to shared ideas and the week's news, distinguishing descriptive patterns from predictive performance. We aim to identify repeatable associations and their limits, rather than claim a causal recipe for humour.
+We investigate this question across three chapters — the **idea**, the **wording**, and **references to the outside world** — first on a clean 22-cartoon benchmark with roughly equal vote exposure, and then across the full 2016–2024 archive of more than **2.2 million captions**. Here, "win" means a higher mean crowd rating (with Chapter 3 also checking who reaches the magazine's official finalist list). All findings are observational associations, not causal rules for writing jokes.
 
-## Research questions
+Start with the executed **[results notebook](results.ipynb)**. Supporting resources include the [reproduction guide](docs/reproduction.md), the [visual family audit](notebooks/family_review.ipynb), and the [2018–19 topic lexicon notebook](notebooks/topic_lexicon.ipynb).
 
-**Chapter 1: the idea**
+> **Data story:** Under development on the `website` branch; the published URL will be linked here upon deployment.
 
-1. Do captions with closer neighbours receive higher ratings, beyond differences in length?
-2. How does score variation align with semantic families, and how sensitive is this to grouping?
+---
 
-**Chapter 2: the wording**
+## Research questions and key findings
 
-3. Within provisional joke families, which wording features accompany higher ratings?
-4. How well do these features predict the better-rated version on unseen cartoons?
+| Chapter | Question | What we find |
+|---|---|---|
+| **1 · The idea** | Do captions with closer neighbours receive higher ratings? | **Yes.** Captions in denser semantic neighbourhoods rate higher across all data groups (MiniLM median $\rho = 0.203$ in the 22 uniform pools, $0.133$ in the 359 uneven pools, $0.430$ in Contest 540), even after controlling for length and predictability. Classical `TF-IDF` matches or beats `MiniLM`. However, within-family rating agreement drops sharply outside the 22 uniform pools. |
+| **2 · The wording** | Within related jokes, can wording predict the better-rated version? | **Barely.** Once captions are grouped into provisional joke families, wording features explain almost none of the remaining rating variance ($R^2 = 0.017$ in the 22 pools; $0.004$ in the wider data). Held-out pair prediction on unseen cartoons reaches only $53.8\%$ (22 pools) and $52.4\%$ (extension), with language-model surprise adding no consistent gain. |
+| **3 · The outside world** | Do topical references follow the news, score higher, or divide voters? | **They divide voters without winning.** Captions track weekly Wikipedia attention ($\bar{\rho} = 0.31$, $45/48$ topics positive), yet show no rating advantage and appear far less often among official finalists ($5$ vs $19.7$ expected). At comparable ratings, topical captions draw more extreme votes (**+1.39 pp** in $22/22$ core cartoons; **+0.79 pp** across $332/366$ archive contests; **+1.36 pp** in the 23 uniform-anchor contests), driven mainly by politics. |
 
-**Chapter 3: the outside world**
+**Takeaway:** Sharing a common idea gives a modest lift, tweaking the wording of the same joke rarely changes its fate, and joking about the news is a high-variance bet that splits the room without winning more often.
 
-5. Do captions referring to current events receive different ratings or more divided votes than comparable captions?
-6. Do references follow public attention beyond topics prompted by the drawing?
+---
 
-Chapter 3 remains exploratory until its labels are checked.
-
-## Proposed additional datasets
-
-- **Hessel et al. (2023) annotations.** Human scene and "uncanny" descriptions for 250 course contests, including all 22 of ours (text columns of pinned Hugging Face Parquet files, a few MB).
-- **Official contest dates.** NextML's JSON of contests 615–831 dates each submission week via the magazine's numbers, which differ from file numbers in 644–659.
-- **Wikipedia (Chapter 3).** The daily *Current events* portal (MediaWiki API), daily top-1,000 articles and per-article pageviews (Wikimedia REST API), all JSON. Six months yield 3,128 news items and about 199k top-article rows; rate-limited requests are cached (first crawl about 25 minutes).
-
-## Methods
+## Data and exposure regimes
 
 ![Data map](reports/figures/project/00_data_map.png)
 
-*One drawing, many captions, each with ratings and model features.*
+*One drawing, thousands of captions, crowd ratings, scene descriptions, and Wikipedia context.*
 
-**Data and sample.** The course archive of [NextML (Zhang et al., 2024)](https://arxiv.org/abs/2406.10522) contains 384 CSV tables (2.29M caption rows), 385 images and metadata. Adaptive allocation gives promising captions more exposure; reliability weighting reduces noise without removing this selection. In files 635–659 (Oct 2018–Apr 2019), exposure is nearly equal (Gini ≈ 0.04) and largely unrelated to score (ρ ≈ 0.03). Upstream files retain the adaptive label KLUCB; the mechanism in this window is undocumented. Three duplicate snapshots leave 22 cartoons. Conclusions concern this window. The notebook documents cleaning, corrected identifiers and joins; all 22 drawings have human descriptions, requiring no imputation.
+Our primary corpus comes from [NextML's crowd-rating archive (Zhang et al., 2024)](https://arxiv.org/abs/2406.10522). After auditing all 384 course exports, replacing three cumulative snapshots, dropping unusable text rows, and adding the pinned random-sampling check (`Contest 540`), Chapters 1–2 cover **382 caption pools (2,279,945 captions)** across 2016–2024:
 
-**Target.** A caption's mean crowd rating (1–3), standardised within its cartoon. This differs from the magazine's official winner. We recompute ratings from category counts.
+| Source group | Pools | Captions | How votes were collected | Role in the study |
+|---|---:|---:|---|---|
+| **Core benchmark (`635–659`)** | 22 | 137,879 | Approximately uniform exposure | Cleanest 2018–19 reference |
+| **Random sampling (`Contest 540`)** | 1 | 4,475 | Pure random sampling | Independent uniform check |
+| **Wider archive** | 359 | 2,137,591 | Adaptive sampling (uneven exposure) | Large-scale replication |
 
-**Semantic families (Chapters 1 and 2).** Captions are grouped per cartoon by average-linkage clustering of MiniLM vectors. Three exploratory cuts use the 75th, 90th and 97th percentiles of an equal-cartoon nearest-neighbour sample. The main similarity anchor is 0.878; it uses no ratings and is not a validated joke boundary. TF-IDF is the separate lexical baseline.
+In adaptive contests, promising captions are shown to many more voters. Because weighting reduces noise without removing this selection bias, we **standardise ratings within each pool** (`z-score`) and **report exposure groups separately**. Together, the 22 core pools and Contest 540 form a **23-contest uniform anchor**.
 
-**Chapter 1.** The neighbour score is the mean similarity to the ten closest captions of the same cartoon. We compare MiniLM and TF-IDF per-cartoon correlations, checking 5/10/20 neighbours and word-count adjustment. Group summaries include resolution sensitivity, coverage and shuffled-rating diagnostics. ICC is model-dependent, not a causal share attributable to ideas.
+Chapter 3 first examines the 22 core cartoons (`137,879` captions) in depth, and then extends to **378 usable contests (`2,255,721` captions)** from 2016–2024 (excluding four contests with corrupted vote counts: `591`, `592`, `599`, `600`). Additional inputs are pinned NextML contest dates, [Hessel et al.'s (2023)](https://aclanthology.org/2023.acl-long.41/) scene descriptions, and Wikipedia *Current events* / pageview series.
 
-**Chapter 2.** We compare formulations inside provisional families with a fixed-effects regression:
+---
 
-$$z_{ij}=\alpha_j+x_{ij}^\top\beta+\varepsilon_{ij}$$
+## Methods in brief
 
-Here $\alpha_j$ is a family-specific baseline. Standard errors are clustered by cartoon, with a t reference and Holm correction across 17 features: length, punctuation, word frequency, sentiment and frozen SmolLM2-135M scores. Weighting and grouping resolution are sensitivity checks. Pair prediction holds out entire cartoons; clipping, scaling and TF-IDF fitting use training cartoons only. Adding the language scores to style features tests their joint contribution. These are associations: wording is not assigned and families may mix ideas.
+- **Neighbours & families (Chapter 1):** Within each pool, we compute mean cosine similarity to the 5, 10, and 20 nearest neighbours using frozen `MiniLM-L6-v2` and a `TF-IDF` baseline, plus `CLIP ViT-B/32` image–caption alignment. Average-linkage clustering with three frozen cuts groups roughly 10% of captions into semantic families. An author-confirmed [visual audit of 24 families](notebooks/family_review.ipynb) (`78` rows; [protocol](reports/review/README.md)) finds 19 shared punchlines, 3 meaning-flipping contrasts, and 2 uncertain cases.
+- **Wording & transfer (Chapter 2):** Inside semantic families, we fit fixed-effects regressions across 17 surface, lexical, sentiment, and `SmolLM2-135M` predictability features with drawing-clustered standard errors, plus a repeated-text deduplication check. Held-out pair prediction learns scaling and vocabulary only on training cartoons.
+- **Topical references (Chapter 3):**
+  - *Core (2018–19):* A frozen 20-topic lexicon (`2.6%` topical; `54%` triggered by the drawing) validated blind by two team annotators on 877 captions ($\kappa = 0.99$, precision $0.94$, pooled recall $0.86$), paired with 212 pinned Wikipedia *Current events* revisions, split-vote halves, 200 simulated nulls, an evergreen-names placebo ($+0.24\text{ pp}$), and a shift test for Wikipedia attention ([core report](reports/ch3_world_report.md), [checks](reports/ch3_checks/summary.md)).
+  - *Extension (2016–2024):* A separate 100-topic lexicon with explicit active date windows (`77` confirmatory), human precision checks on 437 in-window matches ($0.97$ unweighted, $0.93$ weighted), adaptive-voting replay checks, finalist counts, and post-hoc COVID sensitivity ([extension report](reports/ch3_extension_report.md), [design](docs/ch3_extension_design.md), [story guide](docs/ch3_story.md)).
 
-**Chapter 3.** A frozen, word-bounded lexicon of 20 topics, including non-news controls, marks 2.6% of captions as topical; about half meet our image-trigger criteria. Within cartoons we compare ratings and extreme-vote shares at comparable ratings, and relate topic shares to weekly pageviews. Validation labels are LLM drafts awaiting human review.
+---
 
-**Alternatives dropped.** Vote count is not the target. CLIP is a scene-alignment control. Human descriptions already cover our sample.
+## Reproducibility and navigation
 
-**Communication.** A GitHub Pages story will follow one cartoon from captions to jokes and references. Roger coordinates integration; chapter owners develop their sections.
+- **Precomputed features:** Frozen `MiniLM`, `CLIP`, `SmolLM2`, and `TF-IDF` features are stored in FP16 (`4.72 GiB`, preserving `99.99%`/`99.86%` of checked top-10 MiniLM/CLIP neighbours; [validation](reports/fp16_storage_validation.json)) and published on [Hugging Face (`v1.0`)](https://huggingface.co/datasets/thatsfunnynocap/newyorker-caption-features) ([dataset card](docs/huggingface_dataset_card.md)).
+- **Running locally:** Follow the [reproduction guide](docs/reproduction.md). Both `DOWNLOAD_FEATURES` and `BUILD_MISSING_FEATURES` in `results.ipynb` default to `False` so CPU analyses run from cached inputs without GPU weights.
+- **Code & figures:** Modular pipeline logic lives in `src/`, unit tests live in `tests/` (`python -m pytest tests -q`), and exported PNG/SVG figures (`00_data_map` through `17_covid`) live in [`reports/figures/project/`](reports/figures/project/).
 
-## Proposed timeline
+---
 
-| Dates | Goal |
+## Contributions and AI use
+
+| Member | Contribution |
 |---|---|
-| 9–20 Nov | Blind human review of families and topic labels; freeze decisions |
-| 23 Nov – 4 Dec | Fluency/contest 540 checks; final wording fits; Chapter 3 vote-split and timing checks |
-| 7–11 Dec | Freeze results; draft data story |
-| 14–18 Dec | Polish and submit P3 (18 Dec) |
+| **Pablo** | Initial data curation, sampling-era analysis, Chapter 1 EDA and pilots; second blind annotator for Chapter 3 validation; data story |
+| **Nathan** | Dataset introduction, initial Chapter 2 features, models and experiments; data story |
+| **Roger Baiges** | Led data auditing and expansion of Chapters 1–2 to all 382 pools; built the feature pipeline, validated FP16 storage and published the Hugging Face release; added the 24-family semantic audit, repeated-text checks, and notebook/figure refinements |
+| **Zhiqian** | Chapter 3 Wikipedia sources, core and 2016–2024 time-windowed topic lexicons, polarization/placebo/attention checks, extension to 378 contests, and initial web prototype |
+| **Zhihao** | First blind annotator for Chapter 3 lexicon validation; P3 branch integration, cross-chapter consistency review, notebook explanations, and documentation alignment |
 
-## Organization within the team
-
-| Member | Contribution so far | Up to P3 |
-|---|---|---|
-| Pablo | Data download and curation, sampling-era analysis, Chapter 1 EDA and pilots | Complete Chapter 1 |
-| Nathan | Dataset introduction, Chapter 2 features, models and preliminary results | Complete Chapter 2 |
-| Roger | Led Chapters 1–2 refinement: EDA, model selection, embedding pipeline, robustness and interpretation | Validation and data-story integration |
-| Zhiqian | Chapter 3 EDA: Wikipedia data, topic lexicon, validation sample | Complete Chapter 3 |
-| Zhihao | Chapter 3 review and integration; notebook explanations | Review and integrate results |
-
-## Setup
-
-See the [executed main notebook](results.ipynb) and [reproduction guide](docs/reproduction.md). LLMs assisted with coding, debugging and presentation. The authors take responsibility for the submission.
+LLMs assisted with coding, debugging, presentation, initial semantic review of joke families, and draft topic-lexicon labelling. A project author confirmed all family assessments, and Chapter 3 reports blind human annotations separately from model drafts. The authors remain primary authors and take full responsibility for the work.

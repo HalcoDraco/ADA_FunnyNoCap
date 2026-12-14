@@ -169,9 +169,15 @@ data/interim/
 # Private execution archives and local-only artifacts
 /.local/
 
-# Generated submission packages are shared separately from the repository.
-/ADA-ThatsFunnyNoCap-P2/
-/ADA-ThatsFunnyNoCap-P2*.zip
-
 # macOS Finder metadata
 .DS_Store
+
+# Local archives (data and model features are never committed)
+*.zip
+
+# Local visual review sheets containing course cartoons
+/review_materials/
+
+# Chapter 3 checks: per-replicate table (~1 MB), rebuilt by src/scripts/ch3_polarization_checks.py
+reports/ch3_checks/replicates.csv
+reports/ch3_checks/placebo/replicates.csv

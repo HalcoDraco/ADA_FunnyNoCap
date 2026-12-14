@@ -1,0 +1,64 @@
+topic,kind,source,n_captions,n_contests,n_out_of_window,n_all,n_contests_all,active,wiki
+shutdown,news_event,v1,77,8,74,151,60,2018-01-20 to 2018-02-28; 2018-12-22 to 2019-03-25,"2018–2019_United_States_federal_government_shutdown, January_2018_United_States_federal_government_shutdown"
+border_wall,news_event,v1,1062,130,182,1244,159,2016-01-01 to 2021-01-19,Mexico–United_States_barrier
+us_elections,news_event,v1,3095,123,1869,4964,335,2016-02-01 to 2016-12-19; 2018-08-01 to 2018-12-11; 2020-02-03 to 2021-01-20; 2022-08-01 to 2022-12-06; 2024-01-15 to 2024-12-31,"2016_United_States_presidential_election, 2018_United_States_elections, 2020_United_States_presidential_election, 2022_United_States_elections, 2024_United_States_presidential_election"
+kavanaugh,news_event,v1,45,8,15,60,21,2018-07-09 to 2018-11-06,Brett_Kavanaugh
+amazon_hq2,news_event,v1,14,10,8,22,18,2017-09-07 to 2019-03-14,Amazon_HQ2
+kondo,news_event,v1,48,6,231,279,64,2019-01-01 to 2019-04-30,Marie_Kondo
+fyre,news_event,v1,31,5,35,66,18,2017-04-27 to 2017-06-30; 2019-01-14 to 2019-03-31,Fyre_Festival
+polar_vortex,news_event,v1,36,3,11,47,10,2018-01-01 to 2018-02-15; 2019-01-20 to 2019-03-15; 2021-02-07 to 2021-03-15,Polar_vortex
+brexit,news_event,v1,246,65,18,264,77,2016-02-20 to 2021-01-31,Brexit
+banksy,news_event,v1,10,1,441,451,61,2018-10-05 to 2018-12-05,Banksy
+anti_vax,persistent_issue,v1,587,121,0,587,121,2016-01-01 to 2024-12-31,"Vaccine_hesitancy, Measles"
+trump,persistent_politics,v1,14925,374,0,14925,374,2015-06-16 to 2024-12-31,Donald_Trump
+mueller_russia,persistent_politics,v1,1207,111,391,1598,223,2016-07-22 to 2019-08-31,Robert_Mueller
+trump_taxes,persistent_politics,v1,303,56,7,310,62,2016-05-01 to 2022-12-31,
+fake_news_media,persistent_politics,v1,2285,255,32,2317,271,2016-11-01 to 2024-12-31,Fake_news
+climate,persistent_issue,v1,10011,319,0,10011,319,2016-01-01 to 2024-12-31,Global_warming
+metoo,persistent_issue,v1,693,133,75,768,147,2017-10-05 to 2024-12-31,Me_Too_movement
+game_of_thrones,control,v1,1320,115,0,1320,115,2016-01-01 to 2024-12-31,Game_of_Thrones
+dating_apps,control,v1,2954,247,0,2954,247,2016-01-01 to 2024-12-31,Tinder_(app)
+amazon,control,v1,4300,320,0,4300,320,2016-01-01 to 2024-12-31,Amazon_(company)
+covid,news_event,burst,21782,153,747,22529,303,2020-01-20 to 2023-05-11,"COVID-19_pandemic, COVID-19_lockdowns, Social_distancing, Face_masks_during_the_COVID-19_pandemic"
+covid_vaccine,news_event,burst,2869,100,1072,3941,214,2020-11-09 to 2023-05-11,"COVID-19_vaccine, COVID-19_vaccination_in_the_United_States"
+remote_work,news_event,burst,8413,173,687,9100,248,2020-03-15 to 2024-12-31,"Zoom_Video_Communications, Remote_work, Impact_of_the_COVID-19_pandemic_on_education"
+karen,news_event,burst,92,33,104,196,74,2020-05-25 to 2021-12-31,Karen_(slang)
+biden,persistent_politics,burst,761,197,19,780,213,2019-04-25 to 2024-12-31,"Joe_Biden, Kamala_Harris, Presidency_of_Joe_Biden"
+clinton_2016,news_event,burst,714,39,1151,1865,233,2016-01-01 to 2016-12-19,"Hillary_Clinton, Hillary_Clinton_email_controversy"
+sanders,news_event,burst,280,51,203,483,162,2016-01-01 to 2016-07-31; 2019-02-19 to 2020-04-30; 2021-01-20 to 2021-03-20,Bernie_Sanders
+health_care_repeal,news_event,burst,623,33,622,1245,131,2017-01-04 to 2017-10-31,"Efforts_to_repeal_the_Affordable_Care_Act, American_Health_Care_Act_of_2017"
+pruitt_epa,news_event,burst,160,21,60,220,41,2017-02-17 to 2018-08-05,Scott_Pruitt
+tax_reform_2017,news_event,burst,128,10,111,239,64,2017-09-27 to 2018-02-28,Tax_Cuts_and_Jobs_Act
+united_airlines,news_event,burst,71,6,174,245,44,2017-04-09 to 2017-06-09,United_Express_Flight_3411_incident
+solar_eclipse,news_event,burst,21,9,59,80,23,2017-07-24 to 2017-09-04; 2023-09-16 to 2023-10-28; 2024-03-11 to 2024-04-22,"Solar_eclipse_of_August_21,_2017, Solar_eclipse_of_October_14,_2023, Solar_eclipse_of_April_8,_2024"
+impeachment,news_event,burst,194,25,194,388,122,2019-09-24 to 2020-03-05; 2021-01-06 to 2021-03-13,"First_impeachment_of_Donald_Trump, Second_impeachment_of_Donald_Trump"
+capitol_attack,news_event,burst,84,16,197,281,117,2021-01-06 to 2021-03-06; 2022-06-09 to 2022-08-09; 2022-12-19 to 2023-01-31,"January_6_United_States_Capitol_attack, United_States_House_Select_Committee_on_the_January_6_Attack"
+blm_protests,news_event,burst,111,10,233,344,135,2020-05-25 to 2020-09-30,"George_Floyd_protests, Black_Lives_Matter"
+murder_hornets,news_event,burst,27,8,192,219,16,2020-05-02 to 2020-07-31,Asian_giant_hornet
+tiger_king,news_event,burst,15,7,117,132,20,2020-03-20 to 2020-06-20,Tiger_King
+stimulus,news_event,burst,86,22,65,151,49,2020-03-18 to 2020-05-31; 2020-12-01 to 2021-04-30,"Economic_Impact_Payment, CARES_Act"
+space_billionaires,news_event,burst,99,12,513,612,109,2021-07-01 to 2021-10-31,"Blue_Origin_NS-16, Virgin_Galactic_Unity_22, Space_tourism"
+crypto,news_event,burst,962,85,548,1510,210,2017-11-01 to 2018-02-28; 2021-01-01 to 2022-12-31,"Bitcoin, Cryptocurrency_bubble, Non-fungible_token, Bankruptcy_of_FTX"
+supply_chain,news_event,burst,382,54,70,452,99,2021-03-23 to 2022-12-31,2021–2023_global_supply_chain_crisis
+inflation,news_event,burst,1031,83,328,1359,166,2021-06-01 to 2023-12-31,"2021–2023_inflation_surge, 2022–2023_United_States_egg_shortage"
+ukraine_war,news_event,burst,311,52,315,626,141,2022-02-10 to 2024-12-31,"Russian_invasion_of_Ukraine, Vladimir_Putin, Volodymyr_Zelenskyy"
+musk_twitter,news_event,burst,539,59,876,1415,179,2022-04-04 to 2023-12-31,"Acquisition_of_Twitter_by_Elon_Musk, Elon_Musk"
+wordle,news_event,burst,68,14,133,201,45,2022-01-01 to 2022-06-30,Wordle
+oscars_slap,news_event,burst,71,3,50,121,23,2022-03-27 to 2022-05-27,Will_Smith–Chris_Rock_slapping_incident
+roe_dobbs,news_event,burst,63,17,149,212,86,2022-05-02 to 2022-11-08,"Dobbs_v._Jackson_Women's_Health_Organization, Roe_v._Wade"
+british_royals,news_event,burst,414,22,269,683,97,2018-04-19 to 2018-06-19; 2020-01-08 to 2020-03-31; 2021-03-07 to 2021-04-30; 2022-05-02 to 2022-06-30; 2022-09-08 to 2022-11-08; 2023-01-05 to 2023-02-28; 2023-04-08 to 2023-06-06,"Death_and_state_funeral_of_Elizabeth_II, Coronation_of_Charles_III_and_Camilla, Wedding_of_Prince_Harry_and_Meghan_Markle, Spare_(memoir)"
+ai_chatbots,news_event,burst,1119,59,365,1484,198,2022-11-30 to 2024-12-31,"ChatGPT, Generative_artificial_intelligence, OpenAI"
+taylor_swift,news_event,burst,127,35,72,199,75,2023-03-17 to 2024-12-31,"Taylor_Swift, The_Eras_Tour"
+barbenheimer,news_event,burst,429,10,137,566,72,2023-06-23 to 2023-09-21,"Barbenheimer, Barbie_(film), Oppenheimer_(film)"
+ozempic,news_event,burst,267,30,0,267,30,2022-08-16 to 2024-12-31,Semaglutide
+trump_indictments,news_event,burst,114,27,77,191,72,2018-03-01 to 2018-05-31; 2023-03-18 to 2024-12-31,"Indictments_against_Donald_Trump, Stormy_Daniels–Donald_Trump_scandal"
+super_bowl,news_event,burst,58,25,117,175,80,2017-01-08 to 2017-02-19; 2018-01-07 to 2018-02-18; 2019-01-06 to 2019-02-17; 2020-01-05 to 2020-02-16; 2021-01-10 to 2021-02-21; 2022-01-16 to 2022-02-27; 2023-01-15 to 2023-02-26; 2024-01-14 to 2024-02-25,"Super_Bowl_LI, Super_Bowl_LII, Super_Bowl_LIII, Super_Bowl_LIV, Super_Bowl_LV, Super_Bowl_LVI, Super_Bowl_LVII, Super_Bowl_LVIII"
+olympics,news_event,burst,165,19,791,956,112,2016-07-08 to 2016-09-04; 2018-01-12 to 2018-03-11; 2021-06-25 to 2021-08-22; 2022-01-07 to 2022-03-06,"2016_Summer_Olympics, 2018_Winter_Olympics, 2020_Summer_Olympics, 2022_Winter_Olympics"
+pokemon_go,news_event,burst,189,12,106,295,62,2016-07-06 to 2016-10-31,Pokémon_Go
+spy_balloon,news_event,burst,14,5,54,68,26,2023-01-28 to 2023-03-31,2023_Chinese_balloon_incident
+space_force,news_event,burst,104,21,85,189,41,2018-06-18 to 2020-06-30,United_States_Space_Force
+tiktok_social,control,burst,4142,354,0,4142,354,2016-01-01 to 2024-12-31,"TikTok, Instagram, Influencer_marketing"
+streaming,control,burst,1263,215,0,1263,215,2016-01-01 to 2024-12-31,Netflix
+rideshare,control,burst,3085,266,0,3085,266,2016-01-01 to 2024-12-31,Uber
+coffee_chains,control,burst,1479,169,0,1479,169,2016-01-01 to 2024-12-31,Starbucks
+food_fads,control,burst,16454,337,0,16454,337,2016-01-01 to 2024-12-31,"Gluten-free_diet, Veganism"

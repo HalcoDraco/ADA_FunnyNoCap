@@ -1,0 +1,57 @@
+{
+  "status": "published",
+  "repository": "thatsfunnynocap/newyorker-caption-features",
+  "version": "1.0",
+  "archive_bytes": 5064650270,
+  "archive_sha256": "63fa35d77fd221b06afa3e63357eef4a0db0e060fe9360ed5b0489600ca2ce3d",
+  "payload_files": 6500,
+  "captions": 2279945,
+  "pools": 382,
+  "dataset_card": "docs/huggingface_dataset_card.md",
+  "validation": {
+    "all_archive_checksums_match": true,
+    "all_382_indices_without_original_caption_text": true,
+    "elapsed_seconds": 8.703732874942943
+  },
+  "standalone_real_source_restoration": [
+    540,
+    636,
+    643
+  ],
+  "tests": "77 passed",
+  "public": true,
+  "remote_repository_created": true,
+  "url": "https://huggingface.co/datasets/thatsfunnynocap/newyorker-caption-features",
+  "revision": "e32047dfeece097a5b53bcb8905dfab9ce60eada",
+  "tag": "v1.0",
+  "remote_archive_sha256_verified": true,
+  "files": [
+    ".gitattributes",
+    "LICENSE.md",
+    "README.md",
+    "ada_features_fp16_v1.zip",
+    "metadata/contests.parquet",
+    "release.json",
+    "reports/corpus_feature_generation.json",
+    "reports/corpus_reference_minilm_validation.json",
+    "reports/fp16_storage_validation.json",
+    "restore_inputs.py"
+  ],
+  "published_on": "2026-12-12",
+  "anonymous_download_verified": true,
+  "anonymous_inventory_pools": 382,
+  "anonymous_inventory_captions": 2279945,
+  "public_archive_metadata_sha256_verified": true,
+  "presentation_revision": "1957854e02504309dfc9e8d60aded690dcf698eb",
+  "presentation_changes": "Exposure labels and a short guide to the archive/viewer; v1.0 feature payload unchanged",
+  "clean_restoration": {
+    "captions": 2279945,
+    "pools": 382,
+    "input_tables_exact": true,
+    "image_hashes_exact": true,
+    "original_bundle_untouched": true,
+    "archive_sha256_checked": true,
+    "download_source": "byte-identical previously verified public archive, reused locally"
+  },
+  "download_option_default": false
+}

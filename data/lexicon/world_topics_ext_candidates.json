@@ -1,0 +1,2807 @@
+{
+ "version": "ext_candidates",
+ "frozen": false,
+ "drafted_on": "2026-12-13",
+ "note": "Draft candidate lexicon for world_topics_ext_v1 (NOT frozen). Same format as v1 (include / ambiguous+context / exclude / broad; case-insensitive, word-bounded) plus: active = [start, end] ranges where the topic counts as news (from event dates, never from caption spikes; basis in active_basis); dated_include = [pattern, start, end] includes valid only for contests with a deadline in the range (src/models/ch3x_topics.tag_dated); kind in news_event / persistent_politics / persistent_issue / control; source v1 or burst (caption term bursts, exploratory set); wiki = Wikipedia article(s). Seeds chosen from caption text only (no votes or ratings).",
+ "topics": {
+  "shutdown": {
+   "include": [
+    "shutdowns?",
+    "government (?:is )?shut ?down",
+    "shut ?down the government"
+   ],
+   "ambiguous": [
+    "shut ?down",
+    "furlough\\w*"
+   ],
+   "context": [
+    "government",
+    "federal",
+    "congress",
+    "trump",
+    "walls?",
+    "pelosi",
+    "tsa",
+    "park rangers?",
+    "national parks?",
+    "paychecks?",
+    "washington",
+    "senate",
+    "president",
+    "schumer",
+    "mcconnell",
+    "park\\w*",
+    "irs"
+   ],
+   "exclude": [
+    "l[- ]?train shut ?down",
+    "shut ?down (?:of )?the l[- ]?train",
+    "l[- ]?(?:train )?shut ?downs?"
+   ],
+   "broad": [
+    "shut ?down"
+   ],
+   "kind": "news_event",
+   "wiki": [
+    "2018–2019_United_States_federal_government_shutdown",
+    "January_2018_United_States_federal_government_shutdown"
+   ],
+   "active": [
+    [
+     "2018-01-20",
+     "2018-02-28"
+    ],
+    [
+     "2018-12-22",
+     "2019-03-25"
+    ]
+   ],
+   "active_basis": "US federal shutdowns of 20-22 Jan 2018 and 22 Dec 2018-25 Jan 2019, window to 2 months after the end",
+   "source": "v1"
+  },
+  "border_wall": {
+   "include": [
+    "border walls?",
+    "build(?:s|ing)? (?:a|the|that|this|my|your|his|our|their) (?:big |beautiful |great |new )?wall",
+    "pay for (?:the|that|his|a|my|your|our) wall",
+    "(?:trump|trump's|president's) wall",
+    "wall (?:funding|money)",
+    "steel slats?",
+    "beautiful wall",
+    "boarder walls?"
+   ],
+   "ambiguous": [
+    "walls?"
+   ],
+   "context": [
+    "border",
+    "mexic\\w*",
+    "pay for",
+    "trump",
+    "president",
+    "immigra\\w*",
+    "caravans?",
+    "migrants?",
+    "pelosi",
+    "shutdown",
+    "build\\w*"
+   ],
+   "exclude": [
+    "wall street",
+    "(?:the )?wolf of wall street",
+    "walls? have ears",
+    "off the wall",
+    "fly on the wall",
+    "writing on the wall",
+    "great wall(?: of china)?",
+    "humpty dumpty",
+    "pink floyd"
+   ],
+   "broad": [
+    "walls?"
+   ],
+   "kind": "news_event",
+   "wiki": [
+    "Mexico–United_States_barrier"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2021-01-19"
+    ]
+   ],
+   "active_basis": "Trump's border-wall pledge (campaign 2015-16) to the end of his term (wall funding fights, 2019 national emergency)",
+   "source": "v1"
+  },
+  "us_elections": {
+   "include": [
+    "mid-?terms?",
+    "recounts?",
+    "recounting",
+    "blue wave",
+    "red wave",
+    "elections?",
+    "electoral",
+    "voter (?:fraud|suppression|id|registration|rolls?)",
+    "ballots?",
+    "polling (?:places?|stations?|booths?)",
+    "voting (?:machines?|booths?|rights)",
+    "mail-?in (?:votes?|voting|ballots?)",
+    "absentee ballots?",
+    "stolen election",
+    "stop the steal",
+    "rigged election",
+    "election (?:was )?rigged",
+    "swing states?",
+    "electoral college",
+    "primar(?:y|ies) (?:election|vote|season|debate)s?",
+    "presidential (?:debates?|race|candidates?|campaign)",
+    "caucus(?:es)?"
+   ],
+   "ambiguous": [
+    "vot(?:e|es|ed|ing|ers?)"
+   ],
+   "context": [
+    "democrats?",
+    "republicans?",
+    "gop",
+    "florida",
+    "georgia",
+    "north carolina",
+    "trump",
+    "congress",
+    "senate",
+    "house",
+    "candidates?",
+    "campaign\\w*",
+    "polls?",
+    "fraud",
+    "russia\\w*",
+    "hillary",
+    "biden",
+    "harris",
+    "kamala",
+    "desantis",
+    "haley",
+    "mail\\w*",
+    "count\\w*"
+   ],
+   "exclude": [],
+   "broad": [
+    "vot(?:e|es|ed|ing|ers?)"
+   ],
+   "kind": "news_event",
+   "wiki": [
+    "2016_United_States_presidential_election",
+    "2018_United_States_elections",
+    "2020_United_States_presidential_election",
+    "2022_United_States_elections",
+    "2024_United_States_presidential_election"
+   ],
+   "note": "v1 topic widened to every US election season; 'vote' words need a political context.",
+   "active": [
+    [
+     "2016-02-01",
+     "2016-12-19"
+    ],
+    [
+     "2018-08-01",
+     "2018-12-11"
+    ],
+    [
+     "2020-02-03",
+     "2021-01-20"
+    ],
+    [
+     "2022-08-01",
+     "2022-12-06"
+    ],
+    [
+     "2024-01-15",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "US federal election seasons: 2016 (Iowa caucus 1 Feb to Electoral College 19 Dec), 2018 midterms (primaries season to the last recounts), 2020 (Iowa 3 Feb to inauguration 20 Jan 2021, incl. mail-in/fraud claims), 2022 midterms (to the Georgia runoff 6 Dec), 2024 (Iowa caucus 15 Jan on)",
+   "source": "v1"
+  },
+  "kavanaugh": {
+   "include": [
+    "kavanaugh",
+    "blasey",
+    "christine (?:blasey )?ford",
+    "i like beer",
+    "devil'?s triangle",
+    "boof(?:ing|ed)?"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [
+    "supreme court"
+   ],
+   "kind": "news_event",
+   "wiki": [
+    "Brett_Kavanaugh"
+   ],
+   "active": [
+    [
+     "2018-07-09",
+     "2018-11-06"
+    ]
+   ],
+   "active_basis": "nominated 9 Jul 2018, Ford allegations Sep 2018, confirmed 6 Oct 2018; window one month after",
+   "source": "v1"
+  },
+  "amazon_hq2": {
+   "include": [
+    "hq ?2",
+    "amazon(?:'s)? (?:new |second )?(?:headquarters|hq|campus)",
+    "crystal city"
+   ],
+   "ambiguous": [
+    "amazon",
+    "long island city"
+   ],
+   "context": [
+    "queens",
+    "new york",
+    "nyc",
+    "virginia",
+    "headquarters",
+    "tax (?:breaks?|incentives?)",
+    "subsid\\w*",
+    "gentrif\\w*",
+    "cuomo",
+    "de ?blasio",
+    "moving (?:in|here|to)",
+    "hq"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "wiki": [
+    "Amazon_HQ2"
+   ],
+   "active": [
+    [
+     "2017-09-07",
+     "2019-03-14"
+    ]
+   ],
+   "active_basis": "HQ2 search announced 7 Sep 2017, winners 13 Nov 2018, NYC withdrawal 14 Feb 2019 (+1 month)",
+   "source": "v1"
+  },
+  "kondo": {
+   "include": [
+    "kondo",
+    "konmari",
+    "spark(?:s|ed|ing)? (?:\\w+ )?joy",
+    "life-?changing magic"
+   ],
+   "ambiguous": [
+    "tid(?:y|ying|ied)",
+    "declutter\\w*",
+    "tidying up"
+   ],
+   "context": [
+    "joy",
+    "marie",
+    "netflix",
+    "thank (?:it|them|you)",
+    "throw (?:it|them) (?:out|away)"
+   ],
+   "exclude": [],
+   "broad": [
+    "declutter\\w*"
+   ],
+   "kind": "news_event",
+   "wiki": [
+    "Marie_Kondo"
+   ],
+   "active": [
+    [
+     "2019-01-01",
+     "2019-04-30"
+    ]
+   ],
+   "active_basis": "Netflix 'Tidying Up with Marie Kondo' released 1 Jan 2019 (window 4 months)",
+   "source": "v1"
+  },
+  "fyre": {
+   "include": [
+    "fyre",
+    "ja rule",
+    "billy mcfarland"
+   ],
+   "ambiguous": [
+    "festival"
+   ],
+   "context": [
+    "islands?",
+    "bahamas",
+    "influencers?",
+    "scam",
+    "documentary",
+    "netflix",
+    "hulu",
+    "models?",
+    "luxury",
+    "tents?"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "wiki": [
+    "Fyre_Festival"
+   ],
+   "active": [
+    [
+     "2017-04-27",
+     "2017-06-30"
+    ],
+    [
+     "2019-01-14",
+     "2019-03-31"
+    ]
+   ],
+   "active_basis": "festival collapse 27-28 Apr 2017; Hulu and Netflix documentaries 14 and 18 Jan 2019",
+   "source": "v1"
+  },
+  "polar_vortex": {
+   "include": [
+    "polar vortex(?:es)?",
+    "bomb cyclone",
+    "arctic blast"
+   ],
+   "ambiguous": [
+    "vortex(?:es)?"
+   ],
+   "context": [
+    "polar",
+    "freez\\w*",
+    "chicago",
+    "midwest",
+    "winter",
+    "frigid",
+    "arctic",
+    "below zero",
+    "snow\\w*"
+   ],
+   "exclude": [],
+   "broad": [
+    "vortex(?:es)?"
+   ],
+   "kind": "news_event",
+   "wiki": [
+    "Polar_vortex"
+   ],
+   "active": [
+    [
+     "2018-01-01",
+     "2018-02-15"
+    ],
+    [
+     "2019-01-20",
+     "2019-03-15"
+    ],
+    [
+     "2021-02-07",
+     "2021-03-15"
+    ]
+   ],
+   "active_basis": "cold waves: Jan 2018 bomb cyclone, late Jan 2019 North American cold wave, Feb 2021 Texas freeze",
+   "source": "v1"
+  },
+  "brexit": {
+   "include": [
+    "brexit\\w*",
+    "theresa may",
+    "backstop",
+    "article 50",
+    "remainers?",
+    "no-deal"
+   ],
+   "ambiguous": [
+    "theresa",
+    "parliament",
+    "british",
+    "britain",
+    "uk"
+   ],
+   "context": [
+    "deal",
+    "eu",
+    "europe\\w*",
+    "leave",
+    "vote\\w*",
+    "may"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "wiki": [
+    "Brexit"
+   ],
+   "active": [
+    [
+     "2016-02-20",
+     "2021-01-31"
+    ]
+   ],
+   "active_basis": "referendum called 20 Feb 2016, vote 23 Jun 2016, withdrawal 31 Jan 2020, transition end 31 Dec 2020 (+1 month)",
+   "source": "v1"
+  },
+  "banksy": {
+   "include": [
+    "banksy",
+    "girl with (?:a |the )?balloon",
+    "love is in the bin"
+   ],
+   "ambiguous": [
+    "sotheby'?s",
+    "auction\\w*"
+   ],
+   "context": [
+    "shred\\w*",
+    "paintings?",
+    "art\\w*",
+    "canvas",
+    "frame",
+    "million"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "wiki": [
+    "Banksy"
+   ],
+   "active": [
+    [
+     "2018-10-05",
+     "2018-12-05"
+    ]
+   ],
+   "active_basis": "'Girl with Balloon' shredded at Sotheby's 5 Oct 2018 (window 2 months)",
+   "source": "v1"
+  },
+  "anti_vax": {
+   "include": [
+    "measles",
+    "anti-?vax\\w*",
+    "anti-?vaccin\\w*",
+    "unvaccinated",
+    "vaxx\\w*",
+    "vaccine (?:hesitan\\w*|mandates?|passports?|skeptics?)",
+    "ivermectin",
+    "horse (?:de)?wormer",
+    "my body,? my choice",
+    "(?:not|never|won'?t|refuse to|didn'?t|don'?t) (?:get |be |getting )?(?:\\w+ )?vaccinated",
+    "(?:no|refuse the|against the|skip the) vaccines?"
+   ],
+   "ambiguous": [
+    "vaccin\\w*",
+    "vax\\w*",
+    "jabs?"
+   ],
+   "context": [
+    "autism",
+    "oppos\\w*",
+    "against",
+    "refus\\w*",
+    "never",
+    "microchips?",
+    "bill gates",
+    "5g",
+    "freedom",
+    "mandat\\w*",
+    "hoax",
+    "skeptic\\w*",
+    "poison\\w*",
+    "dangerous",
+    "conspirac\\w*"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "persistent_issue",
+   "wiki": [
+    "Vaccine_hesitancy",
+    "Measles"
+   ],
+   "note": "Split from covid_vaccine: refusal and anti-vaccine language only. v1 used any negation as context, which matched \"Don't worry, I'm vaccinated\"; here negation must sit right before 'vaccinated'.",
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "persistent: counts as current over the whole archive (2016-2024) (measles outbreaks 2019; COVID vaccine refusal and mandates 2021-22)",
+   "source": "v1"
+  },
+  "trump": {
+   "include": [
+    "trumps?",
+    "trump's",
+    "potus",
+    "drumpf",
+    "maga",
+    "make america great(?: again)?",
+    "melania",
+    "ivanka",
+    "mar-a-lago",
+    "covfefe",
+    "mar[- ]a[- ]lago",
+    "president-?elect trump",
+    "president trump"
+   ],
+   "ambiguous": [
+    "donald"
+   ],
+   "context": [
+    "president",
+    "tax\\w*",
+    "white house",
+    "walls?",
+    "putin",
+    "tweet\\w*",
+    "twitter",
+    "golf\\w*",
+    "toupee",
+    "impeach\\w*",
+    "mueller",
+    "border",
+    "russia\\w*",
+    "j\\.?",
+    "orange",
+    "hair",
+    "election",
+    "america",
+    "fake news",
+    "covfefe"
+   ],
+   "exclude": [
+    "donald duck",
+    "trump cards?",
+    "trumped[- ]up",
+    "trumps (?:all|everything|mine|yours|the rest)"
+   ],
+   "broad": [
+    "donald",
+    "white house",
+    "oval office",
+    "small hands",
+    "tiny hands"
+   ],
+   "kind": "persistent_politics",
+   "wiki": [
+    "Donald_Trump"
+   ],
+   "dated_include": [
+    [
+     "the president",
+     "2017-01-20",
+     "2021-01-19"
+    ],
+    [
+     "president-?elect",
+     "2016-11-09",
+     "2017-01-19"
+    ]
+   ],
+   "note": "'the president' counts only during Trump's term (dated_include); 'president-elect' only Nov 2016-Jan 2017.",
+   "active": [
+    [
+     "2015-06-16",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "candidate from 16 Jun 2015, president 20 Jan 2017-20 Jan 2021, then ex-president and 2024 candidate",
+   "source": "v1"
+  },
+  "mueller_russia": {
+   "include": [
+    "mueller",
+    "collu(?:sion|de|ded|ding)",
+    "putin",
+    "kremlin",
+    "special counsel",
+    "witch ?hunts?",
+    "manafort",
+    "comey",
+    "giuliani",
+    "michael cohen",
+    "russian (?:interference|meddling|hack\\w*|bots?|agents?|translator|interpreter|oligarchs?|spies|spy|trolls?)",
+    "(?:interpreter|translator)'?s? (?:meeting )?notes",
+    "helsinki"
+   ],
+   "ambiguous": [
+    "russians?",
+    "russia",
+    "muller",
+    "barr",
+    "cohen",
+    "indict\\w*",
+    "subpoena\\w*",
+    "obstruct\\w*"
+   ],
+   "context": [
+    "trump",
+    "president",
+    "collu\\w*",
+    "election",
+    "hack\\w*",
+    "interfer\\w*",
+    "spy|spies",
+    "meddl\\w*",
+    "notes",
+    "translator",
+    "interpreter",
+    "white house",
+    "investigat\\w*",
+    "evidence",
+    "report",
+    "mueller",
+    "putin",
+    "special counsel",
+    "helsinki",
+    "emails?"
+   ],
+   "exclude": [
+    "russian (?:roulette|dressing|dolls?|ballet|novels?|literature|tea room)"
+   ],
+   "broad": [
+    "russians?",
+    "russia"
+   ],
+   "kind": "persistent_politics",
+   "wiki": [
+    "Robert_Mueller"
+   ],
+   "note": "'putin' is in include: after 2022 Putin captions fall in ukraine_war (in window) and are out of window here.",
+   "active": [
+    [
+     "2016-07-22",
+     "2019-08-31"
+    ]
+   ],
+   "active_basis": "DNC email leak 22 Jul 2016, special counsel 17 May 2017 to report 22 Mar 2019 and testimony 24 Jul 2019",
+   "source": "v1"
+  },
+  "trump_taxes": {
+   "include": [
+    "(?:trump|trump's|trumps|donald|president|president's|potus) (?:\\w+ ){0,3}tax(?:es| returns?| records| documents)"
+   ],
+   "ambiguous": [
+    "tax returns?",
+    "taxes"
+   ],
+   "context": [
+    "trump\\w*",
+    "donald",
+    "president\\w*",
+    "potus",
+    "release\\w*",
+    "his",
+    "white house"
+   ],
+   "exclude": [],
+   "broad": [
+    "tax returns?"
+   ],
+   "kind": "persistent_politics",
+   "wiki": [],
+   "active": [
+    [
+     "2016-05-01",
+     "2022-12-31"
+    ]
+   ],
+   "active_basis": "refusal to release returns (May 2016), NYT tax story 27 Sep 2020, release by House committee 30 Dec 2022",
+   "source": "v1"
+  },
+  "fake_news_media": {
+   "include": [
+    "fake news",
+    "fox news",
+    "fox (?:&|and) friends",
+    "cnn",
+    "msnbc",
+    "hannity",
+    "tucker carlson",
+    "enemy of the people",
+    "breitbart",
+    "alternative facts",
+    "rachel maddow",
+    "maddow",
+    "kellyanne",
+    "alternate facts"
+   ],
+   "ambiguous": [
+    "fox"
+   ],
+   "context": [
+    "news",
+    "channel",
+    "tv",
+    "watch\\w*",
+    "television",
+    "cable"
+   ],
+   "exclude": [],
+   "broad": [
+    "news"
+   ],
+   "kind": "persistent_politics",
+   "wiki": [
+    "Fake_news"
+   ],
+   "active": [
+    [
+     "2016-11-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "'fake news' as a political label from the 2016 campaign on; 'alternative facts' 22 Jan 2017",
+   "source": "v1"
+  },
+  "climate": {
+   "include": [
+    "climate change",
+    "global warming",
+    "climate (?:crisis|deniers?|denial|science|scientists?|skeptics?|hoax|emergency|action|accords?|refugees?)",
+    "paris (?:climate )?(?:accord|agreement)",
+    "greenhouse (?:gas|gases|effect)",
+    "carbon (?:footprint|emissions?|tax|neutral|dioxide)",
+    "green new deal",
+    "fossil fuels?",
+    "rising (?:sea|seas|oceans?|temperatures?)",
+    "sea levels?",
+    "melting (?:ice|glaciers?|ice caps?|polar)",
+    "ice caps?",
+    "greta",
+    "carbon[- ]tax(?:es)?"
+   ],
+   "ambiguous": [
+    "climate",
+    "warming",
+    "carbon",
+    "emissions"
+   ],
+   "context": [
+    "earth",
+    "planet",
+    "weather",
+    "temperatures?",
+    "heat\\w*",
+    "science",
+    "hoax",
+    "deny|denier|denial",
+    "believe",
+    "green",
+    "pollut\\w*",
+    "environment\\w*",
+    "ice"
+   ],
+   "exclude": [
+    "warming up",
+    "warm(?:ing)? up to"
+   ],
+   "broad": [
+    "climate",
+    "warming",
+    "environment\\w*",
+    "pollut\\w*"
+   ],
+   "kind": "persistent_issue",
+   "wiki": [
+    "Global_warming"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "persistent: counts as current over the whole archive (2016-2024)",
+   "source": "v1"
+  },
+  "metoo": {
+   "include": [
+    "#\\s?me ?too\\w*",
+    "metoo\\w*",
+    "me[- ]too (?:movement|era|age|moment|times?|complaints?|claims?|allegations?|accus\\w*|investigation|thing|generation|world|culture|stor(?:y|ies)|lawsuit|defen[cs]e)",
+    "sexual(?:ly)? (?:harass\\w*|assault\\w*|misconduct)",
+    "weinstein"
+   ],
+   "ambiguous": [
+    "me ?too",
+    "time'?s up",
+    "harass\\w*",
+    "inappropriate(?:ly)? touch\\w*"
+   ],
+   "context": [
+    "movement",
+    "era",
+    "assault\\w*",
+    "hr",
+    "human resources",
+    "consent",
+    "allegations?",
+    "accus\\w*",
+    "kavanaugh",
+    "complain\\w*",
+    "lawsuit",
+    "sexual\\w*",
+    "grop\\w*"
+   ],
+   "exclude": [],
+   "broad": [
+    "harass\\w*",
+    "consent"
+   ],
+   "kind": "persistent_issue",
+   "wiki": [
+    "Me_Too_movement"
+   ],
+   "active": [
+    [
+     "2017-10-05",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "Weinstein reporting 5 Oct 2017 and #MeToo from 15 Oct 2017 on",
+   "source": "v1"
+  },
+  "game_of_thrones": {
+   "include": [
+    "game of thrones",
+    "winter is coming",
+    "khaleesi",
+    "daenerys",
+    "jon snow",
+    "john snow",
+    "cersei",
+    "lannisters?",
+    "targaryens?",
+    "white walkers?",
+    "iron throne",
+    "night'?s watch",
+    "hodor",
+    "tyrion",
+    "westeros",
+    "mother of dragons",
+    "house stark"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "Game_of_Thrones"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "control topic (pop culture, evergreen): whole archive",
+   "source": "v1"
+  },
+  "dating_apps": {
+   "include": [
+    "tinder",
+    "bumble",
+    "ok ?cupid",
+    "match\\.com",
+    "e-?harmony",
+    "grindr",
+    "swip(?:e|ed|ing) (?:left|right)",
+    "dating (?:apps?|sites?|profiles?)",
+    "online dating",
+    "tindr"
+   ],
+   "ambiguous": [
+    "hinge"
+   ],
+   "context": [
+    "dat\\w+",
+    "apps?",
+    "profiles?",
+    "swip\\w*",
+    "match\\w*"
+   ],
+   "exclude": [
+    "bumble ?bees?",
+    "flight of the bumble ?\\w*",
+    "bumble beast"
+   ],
+   "broad": [
+    "your profile",
+    "profile pic(?:ture)?s?"
+   ],
+   "kind": "control",
+   "wiki": [
+    "Tinder_(app)"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "control topic (brand): whole archive",
+   "source": "v1"
+  },
+  "amazon": {
+   "include": [
+    "amazon",
+    "alexa",
+    "bezos",
+    "prime (?:delivery|day|members?|membership|now|video|shipping)"
+   ],
+   "ambiguous": [
+    "prime"
+   ],
+   "context": [
+    "deliver\\w*",
+    "order\\w*",
+    "shipping"
+   ],
+   "exclude": [
+    "amazon (?:river|rain ?forests?|jungle|basin|women|warriors?|tribes?|cruises?)",
+    "amazonian"
+   ],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "Amazon_(company)"
+   ],
+   "note": "'bezos' stays here; the space flights of 2021 are in space_billionaires.",
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "control topic (brand): whole archive",
+   "source": "v1"
+  },
+  "covid": {
+   "include": [
+    "covid\\w*",
+    "coronavirus\\w*",
+    "corona ?virus\\w*",
+    "covid-19",
+    "pandemic\\w*",
+    "social(?:ly)? distanc\\w*",
+    "quarantin\\w*",
+    "lockdowns?",
+    "locked down",
+    "self-?isolat\\w*",
+    "shelter(?:ing)?[- ]in[- ]place",
+    "flatten(?:ing)? the curve",
+    "toilet paper",
+    "hand sanitizers?",
+    "sanitiz\\w*",
+    "(?:six|6) (?:feet|ft\\.?)(?: apart| away)?",
+    "fauci",
+    "hydroxychloroquine",
+    "n-?95s?",
+    "ppe",
+    "essential workers?",
+    "face ?masks?",
+    "mask (?:mandates?|wearing)",
+    "wear(?:ing)? (?:a |your |the |his |her |their )?masks?",
+    "masks? (?:on|up)",
+    "unmasked",
+    "anti-?maskers?",
+    "omicron",
+    "delta variant",
+    "new variants?",
+    "super-?spread\\w*",
+    "herd immunity",
+    "contact tracing",
+    "wuhan",
+    "pre-?pandemic",
+    "post-?pandemic",
+    "new normal"
+   ],
+   "ambiguous": [
+    "corona",
+    "virus\\w*",
+    "masks?",
+    "masked",
+    "distance",
+    "isolation",
+    "bubble",
+    "variants?"
+   ],
+   "context": [
+    "social",
+    "covid\\w*",
+    "pandemic",
+    "quarantin\\w*",
+    "lockdown",
+    "vaccin\\w*",
+    "feet",
+    "apart",
+    "wear\\w*",
+    "infect\\w*",
+    "spread\\w*",
+    "outbreak",
+    "cdc",
+    "safe",
+    "home",
+    "germs?",
+    "sick",
+    "test\\w*",
+    "symptoms?",
+    "zoom",
+    "fauci",
+    "immun\\w*"
+   ],
+   "exclude": [
+    "corona (?:beer|extra|light|lime)",
+    "computer virus\\w*",
+    "anti-?virus (?:software|program)",
+    "(?:halloween|ski|gas|sleep|facial|mud|eye|oxygen|scuba|catcher'?s?|fencing|hockey|death|clown|venetian|carnival|lone ranger|zorro|batman|superman) masks?",
+    "masked (?:man|bandit|ball|crusader|singer|avenger)"
+   ],
+   "broad": [
+    "masks?",
+    "virus\\w*",
+    "corona",
+    "zoom",
+    "distance"
+   ],
+   "kind": "news_event",
+   "active": [
+    [
+     "2020-01-20",
+     "2023-05-11"
+    ]
+   ],
+   "active_basis": "first US case 20 Jan 2020 (WHO pandemic 11 Mar 2020) to the end of the US public health emergency 11 May 2023",
+   "wiki": [
+    "COVID-19_pandemic",
+    "COVID-19_lockdowns",
+    "Social_distancing",
+    "Face_masks_during_the_COVID-19_pandemic"
+   ],
+   "note": "Super-event. 'corona beer', computer viruses and costume masks are removed by exclude before matching.",
+   "source": "burst"
+  },
+  "covid_vaccine": {
+   "include": [
+    "vaccinated",
+    "vaccination\\w*",
+    "(?:covid|corona) ?vaccin\\w*",
+    "pfizer",
+    "moderna",
+    "booster(?: shots?| jabs?)?",
+    "fully vaxx?ed",
+    "vax(?:xed|ed)",
+    "vaccin\\w*",
+    "vaccine cards?",
+    "vax cards?",
+    "j&j",
+    "johnson ?& ?johnson",
+    "astra ?zeneca",
+    "first (?:dose|shot)",
+    "second (?:dose|shot)",
+    "jabbed"
+   ],
+   "ambiguous": [
+    "shots?",
+    "jabs?",
+    "doses?"
+   ],
+   "context": [
+    "covid\\w*",
+    "pandemic",
+    "pfizer",
+    "moderna",
+    "booster",
+    "vaccin\\w*",
+    "appointment",
+    "immun\\w*",
+    "cdc"
+   ],
+   "exclude": [
+    "flu shots?",
+    "rabies (?:shot|vaccin\\w*)\\w*",
+    "distemper"
+   ],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2020-11-09",
+     "2023-05-11"
+    ]
+   ],
+   "active_basis": "Pfizer efficacy announcement 9 Nov 2020, US rollout 14 Dec 2020, boosters Sep 2021, to the end of the US public health emergency 11 May 2023",
+   "wiki": [
+    "COVID-19_vaccine",
+    "COVID-19_vaccination_in_the_United_States"
+   ],
+   "note": "Split from anti_vax (refusal language). A caption can match both. Any 'vaccine' word counts inside the window (2020-11 to 2023-05), where it almost always means the COVID vaccine.",
+   "source": "burst"
+  },
+  "remote_work": {
+   "include": [
+    "zoom (?:calls?|meetings?|backgrounds?|happy hours?|dates?|sessions?|classes?|wedding|fatigue)",
+    "on zoom",
+    "via zoom",
+    "over zoom",
+    "zoom(?:ing|ed) (?:in|with) (?:from|on) (?:home|the|my)",
+    "you'?re (?:on )?mute(?:d)?",
+    "unmute\\w*",
+    "work(?:ing)? (?:from|at) home",
+    "wfh",
+    "work(?:ing)? remotely",
+    "remote (?:work\\w*|learning|meetings?|office)",
+    "home ?school(?:ing|ed)?",
+    "back to the office",
+    "return to (?:the )?office",
+    "hybrid (?:work|schedule|office)",
+    "facetime",
+    "microsoft teams",
+    "google meet"
+   ],
+   "ambiguous": [
+    "zoom\\w*",
+    "mute\\w*"
+   ],
+   "context": [
+    "calls?",
+    "meetings?",
+    "camera",
+    "screen",
+    "background",
+    "video",
+    "office",
+    "home",
+    "boss",
+    "colleagues?",
+    "cowork\\w*",
+    "work\\w*"
+   ],
+   "exclude": [
+    "zoom (?:lens|in on|out)",
+    "zoom(?:ing|ed)? (?:around|by|past|off|away|through|down|up)"
+   ],
+   "broad": [
+    "zoom\\w*",
+    "remote\\w*"
+   ],
+   "kind": "news_event",
+   "active": [
+    [
+     "2020-03-15",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "US stay-at-home orders and school closures from mid-March 2020; remote/hybrid work stays a news topic after (return-to-office fights 2022-24)",
+   "wiki": [
+    "Zoom_Video_Communications",
+    "Remote_work",
+    "Impact_of_the_COVID-19_pandemic_on_education"
+   ],
+   "note": "'zoom' alone is a camera/speed word: it needs a meeting context; 'zoom in/out', 'zoom past' are removed.",
+   "source": "burst"
+  },
+  "karen": {
+   "include": [
+    "karens",
+    "ok,? karen",
+    "calm down,? karen",
+    "karen'?s? (?:want(?:s|ed)?|need(?:s)?|ask(?:s|ed|ing)?) (?:to )?(?:speak|talk) (?:to|with)",
+    "(?:speak|talk) (?:to|with) (?:the|your|a|my) manager"
+   ],
+   "ambiguous": [
+    "karen"
+   ],
+   "context": [
+    "manager",
+    "complain\\w*",
+    "entitled",
+    "mask\\w*",
+    "call(?:ing)? the (?:police|cops)",
+    "police",
+    "cops",
+    "privilege\\w*",
+    "white",
+    "rights",
+    "freedom",
+    "rude",
+    "demand\\w*",
+    "permit",
+    "hoa"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2020-05-25",
+     "2021-12-31"
+    ]
+   ],
+   "active_basis": "'Karen' slang became a national story after the Central Park birdwatching incident (25 May 2020); window to end 2021 (fixed, no event end)",
+   "wiki": [
+    "Karen_(slang)"
+   ],
+   "note": "Karen is also an ordinary first name in captions (wife, colleague): bare 'Karen' needs a complaint/manager context.",
+   "source": "burst"
+  },
+  "biden": {
+   "include": [
+    "biden\\w*",
+    "sleepy joe",
+    "president biden",
+    "kamala",
+    "dark brandon",
+    "let'?s go,? brandon"
+   ],
+   "ambiguous": [
+    "joe"
+   ],
+   "context": [
+    "president",
+    "election",
+    "vote\\w*",
+    "trump",
+    "white house",
+    "democrat\\w*",
+    "sleepy",
+    "old",
+    "age",
+    "campaign\\w*"
+   ],
+   "exclude": [
+    "joe exotic",
+    "joe rogan",
+    "joe (?:six|6)-?pack",
+    "cup of joe",
+    "g\\.?i\\.? joe",
+    "joe schmo",
+    "average joe",
+    "joe camel",
+    "joe namath",
+    "joe pesci",
+    "joe montana",
+    "joe dimaggio"
+   ],
+   "broad": [],
+   "dated_include": [
+    [
+     "the president",
+     "2021-01-20",
+     "2024-12-31"
+    ]
+   ],
+   "kind": "persistent_politics",
+   "active": [
+    [
+     "2019-04-25",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "campaign launch 25 Apr 2019, president 20 Jan 2021 to the end of the archive",
+   "wiki": [
+    "Joe_Biden",
+    "Kamala_Harris",
+    "Presidency_of_Joe_Biden"
+   ],
+   "note": "'the president' counts for Biden only from 20 Jan 2021 (dated_include); generic presidents in drawings are a known risk.",
+   "source": "burst"
+  },
+  "clinton_2016": {
+   "include": [
+    "hillary\\w*",
+    "hilary",
+    "clinton\\w*",
+    "crooked hillary",
+    "her e-?mails?",
+    "lock her up",
+    "nasty woman",
+    "basket of deplorables",
+    "deplorables?",
+    "i'?m with her",
+    "glass ceiling",
+    "private (?:e-?mail )?server"
+   ],
+   "ambiguous": [
+    "e-?mails?",
+    "servers?"
+   ],
+   "context": [
+    "hillary",
+    "hilary",
+    "clinton\\w*",
+    "trump",
+    "election",
+    "vote\\w*",
+    "campaign\\w*",
+    "candidate",
+    "democrat\\w*",
+    "comey",
+    "fbi",
+    "president",
+    "deleted?"
+   ],
+   "exclude": [
+    "bill clinton",
+    "george clinton",
+    "clinton (?:era|administration|years)"
+   ],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2016-01-01",
+     "2016-12-19"
+    ]
+   ],
+   "active_basis": "Clinton's 2016 campaign (primaries from Feb 2016), Comey letter 28 Oct, election 8 Nov, Electoral College 19 Dec 2016",
+   "wiki": [
+    "Hillary_Clinton",
+    "Hillary_Clinton_email_controversy"
+   ],
+   "note": "'glass ceiling' is generic office talk outside 2016: kept as include only because the window is 2016.",
+   "source": "burst"
+  },
+  "sanders": {
+   "include": [
+    "bernie\\w*",
+    "feel the bern",
+    "bernie'?s mittens",
+    "bernie sanders"
+   ],
+   "ambiguous": [
+    "sanders",
+    "mittens"
+   ],
+   "context": [
+    "bernie",
+    "socialis\\w*",
+    "inaugur\\w*",
+    "democrat\\w*",
+    "vermont",
+    "senator",
+    "campaign\\w*",
+    "election",
+    "chair"
+   ],
+   "exclude": [
+    "colonel sanders",
+    "sarah (?:huckabee )?sanders",
+    "huckabee",
+    "kitten'?s? mittens",
+    "three little kittens"
+   ],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2016-01-01",
+     "2016-07-31"
+    ],
+    [
+     "2019-02-19",
+     "2020-04-30"
+    ],
+    [
+     "2021-01-20",
+     "2021-03-20"
+    ]
+   ],
+   "active_basis": "2016 primaries (to the DNC 25-28 Jul 2016), 2020 campaign (19 Feb 2019 to suspension 8 Apr 2020), inauguration mittens meme 20 Jan 2021",
+   "wiki": [
+    "Bernie_Sanders"
+   ],
+   "source": "burst"
+  },
+  "health_care_repeal": {
+   "include": [
+    "obamacare",
+    "obama ?care",
+    "affordable care act",
+    "trumpcare",
+    "pre-?existing (?:medical )?conditions?",
+    "repeal and replace",
+    "ahca",
+    "health ?care (?:bill|plan|reform|repeal)",
+    "single[- ]payer",
+    "medicare for all"
+   ],
+   "ambiguous": [
+    "aca",
+    "repeal\\w*"
+   ],
+   "context": [
+    "health\\w*",
+    "insurance",
+    "obamacare",
+    "congress",
+    "senate",
+    "republicans?",
+    "trump",
+    "coverage",
+    "replace"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2017-01-04",
+     "2017-10-31"
+    ]
+   ],
+   "active_basis": "ACA repeal effort: Congress starts repeal 4 Jan 2017, AHCA 6 Mar-4 May 2017, Senate 'skinny repeal' fails 28 Jul, Graham-Cassidy dropped 26 Sep 2017",
+   "wiki": [
+    "Efforts_to_repeal_the_Affordable_Care_Act",
+    "American_Health_Care_Act_of_2017"
+   ],
+   "note": "'pre-existing condition' is a common doctor joke too: precision should be checked.",
+   "source": "burst"
+  },
+  "pruitt_epa": {
+   "include": [
+    "pruitt",
+    "scott pruitt"
+   ],
+   "ambiguous": [
+    "epa"
+   ],
+   "context": [
+    "trump",
+    "pruitt",
+    "regulat\\w*",
+    "pollut\\w*",
+    "environment\\w*",
+    "administrator",
+    "cut\\w*",
+    "climate",
+    "coal",
+    "clean"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2017-02-17",
+     "2018-08-05"
+    ]
+   ],
+   "active_basis": "Scott Pruitt EPA administrator 17 Feb 2017 to resignation 5 Jul 2018 (+1 month); ethics scandals spring 2018",
+   "wiki": [
+    "Scott_Pruitt"
+   ],
+   "source": "burst"
+  },
+  "tax_reform_2017": {
+   "include": [
+    "tax (?:cuts?|reform|bill|plan|overhaul)s?(?: and jobs act)?",
+    "tcja",
+    "tax cuts and jobs act",
+    "salt deduction"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2017-09-27",
+     "2018-02-28"
+    ]
+   ],
+   "active_basis": "GOP tax framework 27 Sep 2017, Tax Cuts and Jobs Act signed 22 Dec 2017 (+2 months)",
+   "wiki": [
+    "Tax_Cuts_and_Jobs_Act"
+   ],
+   "source": "burst"
+  },
+  "united_airlines": {
+   "include": [
+    "united airlines?",
+    "re-?accommodat\\w*",
+    "overbook\\w*",
+    "dragged off (?:the|a|of) (?:plane|flight)",
+    "bumped from (?:the|a|my) flight"
+   ],
+   "ambiguous": [
+    "united"
+   ],
+   "context": [
+    "flight",
+    "plane",
+    "airline",
+    "passengers?",
+    "drag\\w*",
+    "seat",
+    "fly\\w*",
+    "boarding"
+   ],
+   "exclude": [
+    "united (?:states|nations|kingdom|way)"
+   ],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2017-04-09",
+     "2017-06-09"
+    ]
+   ],
+   "active_basis": "passenger dragged off United Express flight 3411 on 9 Apr 2017 (window 2 months)",
+   "wiki": [
+    "United_Express_Flight_3411_incident"
+   ],
+   "source": "burst"
+  },
+  "solar_eclipse": {
+   "include": [
+    "(?:solar|total|annular) eclipses?",
+    "eclipse (?:glasses|viewing|chasers?)",
+    "path of totality",
+    "totality"
+   ],
+   "ambiguous": [
+    "eclipse"
+   ],
+   "context": [
+    "sun",
+    "moon",
+    "solar",
+    "glasses",
+    "dark\\w*",
+    "look\\w*",
+    "watch\\w*",
+    "sky",
+    "view\\w*",
+    "total\\w*"
+   ],
+   "exclude": [
+    "eclipsed",
+    "total eclipse of the heart"
+   ],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2017-07-24",
+     "2017-09-04"
+    ],
+    [
+     "2023-09-16",
+     "2023-10-28"
+    ],
+    [
+     "2024-03-11",
+     "2024-04-22"
+    ]
+   ],
+   "active_basis": "scheduled US eclipses (4 weeks before to 2 weeks after): total 21 Aug 2017, annular 14 Oct 2023, total 8 Apr 2024",
+   "wiki": [
+    "Solar_eclipse_of_August_21,_2017",
+    "Solar_eclipse_of_October_14,_2023",
+    "Solar_eclipse_of_April_8,_2024"
+   ],
+   "source": "burst"
+  },
+  "impeachment": {
+   "include": [
+    "impeach\\w*",
+    "quid pro quo",
+    "whistle-?blow\\w*",
+    "perfect (?:phone )?call",
+    "articles of impeachment"
+   ],
+   "ambiguous": [
+    "ukrain\\w*",
+    "zelensk\\w*",
+    "giuliani"
+   ],
+   "context": [
+    "trump",
+    "call",
+    "president",
+    "impeach\\w*",
+    "aid",
+    "biden",
+    "hunter",
+    "investigat\\w*",
+    "favor"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2019-09-24",
+     "2020-03-05"
+    ],
+    [
+     "2021-01-06",
+     "2021-03-13"
+    ]
+   ],
+   "active_basis": "first Trump impeachment: inquiry 24 Sep 2019 to acquittal 5 Feb 2020; second: Capitol attack 6 Jan, impeached 13 Jan, acquitted 13 Feb 2021 (+1 month)",
+   "wiki": [
+    "First_impeachment_of_Donald_Trump",
+    "Second_impeachment_of_Donald_Trump"
+   ],
+   "note": "'whistleblower' is generic (and a referee joke): counted only in the windows.",
+   "source": "burst"
+  },
+  "capitol_attack": {
+   "include": [
+    "insurrection\\w*",
+    "capitol (?:riot\\w*|attack|siege|breach)",
+    "storm(?:ed|ing)? the capitol",
+    "january (?:6|6th|sixth)",
+    "jan\\.? (?:6|6th)",
+    "j6",
+    "qanon",
+    "proud boys",
+    "oath keepers",
+    "shaman",
+    "hang mike pence"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2021-01-06",
+     "2021-03-06"
+    ],
+    [
+     "2022-06-09",
+     "2022-08-09"
+    ],
+    [
+     "2022-12-19",
+     "2023-01-31"
+    ]
+   ],
+   "active_basis": "attack on the Capitol 6 Jan 2021 (+2 months); House select committee hearings from 9 Jun 2022; final report 19-22 Dec 2022",
+   "wiki": [
+    "January_6_United_States_Capitol_attack",
+    "United_States_House_Select_Committee_on_the_January_6_Attack"
+   ],
+   "source": "burst"
+  },
+  "blm_protests": {
+   "include": [
+    "black lives matter",
+    "blm",
+    "black lives",
+    "all lives matter",
+    "blue lives matter",
+    "defund(?:ing)? the police",
+    "defund\\w*",
+    "george floyd",
+    "systemic racism",
+    "i can'?t breathe",
+    "take a knee",
+    "taking a knee",
+    "kneel(?:ing)? (?:during|for) the (?:anthem|national anthem)"
+   ],
+   "ambiguous": [
+    "protest\\w*",
+    "riots?",
+    "kneel\\w*"
+   ],
+   "context": [
+    "police",
+    "cops?",
+    "racis\\w*",
+    "black",
+    "justice",
+    "floyd",
+    "anthem",
+    "nfl",
+    "kaepernick"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2020-05-25",
+     "2020-09-30"
+    ]
+   ],
+   "active_basis": "murder of George Floyd 25 May 2020 and the protests of summer 2020 (to end of Sep 2020)",
+   "wiki": [
+    "George_Floyd_protests",
+    "Black_Lives_Matter"
+   ],
+   "note": "NFL anthem kneeling (Sep 2017) is out of window here; could be a separate 2017 range if W1 lists it.",
+   "source": "burst"
+  },
+  "murder_hornets": {
+   "include": [
+    "murder hornets?",
+    "asian giant hornets?"
+   ],
+   "ambiguous": [
+    "hornets?"
+   ],
+   "context": [
+    "murder\\w*",
+    "asian",
+    "giant",
+    "killer",
+    "2020",
+    "covid\\w*",
+    "pandemic",
+    "invasion",
+    "invasive"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2020-05-02",
+     "2020-07-31"
+    ]
+   ],
+   "active_basis": "NYT 'murder hornets' story 2 May 2020 (window 3 months)",
+   "wiki": [
+    "Asian_giant_hornet"
+   ],
+   "source": "burst"
+  },
+  "tiger_king": {
+   "include": [
+    "tiger king",
+    "joe exotic",
+    "carole baskin",
+    "carole fucking baskin"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2020-03-20",
+     "2020-06-20"
+    ]
+   ],
+   "active_basis": "Netflix 'Tiger King' released 20 Mar 2020 (window 3 months)",
+   "wiki": [
+    "Tiger_King"
+   ],
+   "source": "burst"
+  },
+  "stimulus": {
+   "include": [
+    "stimulus (?:checks?|payments?|package|bill|money)",
+    "stimmy",
+    "cares act",
+    "ppp loans?",
+    "paycheck protection"
+   ],
+   "ambiguous": [
+    "stimulus"
+   ],
+   "context": [
+    "check\\w*",
+    "government",
+    "covid\\w*",
+    "pandemic",
+    "trump",
+    "biden",
+    "congress",
+    "\\$\\d+",
+    "1,?200",
+    "600",
+    "1,?400"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2020-03-18",
+     "2020-05-31"
+    ],
+    [
+     "2020-12-01",
+     "2021-04-30"
+    ]
+   ],
+   "active_basis": "CARES Act checks (passed 27 Mar 2020); Dec 2020 relief bill and American Rescue Plan checks (signed 11 Mar 2021)",
+   "wiki": [
+    "Economic_Impact_Payment",
+    "CARES_Act"
+   ],
+   "source": "burst"
+  },
+  "space_billionaires": {
+   "include": [
+    "blue origin",
+    "virgin galactic",
+    "branson",
+    "space ?x",
+    "billionaires? (?:in|to) space",
+    "space (?:tourism|tourists?|race)",
+    "shatner"
+   ],
+   "ambiguous": [
+    "bezos\\w*",
+    "musk\\w*",
+    "elon\\w*"
+   ],
+   "context": [
+    "space",
+    "rockets?",
+    "orbit\\w*",
+    "mars",
+    "moon",
+    "astronauts?",
+    "launch\\w*",
+    "spaceships?",
+    "planet",
+    "earth"
+   ],
+   "exclude": [
+    "musk ?ox\\w*",
+    "musk (?:oil|deer|rat|melon|scent)"
+   ],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2021-07-01",
+     "2021-10-31"
+    ]
+   ],
+   "active_basis": "Branson flight 11 Jul 2021, Bezos flight 20 Jul 2021, Inspiration4 15 Sep, Shatner flight 13 Oct 2021",
+   "wiki": [
+    "Blue_Origin_NS-16",
+    "Virgin_Galactic_Unity_22",
+    "Space_tourism"
+   ],
+   "source": "burst"
+  },
+  "crypto": {
+   "include": [
+    "bitcoins?",
+    "crypto\\w*",
+    "blockchain",
+    "dogecoin",
+    "ethereum",
+    "nfts?",
+    "non-?fungible",
+    "ftx",
+    "bankman-?fried",
+    "coinbase"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [
+    "cryptic\\w*",
+    "cryptid\\w*",
+    "cryptozoolog\\w*",
+    "cryptograph\\w*",
+    "kryptonite"
+   ],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2017-11-01",
+     "2018-02-28"
+    ],
+    [
+     "2021-01-01",
+     "2022-12-31"
+    ]
+   ],
+   "active_basis": "Bitcoin bubble (peak 17 Dec 2017); 2021 boom (NFT sale 11 Mar 2021, Coinbase listing Apr 2021), crash May 2022, FTX collapse Nov 2022",
+   "wiki": [
+    "Bitcoin",
+    "Cryptocurrency_bubble",
+    "Non-fungible_token",
+    "Bankruptcy_of_FTX"
+   ],
+   "note": "'crypto' also matches 'cryptic', 'cryptid', 'cryptozoology', 'crypt': excluded.",
+   "source": "burst"
+  },
+  "supply_chain": {
+   "include": [
+    "supply[- ]chains?",
+    "supply shortages?",
+    "shipping (?:delays|crisis)",
+    "container ships?",
+    "backlog at the ports?",
+    "chip shortage"
+   ],
+   "ambiguous": [
+    "shortages?"
+   ],
+   "context": [
+    "supply",
+    "chain",
+    "ports?",
+    "shipping",
+    "inflation",
+    "chips?",
+    "store",
+    "shelves"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2021-03-23",
+     "2022-12-31"
+    ]
+   ],
+   "active_basis": "Ever Given blocks the Suez Canal 23 Mar 2021, port congestion and shortages through 2022 (2021-2023 global supply chain crisis)",
+   "wiki": [
+    "2021–2023_global_supply_chain_crisis"
+   ],
+   "source": "burst"
+  },
+  "inflation": {
+   "include": [
+    "inflation\\w*",
+    "gas prices?",
+    "price of gas",
+    "(?:price|cost)s? of eggs",
+    "egg prices?",
+    "eggs? (?:are|is) so expensive",
+    "price gouging",
+    "shrinkflation",
+    "interest rates? (?:hikes?|rise\\w*)",
+    "rate hikes?"
+   ],
+   "ambiguous": [
+    "prices?",
+    "expensive"
+   ],
+   "context": [
+    "inflation",
+    "eggs?",
+    "groceries",
+    "grocery",
+    "economy",
+    "going up",
+    "skyrocket\\w*",
+    "rising",
+    "soar\\w*"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2021-06-01",
+     "2023-12-31"
+    ]
+   ],
+   "active_basis": "US CPI inflation above 5% from May 2021 (peak 9.1% Jun 2022), Fed hikes from Mar 2022, egg shortage early 2023; window to end 2023",
+   "wiki": [
+    "2021–2023_inflation_surge",
+    "2022–2023_United_States_egg_shortage"
+   ],
+   "note": "'inflation' also means inflating balloons/tires (image words): check precision in balloon cartoons.",
+   "source": "burst"
+  },
+  "ukraine_war": {
+   "include": [
+    "ukrain\\w*",
+    "zelensk\\w*",
+    "kyiv",
+    "kiev",
+    "russian invasion",
+    "invasion of ukraine",
+    "putin\\w*"
+   ],
+   "ambiguous": [
+    "russia\\w*"
+   ],
+   "context": [
+    "war",
+    "invad\\w*",
+    "invasion",
+    "tanks?",
+    "sanctions?",
+    "nato",
+    "missiles?",
+    "ukrain\\w*"
+   ],
+   "exclude": [
+    "russian (?:roulette|dressing|dolls?|ballet|novels?|literature|tea room)"
+   ],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2022-02-10",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "Russian build-up and invasion of Ukraine 24 Feb 2022 (window from two weeks before) to the end of the archive",
+   "wiki": [
+    "Russian_invasion_of_Ukraine",
+    "Vladimir_Putin",
+    "Volodymyr_Zelenskyy"
+   ],
+   "note": "Putin before 2022 belongs to mueller_russia (its window ends Aug 2019).",
+   "source": "burst"
+  },
+  "musk_twitter": {
+   "include": [
+    "elon\\w*",
+    "musk'?s twitter",
+    "twitter (?:blue|files)",
+    "blue (?:check|checks|checkmarks?|tick)",
+    "verified (?:check|badge)",
+    "rebrand\\w* (?:to|as) x"
+   ],
+   "ambiguous": [
+    "musk\\w*"
+   ],
+   "context": [
+    "elon",
+    "twitter",
+    "tesla",
+    "spacex",
+    "mars",
+    "billionaires?",
+    "rich\\w*",
+    "tweet\\w*",
+    "rocket\\w*",
+    "car",
+    "x"
+   ],
+   "exclude": [
+    "musk ?ox\\w*",
+    "musk (?:oil|deer|rat|melon|scent|cologne|perfume)",
+    "musky"
+   ],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2022-04-04",
+     "2023-12-31"
+    ]
+   ],
+   "active_basis": "Musk's Twitter stake disclosed 4 Apr 2022, offer 14 Apr, takeover 27 Oct 2022, rename to X 23 Jul 2023; window to end 2023",
+   "wiki": [
+    "Acquisition_of_Twitter_by_Elon_Musk",
+    "Elon_Musk"
+   ],
+   "note": "Musk is a celebrity before 2022 too (Tesla, SpaceX, Mars): those captions are out of window.",
+   "source": "burst"
+  },
+  "wordle": {
+   "include": [
+    "wordle\\w*"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2022-01-01",
+     "2022-06-30"
+    ]
+   ],
+   "active_basis": "Wordle goes viral Jan 2022, bought by the NYT 31 Jan 2022 (window 6 months)",
+   "wiki": [
+    "Wordle"
+   ],
+   "source": "burst"
+  },
+  "oscars_slap": {
+   "include": [
+    "will smith",
+    "chris rock",
+    "keep my wife'?s name",
+    "jada",
+    "the slap"
+   ],
+   "ambiguous": [
+    "slap\\w*"
+   ],
+   "context": [
+    "oscar\\w*",
+    "academy",
+    "smith",
+    "rock",
+    "wife",
+    "jada",
+    "award\\w*",
+    "hair"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2022-03-27",
+     "2022-05-27"
+    ]
+   ],
+   "active_basis": "Will Smith slaps Chris Rock at the Oscars 27 Mar 2022 (window 2 months)",
+   "wiki": [
+    "Will_Smith–Chris_Rock_slapping_incident"
+   ],
+   "source": "burst"
+  },
+  "roe_dobbs": {
+   "include": [
+    "roe v\\.? wade",
+    "roe vs\\.? wade",
+    "overturn(?:ed|ing)? roe",
+    "dobbs",
+    "abortions?",
+    "pro-?choice",
+    "pro-?life",
+    "reproductive rights",
+    "my body,? my choice"
+   ],
+   "ambiguous": [
+    "roe"
+   ],
+   "context": [
+    "wade",
+    "supreme court",
+    "overturn\\w*",
+    "abortion",
+    "court",
+    "rights"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2022-05-02",
+     "2022-11-08"
+    ]
+   ],
+   "active_basis": "Dobbs draft leak 2 May 2022, decision 24 Jun 2022, to the midterms 8 Nov 2022",
+   "wiki": [
+    "Dobbs_v._Jackson_Women's_Health_Organization",
+    "Roe_v._Wade"
+   ],
+   "note": "'my body, my choice' is also an anti-mask/anti-vax slogan (2021): shared with anti_vax.",
+   "source": "burst"
+  },
+  "british_royals": {
+   "include": [
+    "queen elizabeth",
+    "king charles",
+    "prince charles",
+    "prince harry",
+    "meghan",
+    "megxit",
+    "royal wedding",
+    "coronation",
+    "prince andrew",
+    "the late queen",
+    "queen'?s (?:funeral|death|jubilee)",
+    "jubilee",
+    "corgis"
+   ],
+   "ambiguous": [
+    "the queen",
+    "harry",
+    "charles"
+   ],
+   "context": [
+    "royal\\w*",
+    "palace",
+    "british",
+    "england",
+    "crown",
+    "king",
+    "throne",
+    "corgis?",
+    "meghan",
+    "funeral",
+    "died",
+    "spare",
+    "uk"
+   ],
+   "exclude": [
+    "harry potter",
+    "dirty harry",
+    "queen bee",
+    "drama queen",
+    "dairy queen",
+    "queen of hearts",
+    "prom queen"
+   ],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2018-04-19",
+     "2018-06-19"
+    ],
+    [
+     "2020-01-08",
+     "2020-03-31"
+    ],
+    [
+     "2021-03-07",
+     "2021-04-30"
+    ],
+    [
+     "2022-05-02",
+     "2022-06-30"
+    ],
+    [
+     "2022-09-08",
+     "2022-11-08"
+    ],
+    [
+     "2023-01-05",
+     "2023-02-28"
+    ],
+    [
+     "2023-04-08",
+     "2023-06-06"
+    ]
+   ],
+   "active_basis": "royal wedding 19 May 2018; Megxit 8 Jan 2020; Oprah interview 7 Mar 2021; Platinum Jubilee 2-5 Jun 2022; death of Elizabeth II 8 Sep 2022; 'Spare' 10 Jan 2023; coronation 6 May 2023 (scheduled events 4 weeks before to 2 weeks after; others 2 months)",
+   "wiki": [
+    "Death_and_state_funeral_of_Elizabeth_II",
+    "Coronation_of_Charles_III_and_Camilla",
+    "Wedding_of_Prince_Harry_and_Meghan_Markle",
+    "Spare_(memoir)"
+   ],
+   "note": "Royal drawings (kings, queens, thrones) are frequent: 'the queen' needs a British/royal context.",
+   "source": "burst"
+  },
+  "ai_chatbots": {
+   "include": [
+    "chat ?gpt",
+    "openai",
+    "chatbots?",
+    "chat bots?",
+    "gpt-?\\d",
+    "large language models?",
+    "llms?",
+    "generative ai",
+    "artificial intelligence",
+    "a\\.i\\.",
+    "ai",
+    "deep ?fakes?",
+    "bard",
+    "dall-?e",
+    "midjourney"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [
+    "ai yi yi",
+    "ai weiwei",
+    "ay+,? ai"
+   ],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2022-11-30",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "ChatGPT released 30 Nov 2022; generative-AI news (GPT-4 14 Mar 2023, Altman firing Nov 2023) to the end of the archive",
+   "wiki": [
+    "ChatGPT",
+    "Generative_artificial_intelligence",
+    "OpenAI"
+   ],
+   "note": "'ai' is case-insensitive but does not match the name 'Al' (L); robots/AI in drawings before 2022 are out of window. 'bard' (Shakespeare) is a risk: check matches.",
+   "source": "burst"
+  },
+  "taylor_swift": {
+   "include": [
+    "taylor swift\\w*",
+    "t-?swift",
+    "swifties?",
+    "swiftie",
+    "eras tour",
+    "kelce",
+    "taylor'?s version"
+   ],
+   "ambiguous": [
+    "swift",
+    "taylor"
+   ],
+   "context": [
+    "concert\\w*",
+    "tour",
+    "tickets?",
+    "eras",
+    "kelce",
+    "chiefs",
+    "super ?bowl",
+    "songs?",
+    "football",
+    "swifties?",
+    "travis"
+   ],
+   "exclude": [
+    "marjorie taylor greene",
+    "taylor s\\.?,? \\w+",
+    "elizabeth taylor",
+    "taylor made"
+   ],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2023-03-17",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "Eras Tour opens 17 Mar 2023 (tour to Dec 2024); Kelce relationship from Sep 2023; Super Bowl LVIII 11 Feb 2024",
+   "wiki": [
+    "Taylor_Swift",
+    "The_Eras_Tour"
+   ],
+   "note": "Captions sometimes carry the author's signature ('-Taylor S. Boston'): excluded.",
+   "source": "burst"
+  },
+  "barbenheimer": {
+   "include": [
+    "barbie\\w*",
+    "barbenheimer",
+    "oppenheimer",
+    "greta gerwig",
+    "i'?m just ken",
+    "kenergy"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2023-06-23",
+     "2023-09-21"
+    ]
+   ],
+   "active_basis": "Barbie and Oppenheimer released together 21 Jul 2023 (4 weeks before to 2 months after)",
+   "wiki": [
+    "Barbenheimer",
+    "Barbie_(film)",
+    "Oppenheimer_(film)"
+   ],
+   "note": "'barbie' alone is also the doll (2018 Ivanka joke): counted only in the 2023 window.",
+   "source": "burst"
+  },
+  "ozempic": {
+   "include": [
+    "ozempic",
+    "wegovy",
+    "semaglutide",
+    "mounjaro",
+    "zepbound",
+    "glp-?1"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2022-08-16",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "FDA lists semaglutide shortage 16 Aug 2022; weight-loss craze coverage 2023-24",
+   "wiki": [
+    "Semaglutide"
+   ],
+   "source": "burst"
+  },
+  "trump_indictments": {
+   "include": [
+    "indicted (?:president|ex-president|former president)",
+    "trump(?:'s)? (?:\\w+ )?(?:indict\\w*|arraign\\w*|mug ?shot|trials?)",
+    "mug ?shots?",
+    "arraign\\w*",
+    "hush money",
+    "stormy daniels",
+    "classified documents",
+    "jack smith",
+    "fani willis",
+    "gag order"
+   ],
+   "ambiguous": [
+    "indict\\w*",
+    "stormy",
+    "felon\\w*",
+    "documents?"
+   ],
+   "context": [
+    "trump",
+    "donald",
+    "daniels",
+    "court",
+    "classified",
+    "mar-a-lago",
+    "boxes",
+    "judge",
+    "trial",
+    "convicted",
+    "grand jury",
+    "president"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2018-03-01",
+     "2018-05-31"
+    ],
+    [
+     "2023-03-18",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "Stormy Daniels story (Mar-May 2018); Trump expects arrest 18 Mar 2023, Manhattan indictment 30 Mar 2023, federal 8 Jun, Georgia mugshot 24 Aug 2023, trial 2024",
+   "wiki": [
+    "Indictments_against_Donald_Trump",
+    "Stormy_Daniels–Donald_Trump_scandal"
+   ],
+   "note": "'indict' alone also hits Mueller-era captions (2017-19, out of window here, in window for mueller_russia).",
+   "source": "burst"
+  },
+  "super_bowl": {
+   "include": [
+    "super ?bowl\\w*",
+    "half-?time show"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2017-01-08",
+     "2017-02-19"
+    ],
+    [
+     "2018-01-07",
+     "2018-02-18"
+    ],
+    [
+     "2019-01-06",
+     "2019-02-17"
+    ],
+    [
+     "2020-01-05",
+     "2020-02-16"
+    ],
+    [
+     "2021-01-10",
+     "2021-02-21"
+    ],
+    [
+     "2022-01-16",
+     "2022-02-27"
+    ],
+    [
+     "2023-01-15",
+     "2023-02-26"
+    ],
+    [
+     "2024-01-14",
+     "2024-02-25"
+    ]
+   ],
+   "active_basis": "annual Super Bowl (scheduled; 4 weeks before to 2 weeks after): 5 Feb 2017, 4 Feb 2018, 3 Feb 2019, 2 Feb 2020, 7 Feb 2021, 13 Feb 2022, 12 Feb 2023, 11 Feb 2024",
+   "wiki": [
+    "Super_Bowl_LI",
+    "Super_Bowl_LII",
+    "Super_Bowl_LIII",
+    "Super_Bowl_LIV",
+    "Super_Bowl_LV",
+    "Super_Bowl_LVI",
+    "Super_Bowl_LVII",
+    "Super_Bowl_LVIII"
+   ],
+   "source": "burst"
+  },
+  "olympics": {
+   "include": [
+    "olympics?",
+    "olympians?",
+    "gold medal\\w*",
+    "simone biles",
+    "michael phelps",
+    "ryan lochte"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [
+    "special olympics",
+    "mental gymnastics"
+   ],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2016-07-08",
+     "2016-09-04"
+    ],
+    [
+     "2018-01-12",
+     "2018-03-11"
+    ],
+    [
+     "2021-06-25",
+     "2021-08-22"
+    ],
+    [
+     "2022-01-07",
+     "2022-03-06"
+    ]
+   ],
+   "active_basis": "Olympic Games (4 weeks before opening to 2 weeks after closing): Rio 5-21 Aug 2016, PyeongChang 9-25 Feb 2018, Tokyo 23 Jul-8 Aug 2021, Beijing 4-20 Feb 2022",
+   "wiki": [
+    "2016_Summer_Olympics",
+    "2018_Winter_Olympics",
+    "2020_Summer_Olympics",
+    "2022_Winter_Olympics"
+   ],
+   "note": "'olympic' as an adjective for any sport in sports drawings is frequent outside the windows.",
+   "source": "burst"
+  },
+  "pokemon_go": {
+   "include": [
+    "pok[eé]mon\\w*",
+    "pikachu",
+    "gotta catch '?em all"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2016-07-06",
+     "2016-10-31"
+    ]
+   ],
+   "active_basis": "Pokemon Go released 6 Jul 2016 (window to end Oct 2016)",
+   "wiki": [
+    "Pokémon_Go"
+   ],
+   "source": "burst"
+  },
+  "spy_balloon": {
+   "include": [
+    "spy balloons?",
+    "chinese balloons?",
+    "surveillance balloons?",
+    "weather balloons?"
+   ],
+   "ambiguous": [
+    "balloons?"
+   ],
+   "context": [
+    "spy\\w*",
+    "chin\\w*",
+    "shot down",
+    "shoot\\w* (?:it )?down",
+    "surveillance",
+    "pentagon",
+    "f-?22",
+    "missiles?",
+    "military"
+   ],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2023-01-28",
+     "2023-03-31"
+    ]
+   ],
+   "active_basis": "Chinese balloon over the US from 28 Jan 2023, shot down 4 Feb 2023 (window 2 months)",
+   "wiki": [
+    "2023_Chinese_balloon_incident"
+   ],
+   "source": "burst"
+  },
+  "space_force": {
+   "include": [
+    "space force"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "active": [
+    [
+     "2018-06-18",
+     "2020-06-30"
+    ]
+   ],
+   "active_basis": "Trump orders a Space Force 18 Jun 2018, established 20 Dec 2019, Netflix series 29 May 2020",
+   "wiki": [
+    "United_States_Space_Force"
+   ],
+   "source": "burst"
+  },
+  "tiktok_social": {
+   "include": [
+    "tik ?toks?",
+    "instagram\\w*",
+    "insta",
+    "influencers?",
+    "selfies?",
+    "facebook",
+    "snapchat",
+    "going viral",
+    "went viral",
+    "hashtags?"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "wiki": [
+    "TikTok",
+    "Instagram",
+    "Influencer_marketing"
+   ],
+   "source": "burst",
+   "kind": "control",
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "control topic (evergreen brand or fad): whole archive"
+  },
+  "streaming": {
+   "include": [
+    "netflix",
+    "hulu",
+    "binge[- ]?watch\\w*",
+    "streaming (?:service|services|platforms?)",
+    "disney ?\\+|disney plus",
+    "hbo max"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "wiki": [
+    "Netflix"
+   ],
+   "source": "burst",
+   "kind": "control",
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "control topic (evergreen brand or fad): whole archive"
+  },
+  "rideshare": {
+   "include": [
+    "uber\\w*",
+    "lyft\\w*"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [
+    "uber[- ]?(?:alles|cool|rich|wealthy|mensch|chic)"
+   ],
+   "broad": [],
+   "wiki": [
+    "Uber"
+   ],
+   "source": "burst",
+   "kind": "control",
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "control topic (evergreen brand or fad): whole archive"
+  },
+  "coffee_chains": {
+   "include": [
+    "starbucks",
+    "pumpkin spice\\w*",
+    "frappuccino\\w*",
+    "venti",
+    "grande latte"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "wiki": [
+    "Starbucks"
+   ],
+   "source": "burst",
+   "kind": "control",
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "control topic (evergreen brand or fad): whole archive"
+  },
+  "food_fads": {
+   "include": [
+    "gluten[- ]?free",
+    "gluten",
+    "kale",
+    "avocado toast",
+    "quinoa",
+    "kombucha",
+    "keto",
+    "paleo",
+    "vegan\\w*",
+    "plant-?based",
+    "impossible (?:burger|whopper)",
+    "beyond (?:meat|burger)",
+    "free-?range",
+    "farm[- ]to[- ]table",
+    "artisanal"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "wiki": [
+    "Gluten-free_diet",
+    "Veganism"
+   ],
+   "source": "burst",
+   "kind": "control",
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "control topic (evergreen brand or fad): whole archive"
+  }
+ }
+}

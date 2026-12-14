@@ -1,0 +1,103 @@
+topic,kind,source,set,wikipedia_listed,epochs_listed,best_rank,listed_as,n_all,n_contests_all,n_in_window,n_contests_in_window,n_out_of_window
+shutdown,news_event,v1,confirmatory,False,,,,151,60,77,8,74
+border_wall,news_event,v1,confirmatory,False,,,,1244,159,1062,130,182
+us_elections,news_event,v1,confirmatory,True,"P0,P2,P3",1.0,news:2016_United_States_presidential_election; news:2020_Democratic_Party_presidential_primaries; news:2020_United_States_presidential_election; trend:2016_United_States_presidential_election; trend:2020_Democratic_Party_presidential_primaries; trend:2020_United_States_presidential_election; trend:E,4964,335,3095,123,1869
+kavanaugh,news_event,v1,confirmatory,False,,,,60,21,45,8,15
+amazon_hq2,news_event,v1,dropped,False,,,,22,18,14,10,8
+kondo,news_event,v1,confirmatory,False,,,,279,64,48,6,231
+fyre,news_event,v1,confirmatory,False,,,,66,18,31,5,35
+polar_vortex,news_event,v1,confirmatory,False,,,,47,10,36,3,11
+brexit,news_event,v1,confirmatory,True,"P1,P2,P3",20.0,news:Boris_Johnson; news:Brexit; news:Prime_Minister_of_the_United_Kingdom; news:Theresa_May; trend:Boris_Johnson,264,77,246,65,18
+banksy,news_event,v1,confirmatory,False,,,,451,61,10,1,441
+anti_vax,persistent_issue,v1,confirmatory,False,,,,587,121,587,121,0
+trump,persistent_politics,v1,confirmatory,True,"P0,P1,P2,P3,P4,P5,P6",1.0,news:Donald_Trump; news:First_presidency_of_Donald_Trump; news:President_of_the_United_States; trend:Ivanka_Trump; trend:Melania_Trump,14925,374,14925,374,0
+mueller_russia,persistent_politics,v1,confirmatory,False,,,,1598,223,1207,111,391
+trump_taxes,persistent_politics,v1,confirmatory,False,,,,310,62,303,56,7
+fake_news_media,persistent_politics,v1,confirmatory,False,,,,2317,271,2285,255,32
+climate,persistent_issue,v1,confirmatory,False,,,,10011,319,10011,319,0
+metoo,persistent_issue,v1,confirmatory,False,,,,768,147,693,133,75
+game_of_thrones,control,v1,confirmatory,True,"P0,P1,P2,P5",8.0,trend:Game_of_Thrones; trend:Game_of_Thrones_(season_6); trend:Game_of_Thrones_(season_7); trend:Game_of_Thrones_(season_8); trend:House_of_the_Dragon,1320,115,1320,115,0
+dating_apps,control,v1,confirmatory,False,,,,2954,247,2954,247,0
+amazon,control,v1,confirmatory,True,"P2,P3,P4",41.0,trend:Amazon_(company); trend:Jeff_Bezos,4300,320,4300,320,0
+covid,news_event,burst,confirmatory,True,"P2,P3,P4,P5",1.0,news:COVID-19; news:COVID-19_lockdowns; news:COVID-19_pandemic; news:COVID-19_pandemic_in_Asia; news:COVID-19_pandemic_in_Australia; news:COVID-19_pandemic_in_Brazil; news:COVID-19_pandemic_in_Canada; news:COVID-19_pandemic_in_Europe; news:COVID-19_pandemic_in_France; news:COVID-19_pandemic_in_Germa,22529,303,21782,153,747
+covid_vaccine,news_event,burst,confirmatory,True,"P3,P4,P5",4.0,news:Booster_dose; news:COVID-19_vaccine; news:Moderna_COVID-19_vaccine; news:Oxford–AstraZeneca_COVID-19_vaccine; news:Pfizer; news:Pfizer–BioNTech_COVID-19_vaccine,3941,214,2869,100,1072
+remote_work,news_event,burst,exploratory,False,,,,9100,248,8413,173,687
+karen,news_event,burst,exploratory,False,,,,196,74,92,33,104
+biden,persistent_politics,burst,confirmatory,True,"P3,P4,P6",1.0,news:Joe_Biden; trend:Beau_Biden; trend:Jill_Biden; trend:Joe_Biden; trend:Kamala_Harris,780,213,761,197,19
+clinton_2016,news_event,burst,confirmatory,True,P0,8.0,news:Hillary_Clinton; trend:Hillary_Clinton,1865,233,714,39,1151
+sanders,news_event,burst,confirmatory,True,P0,31.0,trend:Bernie_Sanders,483,162,280,51,203
+health_care_repeal,news_event,burst,exploratory,False,,,,1245,131,623,33,622
+pruitt_epa,news_event,burst,exploratory,False,,,,220,41,160,21,60
+tax_reform_2017,news_event,burst,exploratory,False,,,,239,64,128,10,111
+united_airlines,news_event,burst,exploratory,False,,,,245,44,71,6,174
+solar_eclipse,news_event,burst,exploratory,False,,,,80,23,21,9,59
+impeachment,news_event,burst,exploratory,False,,,,388,122,194,25,194
+capitol_attack,news_event,burst,exploratory,False,,,,281,117,84,16,197
+blm_protests,news_event,burst,confirmatory,True,P3,22.0,news:George_Floyd_protests; trend:Antifa_(United_States); trend:Shooting_of_Breonna_Taylor,344,135,111,10,233
+murder_hornets,news_event,burst,exploratory,False,,,,219,16,27,8,192
+tiger_king,news_event,burst,confirmatory,True,P3,46.0,trend:Joe_Exotic,132,20,15,7,117
+stimulus,news_event,burst,exploratory,False,,,,151,49,86,22,65
+space_billionaires,news_event,burst,exploratory,False,,,,612,109,99,12,513
+crypto,news_event,burst,confirmatory,True,P1,17.0,trend:Bitcoin,1510,210,962,85,548
+supply_chain,news_event,burst,exploratory,False,,,,452,99,382,54,70
+inflation,news_event,burst,confirmatory,True,P5,42.0,news:2021–2023_inflation_surge; news:Inflation,1359,166,1031,83,328
+ukraine_war,news_event,burst,confirmatory,True,"P1,P4,P5,P6",1.0,news:2022_Russian_invasion_of_Ukraine; news:Armed_Forces_of_Ukraine; news:Battle_of_Donbas_(2022); news:Eastern_front_of_the_Russo-Ukrainian_war_(2022–present); news:Kyiv; news:President_of_Ukraine; news:Russian_attacks_on_civilians_in_the_Russo-Ukrainian_war_(2022–present); news:Russo-Ukrainian_war,626,141,311,52,315
+musk_twitter,news_event,burst,confirmatory,True,P6,27.0,trend:Twitter,1415,179,539,59,876
+wordle,news_event,burst,exploratory,False,,,,201,45,68,14,133
+oscars_slap,news_event,burst,exploratory,False,,,,121,23,71,3,50
+roe_dobbs,news_event,burst,confirmatory,True,P5,45.0,trend:Roe_v._Wade,212,86,63,17,149
+british_royals,news_event,burst,confirmatory,True,"P1,P2,P3,P4,P5,P6",3.0,"trend:Charles,_Prince_of_Wales; trend:Charles_III; trend:Meghan_Markle; trend:Prince_Philip,_Duke_of_Edinburgh",683,97,414,22,269
+ai_chatbots,news_event,burst,confirmatory,True,P6,1.0,trend:ChatGPT,1484,198,1119,59,365
+taylor_swift,news_event,burst,confirmatory,True,P6,9.0,trend:Taylor_Swift; trend:Travis_Kelce,199,75,127,35,72
+barbenheimer,news_event,burst,confirmatory,True,P6,5.0,trend:Barbie_(film); trend:J._Robert_Oppenheimer; trend:Oppenheimer_(film),566,72,429,10,137
+ozempic,news_event,burst,exploratory,False,,,,267,30,267,30,0
+trump_indictments,news_event,burst,exploratory,False,,,,191,72,114,27,77
+super_bowl,news_event,burst,exploratory,False,,,,175,80,58,25,117
+olympics,news_event,burst,confirmatory,True,"P0,P4",18.0,news:2016_Summer_Olympics; trend:2016_Summer_Olympics; trend:2020_Summer_Olympics; trend:Michael_Phelps,956,112,165,19,791
+pokemon_go,news_event,burst,confirmatory,True,P0,36.0,trend:Pokémon_Go,295,62,189,12,106
+spy_balloon,news_event,burst,exploratory,False,,,,68,26,14,5,54
+space_force,news_event,burst,exploratory,False,,,,189,41,104,21,85
+tiktok_social,control,burst,confirmatory,True,"P2,P4,P5,P6",7.0,trend:Instagram; trend:TikTok,4142,354,4142,354,0
+streaming,control,burst,confirmatory,True,P4,53.0,trend:Netflix,1263,215,1263,215,0
+rideshare,control,burst,exploratory,False,,,,3085,266,3085,266,0
+coffee_chains,control,burst,exploratory,False,,,,1479,169,1479,169,0
+food_fads,control,burst,exploratory,False,,,,16454,337,16454,337,0
+isis_syria,news_event,wiki,confirmatory,True,"P0,P1,P2,P5,P6",1.0,news:Aleppo; news:Islamic_State; news:Syria; news:Syrian_Observatory_for_Human_Rights; news:Syrian_civil_war; news:War_in_Iraq_(2013–2017); trend:Islamic_State_of_Iraq_and_the_Levant,143,54,122,41,21
+north_korea,persistent_politics,wiki,confirmatory,True,"P0,P1,P2,P3",7.0,news:Kim_Jong_Un; news:North_Korea; news:North_Korea_and_weapons_of_mass_destruction; news:North_Korea–United_States_relations; trend:Kim_Jong-un,221,75,221,75,0
+obama,persistent_politics,wiki,confirmatory,True,"P0,P1,P2,P3",12.0,news:Barack_Obama; trend:Barack_Obama,627,162,627,162,0
+israel_gaza,news_event,wiki,confirmatory,True,"P1,P2,P5,P6",9.0,news:2018–2019_Gaza_border_protests; news:2024_Iran–Israel_conflict; news:Benjamin_Netanyahu; news:Gaza_Strip; news:Gaza_war; news:Hamas; news:Hezbollah–Israel_conflict_(2023–present); news:Israeli–Palestinian_conflict,95,53,29,14,66
+zika,news_event,wiki,confirmatory,True,P0,41.0,news:2015–16_Zika_virus_epidemic; news:Zika_virus,117,14,20,8,97
+guns,persistent_issue,wiki,confirmatory,True,"P5,P6",13.0,news:Mass_shooting,948,122,948,122,0
+mpox,news_event,wiki,confirmatory,True,P5,11.0,news:2022–2023_mpox_outbreak; news:2022–2023_mpox_outbreak_in_the_United_States; news:Mpox,36,9,36,9,0
+trade_war,news_event,wiki,confirmatory,True,P2,59.0,news:China–United_States_trade_war,216,54,182,37,34
+epstein,news_event,wiki,confirmatory,True,"P2,P3",9.0,trend:Jeffrey_Epstein,159,114,5,4,154
+qanon,persistent_politics,wiki,confirmatory,True,P3,5.0,trend:Pizzagate_conspiracy_theory; trend:QAnon,162,80,161,79,1
+supreme_court,persistent_politics,wiki,confirmatory,True,P3,31.0,trend:Amy_Coney_Barrett; trend:Ruth_Bader_Ginsburg,370,121,370,121,0
+chernobyl,news_event,wiki,confirmatory,True,P2,6.0,trend:Chernobyl_disaster,94,33,0,0,94
+world_cup,news_event,wiki,confirmatory,True,"P1,P5",1.0,trend:2018_FIFA_World_Cup; trend:2022_FIFA_World_Cup; trend:2026_FIFA_World_Cup; trend:FIFA_World_Cup,71,13,61,5,10
+squid_game,news_event,wiki,dropped,True,P4,3.0,trend:Squid_Game,28,18,10,7,18
+millennials,control,wiki,confirmatory,True,"P0,P1",11.0,trend:Millennials,1098,254,1098,254,0
+facebook,control,wiki,confirmatory,True,"P0,P1,P2,P4,P5,P6",3.0,trend:Facebook,933,262,933,262,0
+star_wars,control,wiki,confirmatory,True,"P0,P1,P2,P3",15.0,trend:Rogue_One; trend:Star_Wars; trend:Star_Wars:_The_Force_Awakens; trend:Star_Wars:_The_Last_Jedi; trend:Star_Wars:_The_Rise_of_Skywalker; trend:The_Mandalorian,264,123,264,123,0
+afghanistan_war,news_event,wiki_rule,confirmatory,True,"P0,P1,P2,P3,P4,P5",8.0,news:Afghan_conflict; news:Taliban; news:War_in_Afghanistan_(2001–2021); trend:Taliban,30,13,27,10,3
+depp_heard,news_event,wiki_rule,confirmatory,True,P5,4.0,trend:Amber_Heard; trend:Johnny_Depp,107,21,8,3,99
+david_bowie,news_event,wiki_rule,confirmatory,True,P0,4.0,trend:David_Bowie,45,28,0,0,45
+muhammad_ali,news_event,wiki_rule,confirmatory,True,P0,11.0,trend:Muhammad_Ali,59,3,0,0,59
+alexandria_ocasio_cortez,persistent_politics,wiki_rule,confirmatory,True,P2,33.0,trend:Alexandria_Ocasio-Cortez,31,26,31,26,0
+elton_john,control,wiki_rule,confirmatory,True,P2,27.0,trend:Elton_John,261,36,261,36,0
+kanye_west,control,wiki_rule,confirmatory,True,P4,45.0,trend:Kanye_West,88,53,88,53,0
+kim_kardashian,control,wiki_rule,confirmatory,True,P0,59.0,trend:Kim_Kardashian,39,25,39,25,0
+lady_gaga,control,wiki_rule,confirmatory,True,P2,29.0,trend:Lady_Gaga,78,39,78,39,0
+leonardo_dicaprio,control,wiki_rule,confirmatory,True,P0,23.0,trend:Leonardo_DiCaprio,31,21,31,21,0
+lionel_messi,control,wiki_rule,confirmatory,True,"P0,P1,P4,P5,P6",12.0,trend:Lionel_Messi,43,4,43,4,0
+tom_brady,control,wiki_rule,confirmatory,True,P4,15.0,trend:Tom_Brady,43,24,43,24,0
+tom_cruise,control,wiki_rule,confirmatory,True,"P1,P5,P6",31.0,trend:Tom_Cruise,50,25,50,25,0
+queens_gambit,control,wiki_rule,confirmatory,True,P3,16.0,trend:The_Queen's_Gambit_(miniseries),43,8,43,8,0
+walking_dead,control,wiki_rule,confirmatory,True,P0,30.0,trend:The_Walking_Dead_(TV_series),30,12,30,12,0
+westworld,control,wiki_rule,confirmatory,True,P0,32.0,trend:Westworld_(TV_series),50,20,50,20,0
+handmaids_tale,control,wiki_rule,confirmatory,True,P1,55.0,trend:The_Handmaid's_Tale_(TV_series),52,5,52,5,0
+godzilla_vs_kong,control,wiki_rule,confirmatory,True,P4,35.0,trend:Godzilla_vs._Kong,563,69,563,69,0
+it_2017,control,wiki_rule,confirmatory,True,P1,41.0,trend:It_(2017_film),54,7,54,7,0
+marvel_mcu,control,wiki_rule,confirmatory,True,"P0,P1,P2,P4,P5",1.0,trend:Avengers:_Endgame; trend:Avengers:_Infinity_War; trend:Black_Panther:_Wakanda_Forever; trend:Black_Panther_(film); trend:Black_Widow_(2021_film); trend:Captain_America:_Civil_War; trend:Captain_Marvel_(film); trend:Doctor_Strange_in_the_Multiverse_of_Madness; trend:Eternals_(film); trend:Marve,173,75,173,75,0
+dc_films,control,wiki_rule,confirmatory,True,"P0,P1,P4,P5",3.0,trend:Batman_v_Superman:_Dawn_of_Justice; trend:Black_Adam_(film); trend:Justice_League_(film); trend:Suicide_Squad_(film); trend:The_Suicide_Squad_(film); trend:Zack_Snyder's_Justice_League,384,102,384,102,0
+stranger_things,control,wiki_rule,confirmatory,True,"P0,P1,P5",19.0,trend:Stranger_Things; trend:Stranger_Things_(TV_series); trend:Stranger_Things_(season_4),124,27,124,27,0

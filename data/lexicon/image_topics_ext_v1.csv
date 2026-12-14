@@ -1,0 +1,866 @@
+cartoon,topic,kind,n_captions,suggested,decision,cue_A,cue_B,cue_adj,hook
+510,clinton_2016,news_event,11,no,both passes,no,no,,
+511,climate,persistent_issue,24,no,both passes,no,no,,
+512,food_fads,control,27,no,adjudicated,no,yes,no,yoga studio
+512,star_wars,control,5,no,round 2: both passes,no,no,,
+515,dc_films,control,10,no,round 3: both passes,no,no,,
+515,obama,persistent_politics,51,no,round 2: both passes,no,no,,
+516,coffee_chains,control,8,no,adjudicated,no,yes,no,men having breakfast
+517,facebook,control,13,no,round 2: both passes,no,no,,
+518,climate,persistent_issue,40,yes,both passes,yes,yes,,man crawling as if through desert
+518,millennials,control,7,no,round 2: both passes,no,no,,
+518,streaming,control,6,no,both passes,no,no,,
+519,guns,persistent_issue,181,yes,round 2: both passes,yes,yes,,hunter carrying a gun
+519,millennials,control,5,no,round 2: both passes,no,no,,
+519,sanders,news_event,76,no,both passes,no,no,,
+521,climate,persistent_issue,55,no,adjudicated,no,yes,no,walking in heavy rain
+521,rideshare,control,52,no,both passes,no,no,,
+522,amazon,control,35,no,both passes,no,no,,
+522,dc_films,control,8,yes,round 3: both passes,yes,yes,,butler interrupts man in lab
+522,facebook,control,7,no,round 2: both passes,no,no,,
+523,amazon,control,52,no,both passes,no,no,,
+523,dating_apps,control,19,no,both passes,no,no,,
+524,climate,persistent_issue,42,no,both passes,no,no,,
+524,game_of_thrones,control,75,yes,both passes,yes,yes,,knight dueling a dragon
+524,sanders,news_event,20,no,both passes,no,no,,
+526,dating_apps,control,24,no,both passes,no,no,,
+526,facebook,control,9,no,round 2: both passes,no,no,,
+527,border_wall,news_event,33,yes,both passes,yes,yes,,alien arriving at farm
+527,brexit,news_event,13,no,both passes,no,no,,
+527,dating_apps,control,17,no,both passes,no,no,,
+527,facebook,control,8,no,round 2: both passes,no,no,,
+527,food_fads,control,83,no,both passes,no,no,,
+527,rideshare,control,92,no,both passes,no,no,,
+527,trump,persistent_politics,247,no,adjudicated,no,yes,no,alien arriving by UFO
+527,us_elections,news_event,118,no,both passes,no,no,,
+528,brexit,news_event,43,no,both passes,no,no,,
+529,border_wall,news_event,125,yes,both passes,yes,yes,,climbing an invisible wall
+529,brexit,news_event,13,no,both passes,no,no,,
+529,climate,persistent_issue,57,no,both passes,no,no,,
+529,clinton_2016,news_event,89,no,both passes,no,no,,
+529,marvel_mcu,control,6,no,round 3: adjudicated,no,yes,no,
+529,olympics,news_event,5,no,both passes,no,no,,
+529,pokemon_go,news_event,63,no,both passes,no,no,,
+529,trump,persistent_politics,181,yes,both passes,yes,yes,,man climbing an invisible wall
+530,brexit,news_event,9,no,both passes,no,no,,
+530,game_of_thrones,control,14,yes,both passes,yes,yes,,king on throne under sword
+531,fake_news_media,persistent_politics,6,yes,both passes,yes,yes,,giraffe on couch watching TV
+531,olympics,news_event,5,no,both passes,no,no,,
+531,streaming,control,53,yes,both passes,yes,yes,,giraffe on couch watching TV
+532,climate,persistent_issue,71,no,both passes,no,no,,
+532,olympics,news_event,12,no,both passes,no,no,,
+532,pokemon_go,news_event,44,no,both passes,no,no,,
+532,zika,news_event,5,no,round 2: both passes,no,no,,
+534,amazon,control,43,no,both passes,no,no,,
+534,fake_news_media,persistent_politics,6,no,both passes,no,no,,
+534,metoo,persistent_issue,7,no,both passes,no,no,,
+534,olympics,news_event,10,no,both passes,no,no,,
+535,rideshare,control,126,yes,both passes,yes,yes,,car with passenger in backseat
+536,rideshare,control,228,yes,adjudicated,no,yes,yes,car as therapy patient
+537,food_fads,control,213,yes,both passes,yes,yes,,giant donut
+538,guns,persistent_issue,9,no,round 2: both passes,no,no,,
+539,dc_films,control,9,no,round 3: both passes,no,no,,
+539,marvel_mcu,control,14,no,round 3: adjudicated,no,yes,no,
+539,pokemon_go,news_event,34,no,both passes,no,no,,
+540,obama,persistent_politics,13,no,round 2: both passes,no,no,,
+540,trump_taxes,persistent_politics,24,yes,both passes,yes,yes,,doctor examining a safe
+540,zika,news_event,5,no,round 2: both passes,no,no,,
+541,dating_apps,control,36,no,adjudicated,yes,no,no,casually dressed caller at her door
+541,facebook,control,15,no,round 2: both passes,no,no,,
+541,guns,persistent_issue,5,no,round 2: both passes,no,no,,
+541,millennials,control,27,no,round 2: both passes,no,no,,
+541,obama,persistent_politics,8,no,round 2: both passes,no,no,,
+541,trump_taxes,persistent_politics,5,no,adjudicated,no,yes,no,Grim Reaper (death and taxes)
+541,us_elections,news_event,134,no,adjudicated,yes,no,no,visitor at the front door
+542,brexit,news_event,6,no,both passes,no,no,,
+542,lady_gaga,control,12,yes,round 3: both passes,yes,yes,,woman in outlandish huge frill
+543,us_elections,news_event,238,yes,both passes,yes,yes,,elephant in the room
+544,facebook,control,11,no,round 2: both passes,no,no,,
+544,mueller_russia,persistent_politics,11,no,both passes,no,no,,
+545,climate,persistent_issue,77,no,both passes,no,no,,
+547,coffee_chains,control,5,no,both passes,no,no,,
+548,elton_john,control,11,yes,round 3: both passes,yes,yes,,rocket stopped by police
+548,guns,persistent_issue,6,no,round 2: both passes,no,no,,
+548,north_korea,persistent_politics,24,yes,round 2: both passes,yes,yes,,smoking crashed rocket
+549,clinton_2016,news_event,118,no,both passes,no,no,,
+549,facebook,control,18,no,round 2: both passes,no,no,,
+549,metoo,persistent_issue,19,no,both passes,no,no,,
+551,border_wall,news_event,60,yes,both passes,yes,yes,,boat arriving at Statue of Liberty
+551,climate,persistent_issue,67,yes,both passes,yes,yes,,giant wave threatening New York
+551,trump,persistent_politics,482,yes,both passes,yes,yes,,boat arriving at Statue of Liberty
+552,climate,persistent_issue,239,yes,both passes,yes,yes,,rowing boat in dry desert
+552,rideshare,control,71,no,both passes,no,no,,
+553,coffee_chains,control,5,no,both passes,no,no,,
+553,dating_apps,control,30,no,both passes,no,no,,
+553,health_care_repeal,news_event,41,no,both passes,no,no,,
+553,isis_syria,news_event,60,yes,round 2: both passes,yes,yes,,destroyed city with smoke
+553,mueller_russia,persistent_politics,38,no,both passes,no,no,,
+553,north_korea,persistent_politics,9,yes,round 2: both passes,yes,yes,,destroyed city with smoke
+553,obama,persistent_politics,45,no,round 2: both passes,no,no,,
+555,amazon,control,14,no,both passes,no,no,,
+555,fake_news_media,persistent_politics,47,no,both passes,no,no,,
+555,food_fads,control,360,no,both passes,no,no,,
+555,super_bowl,news_event,6,no,both passes,no,no,,
+556,food_fads,control,230,yes,adjudicated,no,yes,yes,cooking in a hazmat suit
+557,food_fads,control,948,yes,adjudicated,no,yes,yes,Eve offering a pie
+558,amazon,control,14,no,both passes,no,no,,
+558,millennials,control,38,yes,round 2: both passes,yes,yes,,adult in playpen with gadget
+558,tiktok_social,control,14,no,both passes,no,no,,
+560,streaming,control,14,no,both passes,no,no,,
+561,facebook,control,6,no,round 2: both passes,no,no,,
+561,mueller_russia,persistent_politics,22,no,both passes,no,no,,
+561,obama,persistent_politics,31,no,round 2: both passes,no,no,,
+561,qanon,persistent_politics,5,no,round 2: both passes,no,no,,
+562,climate,persistent_issue,135,no,both passes,no,no,,
+562,dating_apps,control,26,no,adjudicated,no,yes,no,mismatched fish and pigeon pair
+562,pruitt_epa,news_event,15,no,both passes,no,no,,
+564,brexit,news_event,11,no,both passes,no,no,,
+564,metoo,persistent_issue,5,no,both passes,no,no,,
+564,supreme_court,persistent_politics,29,no,round 2: both passes,no,no,,
+565,dc_films,control,8,no,round 3: both passes,no,no,,
+565,health_care_repeal,news_event,193,yes,both passes,yes,yes,,doctor holding burning paperwork
+565,obama,persistent_politics,60,no,round 2: both passes,no,no,,
+567,metoo,persistent_issue,10,no,both passes,no,no,,
+567,rideshare,control,13,no,both passes,no,no,,
+567,united_airlines,news_event,25,no,both passes,no,no,,
+568,united_airlines,news_event,11,no,both passes,no,no,,
+569,millennials,control,19,no,round 2: both passes,no,no,,
+569,tom_cruise,control,13,no,round 3: both passes,no,no,,
+569,united_airlines,news_event,19,no,both passes,no,no,,
+570,food_fads,control,98,no,both passes,no,no,,
+570,lady_gaga,control,5,no,round 3: both passes,no,no,,
+571,coffee_chains,control,118,no,both passes,no,no,,
+572,godzilla_vs_kong,control,14,no,round 3: both passes,no,no,,
+572,tom_brady,control,12,no,round 3: both passes,no,no,,
+572,trump,persistent_politics,302,no,both passes,no,no,,
+573,health_care_repeal,news_event,185,yes,both passes,yes,yes,,patient in hospital bed with IVs
+573,obama,persistent_politics,44,no,round 2: both passes,no,no,,
+574,food_fads,control,95,no,adjudicated,no,yes,no,backyard grill
+574,mueller_russia,persistent_politics,14,yes,adjudicated,yes,no,yes,briefcase being cooked on grill
+575,border_wall,news_event,6,no,both passes,no,no,,
+575,mueller_russia,persistent_politics,14,no,both passes,no,no,,
+575,trump_taxes,persistent_politics,11,no,both passes,no,no,,
+576,dating_apps,control,94,no,both passes,no,no,,
+577,amazon,control,123,no,adjudicated,no,yes,no,vendor delivering into living room
+577,food_fads,control,73,yes,both passes,yes,yes,,food truck vendor
+577,rideshare,control,23,yes,adjudicated,no,yes,yes,food truck serving the living room
+577,streaming,control,59,yes,both passes,yes,yes,,couple watching TV on couch
+578,fake_news_media,persistent_politics,21,yes,both passes,yes,yes,,waiter chased by press
+578,kim_kardashian,control,5,no,round 3: adjudicated,no,yes,no,
+578,qanon,persistent_politics,12,yes,round 2: both passes,yes,yes,,waiter with pizza chased by press
+578,tiktok_social,control,67,no,adjudicated,no,yes,no,press chasing waiter with pizza
+579,brexit,news_event,10,no,both passes,no,no,,
+579,game_of_thrones,control,183,yes,adjudicated,no,yes,yes,cat dressed as a king
+579,north_korea,persistent_politics,8,no,round 2: both passes,no,no,,
+579,streaming,control,37,no,both passes,no,no,,
+580,game_of_thrones,control,77,yes,both passes,yes,yes,,throne room with medieval guards
+581,amazon,control,104,no,both passes,no,no,,
+581,climate,persistent_issue,82,no,adjudicated,no,yes,no,God handing down a sweater
+583,facebook,control,16,no,round 2: both passes,no,no,,
+583,metoo,persistent_issue,22,yes,both passes,yes,yes,,office worker locked in stockade
+585,coffee_chains,control,12,no,both passes,no,no,,
+585,food_fads,control,67,no,both passes,no,no,,
+585,millennials,control,14,no,round 2: both passes,no,no,,
+586,border_wall,news_event,10,no,both passes,no,no,,
+586,climate,persistent_issue,32,no,both passes,no,no,,
+586,health_care_repeal,news_event,5,no,both passes,no,no,,
+586,north_korea,persistent_politics,13,no,round 2: both passes,no,no,,
+586,pruitt_epa,news_event,11,no,both passes,no,no,,
+586,rideshare,control,20,no,both passes,no,no,,
+587,guns,persistent_issue,16,no,round 2: both passes,no,no,,
+588,dating_apps,control,49,no,adjudicated,yes,no,no,man watching woman on phone
+588,facebook,control,7,no,round 2: adjudicated,yes,no,no,
+588,godzilla_vs_kong,control,6,no,round 3: adjudicated,no,yes,no,
+588,marvel_mcu,control,6,yes,round 3: both passes,yes,yes,,man crouched atop steeple watching woman
+588,metoo,persistent_issue,45,yes,both passes,yes,yes,,man ogling woman from steeple
+589,food_fads,control,116,yes,adjudicated,no,yes,yes,gigantic restaurant menu
+590,fake_news_media,persistent_politics,80,no,both passes,no,no,,
+593,mueller_russia,persistent_politics,15,no,both passes,no,no,,
+593,tax_reform_2017,news_event,72,no,both passes,no,no,,
+595,climate,persistent_issue,65,yes,adjudicated,no,yes,yes,snowman working indoors (melting)
+595,metoo,persistent_issue,31,no,both passes,no,no,,
+596,mueller_russia,persistent_politics,7,no,both passes,no,no,,
+596,obama,persistent_politics,10,no,round 2: both passes,no,no,,
+596,rideshare,control,22,no,both passes,no,no,,
+596,tax_reform_2017,news_event,27,no,adjudicated,no,yes,no,Death at a bar (death and taxes)
+598,amazon,control,92,no,both passes,no,no,,
+598,crypto,news_event,7,no,both passes,no,no,,
+598,star_wars,control,9,no,round 2: both passes,no,no,,
+601,border_wall,news_event,37,no,both passes,no,no,,
+601,climate,persistent_issue,90,no,both passes,no,no,,
+601,north_korea,persistent_politics,9,no,round 2: both passes,no,no,,
+601,shutdown,news_event,6,no,both passes,no,no,,
+602,anti_vax,persistent_issue,8,no,both passes,no,no,,
+602,food_fads,control,350,yes,adjudicated,no,yes,yes,gingerbread man and chefs
+603,coffee_chains,control,123,no,both passes,no,no,,
+603,crypto,news_event,15,no,both passes,no,no,,
+604,dating_apps,control,29,no,both passes,no,no,,
+604,tiktok_social,control,91,no,both passes,no,no,,
+606,guns,persistent_issue,21,no,round 2: both passes,no,no,,
+606,millennials,control,10,no,round 2: both passes,no,no,,
+606,rideshare,control,71,yes,both passes,yes,yes,,hitchhiker thumbing a ride
+607,guns,persistent_issue,41,no,round 2: both passes,no,no,,
+607,trump_taxes,persistent_politics,33,no,adjudicated,no,yes,no,Death in a coffin (death and taxes)
+609,food_fads,control,327,yes,adjudicated,no,yes,yes,giant sandwich
+609,godzilla_vs_kong,control,8,no,round 3: both passes,no,no,,
+609,rideshare,control,27,no,both passes,no,no,,
+610,food_fads,control,186,no,both passes,no,no,,
+611,dc_films,control,144,yes,round 3: both passes,yes,yes,,rat with wings on city roof
+613,facebook,control,24,no,round 2: both passes,no,no,,
+613,it_2017,control,30,yes,round 3: both passes,yes,yes,,cop in clown makeup with balloon
+614,amazon,control,22,no,both passes,no,no,,
+614,elton_john,control,20,yes,round 3: both passes,yes,yes,,piano on mountain top
+614,kanye_west,control,6,no,round 3: both passes,no,no,,
+615,climate,persistent_issue,89,no,adjudicated,yes,no,no,catching a chandelier while fishing
+616,metoo,persistent_issue,56,no,both passes,no,no,,
+616,mueller_russia,persistent_politics,32,yes,both passes,yes,yes,,man holding a puppet
+617,british_royals,news_event,9,no,both passes,no,no,,
+617,climate,persistent_issue,144,no,both passes,no,no,,
+617,fake_news_media,persistent_politics,386,yes,both passes,yes,yes,,crowd watching TV with devil
+617,game_of_thrones,control,13,no,both passes,no,no,,
+617,streaming,control,125,yes,both passes,yes,yes,,crowd watching TV
+618,coffee_chains,control,10,no,both passes,no,no,,
+618,guns,persistent_issue,45,yes,round 2: both passes,yes,yes,,hunted trophy heads on wall
+618,obama,persistent_politics,8,no,round 2: both passes,no,no,,
+619,brexit,news_event,14,no,both passes,no,no,,
+619,british_royals,news_event,8,no,both passes,no,no,,
+619,game_of_thrones,control,36,no,adjudicated,no,yes,no,sword embedded in a desk
+619,north_korea,persistent_politics,9,no,round 2: both passes,no,no,,
+620,north_korea,persistent_politics,13,no,round 2: both passes,no,no,,
+620,pruitt_epa,news_event,35,yes,both passes,yes,yes,,angels whacking Earth pinata
+620,star_wars,control,5,no,round 2: both passes,no,no,,
+620,trump,persistent_politics,257,no,both passes,no,no,,
+621,guns,persistent_issue,11,no,round 2: both passes,no,no,,
+621,metoo,persistent_issue,36,no,both passes,no,no,,
+621,north_korea,persistent_politics,6,no,round 2: both passes,no,no,,
+621,pruitt_epa,news_event,38,no,both passes,no,no,,
+621,space_force,news_event,6,no,both passes,no,no,,
+621,star_wars,control,5,no,round 2: both passes,no,no,,
+621,trade_war,news_event,82,no,round 2: both passes,no,no,,
+622,amazon,control,16,no,both passes,no,no,,
+622,food_fads,control,88,yes,adjudicated,no,yes,yes,man barbecuing
+622,rideshare,control,30,no,both passes,no,no,,
+622,tiktok_social,control,32,no,both passes,no,no,,
+623,dc_films,control,6,no,round 3: both passes,no,no,,
+624,dating_apps,control,17,no,both passes,no,no,,
+624,facebook,control,9,no,round 2: both passes,no,no,,
+625,food_fads,control,168,yes,both passes,yes,yes,,caveman with club
+626,obama,persistent_politics,10,no,round 2: both passes,no,no,,
+626,rideshare,control,77,no,both passes,no,no,,
+626,tiktok_social,control,86,yes,both passes,yes,yes,,man using cellphone mid-air
+626,westworld,control,7,no,round 3: both passes,no,no,,
+629,border_wall,news_event,23,yes,both passes,yes,yes,,woman scaling a climbing wall
+629,facebook,control,12,yes,round 2: both passes,yes,yes,,face on a wall
+629,game_of_thrones,control,8,no,both passes,no,no,,
+630,climate,persistent_issue,1077,yes,both passes,yes,yes,,couple chest-deep in rising sea
+630,fake_news_media,persistent_politics,86,no,both passes,no,no,,
+630,obama,persistent_politics,5,no,round 2: both passes,no,no,,
+630,us_elections,news_event,34,no,both passes,no,no,,
+632,mueller_russia,persistent_politics,286,yes,both passes,yes,yes,,Russian nesting dolls in lineup
+632,us_elections,news_event,38,no,adjudicated,no,yes,no,Russian nesting dolls in a lineup
+633,facebook,control,9,no,round 2: both passes,no,no,,
+633,kavanaugh,news_event,5,no,both passes,no,no,,
+633,millennials,control,22,yes,round 2: both passes,yes,yes,,adults playing on playground slides
+633,supreme_court,persistent_politics,9,no,round 2: both passes,no,no,,
+634,kavanaugh,news_event,9,no,both passes,no,no,,
+635,dating_apps,control,255,yes,both passes,yes,yes,,date with man in armour
+635,game_of_thrones,control,7,yes,both passes,yes,yes,,date with man in armour
+635,kavanaugh,news_event,25,no,both passes,no,no,,
+635,metoo,persistent_issue,65,yes,both passes,yes,yes,,date with man in armour
+635,supreme_court,persistent_politics,14,no,round 2: both passes,no,no,,
+637,banksy,news_event,10,no,both passes,no,no,,
+637,border_wall,news_event,19,yes,both passes,yes,yes,,roped-off yard man on other side
+638,amazon,control,249,yes,both passes,yes,yes,,drones hovering overhead
+638,dc_films,control,9,no,round 3: both passes,no,no,,
+638,rideshare,control,162,no,adjudicated,no,yes,no,drones carrying a man
+638,tiktok_social,control,65,no,both passes,no,no,,
+640,rideshare,control,84,yes,both passes,yes,yes,,mouse riding on a cat
+641,fake_news_media,persistent_politics,92,yes,both passes,yes,yes,,sheep watching TV
+641,game_of_thrones,control,5,no,both passes,no,no,,
+641,streaming,control,79,yes,both passes,yes,yes,,sheep watching TV
+642,food_fads,control,418,yes,both passes,yes,yes,,baker selling pancakes in alley
+642,trade_war,news_event,15,no,round 2: both passes,no,no,,
+646,border_wall,news_event,24,no,both passes,no,no,,
+646,coffee_chains,control,38,no,both passes,no,no,,
+646,shutdown,news_event,26,no,both passes,no,no,,
+646,star_wars,control,5,no,round 2: adjudicated,yes,no,no,
+646,tiktok_social,control,121,no,both passes,no,no,,
+648,brexit,news_event,9,no,both passes,no,no,,
+648,kondo,news_event,6,yes,both passes,yes,yes,,feeding paper into shredder
+648,metoo,persistent_issue,20,no,both passes,no,no,,
+648,mueller_russia,persistent_politics,283,yes,both passes,yes,yes,,magician feeding paper into shredder
+648,shutdown,news_event,17,no,both passes,no,no,,
+648,trump,persistent_politics,268,yes,both passes,yes,yes,,paper into shredder
+648,trump_taxes,persistent_politics,128,yes,both passes,yes,yes,,magician feeding paper into shredder
+649,kondo,news_event,20,no,both passes,no,no,,
+649,shutdown,news_event,22,no,both passes,no,no,,
+650,kondo,news_event,12,no,both passes,no,no,,
+651,obama,persistent_politics,5,no,round 2: both passes,no,no,,
+651,polar_vortex,news_event,9,no,both passes,no,no,,
+652,food_fads,control,784,yes,adjudicated,no,yes,yes,island of giant sweets
+652,fyre,news_event,26,yes,both passes,yes,yes,,island of sweets seen from tiny island
+653,anti_vax,persistent_issue,15,no,adjudicated,yes,no,no,unwelcome mosquito at party
+654,climate,persistent_issue,275,yes,both passes,yes,yes,,soup swirling into a tornado
+654,polar_vortex,news_event,24,yes,both passes,yes,yes,,soup swirling into a tornado
+655,border_wall,news_event,25,no,both passes,no,no,,
+655,climate,persistent_issue,519,yes,both passes,yes,yes,,man debating the Earth
+655,fake_news_media,persistent_politics,59,no,both passes,no,no,,
+656,lady_gaga,control,5,no,round 3: both passes,no,no,,
+658,facebook,control,17,no,round 2: both passes,no,no,,
+658,metoo,persistent_issue,11,no,both passes,no,no,,
+658,millennials,control,20,no,round 2: both passes,no,no,,
+658,tiktok_social,control,34,no,both passes,no,no,,
+659,dating_apps,control,166,yes,both passes,yes,yes,,couple at dinner table
+659,star_wars,control,8,no,round 2: both passes,no,no,,
+660,anti_vax,persistent_issue,8,no,both passes,no,no,,
+660,mueller_russia,persistent_politics,21,no,both passes,no,no,,
+660,obama,persistent_politics,5,no,round 2: both passes,no,no,,
+661,biden,persistent_politics,7,no,both passes,no,no,,
+662,coffee_chains,control,10,no,both passes,no,no,,
+662,food_fads,control,130,no,both passes,no,no,,
+662,game_of_thrones,control,106,yes,both passes,yes,yes,,medieval Viking-costumed wedding
+662,guns,persistent_issue,6,no,round 2: both passes,no,no,,
+662,star_wars,control,7,no,round 2: both passes,no,no,,
+662,streaming,control,8,no,adjudicated,no,yes,no,Viking costumes
+664,mueller_russia,persistent_politics,14,yes,both passes,yes,yes,,courtroom witness testifying
+664,supreme_court,persistent_politics,5,yes,round 2: both passes,yes,yes,,courtroom judge and old-fashioned witness
+664,trump_taxes,persistent_politics,5,no,both passes,no,no,,
+665,food_fads,control,94,no,both passes,no,no,,
+665,millennials,control,12,no,round 2: both passes,no,no,,
+665,rideshare,control,301,yes,adjudicated,no,yes,yes,man riding on a shark
+665,tiktok_social,control,40,no,both passes,no,no,,
+666,metoo,persistent_issue,10,no,both passes,no,no,,
+667,border_wall,news_event,25,no,adjudicated,no,yes,no,mice building maze walls
+668,dating_apps,control,104,yes,both passes,yes,yes,,dragon courting princess with flowers
+668,facebook,control,6,no,round 2: both passes,no,no,,
+668,game_of_thrones,control,161,yes,both passes,yes,yes,,dragon at castle door
+668,godzilla_vs_kong,control,13,no,round 3: both passes,no,no,,
+669,biden,persistent_politics,6,no,both passes,no,no,,
+669,elton_john,control,10,no,round 3: both passes,no,no,,
+669,fake_news_media,persistent_politics,42,no,both passes,no,no,,
+669,lady_gaga,control,6,no,round 3: both passes,no,no,,
+669,north_korea,persistent_politics,14,no,round 2: both passes,no,no,,
+669,sanders,news_event,6,no,both passes,no,no,,
+669,space_force,news_event,6,no,both passes,no,no,,
+669,streaming,control,29,no,both passes,no,no,,
+669,tiktok_social,control,30,no,both passes,no,no,,
+669,trump,persistent_politics,166,yes,both passes,yes,yes,,baby in suit giving speech
+670,amazon,control,15,no,both passes,no,no,,
+671,anti_vax,persistent_issue,7,no,both passes,no,no,,
+672,obama,persistent_politics,5,no,round 2: both passes,no,no,,
+673,metoo,persistent_issue,5,no,both passes,no,no,,
+674,fake_news_media,persistent_politics,14,no,both passes,no,no,,
+675,amazon,control,19,no,adjudicated,yes,no,no,astronaut in spacesuit
+675,space_force,news_event,6,yes,both passes,yes,yes,,astronaut
+676,food_fads,control,267,yes,both passes,yes,yes,,caveman grilling giant meat leg
+677,star_wars,control,5,no,round 2: both passes,no,no,,
+679,border_wall,news_event,9,no,both passes,no,no,,
+679,climate,persistent_issue,70,no,both passes,no,no,,
+679,game_of_thrones,control,62,yes,both passes,yes,yes,,king on throne addressing knight
+679,millennials,control,14,no,round 2: both passes,no,no,,
+679,streaming,control,6,no,adjudicated,no,yes,no,king on throne with knight
+680,climate,persistent_issue,215,no,both passes,no,no,,
+681,dating_apps,control,107,no,adjudicated,yes,no,no,upset woman with clawed man
+681,metoo,persistent_issue,15,yes,both passes,yes,yes,,man with claws upset woman
+682,coffee_chains,control,9,no,adjudicated,no,yes,no,autumn leaf falling
+684,biden,persistent_politics,7,no,both passes,no,no,,
+684,border_wall,news_event,9,no,adjudicated,yes,no,no,aliens from different planets
+684,impeachment,news_event,24,no,both passes,no,no,,
+684,metoo,persistent_issue,9,no,both passes,no,no,,
+684,mueller_russia,persistent_politics,8,no,both passes,no,no,,
+684,star_wars,control,25,yes,round 2: both passes,yes,yes,,aliens from different planets meeting
+687,facebook,control,8,no,round 2: both passes,no,no,,
+687,godzilla_vs_kong,control,22,no,round 3: both passes,no,no,,
+687,tiktok_social,control,42,no,both passes,no,no,,
+688,impeachment,news_event,21,no,both passes,no,no,,
+688,trump,persistent_politics,167,no,both passes,no,no,,
+689,rideshare,control,39,no,adjudicated,no,yes,no,rider pulled over by a cop
+690,space_force,news_event,47,yes,both passes,yes,yes,,astronaut
+691,amazon,control,125,no,both passes,no,no,,
+691,border_wall,news_event,16,no,both passes,no,no,,
+691,climate,persistent_issue,537,no,both passes,no,no,,
+691,facebook,control,27,no,round 2: both passes,no,no,,
+691,fake_news_media,persistent_politics,19,no,both passes,no,no,,
+691,game_of_thrones,control,18,yes,both passes,yes,yes,,army of snowmen outside window
+691,streaming,control,39,no,both passes,no,no,,
+691,tiktok_social,control,54,no,both passes,no,no,,
+691,walking_dead,control,17,yes,round 3: both passes,yes,yes,,horde of snowmen staring through window
+692,mueller_russia,persistent_politics,6,no,both passes,no,no,,
+693,amazon,control,50,no,both passes,no,no,,
+693,elton_john,control,5,no,round 3: both passes,no,no,,
+693,marvel_mcu,control,5,no,round 3: adjudicated,no,yes,no,
+693,millennials,control,19,no,round 2: both passes,no,no,,
+693,space_force,news_event,11,no,adjudicated,no,yes,no,rat with a jet pack
+695,food_fads,control,758,yes,both passes,yes,yes,,talking toast
+696,food_fads,control,1999,yes,both passes,yes,yes,,farmer pouring slop at restaurant
+697,us_elections,news_event,6,no,both passes,no,no,,
+698,brexit,news_event,29,no,both passes,no,no,,
+698,british_royals,news_event,353,yes,both passes,yes,yes,,man dressed as king in public
+698,dating_apps,control,17,no,both passes,no,no,,
+698,game_of_thrones,control,7,yes,adjudicated,no,yes,yes,man dressed as a king
+698,rideshare,control,33,no,both passes,no,no,,
+698,trump,persistent_politics,126,yes,both passes,yes,yes,,man dressed like a king
+698,us_elections,news_event,18,no,both passes,no,no,,
+699,rideshare,control,45,no,both passes,no,no,,
+699,sanders,news_event,18,no,both passes,no,no,,
+699,us_elections,news_event,20,no,both passes,no,no,,
+703,elton_john,control,6,no,round 3: both passes,no,no,,
+704,covid,news_event,566,no,both passes,no,no,,
+705,coffee_chains,control,256,no,both passes,no,no,,
+705,millennials,control,42,no,round 2: both passes,no,no,,
+705,westworld,control,13,yes,round 3: both passes,yes,yes,,cowboys find modern stove
+706,rideshare,control,18,no,both passes,no,no,,
+707,amazon,control,37,no,both passes,no,no,,
+707,climate,persistent_issue,62,yes,both passes,yes,yes,,man carrying the Earth
+707,kim_kardashian,control,6,no,round 3: both passes,no,no,,
+707,remote_work,news_event,222,no,both passes,no,no,,
+707,stimulus,news_event,8,no,both passes,no,no,,
+708,game_of_thrones,control,13,yes,both passes,yes,yes,,medieval knight
+708,stimulus,news_event,6,no,both passes,no,no,,
+709,facebook,control,6,no,round 2: both passes,no,no,,
+709,murder_hornets,news_event,11,no,both passes,no,no,,
+709,remote_work,news_event,140,no,both passes,no,no,,
+709,stimulus,news_event,8,no,both passes,no,no,,
+709,trump,persistent_politics,177,no,both passes,no,no,,
+709,us_elections,news_event,25,no,both passes,no,no,,
+710,tiktok_social,control,56,no,both passes,no,no,,
+711,remote_work,news_event,135,no,both passes,no,no,,
+712,climate,persistent_issue,116,yes,both passes,yes,yes,,dinosaurs ignoring approaching asteroid
+712,fake_news_media,persistent_politics,86,no,both passes,no,no,,
+712,godzilla_vs_kong,control,20,no,round 3: both passes,no,no,,
+712,stimulus,news_event,7,no,both passes,no,no,,
+713,blm_protests,news_event,15,no,both passes,no,no,,
+713,it_2017,control,11,yes,round 3: both passes,yes,yes,,clowns packed in car
+713,mueller_russia,persistent_politics,8,no,both passes,no,no,,
+713,rideshare,control,31,yes,both passes,yes,yes,,car packed with clown passengers
+713,trump,persistent_politics,171,no,adjudicated,no,yes,no,clown car
+714,blm_protests,news_event,10,no,both passes,no,no,,
+714,star_wars,control,5,no,round 2: both passes,no,no,,
+714,tiktok_social,control,60,no,adjudicated,yes,no,no,cat perched on flying beach ball
+715,blm_protests,news_event,63,no,both passes,no,no,,
+715,border_wall,news_event,246,yes,both passes,yes,yes,,Humpty Dumpty injured from wall fall
+715,obama,persistent_politics,11,no,round 2: both passes,no,no,,
+715,trump,persistent_politics,186,no,both passes,no,no,,
+716,food_fads,control,397,no,both passes,no,no,,
+716,rideshare,control,52,no,both passes,no,no,,
+716,trump_taxes,persistent_politics,16,no,both passes,no,no,,
+717,streaming,control,153,no,both passes,no,no,,
+719,mueller_russia,persistent_politics,24,yes,both passes,yes,yes,,buildings made of washing machines
+720,dating_apps,control,79,yes,adjudicated,yes,no,yes,attractive woman alone at bar
+720,karen,news_event,6,no,both passes,no,no,,
+721,border_wall,news_event,24,no,both passes,no,no,,
+721,covid,news_event,530,no,both passes,no,no,,
+721,dating_apps,control,11,no,both passes,no,no,,
+722,amazon,control,164,no,both passes,no,no,,
+722,elton_john,control,47,yes,round 3: both passes,yes,yes,,giant piano
+722,north_korea,persistent_politics,7,no,round 2: both passes,no,no,,
+722,obama,persistent_politics,5,no,round 2: both passes,no,no,,
+723,kanye_west,control,7,no,round 3: both passes,no,no,,
+724,fake_news_media,persistent_politics,16,no,both passes,no,no,,
+724,game_of_thrones,control,18,yes,both passes,yes,yes,,author book signing with giant lizard
+724,godzilla_vs_kong,control,46,yes,round 3: both passes,yes,yes,,giant lizard in bookstore
+725,tiktok_social,control,74,no,both passes,no,no,,
+726,amazon,control,67,no,both passes,no,no,,
+726,anti_vax,persistent_issue,6,no,both passes,no,no,,
+726,climate,persistent_issue,84,no,both passes,no,no,,
+726,coffee_chains,control,5,no,both passes,no,no,,
+726,fake_news_media,persistent_politics,21,no,both passes,no,no,,
+726,rideshare,control,39,no,both passes,no,no,,
+726,supreme_court,persistent_politics,11,no,round 2: both passes,no,no,,
+727,coffee_chains,control,7,no,both passes,no,no,,
+727,star_wars,control,11,no,round 2: adjudicated,yes,no,no,
+728,remote_work,news_event,178,no,both passes,no,no,,
+729,amazon,control,46,no,both passes,no,no,,
+729,game_of_thrones,control,68,yes,both passes,yes,yes,,throne room with two kings
+729,streaming,control,8,no,both passes,no,no,,
+730,anti_vax,persistent_issue,8,no,adjudicated,yes,no,no,lab scientist with mutated mouse head
+732,guns,persistent_issue,91,no,round 2: both passes,no,no,,
+732,mueller_russia,persistent_politics,14,yes,both passes,yes,yes,,teddy bear testifying in court
+732,supreme_court,persistent_politics,14,yes,round 2: both passes,yes,yes,,judge and witness stand in court
+732,us_elections,news_event,146,no,both passes,no,no,,
+733,biden,persistent_politics,41,no,both passes,no,no,,
+733,border_wall,news_event,7,no,both passes,no,no,,
+733,fake_news_media,persistent_politics,47,no,both passes,no,no,,
+733,karen,news_event,9,no,both passes,no,no,,
+733,metoo,persistent_issue,10,yes,both passes,yes,yes,,wolves in suits confronted by sheep
+733,us_elections,news_event,528,yes,both passes,yes,yes,,angry sheep confronting wolves in suits
+734,climate,persistent_issue,53,no,both passes,no,no,,
+734,covid,news_event,571,no,both passes,no,no,,
+734,mueller_russia,persistent_politics,22,no,adjudicated,yes,no,no,mobster silencing tied-up man
+734,remote_work,news_event,222,no,both passes,no,no,,
+734,streaming,control,9,no,both passes,no,no,,
+735,dating_apps,control,5,no,both passes,no,no,,
+735,food_fads,control,66,yes,adjudicated,no,yes,yes,wedding cake
+736,climate,persistent_issue,58,no,both passes,no,no,,
+738,amazon,control,40,no,both passes,no,no,,
+738,border_wall,news_event,5,no,both passes,no,no,,
+738,coffee_chains,control,18,no,both passes,no,no,,
+738,rideshare,control,7,no,both passes,no,no,,
+739,stimulus,news_event,17,no,both passes,no,no,,
+739,tiktok_social,control,66,yes,both passes,yes,yes,,dog dressed up as child
+740,capitol_attack,news_event,28,no,both passes,no,no,,
+740,impeachment,news_event,15,no,both passes,no,no,,
+740,karen,news_event,15,no,both passes,no,no,,
+741,biden,persistent_politics,46,no,both passes,no,no,,
+741,capitol_attack,news_event,6,no,both passes,no,no,,
+741,dc_films,control,10,no,round 3: both passes,no,no,,
+741,facebook,control,17,yes,round 2: both passes,yes,yes,,moon looking like an emoticon
+741,metoo,persistent_issue,8,no,both passes,no,no,,
+741,millennials,control,9,yes,round 2: both passes,yes,yes,,moon looking like an emoticon
+741,sanders,news_event,6,no,both passes,no,no,,
+742,food_fads,control,103,yes,adjudicated,no,yes,yes,grilling burgers
+743,capitol_attack,news_event,5,no,both passes,no,no,,
+744,handmaids_tale,control,47,yes,round 3: both passes,yes,yes,,cones like Handmaid bonnets
+744,impeachment,news_event,10,no,both passes,no,no,,
+744,millennials,control,27,no,round 2: both passes,no,no,,
+744,supreme_court,persistent_politics,39,no,round 2: both passes,no,no,,
+745,climate,persistent_issue,95,no,both passes,no,no,,
+745,covid_vaccine,news_event,225,no,both passes,no,no,,
+745,godzilla_vs_kong,control,144,yes,round 3: both passes,yes,yes,,giant snail rampaging through city
+745,marvel_mcu,control,8,no,round 3: both passes,no,no,,
+745,rideshare,control,10,no,both passes,no,no,,
+745,trump_taxes,persistent_politics,7,no,both passes,no,no,,
+747,fake_news_media,persistent_politics,41,no,both passes,no,no,,
+747,leonardo_dicaprio,control,5,yes,round 3: both passes,yes,yes,,neighbor's world folded upside down
+747,marvel_mcu,control,8,no,round 3: adjudicated,no,yes,no,
+747,qanon,persistent_politics,14,no,round 2: both passes,no,no,,
+747,stranger_things,control,78,yes,round 3: both passes,yes,yes,,neighbor's area upside down
+747,trump_taxes,persistent_politics,5,no,both passes,no,no,,
+748,food_fads,control,187,no,both passes,no,no,,
+749,covid_vaccine,news_event,153,no,adjudicated,no,yes,no,neighbors applauding from windows
+749,crypto,news_event,19,no,both passes,no,no,,
+749,dating_apps,control,33,no,both passes,no,no,,
+749,facebook,control,17,no,round 2: both passes,no,no,,
+749,streaming,control,20,no,both passes,no,no,,
+749,tiktok_social,control,151,no,both passes,no,no,,
+750,metoo,persistent_issue,5,no,both passes,no,no,,
+750,stimulus,news_event,7,no,both passes,no,no,,
+751,anti_vax,persistent_issue,29,yes,adjudicated,yes,no,yes,people living inside protective bubbles
+751,covid,news_event,857,yes,both passes,yes,yes,,people in bubbles on empty street
+751,covid_vaccine,news_event,272,yes,adjudicated,yes,no,yes,people living inside protective bubbles
+751,rideshare,control,12,no,both passes,no,no,,
+752,amazon,control,67,no,adjudicated,no,yes,no,giant books
+752,facebook,control,40,no,round 2: adjudicated,yes,no,no,
+752,streaming,control,34,no,both passes,no,no,,
+753,coffee_chains,control,89,no,both passes,no,no,,
+753,food_fads,control,340,no,adjudicated,no,yes,no,carts full of groceries
+754,dc_films,control,10,no,round 3: both passes,no,no,,
+755,coffee_chains,control,52,yes,both passes,yes,yes,,cup of coffee
+755,dating_apps,control,96,yes,both passes,yes,yes,,caveman with modern woman
+755,food_fads,control,566,yes,both passes,yes,yes,,caveman
+755,millennials,control,11,no,round 2: both passes,no,no,,
+757,climate,persistent_issue,252,yes,both passes,yes,yes,,threatening storm clouds
+757,marvel_mcu,control,5,no,round 3: adjudicated,no,yes,no,
+757,mueller_russia,persistent_politics,7,no,both passes,no,no,,
+757,trump,persistent_politics,71,no,adjudicated,yes,no,no,looming storm cloud with man's face
+758,anti_vax,persistent_issue,23,no,adjudicated,yes,no,no,desk on sidewalk with crowd
+758,covid_vaccine,news_event,151,yes,both passes,yes,yes,,desk on sidewalk with crowd
+758,remote_work,news_event,754,yes,both passes,yes,yes,,desk set up outside house
+760,food_fads,control,190,yes,adjudicated,no,yes,yes,garbage can served as food
+760,supply_chain,news_event,44,no,both passes,no,no,,
+761,food_fads,control,259,no,adjudicated,no,yes,no,Death serving food
+762,olympics,news_event,25,no,adjudicated,no,yes,no,rats training on exercise wheels
+763,inflation,news_event,6,yes,both passes,yes,yes,,vehicle at gas station
+765,climate,persistent_issue,629,yes,both passes,yes,yes,,polar bear on floating ice
+765,rideshare,control,38,no,both passes,no,no,,
+767,anti_vax,persistent_issue,65,no,both passes,no,no,,
+767,covid,news_event,571,no,both passes,no,no,,
+767,dating_apps,control,269,no,both passes,no,no,,
+767,olympics,news_event,40,no,both passes,no,no,,
+767,streaming,control,8,no,both passes,no,no,,
+768,afghanistan_war,news_event,5,no,round 3: both passes,no,no,,
+768,game_of_thrones,control,26,yes,both passes,yes,yes,,dragon princess and knight
+768,godzilla_vs_kong,control,9,no,round 3: both passes,no,no,,
+768,olympics,news_event,47,yes,both passes,yes,yes,,playing table tennis
+768,rideshare,control,42,no,both passes,no,no,,
+769,amazon,control,322,yes,both passes,yes,yes,,bookstore counter
+769,karen,news_event,5,no,both passes,no,no,,
+770,biden,persistent_politics,11,no,both passes,no,no,,
+770,coffee_chains,control,5,no,both passes,no,no,,
+770,inflation,news_event,11,no,both passes,no,no,,
+771,crypto,news_event,360,no,both passes,no,no,,
+771,facebook,control,12,no,round 2: both passes,no,no,,
+771,millennials,control,9,no,round 2: both passes,no,no,,
+771,streaming,control,9,no,both passes,no,no,,
+772,food_fads,control,74,no,adjudicated,no,yes,no,man at open refrigerator at night
+773,fake_news_media,persistent_politics,8,no,both passes,no,no,,
+773,marvel_mcu,control,5,no,round 3: adjudicated,no,yes,no,
+773,qanon,persistent_politics,5,no,round 2: both passes,no,no,,
+773,space_billionaires,news_event,52,no,both passes,no,no,,
+773,stranger_things,control,20,no,round 3: adjudicated,yes,no,no,
+774,coffee_chains,control,9,no,both passes,no,no,,
+774,rideshare,control,39,no,both passes,no,no,,
+774,tom_brady,control,6,no,round 3: both passes,no,no,,
+776,covid,news_event,659,no,both passes,no,no,,
+776,remote_work,news_event,2174,yes,adjudicated,yes,no,yes,mechanic working in living room
+776,streaming,control,9,no,both passes,no,no,,
+777,afghanistan_war,news_event,8,no,round 3: both passes,no,no,,
+777,guns,persistent_issue,8,no,round 2: both passes,no,no,,
+777,north_korea,persistent_politics,8,no,round 2: both passes,no,no,,
+778,facebook,control,29,no,round 2: both passes,no,no,,
+778,streaming,control,7,no,adjudicated,no,yes,no,detective-style investigation board
+778,supply_chain,news_event,26,no,both passes,no,no,,
+778,tiktok_social,control,37,no,both passes,no,no,,
+780,climate,persistent_issue,120,yes,both passes,yes,yes,,man sinking into rising water
+780,millennials,control,13,no,round 2: both passes,no,no,,
+781,dating_apps,control,14,no,both passes,no,no,,
+781,guns,persistent_issue,37,yes,round 2: adjudicated,yes,no,yes,cannon fired inside a home party
+781,rideshare,control,105,no,both passes,no,no,,
+782,dating_apps,control,18,no,both passes,no,no,,
+782,metoo,persistent_issue,5,yes,both passes,yes,yes,,mimes harassing uncomfortable woman
+783,food_fads,control,115,yes,both passes,yes,yes,,broccoli on therapist's couch
+784,fake_news_media,persistent_politics,16,no,both passes,no,no,,
+785,elton_john,control,100,yes,round 3: both passes,yes,yes,,piano tied outside saloon
+786,tiktok_social,control,28,no,both passes,no,no,,
+787,food_fads,control,393,no,both passes,no,no,,
+788,amazon,control,165,no,adjudicated,yes,no,no,astronaut fitted for spacesuit
+788,anti_vax,persistent_issue,28,no,both passes,no,no,,
+788,covid,news_event,484,no,both passes,no,no,,
+788,covid_vaccine,news_event,58,no,both passes,no,no,,
+788,kanye_west,control,6,no,round 3: both passes,no,no,,
+788,star_wars,control,10,no,round 2: adjudicated,yes,no,no,
+789,marvel_mcu,control,6,yes,round 3: both passes,yes,yes,,winged man hovering like superhero
+789,streaming,control,7,no,both passes,no,no,,
+790,biden,persistent_politics,5,no,both passes,no,no,,
+791,crypto,news_event,58,no,both passes,no,no,,
+791,trump,persistent_politics,40,no,both passes,no,no,,
+792,elton_john,control,17,yes,round 3: both passes,yes,yes,,grand piano on island
+793,climate,persistent_issue,67,no,both passes,no,no,,
+793,supply_chain,news_event,36,no,both passes,no,no,,
+793,ukraine_war,news_event,21,no,both passes,no,no,,
+794,guns,persistent_issue,66,no,round 2: both passes,no,no,,
+794,mueller_russia,persistent_politics,31,no,both passes,no,no,,
+794,trump,persistent_politics,46,yes,both passes,yes,yes,,aliens arriving led by man in suit
+794,ukraine_war,news_event,37,no,both passes,no,no,,
+795,dating_apps,control,54,yes,both passes,yes,yes,,praying mantis dining out
+796,remote_work,news_event,49,no,both passes,no,no,,
+796,wordle,news_event,14,no,both passes,no,no,,
+797,anti_vax,persistent_issue,9,no,both passes,no,no,,
+797,covid,news_event,295,yes,both passes,yes,yes,,full armour at office desk
+797,covid_vaccine,news_event,48,no,both passes,no,no,,
+797,metoo,persistent_issue,20,no,both passes,no,no,,
+797,oscars_slap,news_event,67,no,both passes,no,no,,
+797,remote_work,news_event,63,no,both passes,no,no,,
+798,rideshare,control,59,no,adjudicated,no,yes,no,driver stranded fixing car at night
+799,dating_apps,control,101,yes,adjudicated,yes,no,yes,man and cat sharing wine on couch
+801,anti_vax,persistent_issue,7,no,both passes,no,no,,
+801,covid_vaccine,news_event,26,no,both passes,no,no,,
+801,mueller_russia,persistent_politics,19,no,both passes,no,no,,
+801,queens_gambit,control,35,yes,round 3: both passes,yes,yes,,chess game with Grim Reaper
+801,roe_dobbs,news_event,17,no,both passes,no,no,,
+801,streaming,control,10,no,adjudicated,yes,no,no,playing chess
+801,supreme_court,persistent_politics,14,no,round 2: both passes,no,no,,
+801,ukraine_war,news_event,30,no,both passes,no,no,,
+801,wordle,news_event,10,no,both passes,no,no,,
+802,food_fads,control,85,yes,adjudicated,no,yes,yes,pizza delivery
+802,rideshare,control,35,yes,both passes,yes,yes,,pizza delivery person
+803,climate,persistent_issue,124,no,adjudicated,no,yes,no,tiny car at dealership
+803,inflation,news_event,225,yes,both passes,yes,yes,,tiny car at dealership
+803,millennials,control,28,no,round 2: both passes,no,no,,
+803,musk_twitter,news_event,57,no,adjudicated,no,yes,no,car dealership
+803,supply_chain,news_event,93,no,both passes,no,no,,
+803,trump,persistent_politics,57,no,both passes,no,no,,
+804,streaming,control,44,no,both passes,no,no,,
+804,tiktok_social,control,84,no,both passes,no,no,,
+805,godzilla_vs_kong,control,75,yes,round 3: both passes,yes,yes,,giant monster in therapy room
+805,guns,persistent_issue,17,no,round 2: both passes,no,no,,
+805,mpox,news_event,27,no,round 2: both passes,no,no,,
+806,british_royals,news_event,9,no,both passes,no,no,,
+806,game_of_thrones,control,15,yes,both passes,yes,yes,,knight in armour with spear
+806,guns,persistent_issue,5,no,round 2: both passes,no,no,,
+807,biden,persistent_politics,7,no,both passes,no,no,,
+807,capitol_attack,news_event,6,no,both passes,no,no,,
+807,coffee_chains,control,28,no,both passes,no,no,,
+807,fake_news_media,persistent_politics,7,no,both passes,no,no,,
+807,millennials,control,13,no,round 2: both passes,no,no,,
+807,wordle,news_event,12,no,both passes,no,no,,
+808,inflation,news_event,152,no,both passes,no,no,,
+808,musk_twitter,news_event,30,no,both passes,no,no,,
+808,roe_dobbs,news_event,7,no,both passes,no,no,,
+809,inflation,news_event,82,no,both passes,no,no,,
+809,millennials,control,15,no,round 2: both passes,no,no,,
+810,capitol_attack,news_event,7,no,both passes,no,no,,
+810,supreme_court,persistent_politics,12,no,round 2: both passes,no,no,,
+811,climate,persistent_issue,229,no,both passes,no,no,,
+813,capitol_attack,news_event,10,no,both passes,no,no,,
+813,dc_films,control,6,no,round 3: adjudicated,no,yes,no,
+813,game_of_thrones,control,5,no,both passes,no,no,,
+813,mueller_russia,persistent_politics,7,no,both passes,no,no,,
+813,ukraine_war,news_event,87,no,both passes,no,no,,
+814,facebook,control,5,no,round 2: both passes,no,no,,
+814,remote_work,news_event,76,yes,both passes,yes,yes,,long-distance tin can phone call
+814,rideshare,control,16,no,both passes,no,no,,
+815,food_fads,control,884,yes,both passes,yes,yes,,vegetables eating at restaurant
+816,covid_vaccine,news_event,10,no,both passes,no,no,,
+816,dating_apps,control,70,yes,both passes,yes,yes,,coffee date with brick-wall head
+816,fake_news_media,persistent_politics,7,no,both passes,no,no,,
+818,amazon,control,55,no,both passes,no,no,,
+818,covid,news_event,60,yes,adjudicated,yes,no,yes,person on couch with laptop
+818,covid_vaccine,news_event,9,no,both passes,no,no,,
+818,facebook,control,5,no,round 2: adjudicated,yes,no,no,
+818,fake_news_media,persistent_politics,5,no,both passes,no,no,,
+818,remote_work,news_event,150,yes,both passes,yes,yes,,person on couch with laptop
+818,rideshare,control,23,no,both passes,no,no,,
+818,streaming,control,22,yes,both passes,yes,yes,,person on couch with laptop
+818,tiktok_social,control,21,no,both passes,no,no,,
+818,trump,persistent_politics,80,no,both passes,no,no,,
+818,us_elections,news_event,132,no,both passes,no,no,,
+820,british_royals,news_event,8,no,both passes,no,no,,
+820,roe_dobbs,news_event,6,no,both passes,no,no,,
+821,biden,persistent_politics,23,no,both passes,no,no,,
+821,trump,persistent_politics,86,yes,both passes,yes,yes,,eagle with human-like hairstyle
+822,musk_twitter,news_event,15,no,both passes,no,no,,
+823,climate,persistent_issue,13,no,both passes,no,no,,
+825,coffee_chains,control,248,yes,both passes,yes,yes,,jack-o'-lantern heads
+825,musk_twitter,news_event,48,no,both passes,no,no,,
+825,supply_chain,news_event,17,no,both passes,no,no,,
+826,amazon,control,42,no,both passes,no,no,,
+826,supply_chain,news_event,9,no,both passes,no,no,,
+827,climate,persistent_issue,14,no,both passes,no,no,,
+827,covid,news_event,59,no,both passes,no,no,,
+827,crypto,news_event,35,no,both passes,no,no,,
+827,food_fads,control,274,yes,both passes,yes,yes,,caveman
+827,guns,persistent_issue,13,no,round 2: both passes,no,no,,
+827,remote_work,news_event,162,no,adjudicated,yes,no,no,businessman commuting on subway
+827,supreme_court,persistent_politics,6,no,round 2: both passes,no,no,,
+827,trump,persistent_politics,69,no,both passes,no,no,,
+827,us_elections,news_event,44,no,both passes,no,no,,
+828,musk_twitter,news_event,27,no,both passes,no,no,,
+829,dating_apps,control,13,no,both passes,no,no,,
+829,tiktok_social,control,22,no,both passes,no,no,,
+830,lionel_messi,control,40,yes,round 3: both passes,yes,yes,,soccer penalty kick
+830,world_cup,news_event,56,yes,round 2: both passes,yes,yes,,soccer penalty kick and goalkeeper
+833,covid_vaccine,news_event,11,no,both passes,no,no,,
+834,food_fads,control,43,no,both passes,no,no,,
+834,inflation,news_event,9,no,both passes,no,no,,
+835,coffee_chains,control,39,no,both passes,no,no,,
+835,inflation,news_event,28,yes,both passes,yes,yes,,pirate paying with treasure at bakery
+836,climate,persistent_issue,7,no,adjudicated,no,yes,no,cow on a farm
+836,dating_apps,control,5,no,both passes,no,no,,
+836,food_fads,control,56,no,adjudicated,no,yes,no,cow on a farm
+838,climate,persistent_issue,62,no,both passes,no,no,,
+838,fake_news_media,persistent_politics,7,no,both passes,no,no,,
+838,game_of_thrones,control,12,yes,both passes,yes,yes,,dragons
+838,godzilla_vs_kong,control,47,no,round 3: both passes,no,no,,
+838,spy_balloon,news_event,8,no,both passes,no,no,,
+839,climate,persistent_issue,24,no,both passes,no,no,,
+839,mueller_russia,persistent_politics,7,no,both passes,no,no,,
+839,ukraine_war,news_event,8,no,both passes,no,no,,
+840,ozempic,news_event,12,no,both passes,no,no,,
+840,remote_work,news_event,23,no,both passes,no,no,,
+841,ai_chatbots,news_event,31,no,both passes,no,no,,
+841,covid_vaccine,news_event,6,no,adjudicated,no,yes,no,scientists testing lab mice
+842,covid_vaccine,news_event,5,no,both passes,no,no,,
+843,covid,news_event,39,no,both passes,no,no,,
+843,dating_apps,control,15,no,both passes,no,no,,
+843,trump,persistent_politics,17,no,both passes,no,no,,
+845,musk_twitter,news_event,13,yes,both passes,yes,yes,,office with space-themed posters
+845,trump,persistent_politics,18,no,both passes,no,no,,
+847,dating_apps,control,12,no,both passes,no,no,,
+847,inflation,news_event,117,yes,both passes,yes,yes,,inflatable tube man
+847,ozempic,news_event,16,no,both passes,no,no,,
+847,tiktok_social,control,29,no,both passes,no,no,,
+848,ai_chatbots,news_event,46,no,both passes,no,no,,
+848,amazon,control,21,no,both passes,no,no,,
+848,dc_films,control,15,yes,round 3: both passes,yes,yes,,people flying unaided
+848,fake_news_media,persistent_politics,11,no,both passes,no,no,,
+848,millennials,control,8,no,round 2: both passes,no,no,,
+848,musk_twitter,news_event,19,no,both passes,no,no,,
+849,british_royals,news_event,5,no,both passes,no,no,,
+850,taylor_swift,news_event,10,no,both passes,no,no,,
+852,amazon,control,12,no,both passes,no,no,,
+852,food_fads,control,139,yes,adjudicated,no,yes,yes,slice of pizza
+852,rideshare,control,14,no,both passes,no,no,,
+854,coffee_chains,control,7,no,both passes,no,no,,
+854,remote_work,news_event,538,yes,both passes,yes,yes,,working on laptop in pool
+854,trump_indictments,news_event,6,no,both passes,no,no,,
+855,rideshare,control,15,no,both passes,no,no,,
+856,climate,persistent_issue,549,yes,both passes,yes,yes,,corn popping from the heat
+856,rideshare,control,26,no,both passes,no,no,,
+858,dating_apps,control,8,no,both passes,no,no,,
+858,tiktok_social,control,34,no,both passes,no,no,,
+859,ai_chatbots,news_event,144,no,both passes,no,no,,
+859,barbenheimer,news_event,235,yes,both passes,yes,yes,,scientist at equation-filled blackboard
+859,coffee_chains,control,13,yes,both passes,yes,yes,,colleague holding cup of coffee
+859,inflation,news_event,8,no,both passes,no,no,,
+859,musk_twitter,news_event,33,no,both passes,no,no,,
+859,streaming,control,25,no,both passes,no,no,,
+859,taylor_swift,news_event,14,no,both passes,no,no,,
+861,guns,persistent_issue,121,yes,round 2: both passes,yes,yes,,cowboys in a western town
+861,millennials,control,5,no,round 2: both passes,no,no,,
+862,barbenheimer,news_event,168,yes,both passes,yes,yes,,movie theater audience
+862,biden,persistent_politics,23,no,both passes,no,no,,
+862,fake_news_media,persistent_politics,24,no,both passes,no,no,,
+862,godzilla_vs_kong,control,7,no,round 3: both passes,no,no,,
+862,mueller_russia,persistent_politics,7,no,both passes,no,no,,
+862,trump,persistent_politics,74,no,both passes,no,no,,
+862,trump_indictments,news_event,7,no,both passes,no,no,,
+863,ai_chatbots,news_event,96,no,both passes,no,no,,
+863,metoo,persistent_issue,7,no,both passes,no,no,,
+863,ozempic,news_event,109,yes,both passes,yes,yes,,stick-figure-thin person
+864,food_fads,control,216,no,both passes,no,no,,
+865,musk_twitter,news_event,36,no,both passes,no,no,,
+866,climate,persistent_issue,152,yes,both passes,yes,yes,,personified Earth drinking at bar
+867,remote_work,news_event,175,no,both passes,no,no,,
+868,climate,persistent_issue,113,yes,adjudicated,no,yes,yes,ice cream cone head (melting)
+868,coffee_chains,control,14,no,both passes,no,no,,
+870,amazon,control,22,no,both passes,no,no,,
+870,inflation,news_event,35,yes,both passes,yes,yes,,money bags mobile over crib
+870,musk_twitter,news_event,75,no,both passes,no,no,,
+870,supreme_court,persistent_politics,7,no,round 2: both passes,no,no,,
+871,amazon,control,84,no,both passes,no,no,,
+871,coffee_chains,control,24,yes,both passes,yes,yes,,witch brewing in bubbling cauldron
+871,dating_apps,control,22,yes,both passes,yes,yes,,witch smiling at her smartphone
+871,facebook,control,27,yes,round 2: both passes,yes,yes,,witch smiling at her smartphone
+871,food_fads,control,106,no,adjudicated,no,yes,no,witch brewing in a cauldron
+871,israel_gaza,news_event,5,no,round 2: both passes,no,no,,
+871,mueller_russia,persistent_politics,10,no,adjudicated,no,yes,no,witch (witch hunt)
+871,rideshare,control,7,no,both passes,no,no,,
+871,taylor_swift,news_event,12,no,both passes,no,no,,
+871,tiktok_social,control,247,yes,both passes,yes,yes,,witch smiling at her smartphone
+872,dating_apps,control,31,yes,both passes,yes,yes,,formally dressed couple dining
+872,food_fads,control,197,no,adjudicated,no,yes,no,dinosaurs eating a meal
+873,ozempic,news_event,21,yes,both passes,yes,yes,,doctor examining potato-shaped patient
+874,coffee_chains,control,7,no,both passes,no,no,,
+875,amazon,control,36,yes,both passes,yes,yes,,geese flying carrying bags
+875,guns,persistent_issue,9,no,round 2: both passes,no,no,,
+875,mueller_russia,persistent_politics,6,no,both passes,no,no,,
+875,remote_work,news_event,491,yes,both passes,yes,yes,,geese commuting with briefcases
+875,supreme_court,persistent_politics,9,no,round 2: both passes,no,no,,
+875,trump,persistent_politics,297,no,both passes,no,no,,
+875,trump_indictments,news_event,57,no,both passes,no,no,,
+876,ai_chatbots,news_event,63,no,both passes,no,no,,
+876,ozempic,news_event,15,no,adjudicated,no,yes,no,scientists testing on lab mouse
+877,ai_chatbots,news_event,56,no,both passes,no,no,,
+877,dating_apps,control,21,yes,both passes,yes,yes,,phones and flirty emoji heads
+877,millennials,control,27,yes,round 2: both passes,yes,yes,,people on phones with emoji heads
+878,inflation,news_event,32,no,both passes,no,no,,
+879,israel_gaza,news_event,6,no,round 2: both passes,no,no,,
+882,amazon,control,22,no,both passes,no,no,,
+883,fake_news_media,persistent_politics,5,yes,both passes,yes,yes,,watching TV
+883,ozempic,news_event,16,no,both passes,no,no,,
+883,streaming,control,33,yes,both passes,yes,yes,,watching TV on couch
+883,taylor_swift,news_event,10,no,both passes,no,no,,
+884,fake_news_media,persistent_politics,6,no,both passes,no,no,,
+884,super_bowl,news_event,15,no,adjudicated,yes,no,no,Mr. Peanut-like character
+884,us_elections,news_event,26,yes,both passes,yes,yes,,elephant in the room
+885,climate,persistent_issue,173,no,both passes,no,no,,
+886,remote_work,news_event,134,no,both passes,no,no,,
+887,biden,persistent_politics,10,no,both passes,no,no,,
+887,metoo,persistent_issue,5,no,both passes,no,no,,
+887,remote_work,news_event,36,no,both passes,no,no,,
+887,supreme_court,persistent_politics,5,no,round 2: both passes,no,no,,
+887,taylor_swift,news_event,7,no,both passes,no,no,,
+887,trump,persistent_politics,50,no,both passes,no,no,,
+887,us_elections,news_event,39,no,both passes,no,no,,
+888,biden,persistent_politics,14,no,both passes,no,no,,
+888,ozempic,news_event,18,no,both passes,no,no,,
+888,us_elections,news_event,17,no,both passes,no,no,,
+889,rideshare,control,12,no,both passes,no,no,,
+892,game_of_thrones,control,13,no,both passes,no,no,,
+892,godzilla_vs_kong,control,60,yes,round 3: both passes,yes,yes,,giant creature filling living room
+893,millennials,control,23,yes,round 2: both passes,yes,yes,,treehouse sold as real estate
+894,it_2017,control,8,yes,round 3: both passes,yes,yes,,clowns in art gallery
+895,amazon,control,39,yes,both passes,yes,yes,,shopping mall directory
+895,coffee_chains,control,61,no,both passes,no,no,,
+895,star_wars,control,6,yes,round 2: both passes,yes,yes,,aliens at mall directory

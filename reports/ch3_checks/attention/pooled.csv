@@ -1,0 +1,7 @@
+scope,family,members,topics,mean_rho,null_q95,p_shift,n_shifts
+free,news events,"shutdown, border_wall, us_elections, kondo, brexit",5,0.3908517090178395,0.356024474781404,0.014150943396226415,211
+free,all topical,"shutdown, border_wall, us_elections, kondo, brexit, trump, mueller_russia, fake_news_media, climate, metoo",10,0.2223413935478907,0.26262891685457856,0.10377358490566038,211
+free,controls,"dating_apps, amazon",2,0.18855402303221963,0.2408259019292886,0.12264150943396226,211
+all,news events,"shutdown, border_wall, us_elections, kavanaugh, kondo, brexit, banksy, anti_vax",8,0.39623035395427175,0.3476946208841726,0.014150943396226415,211
+all,all topical,"shutdown, border_wall, us_elections, kavanaugh, kondo, brexit, banksy, anti_vax, trump, mueller_russia, fake_news_media, climate, metoo",13,0.28125538624378943,0.2810134886011466,0.05660377358490566,211
+all,controls,"dating_apps, amazon",2,0.14777221273743518,0.23206347781794492,0.21226415094339623,211

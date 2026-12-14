@@ -1,0 +1,133 @@
+case_id,cluster,size,cartoon,cohort,captions,caption_ids,proposed_label,reason,human_label,reviewer,title,confidence
+1,662002651,2,662,Predominantly uneven exposure,"Well, they did say it would be an old-fashioned wedding.
+They said they wanted an old-fashioned wedding""","662:1159
+662:2907",same_punchline,Both explain the prehistoric wedding party through the same old-fashioned-wedding expression. Requested versus announced wording does not change the anachronism.,same_punchline,Roger Baiges,Old-fashioned wedding,high
+2,873002086,2,873,Predominantly uneven exposure,"We can remove the mustache, but not the hat.
+Well, we can remove either the mustache or the hat, but there's not enough room in there for both","873:2504
+873:3240",shared_topic_only,"Both discuss Mr Potato Head accessories, but the claims differ: the first rules out removing the hat, whereas the second permits either accessory but not both. These are different constraints, not a clean paraphrase.",shared_topic_only,Roger Baiges,Which accessory can be removed?,medium
+3,783003306,2,783,Predominantly uneven exposure,"Yes, you're short and look like a stalk of broccoli, but that doesn't mean you any less of a tree.
+You think you're a tree! I'd say you look more like a stalk of broccoli.","783:1872
+783:4579",shared_topic_only,The first reassures the patient that resembling broccoli does not make it less of a tree; the second disputes its belief that it is a tree. Shared objects conceal opposite therapeutic stances.,shared_topic_only,Roger Baiges,A tree or a stalk of broccoli?,high
+4,741001518,5,741,Predominantly uneven exposure,"Seems friendly, but he has a dark side.
+Sure. He looks friendly, but I hear he’s got a real dark side.
+He seems friendly, but I've heard he has a dark side.
+I know he looks friendly, but he has a dark side.
+He seems friendly enough, but I've heard he has a dark side.","741:96
+741:139
+741:147
+741:211
+741:338",same_punchline,"All five contrast a friendly face with the moon’s dark side. Hearsay and certainty vary, while the visual/idiomatic contrast stays fixed.",same_punchline,Roger Baiges,The moon has a dark side,high
+5,573004364,2,573,Predominantly uneven exposure,"Gin. And Tonic
+It's gin and tonic!","573:975
+573:2294",same_punchline,Both identify the hospital infusion as gin and tonic. Splitting the words into short sentences changes delivery rather than the alcohol-in-an-IV premise.,same_punchline,Roger Baiges,Gin and tonic through an IV,high
+6,573004276,3,573,Predominantly uneven exposure,"Technically, it's not a DRINKING problem
+Technically, it's no longer a drinking problem.
+Technically, it's no longer a drinking problem.","573:268
+573:463
+573:1473",same_punchline,All distinguish a drinking problem from alcohol apparently arriving by IV. No longer adds a temporal framing; it does not introduce another visual mechanism. One string occurs twice.,same_punchline,Roger Baiges,No longer a drinking problem,medium
+7,542004063,2,542,Predominantly uneven exposure,"I haven't seen her smile in years.
+I've never seen her smile","542:88
+542:1217",same_punchline,Both report not seeing the woman smile while her large collar obscures her mouth. Never versus in years changes the time scope of the same observation.,same_punchline,Roger Baiges,A smile hidden by a ruff,high
+8,840004805,2,840,Predominantly uneven exposure,"I told you to take them off before you iron them.
+Honey, I know you're running late, but you have to take them off before you iron them.","840:770
+840:1332",same_punchline,"Both advise removing clothes before ironing them, referring to the man ironing while still wearing them. The longer version adds relationship and lateness details.",same_punchline,Roger Baiges,Take the clothes off before ironing,high
+9,742003290,2,742,Predominantly uneven exposure,"Yes, I know cooking is an art, but....
+Cooking is an art, you know.","742:407
+742:2703",shared_topic_only,"Both invoke cooking as art in the museum, but the first begins an objection to that justification, while the second asserts it. Speaker stance may change the joke even though the words are close.",shared_topic_only,Roger Baiges,Cooking as art: objection or defence?,medium
+10,774004094,5,774,Predominantly uneven exposure,"Can I borrow your towel? Me timbers are shivering.
+Me timbers are shivering. Can I borrow your towel?
+May I borrow a towel? My timbers are shivering.
+Might I borrow a towel? My timbers are all a-shiver.
+Could you spare a towel? My timbers are shivering.","774:121
+774:169
+774:430
+774:2333
+774:3234",same_punchline,"All five ask for a towel and connect the pirate’s shivering timbers with being cold after bathing. Clause order and politeness vary, not the pun.",same_punchline,Roger Baiges,Shivering timbers need a towel,high
+11,520005657,3,520,Predominantly uneven exposure,"And just like that, you split?
+So, you split?
+So, you just split?","520:1125
+520:1842
+520:2135",same_punchline,All three ask the banana patient whether it split. The same breakup/splitting double meaning survives the different conversational lead-ins.,same_punchline,Roger Baiges,The banana split,high
+12,882001531,2,882,Predominantly uneven exposure,"He’s like this every four years.
+He gets like this every four years.","882:261
+882:1416",same_punchline,Both describe the cowboy’s unusual behaviour as recurring every four years. The second makes the verb explicit without supplying a different explanation.,same_punchline,Roger Baiges,Every four years,high
+13,824004732,2,824,Predominantly uneven exposure,"Can I interest you in seeing the dessert menu?
+Would you like to look at a dessert menu?","824:2431
+824:3695",same_punchline,"Both offer to show a dessert menu to the other turtle. Question form and politeness differ, while the incongruous restaurant-service line remains the same.",same_punchline,Roger Baiges,A dessert menu in a burning landscape,high
+14,591003139,2,591,Predominantly uneven exposure,"A Freudian dip
+A Freudian dip","591:3900
+591:4301",same_punchline,The two strings are identical: the bath beside a therapist literalises a Freudian dip/slip pun. Separate source IDs do not establish a wording difference.,same_punchline,Roger Baiges,Freudian dip,high
+15,581004714,3,581,Predominantly uneven exposure,"Your mother said for you to wear this.
+Your mother says you should wear this.
+Your mom said to wear this","581:991
+581:1360
+581:4835",same_punchline,"All three present the offered garment as something the recipient’s mother wants worn. Said, says and mom alter phrasing, not the maternal-care message in the grand scene.",same_punchline,Roger Baiges,"A mother’s instruction, delivered by a giant hand",high
+16,582001876,2,582,Predominantly uneven exposure,"are you having trouble keeping up with me?
+Why are you having so much trouble keeping up with me?","582:1455
+582:3560",same_punchline,"Both ask the rear rider about difficulty keeping up, despite the riders sharing a tandem. The second presupposes the difficulty, but retains the same incongruous complaint.",same_punchline,Roger Baiges,Keeping up on the tandem,medium
+17,613004196,8,613,Predominantly uneven exposure,"Oh? You think I'm the bad cop?
+So you think I'm the bad cop, huh?
+So you think I'm the bad cop, huh?
+Still think I'm the bad cop?
+You think I'm the bad cop?
+You think I'm the bad cop?
+Oh? You think I'm the bad cop?
+Yeah? And you think I'M the Bad Cop!!","613:413
+613:1308
+613:1379
+613:2167
+613:2791
+613:5625
+613:6362
+613:6704",same_punchline,All eight ask whether the ordinary officer is the bad cop while his partner looks visibly more threatening. Emphasis and temporal framing vary; three strings repeat exactly.,same_punchline,Roger Baiges,Which officer is the bad cop?,high
+18,717008994,8,717,Predominantly uneven exposure,"We definitely got the better end of the deal.
+Still think we got the better end of this deal.
+But I think we got the better end of the deal.
+I still say we got the better end of the deal
+I think we got the better end of the deal.
+I still think we got the better end of the deal.
+Well, I do think we got the better end of the deal.
+I definitely think we got the better end of the deal.","717:147
+717:489
+717:550
+717:606
+717:609
+717:1964
+717:2080
+717:2711",uncertain,Seven lines explicitly endorse having obtained the better end of the deal; Still think we got the better end of this deal can be read as a sceptical question or an elliptical assertion. The half-giraffe scene makes that stance difference consequential.,uncertain,Roger Baiges,The better end of the deal,medium
+19,689001086,2,689,Predominantly uneven exposure,"He ran a red light
+He was running a red light!","689:2964
+689:3059",same_punchline,Both explain the mounted knight’s traffic stop as running a red light. Simple versus progressive past tense preserves the modern-traffic/medieval-scene contrast.,same_punchline,Roger Baiges,Running a red light,high
+20,612000650,6,612,Predominantly uneven exposure,"We need to find the missing link
+In this case we just need to find the missing link.
+We have to find the missing link.
+We have to find the missing link.
+We need to find the missing link
+Let's find the missing link.","612:78
+612:247
+612:720
+612:1252
+612:4842
+612:5172",same_punchline,All six propose finding the missing link in a crime scene with evolutionary silhouettes. Added discourse markers do not change the evolution/detective pun; two strings repeat.,same_punchline,Roger Baiges,Finding the missing link,high
+21,649000422,5,649,Approximately uniform exposure,"What is eminent domain?
+Now I know what 'eminent domain' means.
+It's called 'eminent domain'.
+Wait. What is eminent domain?
+The administration calls it eminent domain.","649_lil-KLUCB:656
+649_lil-KLUCB:894
+649_lil-KLUCB:1920
+649_lil-KLUCB:2277
+649_lil-KLUCB:2907",same_punchline,"All five name or ask about eminent domain in response to the railway crossing the room. They differ in knowledge and attribution, but retain the same policy-based explanation of the intrusion.",same_punchline,Roger Baiges,Eminent domain through the living room,medium
+22,659002844,2,659,Approximately uniform exposure,"So you're a vegan?
+Are you a vegan too?","659_lil-KLUCB:1292
+659_lil-KLUCB:6581",same_punchline,"Both ask the blender-headed dinner companion whether it is vegan. Too adds an implied similarity to the speaker, while the dietary question and visual premise remain.",same_punchline,Roger Baiges,A vegan dinner companion,medium
+23,540002568,3,540,Random sampling · Contest 540,"I'm going to refer you to a locksmith.
+I'm afraid I'm going to have to refer you to a locksmith.
+I'm going to have to refer you to a locksmith for a combination of reasons.","540_Random:13
+540_Random:312
+540_Random:978",uncertain,"All three replace a medical referral with a locksmith referral for the safe. The third adds a combination-of-reasons pun, which may be a new comic mechanism rather than only a longer formulation.",uncertain,Roger Baiges,Referral to a locksmith,medium
+24,540003927,3,540,Random sampling · Contest 540,"Don't worry, you're safe here.
+Don't worry, you're safe for now.
+Don't worry, you're safe","540_Random:1312
+540_Random:2000
+540_Random:2063",same_punchline,All reassure the safe-patient using safe as both an object and an adjective. Here and for now alter location or duration but preserve the same double meaning.,same_punchline,Roger Baiges,You are safe,medium

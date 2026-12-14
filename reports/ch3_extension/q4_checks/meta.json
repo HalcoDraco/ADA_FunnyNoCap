@@ -1,0 +1,14 @@
+{
+ "step_minutes": {
+  "observed,null,replay,perm,split,variants": 31.45080318681624
+ },
+ "n_sim": 200,
+ "n_rep": 30,
+ "n_perm": 20,
+ "n_null": 20,
+ "perm": 1000,
+ "split": 50,
+ "command": "python -m src.scripts.ch3x_q4_checks",
+ "steps": "observed, null, replay, perm, split, variants, report",
+ "minutes": 31.45080318681624
+}

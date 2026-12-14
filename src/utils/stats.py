@@ -26,11 +26,6 @@ def allocation_stats(votes, score):
                 rho=spearmanr(votes, score).statistic)
 
 
-def is_uniform(gini_value, rho, gini_max=0.1, rho_max=0.1):
-    """Classify a contest file as uniformly allocated from its allocation statistics."""
-    return (gini_value < gini_max) & (np.abs(rho) < rho_max)
-
-
 def reliability(score, se):
     """Share of the between-caption variance of ``score`` that is not sampling noise.
 
@@ -41,13 +36,18 @@ def reliability(score, se):
 
 
 def partial_spearman(x, y, control):
-    """Spearman correlation of ``x`` and ``y`` after linearly removing ``control`` from both ranks."""
-    rx, ry, rc = (rankdata(v) for v in (x, y, control))
-
-    def residual(r):
-        return r - np.polyval(np.polyfit(rc, r, 1), rc)
-
-    return float(np.corrcoef(residual(rx), residual(ry))[0, 1])
+    """Rank correlation after removing one or several ranked control variables."""
+    controls = np.asarray(control, dtype=float)
+    if controls.ndim == 1:
+        controls = controls[:, None]
+    values = np.column_stack([x, y, controls]).astype(float)
+    values = values[np.isfinite(values).all(axis=1)]
+    if len(values) < controls.shape[1] + 3:
+        return np.nan
+    ranks = np.column_stack([rankdata(values[:, i]) for i in range(values.shape[1])])
+    design = np.column_stack([np.ones(len(values)), ranks[:, 2:]])
+    residual = ranks[:, :2] - design @ np.linalg.lstsq(design, ranks[:, :2], rcond=None)[0]
+    return float(np.corrcoef(residual.T)[0, 1])
 
 
 def zscore_within(values, groups):
@@ -82,16 +82,8 @@ def binned_means(x, y, groups, bins=10):
     """Mean of ``y`` per within-group quantile bin of ``x``: one row per group, one column per bin."""
     df = pd.DataFrame(dict(x=np.asarray(x, dtype=float), y=np.asarray(y, dtype=float),
                            g=np.asarray(groups)))
-    df["bin"] = df.groupby("g")["x"].transform(
-        lambda s: pd.qcut(s.rank(method="first"), bins, labels=False))
-    return df.groupby(["g", "bin"])["y"].mean().unstack()
+    rank = df.groupby("g")["x"].rank(method="average", pct=True)
+    df["bin"] = np.minimum(np.floor(rank * bins).astype(int), bins-1)
+    return df.groupby(["g", "bin"])["y"].mean().unstack().reindex(columns=range(bins))
 
 
-def binned_curve(x, y, groups, bins=10):
-    """``binned_means`` averaged over groups.
-
-    Each group (cartoon) contributes one mean per bin, so ``se`` is the standard error
-    across groups: the honest uncertainty when captions are nested in cartoons.
-    """
-    per_group = binned_means(x, y, groups, bins)
-    return pd.DataFrame(dict(mean=per_group.mean(), se=per_group.sem(), n_groups=per_group.count()))

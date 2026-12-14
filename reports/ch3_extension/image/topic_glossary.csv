@@ -1,0 +1,101 @@
+topic,kind,wiki,example_patterns
+shutdown,news_event,2018–2019_United_States_federal_government_shutdown; January_2018_United_States_federal_government_shutdown,shutdowns? | government (?:is )?shut ?down | shut ?down the government
+border_wall,news_event,Mexico–United_States_barrier,border walls? | build(?:s|ing)? (?:a|the|that|this|my|your|his|our|their) (?:big |beautiful |great |new )?wall | pay for (?:the|that|his|a|my|your|our) wall | (?:trump|trump's|president's) wall | wall
+us_elections,news_event,2016_United_States_presidential_election; 2018_United_States_elections; 2020_United_States_presidential_election; 2022_U,mid-?terms? | recounts? | recounting | blue wave | red wave | elections? | electoral | voter (?:fraud|suppression|id|registration|rolls?)
+kavanaugh,news_event,Brett_Kavanaugh,kavanaugh | blasey | christine (?:blasey )?ford | i like beer | devil'?s triangle | boof(?:ing|ed)?
+kondo,news_event,Marie_Kondo,kondo | konmari | spark(?:s|ed|ing)? (?:\w+ )?joy | life-?changing magic
+fyre,news_event,Fyre_Festival,fyre | ja rule | billy mcfarland
+polar_vortex,news_event,Polar_vortex,polar vortex(?:es)? | bomb cyclone | arctic blast
+brexit,news_event,Brexit,brexit\w* | theresa may | backstop | article 50 | remainers? | no-deal
+banksy,news_event,Banksy,banksy | girl with (?:a |the )?balloon | love is in the bin
+anti_vax,persistent_issue,Vaccine_hesitancy; Measles,measles | anti-?vax\w* | anti-?vaccin\w* | unvaccinated | vaxx\w* | vaccine (?:hesitan\w*|mandates?|passports?|skeptics?) | ivermectin | horse (?:de)?wormer
+trump,persistent_politics,Donald_Trump,trumps? | trump's | potus | drumpf | maga | make america great(?: again)? | melania | ivanka
+mueller_russia,persistent_politics,Robert_Mueller,mueller | collu(?:sion|de|ded|ding) | putin | kremlin | special counsel | witch ?hunts? | manafort | comey
+trump_taxes,persistent_politics,,"(?:trump|trump's|trumps|donald|president|president's|potus) (?:\w+ ){0,3}tax(?:es| returns?| records| documents)"
+fake_news_media,persistent_politics,Fake_news,fake news | fox news | fox (?:&|and) friends | cnn | msnbc | hannity | tucker carlson | enemy of the people
+climate,persistent_issue,Global_warming,climate change | global warming | climate (?:crisis|deniers?|denial|science|scientists?|skeptics?|hoax|emergency|action|accords?|refugees?) | paris (?:climate )?(?:accord|agreement) | greenhouse (?:ga
+metoo,persistent_issue,Me_Too_movement,#\s?me ?too\w* | metoo\w* | me[- ]too (?:movement|era|age|moment|times?|complaints?|claims?|allegations?|accus\w*|investigation|thing|generation|world|culture|stor(?:y|ies)|lawsuit|defen[cs]e) | sexua
+game_of_thrones,control,Game_of_Thrones,game of thrones | winter is coming | khaleesi | daenerys | jon snow | john snow | cersei | lannisters?
+dating_apps,control,Tinder_(app),tinder | bumble | ok ?cupid | match\.com | e-?harmony | grindr | swip(?:e|ed|ing) (?:left|right) | dating (?:apps?|sites?|profiles?)
+amazon,control,Amazon_(company),amazon | alexa | bezos | prime (?:delivery|day|members?|membership|now|video|shipping)
+covid,news_event,COVID-19_pandemic; COVID-19_lockdowns; Social_distancing; Face_masks_during_the_COVID-19_pandemic,covid\w* | coronavirus\w* | corona ?virus\w* | covid-19 | pandemic\w* | social(?:ly)? distanc\w* | quarantin\w* | lockdowns?
+covid_vaccine,news_event,COVID-19_vaccine; COVID-19_vaccination_in_the_United_States,vaccinated | vaccination\w* | (?:covid|corona) ?vaccin\w* | pfizer | moderna | booster(?: shots?| jabs?)? | fully vaxx?ed | vax(?:xed|ed)
+remote_work,news_event,Zoom_Video_Communications; Remote_work; Impact_of_the_COVID-19_pandemic_on_education,zoom (?:calls?|meetings?|backgrounds?|happy hours?|dates?|sessions?|classes?|wedding|fatigue) | on zoom | via zoom | over zoom | zoom(?:ing|ed) (?:in|with) (?:from|on) (?:home|the|my) | you'?re (?:on 
+karen,news_event,Karen_(slang),"karens | ok,? karen | calm down,? karen | karen'?s? (?:want(?:s|ed)?|need(?:s)?|ask(?:s|ed|ing)?) (?:to )?(?:speak|talk) (?:to|with) | (?:speak|talk) (?:to|with) (?:the|your|a|my) manager"
+biden,persistent_politics,Joe_Biden; Kamala_Harris; Presidency_of_Joe_Biden,"biden\w* | sleepy joe | president biden | kamala | dark brandon | let'?s go,? brandon"
+clinton_2016,news_event,Hillary_Clinton; Hillary_Clinton_email_controversy,hillary\w* | hilary | clinton\w* | crooked hillary | her e-?mails? | lock her up | nasty woman | basket of deplorables
+sanders,news_event,Bernie_Sanders,bernie\w* | feel the bern | bernie'?s mittens | bernie sanders
+health_care_repeal,news_event,Efforts_to_repeal_the_Affordable_Care_Act; American_Health_Care_Act_of_2017,obamacare | obama ?care | affordable care act | trumpcare | pre-?existing (?:medical )?conditions? | repeal and replace | ahca | health ?care (?:bill|plan|reform|repeal)
+pruitt_epa,news_event,Scott_Pruitt,pruitt | scott pruitt
+tax_reform_2017,news_event,Tax_Cuts_and_Jobs_Act,tax (?:cuts?|reform|bill|plan|overhaul)s?(?: and jobs act)? | tcja | tax cuts and jobs act | salt deduction
+united_airlines,news_event,United_Express_Flight_3411_incident,united airlines? | re-?accommodat\w* | overbook\w* | dragged off (?:the|a|of) (?:plane|flight) | bumped from (?:the|a|my) flight
+solar_eclipse,news_event,"Solar_eclipse_of_August_21,_2017; Solar_eclipse_of_October_14,_2023; Solar_eclipse_of_April_8,_2024",(?:solar|total|annular) eclipses? | eclipse (?:glasses|viewing|chasers?) | path of totality | totality
+impeachment,news_event,First_impeachment_of_Donald_Trump; Second_impeachment_of_Donald_Trump,impeach\w* | quid pro quo | whistle-?blow\w* | perfect (?:phone )?call | articles of impeachment
+capitol_attack,news_event,January_6_United_States_Capitol_attack; United_States_House_Select_Committee_on_the_January_6_Attack,insurrection\w* | capitol (?:riot\w*|attack|siege|breach) | storm(?:ed|ing)? the capitol | january (?:6|6th|sixth) | jan\.? (?:6|6th) | j6 | qanon | proud boys
+blm_protests,news_event,George_Floyd_protests; Black_Lives_Matter,black lives matter | blm | black lives | all lives matter | blue lives matter | defund(?:ing)? the police | defund\w* | george floyd
+murder_hornets,news_event,Asian_giant_hornet,murder hornets? | asian giant hornets?
+tiger_king,news_event,Tiger_King,tiger king | joe exotic | carole baskin | carole fucking baskin
+stimulus,news_event,Economic_Impact_Payment; CARES_Act,stimulus (?:checks?|payments?|package|bill|money) | stimmy | cares act | ppp loans? | paycheck protection
+space_billionaires,news_event,Blue_Origin_NS-16; Virgin_Galactic_Unity_22; Space_tourism,blue origin | virgin galactic | branson | space ?x | billionaires? (?:in|to) space | space (?:tourism|tourists?|race) | shatner
+crypto,news_event,Bitcoin; Cryptocurrency_bubble; Non-fungible_token; Bankruptcy_of_FTX,bitcoins? | crypto\w* | blockchain | dogecoin | ethereum | nfts? | non-?fungible | ftx
+supply_chain,news_event,2021–2023_global_supply_chain_crisis,supply[- ]chains? | supply shortages? | shipping (?:delays|crisis) | container ships? | backlog at the ports? | chip shortage
+inflation,news_event,2021–2023_inflation_surge; 2022–2023_United_States_egg_shortage,inflation\w* | gas prices? | price of gas | (?:price|cost)s? of eggs | egg prices? | eggs? (?:are|is) so expensive | price gouging | shrinkflation
+ukraine_war,news_event,Russian_invasion_of_Ukraine; Vladimir_Putin; Volodymyr_Zelenskyy,ukrain\w* | zelensk\w* | kyiv | kiev | russian invasion | invasion of ukraine | putin\w*
+musk_twitter,news_event,Acquisition_of_Twitter_by_Elon_Musk; Elon_Musk,elon\w* | musk'?s twitter | twitter (?:blue|files) | blue (?:check|checks|checkmarks?|tick) | verified (?:check|badge) | rebrand\w* (?:to|as) x
+wordle,news_event,Wordle,wordle\w*
+oscars_slap,news_event,Will_Smith–Chris_Rock_slapping_incident,will smith | chris rock | keep my wife'?s name | jada | the slap
+roe_dobbs,news_event,Dobbs_v._Jackson_Women's_Health_Organization; Roe_v._Wade,roe v\.? wade | roe vs\.? wade | overturn(?:ed|ing)? roe | dobbs | abortions? | pro-?choice | pro-?life | reproductive rights
+british_royals,news_event,Death_and_state_funeral_of_Elizabeth_II; Coronation_of_Charles_III_and_Camilla; Wedding_of_Prince_Harry_and_Meghan_Markl,queen elizabeth | king charles | prince charles | prince harry | meghan | megxit | royal wedding | coronation
+ai_chatbots,news_event,ChatGPT; Generative_artificial_intelligence; OpenAI,chat ?gpt | openai | chatbots? | chat bots? | gpt-?\d | large language models? | llms? | generative ai
+taylor_swift,news_event,Taylor_Swift; The_Eras_Tour,taylor swift\w* | t-?swift | swifties? | swiftie | eras tour | kelce | taylor'?s version
+barbenheimer,news_event,Barbenheimer; Barbie_(film); Oppenheimer_(film),barbie\w* | barbenheimer | oppenheimer | greta gerwig | i'?m just ken | kenergy
+ozempic,news_event,Semaglutide,ozempic | wegovy | semaglutide | mounjaro | zepbound | glp-?1
+trump_indictments,news_event,Indictments_against_Donald_Trump; Stormy_Daniels–Donald_Trump_scandal,indicted (?:president|ex-president|former president) | trump(?:'s)? (?:\w+ )?(?:indict\w*|arraign\w*|mug ?shot|trials?) | mug ?shots? | arraign\w* | hush money | stormy daniels | classified documents 
+super_bowl,news_event,Super_Bowl_LI; Super_Bowl_LII; Super_Bowl_LIII; Super_Bowl_LIV; Super_Bowl_LV; Super_Bowl_LVI; Super_Bowl_LVII; Super_Bo,super ?bowl\w* | half-?time show
+olympics,news_event,2016_Summer_Olympics; 2018_Winter_Olympics; 2020_Summer_Olympics; 2022_Winter_Olympics,olympics? | olympians? | gold medal\w* | simone biles | michael phelps | ryan lochte
+pokemon_go,news_event,Pokémon_Go,pok[eé]mon\w* | pikachu | gotta catch '?em all
+spy_balloon,news_event,2023_Chinese_balloon_incident,spy balloons? | chinese balloons? | surveillance balloons? | weather balloons?
+space_force,news_event,United_States_Space_Force,space force
+tiktok_social,control,TikTok; Instagram; Influencer_marketing,tik ?toks? | instagram\w* | insta | influencers? | selfies? | facebook | snapchat | going viral
+streaming,control,Netflix,netflix | hulu | binge[- ]?watch\w* | streaming (?:service|services|platforms?) | disney ?\+|disney plus | hbo max
+rideshare,control,Uber,uber\w* | lyft\w*
+coffee_chains,control,Starbucks,starbucks | pumpkin spice\w* | frappuccino\w* | venti | grande latte
+food_fads,control,Gluten-free_diet; Veganism,gluten[- ]?free | gluten | kale | avocado toast | quinoa | kombucha | keto | paleo
+isis_syria,news_event,Islamic_State; Syrian_civil_war,isis | isil | islamic state | syria\w* | aleppo | assad
+north_korea,persistent_politics,North_Korea; Kim_Jong_Un,north korea\w* | kim jong[- ]?un | kim jong[- ]?il | pyongyang | little rocket ?man | rocket ?man
+obama,persistent_politics,Barack_Obama,obama\w* | barack | michelle obama
+israel_gaza,news_event,Gaza_war; Gaza_Strip,gaza | hamas | hezbollah | netanyahu | west bank | intifada
+zika,news_event,Zika_virus,zika
+guns,persistent_issue,Mass_shooting,mass shootings? | school shootings? | assault (?:rifles?|weapons?) | ar-?15s? | nra | gun control
+mpox,news_event,Mpox,monkey ?pox | mpox
+trade_war,news_event,China–United_States_trade_war,trade wars? | tariffs?
+epstein,news_event,Jeffrey_Epstein,epstein
+qanon,persistent_politics,QAnon,q-?anon | pizzagate | deep state
+supreme_court,persistent_politics,Supreme_Court_of_the_United_States; Ruth_Bader_Ginsburg; Amy_Coney_Barrett,supreme court | scotus | ruth bader ginsburg | rbg | notorious rbg | amy coney barrett
+chernobyl,news_event,Chernobyl_disaster,chernobyl
+world_cup,news_event,2018_FIFA_World_Cup; 2022_FIFA_World_Cup,world cup
+millennials,control,Millennials,"millennials? | gen[- ]?z(?:ers?)? | ok,? boomer | gen[- ]?x(?:ers?)? | avocado toast"
+facebook,control,Facebook,facebook\w* | zuckerberg
+star_wars,control,Star_Wars,star wars | jedi\w* | darth \w+ | vader | yoda | the force be with
+afghanistan_war,news_event,Taliban; War_in_Afghanistan_(2001–2021); Afghan_conflict,taliban\w* | war in afghanistan | afghan(?:istan)? war | afghan(?:istan)? withdrawal | withdrawal from afghanistan | fall of kabul
+depp_heard,news_event,Johnny_Depp; Amber_Heard,johnny depp | depp | amber heard
+david_bowie,news_event,David_Bowie,david bowie | bowie | ziggy stardust
+muhammad_ali,news_event,Muhammad_Ali,muhammad ali | cassius clay
+alexandria_ocasio_cortez,persistent_politics,Alexandria_Ocasio-Cortez,alexandria ocasio-cortez | ocasio[- ]cortez | aoc
+elton_john,control,Elton_John,elton john | elton
+kanye_west,control,Kanye_West,kanye(?: west)?
+kim_kardashian,control,Kim_Kardashian,kim kardashian
+lady_gaga,control,Lady_Gaga,lady gaga
+leonardo_dicaprio,control,Leonardo_DiCaprio,leonardo dicaprio | dicaprio
+lionel_messi,control,Lionel_Messi,lionel messi | messi
+tom_brady,control,Tom_Brady,tom brady
+tom_cruise,control,Tom_Cruise,tom cruise
+queens_gambit,control,The_Queen's_Gambit_(miniseries),queen'?s gambit
+walking_dead,control,The_Walking_Dead_(TV_series),the walking dead
+westworld,control,Westworld_(TV_series),westworld
+handmaids_tale,control,The_Handmaid's_Tale_(TV_series),handmaid'?s tale
+godzilla_vs_kong,control,Godzilla_vs._Kong,godzilla | king kong
+it_2017,control,It_(2017_film),it \(2017\) | pennywise
+marvel_mcu,control,Marvel_Cinematic_Universe; Marvel_Cinematic_Universe:_Phase_Four; Avengers:_Endgame; Avengers:_Infinity_War; Black_Panther_(film); Black_Panther:_Wakanda_Forever; Black_Widow_(2021_film); Captain_America:_Civil_War; Captain_Marvel_(film); Doctor_Strange_in_the_Multiverse_of_Madness; Eternals_(film); Shang-Chi_and_the_Legend_of_the_Ten_Rings; Spider-Man:_Far_From_Home; Spider-Man:_No_Way_Home; Thor:_Love_and_Thunder; WandaVision,marvel cinematic universe | mcu | marvel (?:movies?|films?|universe|comics|heroes|superheroes?) | avengers | infinity war | black panther
+dc_films,control,Batman_v_Superman:_Dawn_of_Justice; Suicide_Squad_(film); The_Suicide_Squad_(film); Justice_League_(film); Zack_Snyder's_Justice_League; Black_Adam_(film),batman | superman | suicide squad | justice league | black adam | snyder cut
+stranger_things,control,Stranger_Things; Stranger_Things_(TV_series); Stranger_Things_(season_4),stranger things
