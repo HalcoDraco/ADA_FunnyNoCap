@@ -1,0 +1,50 @@
+/* s02 — four prediction cards (owner B2). Selectors start with #s02. */
+#s02{
+  /* "You" marks on light cards: accent values that stay readable on the card in both themes */
+  --s02-you: var(--card-accent-text);
+  --s02-you-tint: var(--card-accent-wash);
+}
+
+/* ---------- the cast ---------- */
+#s02 .s02-cast{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none;margin:6px 0 0;padding:0;
+  font:700 16px/1.2 var(--f-display);color:var(--ink)}
+#s02 .s02-cast li{display:inline-flex;align-items:center;gap:8px;max-width:none}
+#s02 .s02-chip{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none}
+#s02 .s02-cast__you .s02-chip{border-radius:999px;background:var(--accent)}
+#s02 .s02-cast__reaper .s02-chip{border-radius:999px;border:2px solid var(--accent);width:18px;height:18px}
+#s02 .s02-cast__crowd .s02-chip{width:auto;gap:1px}
+#s02 .s02-cast__crowd .stamp{width:22px;height:22px}
+#s02 .s02-cast__model .s02-chip{background:var(--ink);border-radius:3px;width:18px;height:18px}
+#s02 .s02-cast__coin .s02-chip{border-radius:999px;border:2px dashed var(--ink-soft);width:20px;height:20px}
+
+/* ---------- cards ---------- */
+#s02 .s02-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-top:clamp(22px,3vw,34px)}
+@media (min-width:700px){#s02 .s02-cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (min-width:1100px){#s02 .s02-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}}
+#s02 .s02-card{position:relative;min-width:0;margin:0;padding:18px 18px 18px;display:flex;flex-direction:column}
+#s02 .s02-card:nth-child(odd){transform:rotate(-.5deg)}
+#s02 .s02-card:nth-child(even){transform:rotate(.5deg)}
+#s02 .s02-legend{float:left;width:100%;padding:0 96px 0 0;margin:0 0 4px;min-height:48px;display:flex;align-items:center}
+#s02 .s02-legend + *{clear:both}
+#s02 .s02-advice{font:700 clamp(21px,19px + .4vw,24px)/1.1 var(--f-display);color:var(--card-ink)}
+#s02 .s02-doodle{position:absolute;top:14px;right:14px;width:84px;height:42px;fill:none;stroke:var(--card-ink);
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#s02 .s02-q{clear:both;margin:6px 0 12px;font:500 16px/1.4 var(--f-body);color:var(--card-ink-soft);max-width:none}
+#s02 .s02-opts{display:flex;flex-direction:column;gap:8px}
+#s02 .s02-opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px 6px 10px;border:1.5px solid #C3CAD3;
+  border-radius:999px;cursor:pointer;color:var(--card-ink);font:600 15px/1.25 var(--f-body);background:var(--card)}
+#s02 .s02-opt:hover{border-color:var(--card-ink)}
+#s02 .s02-opt input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--s02-you);cursor:pointer}
+#s02 .s02-opt input:focus-visible{outline:2px solid var(--s02-you);outline-offset:2px}
+#s02 .s02-opt:has(input:checked){border:2px solid var(--s02-you);background:var(--s02-you-tint);padding:5px 13px 5px 9px}
+#s02 .s02-said{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;margin:14px 0 0;padding:4px 10px 5px 6px;
+  border:2px solid var(--s02-you);border-radius:3px;color:var(--s02-you);font:700 15px/1.1 var(--f-display);transform:rotate(-2deg)}
+#s02 .s02-said:empty{display:none}
+#s02 .s02-saidmark{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+#s02 .s02-status{margin:22px 0 0;font-size:15px;color:var(--ink-soft)}
+#s02 .s02-status.is-done{color:var(--ink);font-weight:600}
+/* cards stay light at night: native controls and scrollbars too */
+#s02 .s02-card{color-scheme:light}
+/* equal title blocks so the four radio groups line up in one row */
+@media (min-width:1100px){#s02 .s02-legend{min-height:84px;align-items:flex-start}#s02 .s02-q{min-height:2.8em}}

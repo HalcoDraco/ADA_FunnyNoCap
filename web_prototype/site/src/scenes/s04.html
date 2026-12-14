@@ -1,0 +1,42 @@
+<div class="wrap">
+  <h2 id="s04-title">In most contests the voting software plays favourites, so the main tests use the {{a2_uniform_pools}} contests where exposure was about even.</h2>
+
+  <div class="s04-guess" role="group" aria-labelledby="s04-guess-q">
+    <p class="lede" id="s04-guess-q">Guess first: do captions shown more often get higher ratings?</p>
+    <div class="s04-guess__row">
+      <button class="btn" type="button" data-guess="none" aria-pressed="false">No link</button>
+      <button class="btn" type="button" data-guess="little" aria-pressed="false">A little</button>
+      <button class="btn" type="button" data-guess="strong" aria-pressed="false">Strongly</button>
+      <a class="linkish s04-skip" href="#s04-fig">Skip the guess</a>
+    </div>
+    <p class="s04-guess__out" id="s04-guess-out" aria-live="polite"></p>
+  </div>
+
+  <div class="scrolly s04-scrolly">
+    <figure class="scrolly__graphic s04-fig" id="s04-fig" tabindex="-1">
+      <div class="chart-panel s04-panel">
+        <div class="s04-ctrl" role="group" aria-label="What the chart shows">
+          <button class="btn s04-st" type="button" data-state="0" aria-pressed="true">Even: the Reaper</button>
+          <button class="btn s04-st" type="button" data-state="1" aria-pressed="false">Uneven example</button>
+          <button class="btn s04-st" type="button" data-state="2" aria-pressed="false">All pools</button>
+        </div>
+        <p class="s04-cap" id="s04-cap" aria-live="polite"></p>
+        <p class="s04-head" id="s04-head">Typical correlation between exposure and rating: <span class="badge s04-b-u">even {{a2_rho_uniform}}</span> <span class="badge s04-b-a">uneven {{a2_rho_uneven}}</span> <span class="badge s04-b-rc" hidden>website recomputation</span></p>
+        <div class="s04-box" id="s04-box">
+          <p class="s04-nojs note">The chart needs JavaScript; the text beside it carries the finding.</p>
+        </div>
+        <p class="s04-key" id="s04-key"></p>
+        <p class="sr-only" id="s04-twin"></p>
+        <p class="sr-only" id="s04-live" aria-live="polite"></p>
+      </div>
+    </figure>
+    <div class="scrolly__steps">
+      <div class="step" data-step="0"><p>In {{a2_uniform_pools}} contests from {{a1_window}}, every caption was shown about equally often, and exposure says almost nothing about rating: the typical correlation is {{a2_rho_uniform}}.</p></div>
+      <div class="step" data-step="1"><p>In the other {{a2_uneven_pools}}, the software showed promising captions more often, and the correlation jumps to {{a2_rho_uneven}}: vote counts there partly reflect early luck.</p></div>
+      <div class="step" data-step="2"><p>So the {{a2_uniform_pools}} even contests ({{a2_uniform_captions}} captions, {{a2_uniform_ratings}} ratings) carry the main results; the uneven ones are a separate replication, never pooled with them in rating comparisons. One random-allocation contest serves only as a sanity check.</p></div>
+    </div>
+  </div>
+
+  <p class="caveat">Even in these contests the source files do not document random assignment, so we call them 'approximately uniform', and every result on this page is an association.</p>
+  <p class="bridge">So, with a fair test in hand, we began with the simplest advice: keep it short.</p>
+</div>

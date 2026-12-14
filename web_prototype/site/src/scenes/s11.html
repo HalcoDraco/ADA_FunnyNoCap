@@ -1,0 +1,114 @@
+<div class="wrap">
+  <h2 id="s11-title">Four verdicts for the contestant.</h2>
+  <p class="lede prose">Flip each card to compare your opening guess with what the votes say.</p>
+
+  <div class="s11-tools"><button class="btn btn--ghost s11-all" type="button" id="s11-all" hidden>Flip all four</button></div>
+
+  <ol class="s11-board">
+    <li class="s11-card card" data-key="short" data-dir="hurts">
+      <div class="s11-face s11-front" id="s11-f-short">
+        <p class="s11-no" data-nolint>Verdict 1</p>
+        <svg class="s11-doodle" viewBox="0 0 64 40" aria-hidden="true"><path d="M3.5 27.4 L58.8 10.6 L61.2 18.6 L6 35.6 Z"/><path d="M12.4 27.2 L11.1 23 M19.6 25 L17.6 18.6 M26.8 22.8 L25.5 18.6 M34 20.6 L32 14.2 M41.2 18.4 L39.9 14.2 M48.4 16.2 L46.4 9.8"/></svg>
+        <h3 class="s11-title">Keep it short</h3>
+        <p class="s11-prompt">Writing a long caption…</p>
+        <p class="s11-you">You said: <b class="s11-you__v" data-you="short">no guess yet</b></p>
+      </div>
+      <div class="s11-face s11-back" id="s11-b-short">
+        <p class="s11-no" data-nolint>Verdict 1: keep it short</p>
+        <p class="s11-verdict"><b>Long captions go with lower ratings.</b> The longest tenth sits below its drawing's average in {{a2_longest_below_avg}} of {{a2_course_pools}} pools, while the shortest tenth is no better than average (below it in {{a10_shortest_below_uniform}} even contests).</p>
+        <div class="s11-key" data-meter="short"><p class="s11-key__txt"><b>{{a2_longest_below_avg}} of {{a2_course_pools}}</b> pools, baseline: about half if length told nothing</p></div>
+        <p class="s11-cav"><i>Caveat:</i> we compared different captions; trimming one was never tested.</p>
+        <p class="s11-match" aria-live="polite"></p>
+      </div>
+      <button class="s11-flip" type="button" hidden aria-expanded="true" aria-controls="s11-b-short">See your guess</button>
+    </li>
+
+    <li class="s11-card card" data-key="original" data-dir="hurts">
+      <div class="s11-face s11-front" id="s11-f-original">
+        <p class="s11-no" data-nolint>Verdict 2</p>
+        <svg class="s11-doodle" viewBox="0 0 64 40" aria-hidden="true"><path d="M8.4 6.2 L34.6 5.4 L35.2 27.8 L8.8 28.6 Z"/><path d="M24.6 13.4 L52.8 11.8 L54.2 35.6 L25.6 36.8 L25.2 28.4"/></svg>
+        <h3 class="s11-title">Be original</h3>
+        <p class="s11-prompt">Writing an idea few others had…</p>
+        <p class="s11-you">You said: <b class="s11-you__v" data-you="original">no guess yet</b></p>
+      </div>
+      <div class="s11-face s11-back" id="s11-b-original">
+        <p class="s11-no" data-nolint>Verdict 2: be original</p>
+        <p class="s11-verdict"><b>Isolated captions rate lowest; a familiar idea is no handicap, and on average goes with slightly higher ratings</b> ({{a3_positive_minilm_uniform22}} even contests).</p>
+        <div class="s11-key" data-meter="original"><p class="s11-key__txt"><b>{{a3_rho_minilm_uniform22}}</b> typical correlation, baseline: zero, no link</p></div>
+        <p class="s11-cav"><i>Caveat:</i> crowded means common, not better; copying was never tested.</p>
+        <p class="s11-match" aria-live="polite"></p>
+      </div>
+      <button class="s11-flip" type="button" hidden aria-expanded="true" aria-controls="s11-b-original">See your guess</button>
+    </li>
+
+    <li class="s11-card card" data-key="wording" data-dir="none helps">
+      <div class="s11-face s11-front" id="s11-f-wording">
+        <p class="s11-no" data-nolint>Verdict 3</p>
+        <svg class="s11-doodle" viewBox="0 0 64 40" aria-hidden="true"><path d="M6.6 33.4 L13.2 26.2 L48.6 8.2 L53.4 16.4 L17.8 34.6 Z"/><path d="M13.2 26.2 L17.8 34.6 M48.6 8.2 L52.2 6.4 Q56.6 4.8 58 9.2 Q59 13.2 53.4 16.4 M44.2 10.4 L49 18.6"/></svg>
+        <h3 class="s11-title">Polish the wording</h3>
+        <p class="s11-prompt">Plainer, calmer phrasing (no '!')…</p>
+        <p class="s11-you">You said: <b class="s11-you__v" data-you="wording">no guess yet</b></p>
+      </div>
+      <div class="s11-face s11-back" id="s11-b-wording">
+        <p class="s11-no" data-nolint>Verdict 3: polish the wording</p>
+        <p class="s11-verdict"><b>Tiny differences.</b> Plainer phrasing without '!' goes with slightly higher ratings, consistent in direction but weak in strength; wording explains {{a5_orig_r2}} of the differences within a family.</p>
+        <div class="s11-key" data-meter="wording"><p class="s11-key__txt"><b>{{a6_acc_stylelm_orig}}</b> the Model, baseline: the Coin, {{a6_chance}}</p></div>
+        <p class="s11-cav"><i>Caveat:</i> families are provisional, and vote noise is bigger than the association.</p>
+        <p class="s11-match" aria-live="polite"></p>
+      </div>
+      <button class="s11-flip" type="button" hidden aria-expanded="true" aria-controls="s11-b-wording">See your guess</button>
+    </li>
+
+    <li class="s11-card card" data-key="news" data-dir="none">
+      <div class="s11-face s11-front" id="s11-f-news">
+        <p class="s11-no" data-nolint>Verdict 4</p>
+        <svg class="s11-doodle" viewBox="0 0 64 40" aria-hidden="true"><path d="M7 9.5 L40 7.2 L41.6 35.4 L9.2 37.6 Z"/><path d="M40.2 11.5 L55.6 12.6 L54.4 31.8 Q53.6 35.4 49.2 34.6 L41.4 34.6"/><path d="M13 15 L34 13.6 M13.4 20.4 L22.6 19.8 M13.8 25.6 L22.8 25 M14 30.6 L23 30 M26.2 20 L34.2 19.5 L34.6 29.6 L26.6 30 Z"/></svg>
+        <h3 class="s11-title">Joke about the news</h3>
+        <p class="s11-prompt">Naming a current news topic…</p>
+        <p class="s11-you">You said: <b class="s11-you__v" data-you="news">no guess yet</b></p>
+      </div>
+      <div class="s11-face s11-back" id="s11-b-news">
+        <p class="s11-no" data-nolint>Verdict 4: joke about the news</p>
+        <p class="s11-verdict"><b>No more points, but it splits the crowd.</b> News captions are ahead in only {{a7_rating_above}} contests, and across {{a10_ext_years}} they do no better with the crowd either ({{a8_q2_top10_share_topical}} vs {{a8_q2_top10_share_plain}} reach the top tenth), while the split ({{a7_extreme_gap_above}} core contests, {{a8_q3_all_above}} across the extension) passes all {{a8_q4_checks_passed}} planned checks (extension). Editors shortlisted them less often than chance: {{a8_fin_observed}} against {{a8_fin_expected}} (extension: the {{a8_fin_contests}} contests numbered {{a10_fin_range}}).</p>
+        <div class="s11-key" data-meter="news"><p class="s11-key__txt"><b>{{a8_fin_observed}}</b> finalists, baseline: {{a8_fin_expected}} by a random draw (extension)</p></div>
+        <p class="s11-cav"><i>Caveat:</i> we only catch captions that name a topic.</p>
+        <p class="s11-match" aria-live="polite"></p>
+      </div>
+      <button class="s11-flip" type="button" hidden aria-expanded="true" aria-controls="s11-b-news">See your guess</button>
+    </li>
+  </ol>
+
+  <section class="s11-score" aria-labelledby="s11-score-title">
+    <h3 id="s11-score-title">Final score: you vs the Model vs the Coin.</h3>
+    <p class="prose">Your game score out of {{a6_game_vs_pairs}}, the Model at {{a6_acc_stylelm_orig}}, the Coin at {{a6_chance}}, and your four predictions against the verdicts.</p>
+    <div class="chart-panel s11-race" id="s11-race">
+      <div class="s11-lane s11-lane--you">
+        <p class="s11-lane__who">You</p>
+        <div class="s11-lane__track"><span class="s11-lane__bar" id="s11-you-bar"></span><span class="s11-lane__whisk" id="s11-you-ci" hidden></span></div>
+        <p class="s11-lane__v" id="s11-you-v">not played yet</p>
+      </div>
+      <div class="s11-lane s11-lane--model">
+        <p class="s11-lane__who">The Model</p>
+        <div class="s11-lane__track"><span class="s11-lane__bar" id="s11-model-bar"></span></div>
+        <p class="s11-lane__v">{{a6_acc_stylelm_orig}}</p>
+      </div>
+      <div class="s11-lane s11-lane--coin">
+        <p class="s11-lane__who">The Coin</p>
+        <div class="s11-lane__track"><span class="s11-lane__bar" id="s11-coin-bar"></span></div>
+        <p class="s11-lane__v">{{a6_chance}}</p>
+      </div>
+      <p class="s11-race__calls" id="s11-calls" aria-live="polite"></p>
+      <p class="note s11-race__note" id="s11-race-note"></p>
+    </div>
+  </section>
+
+  <p class="s11-punch">Our reading: in past contests the crowd favoured captions that were not long-winded and were easy to place, and topical ones split the room.</p>
+
+  <section class="s11-limits" aria-labelledby="s11-limits-title">
+    <h3 id="s11-limits-title">What this can't tell you</h3>
+    <p><b>Limits.</b> These are associations in past contests, not recipes. Votes are anonymous totals, and the crowd is not the editors. The core is one season of {{a2_uniform_pools}} contests with approximately even exposure. Joke families are provisional. The news lists miss allusions (recall possibly {{a10_core_recall_floor}} in the core, about {{a8_llm_recall}} in the extension, whose voting rules changed over time).</p>
+  </section>
+
+  <p class="caveat">These verdicts describe past contests, not your next caption.</p>
+  <p class="bridge">How did we get these numbers? Here is the short version.</p>
+</div>

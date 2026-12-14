@@ -1,0 +1,62 @@
+<div class="wrap">
+  <p class="kicker">Advice two: be original?</p>
+  <h2 id="s06-title">Not exactly: familiar ideas rate higher, and isolated captions rate lowest.</h2>
+
+  <div class="scrolly s06-scrolly">
+    <figure class="scrolly__graphic s06-fig" id="s06-fig">
+      <div class="chart-panel s06-panel">
+        <div class="s06-ctrl" role="group" aria-label="What the chart shows">
+          <button class="btn s06-st" type="button" data-state="0" aria-pressed="true">The Reaper's map</button>
+          <button class="btn s06-st" type="button" data-state="3" aria-pressed="false">All pools</button>
+          <button class="btn s06-st" type="button" data-state="2" aria-pressed="false">Even contests, by tenth</button>
+          <button class="btn s06-st" type="button" data-state="1" aria-pressed="false">The Reaper, by tenth</button>
+        </div>
+        <p class="s06-cap" id="s06-cap" aria-live="polite"></p>
+        <p class="s06-head" id="s06-head"></p>
+        <div class="s06-box" id="s06-box">
+          <p class="note s06-nojs">The chart needs JavaScript; the text carries the finding.</p>
+        </div>
+        <div class="s06-sub" data-for="0">
+          <button class="btn btn--ghost" type="button" id="s06-lonely">Show a lonely caption</button>
+          <button class="btn btn--ghost" type="button" id="s06-crowded">Show a crowded caption</button>
+          <span class="s06-pn">
+            <button class="btn btn--ghost" type="button" id="s06-prev" aria-label="Previous readable caption, towards lonely"><span aria-hidden="true">&#8592;</span></button>
+            <button class="btn btn--ghost" type="button" id="s06-next" aria-label="Next readable caption, towards crowded"><span aria-hidden="true">&#8594;</span></button>
+          </span>
+        </div>
+        <div class="s06-sub" data-for="3" hidden>
+          <span class="s06-sub__lab" id="s06-m-lab">Measure</span>
+          <span class="s06-seg" role="group" aria-labelledby="s06-m-lab">
+            <button class="btn" type="button" data-measure="TF-IDF" aria-pressed="true">Word overlap</button>
+            <button class="btn" type="button" data-measure="MiniLM" aria-pressed="false">Meaning</button>
+          </span>
+          <span class="s06-kwrap" id="s06-kwrap" hidden><span class="s06-sub__lab" id="s06-k-lab">Neighbours</span>
+          <span class="s06-seg" role="group" aria-labelledby="s06-k-lab" id="s06-kseg"></span></span>
+        </div>
+        <div class="s06-read" id="s06-read"></div>
+        <p class="sr-only" id="s06-live" aria-live="polite"></p>
+        <div class="sr-only"><table id="s06-table"></table></div>
+      </div>
+    </figure>
+    <div class="scrolly__steps">
+      <div class="step" data-state="0"><p>On the Reaper, the crowded regions hold the easy readings of the scene, and many of the loneliest captions are typos or keyboard mash (an illustration, not a count).</p></div>
+      <div class="step" data-state="3"><p>Zoom out to the {{a2_uniform_pools}} even contests: crowdedness goes with a higher rating in {{a3_positive_minilm_uniform22}} (typical correlation {{a3_rho_minilm_uniform22}}), and still {{a3_rho_minilm_uniform22_fluency_adj}} after accounting for length and predictability.</p></div>
+      <div class="step" data-state="2"><p>The most crowded tenth beats the most isolated by {{a3_decile_gap_minilm_uniform22}} (likely range {{a3_decile_gap_minilm_uniform22_ci_low}} to {{a3_decile_gap_minilm_uniform22_ci_high}}); on a word-overlap measure the curve is symmetric, from {{a3_ph_tfidf_decile_bottom_z_uniform22}} to {{a3_ph_tfidf_decile_top_z_uniform22}} (post hoc).</p></div>
+      <div class="step" data-state="1"><p>On the Reaper alone, {{a10_636_top10_in_bottom_decile}} of the {{a10_636_top10_n}} best captions sits in the loneliest tenth and {{a10_636_top10_in_top_decile}} in the most crowded (post hoc, one drawing).</p></div>
+    </div>
+  </div>
+
+  <aside class="s06-fit" aria-labelledby="s06-fit-h">
+    <figure class="card card--tilt-r s06-fit__card">
+      <img src="img/cartoon_635.jpg" alt="{{@alt:635}}" loading="lazy" decoding="async">
+    </figure>
+    <div class="s06-fit__text">
+      <h3 id="s06-fit-h">And fitting the picture?</h3>
+      <p>Fitting the picture closely barely goes with rating: typical correlation {{a4_clip_median_rho}}, positive in only {{a4_clip_positive_drawings}} drawings.</p>
+      <ol class="s06-fit__list" id="s06-fit-list" aria-label="Three captions for this drawing, from closest to loosest image fit"></ol>
+    </div>
+  </aside>
+
+  <p class="caveat">Crowded means common, not better, and copying a popular idea was never tested; the Reaper map and the symmetric curve use a simpler word-overlap measure (post hoc).</p>
+  <p class="bridge">So the idea's neighbourhood goes with the rating. Next we held the idea roughly fixed and looked at the wording.</p>
+</div>

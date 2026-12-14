@@ -1,0 +1,712 @@
+[
+ {
+  "id": "a2_course_csvs",
+  "value": 384,
+  "unit": "files",
+  "label": "Course archive vote-summary CSVs audited",
+  "source_file": "results.ipynb",
+  "locator": "cell 3 output; cell 9 table row \"Original course exports\"",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_course_csv_range",
+  "value": "510–895, gaps at 525 and 540",
+  "unit": "",
+  "label": "Numbering of course CSVs",
+  "source_file": "results.ipynb",
+  "locator": "cell 6 markdown",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_course_jpgs",
+  "value": 385,
+  "unit": "files",
+  "label": "Drawing JPG files in course archive",
+  "source_file": "results.ipynb",
+  "locator": "cell 6 markdown",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_raw_rows",
+  "value": 2292678,
+  "unit": "rows",
+  "label": "Caption rows in the 384 original course exports",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 output, sample_flow row 1",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_pools_after_snapshots",
+  "value": 381,
+  "unit": "pools",
+  "label": "Course pools after keeping latest cumulative snapshot",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 output, sample_flow row 2",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_rows_after_snapshots",
+  "value": 2275616,
+  "unit": "rows",
+  "label": "Caption rows after snapshot replacement",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 output, sample_flow row 2",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_course_captions",
+  "value": 2275470,
+  "unit": "captions",
+  "label": "Usable course captions (381 pools)",
+  "source_file": "reports/execution_summary.json",
+  "locator": "analysis_scope.eda_course_captions; also cell 9 sample_flow row 3",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_course_pools",
+  "value": 381,
+  "unit": "pools",
+  "label": "Usable course caption pools",
+  "source_file": "reports/execution_summary.json",
+  "locator": "analysis_scope.eda_course_caption_pools",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_random540_captions",
+  "value": 4475,
+  "unit": "captions",
+  "label": "Captions in separately sourced 540_Random.csv",
+  "source_file": "reports/execution_summary.json",
+  "locator": "analysis_scope.additional_random_540_captions",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_all_captions",
+  "value": 2279945,
+  "unit": "captions",
+  "label": "All prepared caption rows (381 course pools + 540)",
+  "source_file": "reports/execution_summary.json",
+  "locator": "analysis_scope.ch1_captions; cell 3 output",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_snapshots",
+  "value": "643→644, 646→647, 655→656",
+  "unit": "",
+  "label": "Cumulative snapshots replaced by later export (counts kept from later, never summed)",
+  "source_file": "src/data/eda.py",
+  "locator": "SNAPSHOTS; _check_snapshot; cell 8 markdown",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_no_text_excluded",
+  "value": 146,
+  "unit": "rows",
+  "label": "Rows excluded for no letter/digit after snapshot replacement",
+  "source_file": "results.ipynb",
+  "locator": "cell 10 markdown",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_no_text_audit",
+  "value": 147,
+  "unit": "rows",
+  "label": "Rows with no letter/digit in all original exports (incl. 1 in superseded snapshot)",
+  "source_file": "results.ipynb",
+  "locator": "cell 11 output, issues table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_repeated_text",
+  "value": 11171,
+  "unit": "rows",
+  "label": "Repeated text within an export (kept as separate rows)",
+  "source_file": "results.ipynb",
+  "locator": "cell 11 output, issues table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_repeated_rows",
+  "value": 324,
+  "unit": "rows",
+  "label": "Repeated rows ignoring rank (kept)",
+  "source_file": "results.ipynb",
+  "locator": "cell 11 output, issues table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_votes_off",
+  "value": 7175,
+  "unit": "rows",
+  "label": "Stored vote total differs from the three counts (recomputed)",
+  "source_file": "results.ipynb",
+  "locator": "cell 11 output, issues table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_mean_off",
+  "value": 1215,
+  "unit": "rows",
+  "label": "Stored mean differs from recomputed mean by >0.05",
+  "source_file": "results.ipynb",
+  "locator": "cell 11 output, issues table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_one_vote",
+  "value": 79,
+  "unit": "rows",
+  "label": "Rows with a single rating (SE left missing)",
+  "source_file": "results.ipynb",
+  "locator": "cell 11 output, issues table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_unreadable_image",
+  "value": 1,
+  "unit": "pools",
+  "label": "Retained pools with unreadable image (890.jpg)",
+  "source_file": "results.ipynb",
+  "locator": "cell 11 output checks; cell 12 markdown",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_shared_image",
+  "value": 2,
+  "unit": "pools",
+  "label": "Retained pools sharing identical image bytes (605, 607)",
+  "source_file": "results.ipynb",
+  "locator": "cell 11 output checks; cell 12 markdown",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_human_desc_pools",
+  "value": 249,
+  "unit": "pools",
+  "label": "Retained pools with a human scene description",
+  "source_file": "results.ipynb",
+  "locator": "cell 11 output checks",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_uniform_pools",
+  "value": 22,
+  "unit": "pools",
+  "label": "Approximately uniform exposure: caption pools",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 output, scope table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_uniform_captions",
+  "value": 137879,
+  "unit": "captions",
+  "label": "Approximately uniform exposure: captions",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 output, scope table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_uniform_ratings",
+  "value": 26690143,
+  "unit": "ratings",
+  "label": "Approximately uniform exposure: total ratings",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 output, scope table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_uniform_median_words",
+  "value": 10,
+  "unit": "words",
+  "label": "Approximately uniform exposure: median words per caption",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 output, scope table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_uniform_median_ratings",
+  "value": 171,
+  "unit": "ratings/caption",
+  "label": "Approximately uniform exposure: median ratings per caption",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 output, scope table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_uneven_pools",
+  "value": 359,
+  "unit": "pools",
+  "label": "Predominantly uneven exposure: caption pools",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 output, scope table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_uneven_captions",
+  "value": 2137591,
+  "unit": "captions",
+  "label": "Predominantly uneven exposure: captions",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 output, scope table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_uneven_ratings",
+  "value": 260816348,
+  "unit": "ratings",
+  "label": "Predominantly uneven exposure: total ratings",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 output, scope table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_uneven_median_words",
+  "value": 9,
+  "unit": "words",
+  "label": "Predominantly uneven exposure: median words per caption",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 output, scope table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_uneven_median_ratings",
+  "value": 80,
+  "unit": "ratings/caption",
+  "label": "Predominantly uneven exposure: median ratings per caption",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 output, scope table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_random540_pools",
+  "value": 1,
+  "unit": "pools",
+  "label": "Random sampling · Contest 540: caption pools",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 output, scope table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_random540_captions",
+  "value": 4475,
+  "unit": "captions",
+  "label": "Random sampling · Contest 540: captions",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 output, scope table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_random540_ratings",
+  "value": 456690,
+  "unit": "ratings",
+  "label": "Random sampling · Contest 540: total ratings",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 output, scope table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_random540_median_words",
+  "value": 10,
+  "unit": "words",
+  "label": "Random sampling · Contest 540: median words per caption",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 output, scope table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_random540_median_ratings",
+  "value": 102,
+  "unit": "ratings/caption",
+  "label": "Random sampling · Contest 540: median ratings per caption",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 output, scope table",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_course_median_words",
+  "value": 9,
+  "unit": "words",
+  "label": "Median words, all course captions (P2: 10)",
+  "source_file": "results.ipynb",
+  "locator": "cell 16 markdown; cell 15 figure",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_course_median_score",
+  "value": 1.2,
+  "unit": "mean rating (1–3)",
+  "label": "Median mean rating, all course captions (P2: 1.26)",
+  "source_file": "results.ipynb",
+  "locator": "cell 16 markdown",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_course_median_ratings",
+  "value": 83,
+  "unit": "ratings/caption",
+  "label": "Median ratings per caption, all course captions (P2: 171)",
+  "source_file": "results.ipynb",
+  "locator": "cell 16 markdown",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_window_gini",
+  "value": 0.04,
+  "unit": "Gini",
+  "label": "Median exposure Gini, source files 635–659 (25 exports incl. superseded snapshots)",
+  "source_file": "results.ipynb",
+  "locator": "cell 13 output markdown",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_window_rho",
+  "value": 0.031,
+  "unit": "Spearman rho",
+  "label": "Median exposure–rating correlation, source files 635–659",
+  "source_file": "results.ipynb",
+  "locator": "cell 13 output markdown",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_rho_uniform",
+  "value": 0.03,
+  "unit": "Spearman rho",
+  "label": "Median within-pool exposure–rating rank correlation, 22 approx-uniform pools",
+  "source_file": "results.ipynb",
+  "locator": "cell 18 markdown",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_rho_uneven",
+  "value": 0.96,
+  "unit": "Spearman rho",
+  "label": "Median within-pool exposure–rating rank correlation, 359 uneven pools",
+  "source_file": "results.ipynb",
+  "locator": "cell 18 markdown",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_rho_uniform_recomputed",
+  "value": 0.0309,
+  "unit": "Spearman rho",
+  "label": "Recomputed median exposure–rating rho, 22 approx-uniform pools",
+  "source_file": "W/cards/A2_code/analyze.py on data/raw/nextml/summaries/*.csv (course selection reproduces cell 9 totals exactly)",
+  "locator": "stats.allocation_stats per kept file, median by cohort",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_rho_uneven_recomputed",
+  "value": 0.9553,
+  "unit": "Spearman rho",
+  "label": "Recomputed median exposure–rating rho, 359 uneven pools (range 0.035–0.9997)",
+  "source_file": "W/cards/A2_code/analyze.py on data/raw/nextml/summaries/*.csv (course selection reproduces cell 9 totals exactly)",
+  "locator": "stats.allocation_stats per kept file, median by cohort",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_gini_uniform_recomputed",
+  "value": 0.0405,
+  "unit": "Gini",
+  "label": "Recomputed median exposure Gini, 22 approx-uniform pools (plotted in cell 13, not printed by cohort)",
+  "source_file": "W/cards/A2_code/analyze.py on data/raw/nextml/summaries/*.csv (course selection reproduces cell 9 totals exactly)",
+  "locator": "stats.allocation_stats gini, median by cohort",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_gini_uneven_recomputed",
+  "value": 0.3635,
+  "unit": "Gini",
+  "label": "Recomputed median exposure Gini, 359 uneven pools (plotted in cell 13, not printed by cohort)",
+  "source_file": "W/cards/A2_code/analyze.py on data/raw/nextml/summaries/*.csv (course selection reproduces cell 9 totals exactly)",
+  "locator": "stats.allocation_stats gini, median by cohort",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_gini_rho_540",
+  "value": [
+   0.0536,
+   0.0274
+  ],
+  "unit": "[Gini, rho]",
+  "label": "Contest 540 exposure Gini and exposure–rating rho",
+  "source_file": "W/cards/A2_code/analyze.py on data/raw/nextml/summaries/*.csv (course selection reproduces cell 9 totals exactly)",
+  "locator": "length_by_pool.json pools[file=540_Random]",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_longest_z_uniform",
+  "value": -0.22,
+  "unit": "z (within-pool SD)",
+  "label": "Longest length group (top decile by words) mean z, approx-uniform pools",
+  "source_file": "results.ipynb",
+  "locator": "cell 18 markdown",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_longest_z_uneven",
+  "value": -0.2,
+  "unit": "z (within-pool SD)",
+  "label": "Longest length group mean z, uneven pools",
+  "source_file": "results.ipynb",
+  "locator": "cell 18 markdown",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_longest_below_avg",
+  "value": 371,
+  "unit": "pools of 381",
+  "label": "Pools where the longest length group averages below the pool mean (z<0)",
+  "source_file": "results.ipynb",
+  "locator": "cell 18 markdown",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_longest_below_avg_recomputed",
+  "value": "371/381 (uniform 21/22, uneven 350/359)",
+  "unit": "pools",
+  "label": "Recomputed count of pools with longest-group mean z < 0, split by cohort",
+  "source_file": "W/cards/A2_code/analyze.py on data/raw/nextml/summaries/*.csv (course selection reproduces cell 9 totals exactly)",
+  "locator": "eda.rating_curves(course,\"n_words\") column 9 < 0; length_by_pool.json summary",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_longest_z_recomputed",
+  "value": [
+   -0.2151,
+   -0.2043
+  ],
+  "unit": "z [uniform, uneven]",
+  "label": "Recomputed longest-group mean z by cohort (equal-pool means)",
+  "source_file": "W/cards/A2_code/analyze.py on data/raw/nextml/summaries/*.csv (course selection reproduces cell 9 totals exactly)",
+  "locator": "length_by_pool.json summary.by_cohort.*.mean_longest_z",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_longest_z_540",
+  "value": -0.3813,
+  "unit": "z",
+  "label": "Contest 540 longest length group mean z (not reported in notebook; sanity check only)",
+  "source_file": "W/cards/A2_code/analyze.py on data/raw/nextml/summaries/*.csv (course selection reproduces cell 9 totals exactly)",
+  "locator": "length_by_pool.json pools[file=540_Random].longest_z",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": true
+ },
+ {
+  "id": "a2_c636_captions",
+  "value": 2930,
+  "unit": "captions",
+  "label": "Captions for drawing 636 (all usable)",
+  "source_file": "data/raw/nextml/summaries/636_lil-KLUCB.csv",
+  "locator": "row count; read_summary + has_text, votes>0",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_c636_total_ratings",
+  "value": 1098739,
+  "unit": "ratings",
+  "label": "Total ratings across 636 captions",
+  "source_file": "data/raw/nextml/summaries/636_lil-KLUCB.csv",
+  "locator": "sum of not_funny+somewhat_funny+funny",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_c636_median_votes",
+  "value": 375,
+  "unit": "ratings/caption",
+  "label": "Median ratings per 636 caption (range 314–441)",
+  "source_file": "data/raw/nextml/summaries/636_lil-KLUCB.csv",
+  "locator": "votes recomputed from counts",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_c636_best_mean",
+  "value": 1.66,
+  "unit": "mean rating (1–3)",
+  "label": "Best 636 caption mean: \"Yes, we all had the potato salad. Why?\" (219/94/84 → 659/397 = 1.6599)",
+  "source_file": "data/raw/nextml/summaries/636_lil-KLUCB.csv",
+  "locator": "row 0; also results.ipynb cell 6 markdown \"1.66\"",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_c636_median_mean",
+  "value": 1.2872,
+  "unit": "mean rating (1–3)",
+  "label": "Median caption mean rating, drawing 636",
+  "source_file": "data/raw/nextml/summaries/636_lil-KLUCB.csv",
+  "locator": "score median",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_c636_share_not_funny",
+  "value": 0.7626,
+  "unit": "share of ratings",
+  "label": "Share of all 636 ratings that were \"not funny\"",
+  "source_file": "data/raw/nextml/summaries/636_lil-KLUCB.csv",
+  "locator": "sum(not_funny)/sum(votes)",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_c636_share_funny",
+  "value": 0.0585,
+  "unit": "share of ratings",
+  "label": "Share of all 636 ratings that were \"funny\"",
+  "source_file": "data/raw/nextml/summaries/636_lil-KLUCB.csv",
+  "locator": "sum(funny)/sum(votes)",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_c636_exposure",
+  "value": [
+   0.0261,
+   0.031
+  ],
+  "unit": "[Gini, rho]",
+  "label": "636 exposure Gini and exposure–rating rho",
+  "source_file": "data/raw/nextml/summaries/636_lil-KLUCB.csv",
+  "locator": "stats.allocation_stats",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_c636_example_high",
+  "value": {
+   "caption": "Yes, we all had the potato salad. Why?",
+   "not_funny": 219,
+   "somewhat_funny": 94,
+   "funny": 84,
+   "votes": 397,
+   "mean": 1.6599,
+   "se": 0.0404
+  },
+  "unit": "",
+  "label": "636 higher-rated example (notebook display rule)",
+  "source_file": "data/raw/nextml/summaries/636_lil-KLUCB.csv",
+  "locator": "row 0; project_plots.introduction selection",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_c636_example_mid",
+  "value": {
+   "caption": "Can you at least wait till' we're finished?",
+   "not_funny": 302,
+   "somewhat_funny": 70,
+   "funny": 22,
+   "votes": 394,
+   "mean": 1.2893,
+   "se": 0.0284
+  },
+  "unit": "",
+  "label": "636 middle example (notebook display rule)",
+  "source_file": "data/raw/nextml/summaries/636_lil-KLUCB.csv",
+  "locator": "row 1431; project_plots.introduction selection",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_c636_example_low",
+  "value": {
+   "caption": "The Grim Reaper is not allowed!!!",
+   "not_funny": 339,
+   "somewhat_funny": 27,
+   "funny": 1,
+   "votes": 367,
+   "mean": 1.079,
+   "se": 0.0146
+  },
+  "unit": "",
+  "label": "636 lower-rated example (notebook display rule, 4–18 words)",
+  "source_file": "data/raw/nextml/summaries/636_lil-KLUCB.csv",
+  "locator": "row 2928; project_plots.introduction selection",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_c636_longest_z",
+  "value": -0.2892,
+  "unit": "z",
+  "label": "Drawing 636: longest length group mean z",
+  "source_file": "W/cards/A2_code/analyze.py on data/raw/nextml/summaries/*.csv (course selection reproduces cell 9 totals exactly)",
+  "locator": "length_by_pool.json pools[file=636_lil-KLUCB].longest_z",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a2_adaptive_example_855",
+  "value": {
+   "gini": 0.3346,
+   "rho": 0.9506,
+   "captions": 4729,
+   "min_votes": 57,
+   "max_votes": 3707,
+   "median_votes": 102
+  },
+  "unit": "",
+  "label": "Adaptive example pool 855 (closest to uneven-cohort medians of Gini and rho)",
+  "source_file": "W/cards/A2_code/analyze.py on data/raw/nextml/summaries/*.csv (course selection reproduces cell 9 totals exactly)",
+  "locator": "exposure_two_contests.json adaptive",
+  "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ }
+]

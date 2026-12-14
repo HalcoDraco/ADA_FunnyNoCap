@@ -1,0 +1,602 @@
+[
+ {
+  "id": "a5_n_features",
+  "value": 17,
+  "unit": "features",
+  "label": "Wording features fitted jointly",
+  "source_file": "src/models/wording.py",
+  "locator": "FEATURES = CONTENT (12) + POLISH (5); results.ipynb cell 41 'fit all 17 features jointly'",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_n_surface",
+  "value": 14,
+  "unit": "features",
+  "label": "Surface features (length, vocabulary, tone, punctuation)",
+  "source_file": "results.ipynb",
+  "locator": "cell 39 markdown 'Fourteen surface features'",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_n_lm_scores",
+  "value": 3,
+  "unit": "scores",
+  "label": "SmolLM2 language scores (caption surprise, ending surprise, description help)",
+  "source_file": "results.ipynb",
+  "locator": "cell 39 markdown 'Three language scores'",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_n_holm_tests",
+  "value": 17,
+  "unit": "tests",
+  "label": "Holm adjustment across the 17 coefficient tests",
+  "source_file": "results.ipynb",
+  "locator": "cell 41 markdown 'A Holm adjustment across the 17 tests'",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_main_anchor",
+  "value": 0.878,
+  "unit": "cosine similarity",
+  "label": "Main family cut (90th pct of nearest-neighbour similarity, frozen from the 22 pools)",
+  "source_file": "results.ipynb",
+  "locator": "cell 35 output table 2, row Main",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_broader_anchor",
+  "value": 0.79,
+  "unit": "cosine similarity",
+  "label": "Broader family cut (75th pct)",
+  "source_file": "results.ipynb",
+  "locator": "cell 35 output table 2, row Broader",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_stricter_anchor",
+  "value": 0.939,
+  "unit": "cosine similarity",
+  "label": "Stricter family cut (97th pct)",
+  "source_file": "results.ipynb",
+  "locator": "cell 35 output table 2, row Stricter",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_coverage_orig",
+  "value": 0.0959972149,
+  "unit": "share of captions",
+  "label": "Captions inside a main-cut family, original 22 pools",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[cohort=Approximately uniform exposure, resolution=Main].coverage",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_coverage_ext",
+  "value": 0.0985478513,
+  "unit": "share of captions",
+  "label": "Captions inside a main-cut family, 359 uneven pools",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[cohort=Predominantly uneven exposure, resolution=Main].coverage",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_spearman_surprise_words",
+  "value": -0.47,
+  "unit": "Spearman rho",
+  "label": "Caption surprise vs word count (longer captions are less surprising per token)",
+  "source_file": "results.ipynb",
+  "locator": "cell 40 output table, Caption surprise x Words",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_orig_captions",
+  "value": 13236,
+  "unit": "captions",
+  "label": "Captions in the original wording fit",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "wording_fits[0].captions",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_orig_families",
+  "value": 4887,
+  "unit": "families",
+  "label": "Families in the original wording fit",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "wording_fits[0].families",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_orig_groups",
+  "value": 22,
+  "unit": "drawing groups",
+  "label": "Inference (cluster) groups, original",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "wording_fits[0].inference_groups",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_orig_r2",
+  "value": 0.0169111934,
+  "unit": "R^2 (within)",
+  "label": "Within-family R^2, all 17 features, original",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "wording_fits[0].r2",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_ext_captions",
+  "value": 209546,
+  "unit": "captions",
+  "label": "Captions in the extension wording fit",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "wording_fits[1].captions",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_ext_families",
+  "value": 77743,
+  "unit": "families",
+  "label": "Families in the extension wording fit",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "wording_fits[1].families",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_ext_groups",
+  "value": 357,
+  "unit": "drawing groups",
+  "label": "Inference groups, extension (identical images 605/607 share one)",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "wording_fits[1].inference_groups",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_ext_r2",
+  "value": 0.004445595,
+  "unit": "R^2 (within)",
+  "label": "Within-family R^2, all 17 features, extension",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "wording_fits[1].r2",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_beta_surprisal_orig",
+  "value": -0.03899,
+  "unit": "rating z per within-family SD",
+  "label": "Caption surprise, main cut, original; 95% CI [-0.05531, -0.02268] (unadjusted); Holm-significant: True",
+  "source_file": "reports/figures/project/09_wording.svg",
+  "locator": "panel 'Approximately uniform exposure', row 'Caption surprise' (digitised; = results.ipynb cell 42 figure; rounded value matches cell 44 where tabulated)",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_beta_exclamation_orig",
+  "value": -0.03684,
+  "unit": "rating z per within-family SD",
+  "label": "Exclamation mark, main cut, original; 95% CI [-0.04721, -0.02646] (unadjusted); Holm-significant: True",
+  "source_file": "reports/figures/project/09_wording.svg",
+  "locator": "panel 'Approximately uniform exposure', row 'Exclamation mark' (digitised; = results.ipynb cell 42 figure; rounded value matches cell 44 where tabulated)",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_beta_log_words_orig",
+  "value": -0.01826,
+  "unit": "rating z per within-family SD",
+  "label": "Length · log words, main cut, original; 95% CI [-0.03453, -0.00199] (unadjusted); Holm-significant: False",
+  "source_file": "reports/figures/project/09_wording.svg",
+  "locator": "panel 'Approximately uniform exposure', row 'Length · log words' (digitised; = results.ipynb cell 42 figure; rounded value matches cell 44 where tabulated)",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_beta_end_surprisal_orig",
+  "value": 0.00236,
+  "unit": "rating z per within-family SD",
+  "label": "Ending surprise, main cut, original; 95% CI [-0.00874, 0.01346] (unadjusted); Holm-significant: False",
+  "source_file": "reports/figures/project/09_wording.svg",
+  "locator": "panel 'Approximately uniform exposure', row 'Ending surprise' (digitised; = results.ipynb cell 42 figure; rounded value matches cell 44 where tabulated)",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_beta_scene_fit_orig",
+  "value": 0.00652,
+  "unit": "rating z per within-family SD",
+  "label": "Description help, main cut, original; 95% CI [-0.008, 0.02104] (unadjusted); Holm-significant: False",
+  "source_file": "reports/figures/project/09_wording.svg",
+  "locator": "panel 'Approximately uniform exposure', row 'Description help' (digitised; = results.ipynb cell 42 figure; rounded value matches cell 44 where tabulated)",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_beta_all_caps_orig",
+  "value": -0.01492,
+  "unit": "rating z per within-family SD",
+  "label": "All capitals, main cut, original; 95% CI [-0.02028, -0.00956] (unadjusted); Holm-significant: True",
+  "source_file": "reports/figures/project/09_wording.svg",
+  "locator": "panel 'Approximately uniform exposure', row 'All capitals' (digitised; = results.ipynb cell 42 figure; rounded value matches cell 44 where tabulated)",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_beta_surprisal_exte",
+  "value": -0.0226,
+  "unit": "rating z per within-family SD",
+  "label": "Caption surprise, main cut, extension; 95% CI [-0.028, -0.01721] (unadjusted); Holm-significant: True",
+  "source_file": "reports/figures/project/09_wording.svg",
+  "locator": "panel 'Predominantly uneven exposure', row 'Caption surprise' (digitised; = results.ipynb cell 42 figure; rounded value matches cell 44 where tabulated)",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_beta_exclamation_exte",
+  "value": -0.02831,
+  "unit": "rating z per within-family SD",
+  "label": "Exclamation mark, main cut, extension; 95% CI [-0.03273, -0.0239] (unadjusted); Holm-significant: True",
+  "source_file": "reports/figures/project/09_wording.svg",
+  "locator": "panel 'Predominantly uneven exposure', row 'Exclamation mark' (digitised; = results.ipynb cell 42 figure; rounded value matches cell 44 where tabulated)",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_beta_log_words_exte",
+  "value": -0.02886,
+  "unit": "rating z per within-family SD",
+  "label": "Length · log words, main cut, extension; 95% CI [-0.03535, -0.02237] (unadjusted); Holm-significant: True",
+  "source_file": "reports/figures/project/09_wording.svg",
+  "locator": "panel 'Predominantly uneven exposure', row 'Length · log words' (digitised; = results.ipynb cell 42 figure; rounded value matches cell 44 where tabulated)",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_beta_end_surprisal_exte",
+  "value": 0.00171,
+  "unit": "rating z per within-family SD",
+  "label": "Ending surprise, main cut, extension; 95% CI [-0.00258, 0.00599] (unadjusted); Holm-significant: False",
+  "source_file": "reports/figures/project/09_wording.svg",
+  "locator": "panel 'Predominantly uneven exposure', row 'Ending surprise' (digitised; = results.ipynb cell 42 figure; rounded value matches cell 44 where tabulated)",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_beta_scene_fit_exte",
+  "value": 0.00712,
+  "unit": "rating z per within-family SD",
+  "label": "Description help, main cut, extension; 95% CI [0.0023, 0.01194] (unadjusted); Holm-significant: True",
+  "source_file": "reports/figures/project/09_wording.svg",
+  "locator": "panel 'Predominantly uneven exposure', row 'Description help' (digitised; = results.ipynb cell 42 figure; rounded value matches cell 44 where tabulated)",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_beta_all_caps_exte",
+  "value": -0.01137,
+  "unit": "rating z per within-family SD",
+  "label": "All capitals, main cut, extension; 95% CI [-0.01459, -0.00815] (unadjusted); Holm-significant: True",
+  "source_file": "reports/figures/project/09_wording.svg",
+  "locator": "panel 'Predominantly uneven exposure', row 'All capitals' (digitised; = results.ipynb cell 42 figure; rounded value matches cell 44 where tabulated)",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_holm_sig_orig",
+  "value": 3,
+  "unit": "of 17",
+  "label": "Features Holm-significant, original: caption surprise, exclamation mark, all capitals",
+  "source_file": "reports/figures/project/09_wording.svg",
+  "locator": "teal markers, left panel",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_holm_sig_ext",
+  "value": 13,
+  "unit": "of 17",
+  "label": "Features Holm-significant, extension (not: named entities, personal pronouns, sentiment, ending surprise)",
+  "source_file": "reports/figures/project/09_wording.svg",
+  "locator": "teal markers, right panel",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_cut_surprisal_broader_orig",
+  "value": -0.033,
+  "unit": "rating z per within-family SD",
+  "label": "surprisal coefficient, broader specification, orig",
+  "source_file": "results.ipynb",
+  "locator": "cell 44 output table, row (Approximately uniform exposure, Caption surprise), column broader",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_cut_surprisal_stricter_orig",
+  "value": -0.032,
+  "unit": "rating z per within-family SD",
+  "label": "surprisal coefficient, stricter specification, orig",
+  "source_file": "results.ipynb",
+  "locator": "cell 44 output table, row (Approximately uniform exposure, Caption surprise), column stricter",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_cut_surprisal_weighted_orig",
+  "value": -0.04,
+  "unit": "rating z per within-family SD",
+  "label": "surprisal coefficient, weighted specification, orig",
+  "source_file": "results.ipynb",
+  "locator": "cell 44 output table, row (Approximately uniform exposure, Caption surprise), column weighted",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_cut_exclamation_broader_orig",
+  "value": -0.048,
+  "unit": "rating z per within-family SD",
+  "label": "exclamation coefficient, broader specification, orig",
+  "source_file": "results.ipynb",
+  "locator": "cell 44 output table, row (Approximately uniform exposure, Exclamation mark), column broader",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_cut_exclamation_stricter_orig",
+  "value": -0.017,
+  "unit": "rating z per within-family SD",
+  "label": "exclamation coefficient, stricter specification, orig",
+  "source_file": "results.ipynb",
+  "locator": "cell 44 output table, row (Approximately uniform exposure, Exclamation mark), column stricter",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_cut_exclamation_weighted_orig",
+  "value": -0.037,
+  "unit": "rating z per within-family SD",
+  "label": "exclamation coefficient, weighted specification, orig",
+  "source_file": "results.ipynb",
+  "locator": "cell 44 output table, row (Approximately uniform exposure, Exclamation mark), column weighted",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_cut_surprisal_broader_ext",
+  "value": -0.028,
+  "unit": "rating z per within-family SD",
+  "label": "surprisal coefficient, broader specification, ext",
+  "source_file": "results.ipynb",
+  "locator": "cell 44 output table, row (Predominantly uneven exposure, Caption surprise), column broader",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_cut_surprisal_stricter_ext",
+  "value": -0.02,
+  "unit": "rating z per within-family SD",
+  "label": "surprisal coefficient, stricter specification, ext",
+  "source_file": "results.ipynb",
+  "locator": "cell 44 output table, row (Predominantly uneven exposure, Caption surprise), column stricter",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_cut_surprisal_weighted_ext",
+  "value": -0.019,
+  "unit": "rating z per within-family SD",
+  "label": "surprisal coefficient, weighted specification, ext",
+  "source_file": "results.ipynb",
+  "locator": "cell 44 output table, row (Predominantly uneven exposure, Caption surprise), column weighted",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_cut_exclamation_broader_ext",
+  "value": -0.037,
+  "unit": "rating z per within-family SD",
+  "label": "exclamation coefficient, broader specification, ext",
+  "source_file": "results.ipynb",
+  "locator": "cell 44 output table, row (Predominantly uneven exposure, Exclamation mark), column broader",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_cut_exclamation_stricter_ext",
+  "value": -0.018,
+  "unit": "rating z per within-family SD",
+  "label": "exclamation coefficient, stricter specification, ext",
+  "source_file": "results.ipynb",
+  "locator": "cell 44 output table, row (Predominantly uneven exposure, Exclamation mark), column stricter",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_cut_exclamation_weighted_ext",
+  "value": -0.039,
+  "unit": "rating z per within-family SD",
+  "label": "exclamation coefficient, weighted specification, ext",
+  "source_file": "results.ipynb",
+  "locator": "cell 44 output table, row (Predominantly uneven exposure, Exclamation mark), column weighted",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_cut_holm_strict",
+  "value": "original: neither surprise nor '!' Holm-significant at the stricter cut; extension: both are",
+  "unit": "",
+  "label": "Holm status at the strictest cut",
+  "source_file": "results.ipynb",
+  "locator": "cell 45 markdown, first paragraph",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_end_surprisal_sign_flip",
+  "value": "-0.005 (original, broader) to +0.009 (original, stricter)",
+  "unit": "rating z",
+  "label": "Ending surprise changes sign across cuts",
+  "source_file": "results.ipynb",
+  "locator": "cell 44 output table, Ending surprise rows",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_rep_r2",
+  "value": 0.005143551566797577,
+  "unit": "R^2 (within)",
+  "label": "Within-family R^2, one row per exact text, extension",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "repeated_text_sensitivity.wording_r2_one_row_per_text",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_rep_surprisal",
+  "value": -0.02614761496395342,
+  "unit": "rating z per within-family SD",
+  "label": "Caption surprise, one row per exact text, extension",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "repeated_text_sensitivity.surprisal_beta_one_row_per_text",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_rep_exclamation",
+  "value": -0.028956346602205002,
+  "unit": "rating z per within-family SD",
+  "label": "Exclamation mark, one row per exact text, extension",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "repeated_text_sensitivity.exclamation_beta_one_row_per_text",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_audit_families",
+  "value": 24,
+  "unit": "families",
+  "label": "Main-cut families in the semantic audit (78 captions)",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "family_review.families / .captions",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_audit_same_punchline",
+  "value": 19,
+  "unit": "families",
+  "label": "Audited families judged to share a punchline (3 shared topic only, 2 uncertain)",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "family_review.proposed_counts",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_pred_style_lm_orig",
+  "value": 0.5375380009,
+  "unit": "accuracy",
+  "label": "Style + LM picks the better-rated same-family caption on an unseen drawing, original 22 pools",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[cohort=Approximately uniform exposure, model=Style + LM].accuracy",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_pred_style_lm_ext",
+  "value": 0.5239211958,
+  "unit": "accuracy",
+  "label": "Style + LM, 356 uneven pools (five grouped folds)",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[cohort=Predominantly uneven exposure, model=Style + LM].accuracy",
+  "branch": "origin/roger/p3-preparation@f11858d",
+  "post_hoc": false
+ },
+ {
+  "id": "a5_rating_sd_median",
+  "value": 0.0895,
+  "unit": "rating points (1-3 scale)",
+  "label": "Median across the 22 pools of the SD of caption mean ratings (the unit behind z)",
+  "source_file": "data/raw/nextml/summaries/<22 lil-KLUCB files>",
+  "locator": "recomputed with read_summary logic; 137,879 captions (matches execution_summary ch3_captions)",
+  "branch": "local raw data (untracked); loader mirrors origin/roger/p3-preparation@f11858d",
+  "post_hoc": true
+ },
+ {
+  "id": "a5_surprise_in_points",
+  "value": 0.0035,
+  "unit": "rating points (1-3 scale)",
+  "label": "Approx. rating change per within-family SD of caption surprise, original (0.039 z x 0.0895)",
+  "source_file": "derived",
+  "locator": "a5_beta_surprisal_orig x a5_rating_sd_median",
+  "branch": "local raw data (untracked); loader mirrors origin/roger/p3-preparation@f11858d",
+  "post_hoc": true
+ },
+ {
+  "id": "a5_caption_se_median",
+  "value": 0.0388,
+  "unit": "rating points",
+  "label": "Median standard error of one caption's mean rating, 22 pools (vote noise)",
+  "source_file": "data/raw/nextml/summaries/<22 lil-KLUCB files>",
+  "locator": "se column recomputed",
+  "branch": "local raw data (untracked); loader mirrors origin/roger/p3-preparation@f11858d",
+  "post_hoc": true
+ },
+ {
+  "id": "a5_excl_pairs_n",
+  "value": 7,
+  "unit": "pairs",
+  "label": "Exact-wording pairs (same words, one with '!') in the 22 pools",
+  "source_file": "W/assets/data/wording_pairs.json",
+  "locator": "summary.pairs",
+  "branch": "local raw data (untracked); loader mirrors origin/roger/p3-preparation@f11858d",
+  "post_hoc": true
+ },
+ {
+  "id": "a5_excl_pairs_without_higher",
+  "value": 4,
+  "unit": "of 7",
+  "label": "Pairs where the no-'!' version has the higher mean; none differ by 2 SE",
+  "source_file": "W/assets/data/wording_pairs.json",
+  "locator": "summary.without_rated_higher; max_abs_gap_in_se=1.75",
+  "branch": "local raw data (untracked); loader mirrors origin/roger/p3-preparation@f11858d",
+  "post_hoc": true
+ },
+ {
+  "id": "a5_pair_tomato",
+  "value": "1.319 vs 1.221 (no '!' vs '!'; gap 0.098, 1.75 SE)",
+  "unit": "mean rating",
+  "label": "'But I asked for tomato, not tornado soup.' vs '...soup!' (drawing 654)",
+  "source_file": "data/raw/nextml/summaries/654_lil-KLUCB.csv",
+  "locator": "rows 1900 and 4737",
+  "branch": "local raw data (untracked); loader mirrors origin/roger/p3-preparation@f11858d",
+  "post_hoc": true
+ },
+ {
+  "id": "a5_pair_weight",
+  "value": "1.287 vs 1.367 (no '!' vs '!'; gap -0.081, -1.08 SE)",
+  "unit": "mean rating",
+  "label": "'Weight, Weight - - don't tell me.' vs 'Weight, Weight, don't tell me!' (drawing 650)",
+  "source_file": "data/raw/nextml/summaries/650_lil-KLUCB.csv",
+  "locator": "rows 2915 and 1153",
+  "branch": "local raw data (untracked); loader mirrors origin/roger/p3-preparation@f11858d",
+  "post_hoc": true
+ }
+]

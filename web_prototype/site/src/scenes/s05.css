@@ -1,0 +1,55 @@
+/* s05 · Keep it short: 381-dot strip with guess-first (B3) */
+#s05 .s05-panel{display:grid;gap:18px;padding:clamp(14px,2.4vw,26px)}
+#s05 .s05-q{display:block;font-size:clamp(17px,16px + .3vw,19px);max-width:60ch;margin-bottom:10px}
+#s05 .s05-guess__row{display:flex;align-items:center;gap:14px}
+#s05 .s05-range{flex:1 1 auto;min-height:44px;accent-color:var(--accent);cursor:pointer;margin:0}
+#s05 .s05-range:disabled{cursor:default}
+#s05 .s05-out{flex:none;min-width:4.2ch;text-align:right;font:700 30px/1 var(--f-display);color:var(--accent-text);font-variant-numeric:tabular-nums}
+#s05 .s05-guess__btns{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:6px}
+
+#s05 .s05-top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
+#s05 .s05-counter{margin:0;font:400 16px/1.3 var(--f-body);color:var(--ink-soft);max-width:40ch}
+#s05 .s05-counter b{display:block;font:700 clamp(40px,6vw,60px)/1 var(--f-display);color:var(--ink);font-variant-numeric:tabular-nums}
+#s05 .s05-counter b small{font-size:.45em;font-weight:400;color:var(--ink-soft)}
+#s05 .s05-toggle{display:flex;flex-wrap:wrap;gap:8px}
+#s05 .s05-toggle .btn{font-size:15px}
+
+#s05 .s05-box{position:relative;height:300px;border-radius:4px;cursor:crosshair;touch-action:pan-y}
+#s05 .s05-box svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#s05 .s05-box:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+#s05 .s05-tally{position:relative;height:96px}
+#s05 .s05-tally svg{display:block;width:100%;height:100%;overflow:visible}
+
+#s05 text{fill:var(--ink-soft);font:400 13px/1 var(--f-body);font-variant-numeric:tabular-nums}
+#s05 text.s05-ann{font:400 14px/1 var(--f-display);fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+#s05 text.s05-ann--r{fill:var(--accent-text)}
+#s05 .s05-below{fill:var(--wash);fill-opacity:.55}
+#s05 .s05-zero{stroke:var(--ink);stroke-width:1.5}
+#s05 .s05-grid{stroke:var(--rule);stroke-width:1}
+#s05 .s05-dot{stroke-width:1}
+#s05 .s05-dot.is-u{fill:var(--c-uniform);stroke:var(--surface);stroke-width:.6}
+#s05 .s05-dot.is-a{fill:none;stroke:var(--ink-soft)}
+#s05 .s05-focus{fill:none;stroke:var(--ink);stroke-width:2}
+#s05 .r636{fill:none;stroke:var(--accent);stroke-width:2}
+#s05 .s05-tbar{fill:var(--ink)}
+#s05 .s05-ttrack{fill:var(--rule)}
+#s05 .s05-you{fill:var(--accent)}
+#s05 .s05-arrow{fill:none;stroke:var(--accent-text);stroke-width:1.5;stroke-linecap:round}
+
+#s05 .s05-readout{display:flex;gap:14px;align-items:flex-start;min-height:96px;font-size:15px;line-height:1.45}
+#s05 .s05-readout .card{flex:none;width:96px;padding:5px;box-shadow:3px 3px 0 var(--card-shadow)}
+#s05 .s05-readout p{margin:0}
+#s05 .s05-readout b{font-weight:600}
+#s05 .s05-key{font-size:14px;color:var(--ink-soft);margin:0}
+#s05 .s05-body{margin-top:clamp(20px,3vw,32px)}
+
+@media (max-width:600px){
+  #s05 .s05-box{height:250px}
+  #s05 .s05-toggle .btn{flex:1 1 auto}
+  #s05 .s05-readout .card{width:76px}
+}
+
+/* G3 */
+#s05 .s05-src{margin:0;font-size:14px;color:var(--ink-soft)}
+#s05 .s05-src .badge{color:var(--ink);margin-right:4px}
+#s05 .s05-box{margin-top:10px}

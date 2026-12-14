@@ -1,0 +1,1445 @@
+[
+ {
+  "id": "a8_n_contests",
+  "value": 378,
+  "unit": "contests",
+  "label": "Usable contests in the extension (Feb 2016–May 2024)",
+  "source_file": "reports/ch3_extension/q1_news/run_meta.json",
+  "locator": "n_contests",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_n_captions",
+  "value": 2255721,
+  "unit": "captions",
+  "label": "Caption rows in the extension",
+  "source_file": "reports/ch3_extension/q1_news/run_meta.json",
+  "locator": "n_rows",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_n_excluded",
+  "value": 4,
+  "unit": "contests",
+  "label": "Contests excluded for corrupted counts (591, 592, 599, 600)",
+  "source_file": "reports/ch3_extension/contests.csv",
+  "locator": "count of rows with excluded=\"corrupted counts\"",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_regime_A1_contests",
+  "value": 37,
+  "unit": "contests",
+  "label": "Usable contests in regime A1 (official 520–558)",
+  "source_file": "reports/ch3_extension/contests.csv",
+  "locator": "rows regime==A1, excluded empty",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_regime_A2_contests",
+  "value": 153,
+  "unit": "contests",
+  "label": "Usable contests in regime A2 (official 559–740)",
+  "source_file": "reports/ch3_extension/contests.csv",
+  "locator": "rows regime==A2, excluded empty",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_regime_A3_contests",
+  "value": 155,
+  "unit": "contests",
+  "label": "Usable contests in regime A3 (official 741–895)",
+  "source_file": "reports/ch3_extension/contests.csv",
+  "locator": "rows regime==A3, excluded empty",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_regime_U_contests",
+  "value": 33,
+  "unit": "contests",
+  "label": "Usable contests in regime U (official 510–658)",
+  "source_file": "reports/ch3_extension/contests.csv",
+  "locator": "rows regime==U, excluded empty",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_epoch_P0_contests",
+  "value": 42,
+  "unit": "contests",
+  "label": "Usable contests in epoch P0 (deadlines 2016-02-21 to 2017-01-08)",
+  "source_file": "reports/ch3_extension/contests.csv",
+  "locator": "rows epoch==P0, excluded empty",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_epoch_P1_contests",
+  "value": 87,
+  "unit": "contests",
+  "label": "Usable contests in epoch P1 (deadlines 2017-01-15 to 2018-12-16)",
+  "source_file": "reports/ch3_extension/contests.csv",
+  "locator": "rows epoch==P1, excluded empty",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_epoch_P2_contests",
+  "value": 53,
+  "unit": "contests",
+  "label": "Usable contests in epoch P2 (deadlines 2018-12-30 to 2020-03-01)",
+  "source_file": "reports/ch3_extension/contests.csv",
+  "locator": "rows epoch==P2, excluded empty",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_epoch_P3_contests",
+  "value": 41,
+  "unit": "contests",
+  "label": "Usable contests in epoch P3 (deadlines 2020-03-08 to 2021-01-17)",
+  "source_file": "reports/ch3_extension/contests.csv",
+  "locator": "rows epoch==P3, excluded empty",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_epoch_P4_contests",
+  "value": 55,
+  "unit": "contests",
+  "label": "Usable contests in epoch P4 (deadlines 2021-01-24 to 2022-03-20)",
+  "source_file": "reports/ch3_extension/contests.csv",
+  "locator": "rows epoch==P4, excluded empty",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_epoch_P5_contests",
+  "value": 36,
+  "unit": "contests",
+  "label": "Usable contests in epoch P5 (deadlines 2022-03-27 to 2022-12-11)",
+  "source_file": "reports/ch3_extension/contests.csv",
+  "locator": "rows epoch==P5, excluded empty",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_epoch_P6_contests",
+  "value": 64,
+  "unit": "contests",
+  "label": "Usable contests in epoch P6 (deadlines 2022-12-25 to 2024-05-05)",
+  "source_file": "reports/ch3_extension/contests.csv",
+  "locator": "rows epoch==P6, excluded empty",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_regime_rule_agree",
+  "value": 369,
+  "unit": "contests",
+  "label": "Contests where the data-driven regime rule agrees with the documented block (of 378)",
+  "source_file": "reports/ch3_extension/contests.csv",
+  "locator": "sum(regime_agrees) over usable rows",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_sample_captions",
+  "value": 2158419,
+  "unit": "captions",
+  "label": "Captions with >= 20 votes used in Q3–Q5",
+  "source_file": "reports/ch3_extension/q5_time/run_info.csv",
+  "locator": "q3_sample_captions",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_lex_topics",
+  "value": 100,
+  "unit": "topics",
+  "label": "Topics in the frozen extension lexicon world_topics_ext_v1",
+  "source_file": "data/lexicon/world_topics_ext_v1.json",
+  "locator": "len(topics)",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_lex_frozen_on",
+  "value": "2026-12-13",
+  "unit": "date",
+  "label": "Date the lexicon was frozen (before any vote was read)",
+  "source_file": "data/lexicon/world_topics_ext_v1.json",
+  "locator": "frozen_on",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_lex_confirmatory",
+  "value": 77,
+  "unit": "topics",
+  "label": "Confirmatory topics (Wikipedia rule + core topics; incl. 25 controls)",
+  "source_file": "data/lexicon/world_topics_ext_v1.json",
+  "locator": "count topics[*].set==\"confirmatory\"",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_lex_exploratory",
+  "value": 23,
+  "unit": "topics",
+  "label": "Exploratory topics (caption-word bursts only)",
+  "source_file": "data/lexicon/world_topics_ext_v1.json",
+  "locator": "count topics[*].set==\"exploratory\"",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_lex_conf_topical",
+  "value": 52,
+  "unit": "topics",
+  "label": "Confirmatory topical (non-control) topics",
+  "source_file": "data/lexicon/world_topics_ext_v1.json",
+  "locator": "count set==\"confirmatory\" and kind!=\"control\"",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_lex_news_event",
+  "value": 58,
+  "unit": "topics",
+  "label": "news_event topics (confirmatory + exploratory)",
+  "source_file": "data/lexicon/world_topics_ext_v1.json",
+  "locator": "count kind==\"news_event\"",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_lex_covid_active",
+  "value": [
+   [
+    "2020-01-20",
+    "2023-05-11"
+   ]
+  ],
+  "unit": "date range",
+  "label": "Window in which \"covid\" counts as current news",
+  "source_file": "data/lexicon/world_topics_ext_v1.json",
+  "locator": "topics.covid.active",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_lex_shutdown_active",
+  "value": [
+   [
+    "2018-01-20",
+    "2018-02-28"
+   ],
+   [
+    "2018-12-22",
+    "2019-03-25"
+   ]
+  ],
+  "unit": "date ranges",
+  "label": "Example dated topic: windows in which \"shutdown\" counts as news",
+  "source_file": "data/lexicon/world_topics_ext_v1.json",
+  "locator": "topics.shutdown.active",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_llm_inwindow_precision",
+  "value": 0.94076,
+  "unit": "proportion",
+  "label": "LLM-label in-window precision, confirmatory topical topics",
+  "source_file": "reports/ch3_extension/validation/pooled.csv",
+  "locator": "index=\"in-window point\", scope=\"confirmatory topical\"",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_llm_recall",
+  "value": 0.577327,
+  "unit": "proportion",
+  "label": "LLM-label recall, confirmatory topical (bootstrap 95% CI in low/high)",
+  "source_file": "reports/ch3_extension/validation/pooled.csv",
+  "locator": "index=\"bootstrap\", scope=\"confirmatory topical\", col recall",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_llm_recall_ci",
+  "value": [
+   0.3887,
+   0.7903
+  ],
+  "unit": "proportion",
+  "label": "Recall 95% bootstrap interval",
+  "source_file": "reports/ch3_extension/validation/pooled.csv",
+  "locator": "index=\"bootstrap\", scope=\"confirmatory topical\", recall_low/high",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_llm_anywindow_precision",
+  "value": 0.813382,
+  "unit": "proportion",
+  "label": "LLM-label any-date precision, confirmatory topical",
+  "source_file": "reports/ch3_extension/validation/pooled.csv",
+  "locator": "index=\"bootstrap\", scope=\"confirmatory topical\", col precision",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_llm_sample",
+  "value": 1413,
+  "unit": "captions",
+  "label": "Captions labelled by two blind LLM passes (kappa 0.932)",
+  "source_file": "reports/ch3_extension/validation/summary.md",
+  "locator": "line 3-4 (\"Sample: 1413 captions\"; \"Cohen's kappa 0.932\")",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_human_precision_w",
+  "value": 0.926319,
+  "unit": "proportion",
+  "label": "Human adjudicated in-window precision, 55 news_event topics, weighted",
+  "source_file": "reports/ch3_extension/validation/human/pooled.csv",
+  "locator": "scope=\"all news_event topics\", labels=\"human adjudicated\", weighting=\"weighted\"",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_human_precision_w_ci",
+  "value": [
+   0.8063,
+   0.9948
+  ],
+  "unit": "proportion",
+  "label": "95% interval of the weighted human precision",
+  "source_file": "reports/ch3_extension/validation/human/pooled.csv",
+  "locator": "same row, cols low/high",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_human_precision_u",
+  "value": 0.975,
+  "unit": "proportion",
+  "label": "Human adjudicated in-window precision, 55 news_event topics, unweighted",
+  "source_file": "reports/ch3_extension/validation/human/pooled.csv",
+  "locator": "scope=\"all news_event topics\", labels=\"human adjudicated\", weighting=\"unweighted\"",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_human_precision_u_ci",
+  "value": [
+   0.9614,
+   0.9864
+  ],
+  "unit": "proportion",
+  "label": "95% interval of the unweighted human precision",
+  "source_file": "reports/ch3_extension/validation/human/pooled.csv",
+  "locator": "same row, cols low/high",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_human_rows",
+  "value": 437,
+  "unit": "captions",
+  "label": "In-window matches checked by two human reviewers",
+  "source_file": "reports/ch3_extension/validation/human/pooled.csv",
+  "locator": "n_rows",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_human_topics",
+  "value": 55,
+  "unit": "topics",
+  "label": "news_event topics covered by the human check",
+  "source_file": "reports/ch3_extension/validation/human/pooled.csv",
+  "locator": "n_topics",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_human_covid_weight",
+  "value": 0.460157,
+  "unit": "proportion",
+  "label": "Share of the weighted precision carried by covid",
+  "source_file": "reports/ch3_extension/validation/human/pooled.csv",
+  "locator": "covid_weight_share",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_human_precision_w_nocovid",
+  "value": 0.970063,
+  "unit": "proportion",
+  "label": "Weighted human precision without covid",
+  "source_file": "reports/ch3_extension/validation/human/pooled.csv",
+  "locator": "weighting=\"weighted without covid (post hoc)\"",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": true
+ },
+ {
+  "id": "a8_human_kappa",
+  "value": 0.979096,
+  "unit": "kappa",
+  "label": "Reviewer 1 vs reviewer 2 agreement (full label)",
+  "source_file": "reports/ch3_extension/validation/human/agreement.csv",
+  "locator": "reviewer 1 vs reviewer 2, full label",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_human_uncovered_share",
+  "value": 0.462657,
+  "unit": "proportion",
+  "label": "Share of confirmatory topical captions with no human-checked topic (LLM-only)",
+  "source_file": "reports/ch3_extension/validation/human/coverage.csv",
+  "locator": "confirmatory topical, all captions, captions, \"LLM-only topics only\"",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q1_mean_rho",
+  "value": 0.313849,
+  "unit": "Spearman rho",
+  "label": "Mean correlation, caption share vs own Wikipedia views, 48 confirmatory topics",
+  "source_file": "reports/ch3_extension/q1_news/pooled.csv",
+  "locator": "set=\"HEADLINE: confirmatory topical\", mean_rho",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q1_null_q95",
+  "value": 0.062337,
+  "unit": "Spearman rho",
+  "label": "95% point of the circular-shift (no-link) null",
+  "source_file": "reports/ch3_extension/q1_news/pooled.csv",
+  "locator": "HEADLINE row, null_q95",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q1_p",
+  "value": 0.002577,
+  "unit": "p",
+  "label": "Family test p (near resolution floor)",
+  "source_file": "reports/ch3_extension/q1_news/pooled.csv",
+  "locator": "HEADLINE row, p_shift",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q1_topics",
+  "value": 48,
+  "unit": "topics",
+  "label": "Testable confirmatory topics",
+  "source_file": "reports/ch3_extension/q1_news/pooled.csv",
+  "locator": "HEADLINE row, topics",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q1_positive",
+  "value": 45,
+  "unit": "topics",
+  "label": "Topics with positive rho",
+  "source_file": "reports/ch3_extension/q1_news/pooled.csv",
+  "locator": "HEADLINE row, n_positive",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q1_controls_rho",
+  "value": 0.081672,
+  "unit": "Spearman rho",
+  "label": "Control topics (films, brands) mean rho",
+  "source_file": "reports/ch3_extension/q1_news/pooled.csv",
+  "locator": "set=\"controls (reference)\", mean_rho",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q1_news_event_rho",
+  "value": 0.351574,
+  "unit": "Spearman rho",
+  "label": "News-event topics only (descriptive)",
+  "source_file": "reports/ch3_extension/q1_news/pooled.csv",
+  "locator": "set contains \"news_event only\"",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q1_persistent_rho",
+  "value": 0.222231,
+  "unit": "Spearman rho",
+  "label": "Persistent topics only (descriptive)",
+  "source_file": "reports/ch3_extension/q1_news/pooled.csv",
+  "locator": "set contains \"persistent only\"",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q1_topical_minus_controls",
+  "value": 0.232176,
+  "unit": "Spearman rho",
+  "label": "Topical minus controls difference of mean rho",
+  "source_file": "reports/ch3_extension/q1_news/pooled.csv",
+  "locator": "set starts \"POST HOC\"",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": true
+ },
+ {
+  "id": "a8_q1_mismatch_rho",
+  "value": -0.008398,
+  "unit": "Spearman rho",
+  "label": "Shares paired with another topic's views (mismatch placebo)",
+  "source_file": "reports/ch3_extension/q1_news/mismatch_derangement.csv",
+  "locator": "mismatched_mean_rho",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q1_lag_m1",
+  "value": 0.315158,
+  "unit": "Spearman rho",
+  "label": "Mean rho with views taken -1 weeks from the submission window (48 topics)",
+  "source_file": "reports/ch3_extension/q1_news/lag_profile.csv",
+  "locator": "mean of rho where family=\"topical confirmatory\", lag_weeks=-1 (computed by A8)",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q1_lag_p0",
+  "value": 0.313847,
+  "unit": "Spearman rho",
+  "label": "Mean rho with views taken +0 weeks from the submission window (48 topics)",
+  "source_file": "reports/ch3_extension/q1_news/lag_profile.csv",
+  "locator": "mean of rho where family=\"topical confirmatory\", lag_weeks=0 (computed by A8)",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q1_lag_p4",
+  "value": 0.162344,
+  "unit": "Spearman rho",
+  "label": "Mean rho with views taken +4 weeks from the submission window (48 topics)",
+  "source_file": "reports/ch3_extension/q1_news/lag_profile.csv",
+  "locator": "mean of rho where family=\"topical confirmatory\", lag_weeks=4 (computed by A8)",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q1_event_p",
+  "value": 0.001,
+  "unit": "p",
+  "label": "Event study: share rise after attention peaks vs random peaks",
+  "source_file": "reports/ch3_extension/q1_news/event_study.csv",
+  "locator": "family=\"topical confirmatory\", p_random_peaks",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q2_top10_diff",
+  "value": -0.8231,
+  "unit": "pp",
+  "label": "Topical minus plain share in a cartoon's top 10% (367 cartoons)",
+  "source_file": "reports/ch3_extension/q2_rating/summary_top10.csv",
+  "locator": "group=topical, split=all, mean x100",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q2_top10_ci",
+  "value": [
+   -1.4414,
+   -0.2047
+  ],
+  "unit": "pp",
+  "label": "95% interval of the top-10% gap",
+  "source_file": "reports/ch3_extension/q2_rating/summary_top10.csv",
+  "locator": "same row, low/high x100",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q2_top10_share_topical",
+  "value": 9.2149,
+  "unit": "%",
+  "label": "Share of topical captions in the top 10%",
+  "source_file": "reports/ch3_extension/q2_rating/summary_top10.csv",
+  "locator": "same row, share_group x100",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q2_top10_share_plain",
+  "value": 10.038,
+  "unit": "%",
+  "label": "Share of plain captions in the top 10%",
+  "source_file": "reports/ch3_extension/q2_rating/summary_top10.csv",
+  "locator": "same row, share_plain x100",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q2_cartoons",
+  "value": 367,
+  "unit": "cartoons",
+  "label": "Cartoons in Q2",
+  "source_file": "reports/ch3_extension/q2_rating/summary_top10.csv",
+  "locator": "same row, cartoons",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q2_top10_nocovid",
+  "value": -0.169,
+  "unit": "pp",
+  "label": "Top-10% gap with covid removed from the lexicon",
+  "source_file": "reports/ch3_extension/validation/human_sensitivity/sensitivity.csv",
+  "locator": "variant=\"(c) part: covid only (decomposition)\", mechanism=remove, question=\"Q2 top 10%\"",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": true
+ },
+ {
+  "id": "a8_q2_top10_nocovid_ci",
+  "value": [
+   -0.8844,
+   0.5464
+  ],
+  "unit": "pp",
+  "label": "95% interval, without covid",
+  "source_file": "reports/ch3_extension/validation/human_sensitivity/sensitivity.csv",
+  "locator": "same row, low/high",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": true
+ },
+ {
+  "id": "a8_q2_top10_nocovid_p",
+  "value": 0.642445,
+  "unit": "p",
+  "label": "p, without covid",
+  "source_file": "reports/ch3_extension/validation/human_sensitivity/sensitivity.csv",
+  "locator": "same row, p",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": true
+ },
+ {
+  "id": "a8_q2_anchor_z",
+  "value": 0.016063,
+  "unit": "SD",
+  "label": "Uniform anchor: topical minus plain rating (z), 23 cartoons",
+  "source_file": "reports/ch3_extension/q2_rating/anchor_z_summary.csv",
+  "locator": "group=topical, mean",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q2_anchor_z_ci",
+  "value": [
+   -0.1263,
+   0.1584
+  ],
+  "unit": "SD",
+  "label": "Anchor z 95% interval",
+  "source_file": "reports/ch3_extension/q2_rating/anchor_z_summary.csv",
+  "locator": "group=topical, low/high",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_fin_observed",
+  "value": 5,
+  "unit": "finalists",
+  "label": "Topical finalists (editors, contests 615–831)",
+  "source_file": "reports/ch3_extension/q2_rating/finalists_test.csv",
+  "locator": "topical_finalists",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_fin_expected",
+  "value": 19.743346,
+  "unit": "finalists",
+  "label": "Expected topical finalists if drawn at random from each contest",
+  "source_file": "reports/ch3_extension/q2_rating/finalists_test.csv",
+  "locator": "expected_topical",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_fin_p",
+  "value": 0.0013,
+  "unit": "p",
+  "label": "Permutation p (10,000 draws)",
+  "source_file": "reports/ch3_extension/q2_rating/finalists_test.csv",
+  "locator": "p",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_fin_matched",
+  "value": 590,
+  "unit": "finalists",
+  "label": "Finalists matched to their caption",
+  "source_file": "reports/ch3_extension/q2_rating/finalists_test.csv",
+  "locator": "matched_total (of finalists_in_data=639)",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_fin_contests",
+  "value": 213,
+  "unit": "contests",
+  "label": "Contests with finalist data",
+  "source_file": "reports/ch3_extension/q2_rating/finalists_test.csv",
+  "locator": "contests",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_fin_share_all",
+  "value": 3.3054,
+  "unit": "%",
+  "label": "Topical share of all submissions (mean over finalist contests)",
+  "source_file": "reports/ch3_extension/q2_rating/finalists_test.csv",
+  "locator": "share_all_mean x100",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_fin_share_finalists",
+  "value": 0.8607,
+  "unit": "%",
+  "label": "Topical share of finalists",
+  "source_file": "reports/ch3_extension/q2_rating/finalists_test.csv",
+  "locator": "share_finalists_mean x100",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_fin_nocovid_observed",
+  "value": 3,
+  "unit": "finalists",
+  "label": "Topical finalists, covid removed from lexicon",
+  "source_file": "reports/ch3_extension/q2_rating/finalists_no_covid_post_hoc.csv",
+  "locator": "variant=\"without covid\", mechanism=remove, split=all",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": true
+ },
+ {
+  "id": "a8_fin_nocovid_expected",
+  "value": 11.7274,
+  "unit": "finalists",
+  "label": "Expected, covid removed",
+  "source_file": "reports/ch3_extension/q2_rating/finalists_no_covid_post_hoc.csv",
+  "locator": "same row, expected",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": true
+ },
+ {
+  "id": "a8_fin_nocovid_p",
+  "value": 0.009499,
+  "unit": "p",
+  "label": "p, covid removed",
+  "source_file": "reports/ch3_extension/q2_rating/finalists_no_covid_post_hoc.csv",
+  "locator": "same row, p",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": true
+ },
+ {
+  "id": "a8_q3_all",
+  "value": 0.7921,
+  "unit": "pp",
+  "label": "Extra extreme-vote share of topical captions at equal rating, all cartoons",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "sample=vote20, estimator=matched, group=topical, split=all",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_all_ci",
+  "value": [
+   0.7215,
+   0.8626
+  ],
+  "unit": "pp",
+  "label": "95% t-interval",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "same row, low/high",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_all_above",
+  "value": 332,
+  "unit": "cartoons",
+  "label": "Cartoons with a positive gap",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "same row, above",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_all_cartoons",
+  "value": 366,
+  "unit": "cartoons",
+  "label": "Cartoons in Q3 (>= 5 topical captions)",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "same row, cartoons",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_all_re",
+  "value": 0.7455,
+  "unit": "pp",
+  "label": "Random-effects mean",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "same row, re_mean",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_anchor",
+  "value": 1.3586,
+  "unit": "pp",
+  "label": "Uniform anchor (23 cartoons: 635–659 + 540)",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=topical, split=subset, level=anchor",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_anchor_ci",
+  "value": [
+   1.0479,
+   1.6693
+  ],
+  "unit": "pp",
+  "label": "Anchor 95% interval",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "same row",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_anchor_above",
+  "value": 23,
+  "unit": "cartoons",
+  "label": "Anchor cartoons with a positive gap (of 23)",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "same row, above",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_core_reproduced",
+  "value": 1.3938,
+  "unit": "pp",
+  "label": "Core result reproduced by the extension code on the core data",
+  "source_file": "reports/ch3_extension/q5_time/core_reproduction.csv",
+  "locator": "label=\"core data + EXTENSION estimator (matched_diffs)\"",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_regime_U",
+  "value": 1.3721,
+  "unit": "pp",
+  "label": "Q3 gap in regime U (26 cartoons, 26 positive)",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=topical, split=regime, level=U",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_regime_A1",
+  "value": 1.2488,
+  "unit": "pp",
+  "label": "Q3 gap in regime A1 (37 cartoons, 36 positive)",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=topical, split=regime, level=A1",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_regime_A2",
+  "value": 0.8948,
+  "unit": "pp",
+  "label": "Q3 gap in regime A2 (149 cartoons, 137 positive)",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=topical, split=regime, level=A2",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_regime_A3",
+  "value": 0.485,
+  "unit": "pp",
+  "label": "Q3 gap in regime A3 (154 cartoons, 133 positive)",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=topical, split=regime, level=A3",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_epoch_P0",
+  "value": 1.2631,
+  "unit": "pp",
+  "label": "Q3 gap in epoch P0 (35 cartoons)",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=topical, split=epoch, level=P0",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_epoch_P1",
+  "value": 1.0978,
+  "unit": "pp",
+  "label": "Q3 gap in epoch P1 (86 cartoons)",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=topical, split=epoch, level=P1",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_epoch_P2",
+  "value": 1.1309,
+  "unit": "pp",
+  "label": "Q3 gap in epoch P2 (51 cartoons)",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=topical, split=epoch, level=P2",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_epoch_P3",
+  "value": 0.4728,
+  "unit": "pp",
+  "label": "Q3 gap in epoch P3 (40 cartoons)",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=topical, split=epoch, level=P3",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_epoch_P4",
+  "value": 0.4296,
+  "unit": "pp",
+  "label": "Q3 gap in epoch P4 (55 cartoons)",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=topical, split=epoch, level=P4",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_epoch_P5",
+  "value": 0.5277,
+  "unit": "pp",
+  "label": "Q3 gap in epoch P5 (36 cartoons)",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=topical, split=epoch, level=P5",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_epoch_P6",
+  "value": 0.509,
+  "unit": "pp",
+  "label": "Q3 gap in epoch P6 (63 cartoons)",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=topical, split=epoch, level=P6",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_kind_persistent_politics",
+  "value": 1.4068,
+  "unit": "pp",
+  "label": "Q3 gap for persistent_politics captions vs plain",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=persistent_politics, split=all",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_kind_news_event",
+  "value": 0.509,
+  "unit": "pp",
+  "label": "Q3 gap for news_event captions vs plain",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=news_event, split=all",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_kind_persistent_issue",
+  "value": 0.3457,
+  "unit": "pp",
+  "label": "Q3 gap for persistent_issue captions vs plain",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=persistent_issue, split=all",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_kind_control",
+  "value": 0.2528,
+  "unit": "pp",
+  "label": "Q3 gap for control captions vs plain",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=control, split=all",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_kind_free",
+  "value": 0.8165,
+  "unit": "pp",
+  "label": "Q3 gap for free captions vs plain",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=free, split=all",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_kind_image",
+  "value": 0.5133,
+  "unit": "pp",
+  "label": "Q3 gap for image captions vs plain",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=image, split=all",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_politics_epoch_range",
+  "value": [
+   1.1296,
+   1.7533
+  ],
+  "unit": "pp",
+  "label": "Persistent politics gap: min and max over the 7 epochs",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+  "locator": "group=persistent_politics, split=epoch, min/max of mean",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_no_trump",
+  "value": 0.5335,
+  "unit": "pp",
+  "label": "Q3 gap without Trump captions (297/364 positive)",
+  "source_file": "reports/ch3_extension/q4_checks/variants.csv",
+  "locator": "variant=\"without Trump\", sample=all",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_no_covid",
+  "value": 0.9495,
+  "unit": "pp",
+  "label": "Q3 gap without COVID captions",
+  "source_file": "reports/ch3_extension/q4_checks/variants.csv",
+  "locator": "variant=\"without COVID\", sample=all",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_strict",
+  "value": 0.7981,
+  "unit": "pp",
+  "label": "Q3 gap, strict lexicon",
+  "source_file": "reports/ch3_extension/q4_checks/variants.csv",
+  "locator": "variant=\"strict lexicon\", sample=all",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q3_leave_epoch_range",
+  "value": [
+   0.6982,
+   0.8562
+  ],
+  "unit": "pp",
+  "label": "Leave-one-epoch-out range",
+  "source_file": "reports/ch3_extension/q4_checks/variants.csv",
+  "locator": "variant starts \"without epoch\", sample=all, min/max",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q4_canon",
+  "value": 0.3385,
+  "unit": "pp",
+  "label": "Placebo: evergreen names (myths, classics) vs plain, all cartoons",
+  "source_file": "reports/ch3_extension/q4_checks/variants.csv",
+  "locator": "variant=\"placebo: evergreen names (canon)\", sample=all",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q4_canon_ci",
+  "value": [
+   0.2884,
+   0.3886
+  ],
+  "unit": "pp",
+  "label": "Canon placebo 95% interval",
+  "source_file": "reports/ch3_extension/q4_checks/variants.csv",
+  "locator": "same row",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q4_canon_anchor",
+  "value": 0.2374,
+  "unit": "pp",
+  "label": "Canon placebo on the uniform anchor",
+  "source_file": "reports/ch3_extension/q4_checks/variants.csv",
+  "locator": "same variant, sample=anchor",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q4_topical_vs_plainprime",
+  "value": 0.8103,
+  "unit": "pp",
+  "label": "Topical vs plain' (plain without any named thing), placebo baseline",
+  "source_file": "reports/ch3_extension/q4_checks/variants.csv",
+  "locator": "variant=\"topical vs plain' (placebo baseline)\", sample=all",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q4_ratio_topical_canon",
+  "value": 2.39,
+  "unit": "x",
+  "label": "Topical gap / canon gap (all cartoons)",
+  "source_file": "reports/ch3_extension/q4_checks/variants.csv",
+  "locator": "ratio of the two rows above (computed by A8)",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": true
+ },
+ {
+  "id": "a8_q4_topical_minus_canon",
+  "value": 0.4677,
+  "unit": "pp",
+  "label": "Paired topical minus canon contrast",
+  "source_file": "reports/ch3_extension/q4_checks/variants.csv",
+  "locator": "variant=\"topical minus placebo (paired per cartoon; post hoc)\", sample=all",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": true
+ },
+ {
+  "id": "a8_q4_controls",
+  "value": 0.2528,
+  "unit": "pp",
+  "label": "Control topics (films, brands) vs plain",
+  "source_file": "reports/ch3_extension/q4_checks/variants.csv",
+  "locator": "variant=\"control topics\", sample=all",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q4_null_all",
+  "value": [
+   -0.041,
+   0.0334
+  ],
+  "unit": "pp",
+  "label": "Group-prior null (no extra divisiveness, vote counts kept) 95% band, all cartoons",
+  "source_file": "reports/ch3_extension/q4_checks/null_summary.csv",
+  "locator": "outcome=polar_matched, run=no_effect, regime=all, null_low/high",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q4_null_p",
+  "value": 0.004975,
+  "unit": "p",
+  "label": "Null p (simulation floor, 200 sims)",
+  "source_file": "reports/ch3_extension/q4_checks/null_summary.csv",
+  "locator": "same row, p_mean",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q4_planted_recovery",
+  "value": [
+   0.905,
+   1.009
+  ],
+  "unit": "ratio",
+  "label": "Planted +0.8 pp effect recovered (min–max over regimes)",
+  "source_file": "reports/ch3_extension/q4_checks/null_planted_recovery.csv",
+  "locator": "recovered_share min/max",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q4_replay_klucb_bias",
+  "value": 0.0433,
+  "unit": "pp",
+  "label": "Real-label replay bias vs anchor (lil-KLUCB-like (A2))",
+  "source_file": "reports/ch3_extension/q4_checks/replay_summary.csv",
+  "locator": "allocator=klucb, bias",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q4_replay_klucb_fp",
+  "value": 5.3333,
+  "unit": "%",
+  "label": "False-positive rate, label-shuffled replay (lil-KLUCB-like (A2))",
+  "source_file": "reports/ch3_extension/q4_checks/replay_summary.csv",
+  "locator": "allocator=klucb, fp_rate",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q4_replay_a3_bias",
+  "value": -0.0465,
+  "unit": "pp",
+  "label": "Real-label replay bias vs anchor (floor + boosted top (A3))",
+  "source_file": "reports/ch3_extension/q4_checks/replay_summary.csv",
+  "locator": "allocator=a3, bias",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q4_replay_a3_fp",
+  "value": 4.6667,
+  "unit": "%",
+  "label": "False-positive rate, label-shuffled replay (floor + boosted top (A3))",
+  "source_file": "reports/ch3_extension/q4_checks/replay_summary.csv",
+  "locator": "allocator=a3, fp_rate",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q4_split",
+  "value": 1.0017,
+  "unit": "pp",
+  "label": "Split-vote estimate (sign only)",
+  "source_file": "reports/ch3_extension/q4_checks/split_summary.csv",
+  "locator": "mode=split, sample=all",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q4_split_positive",
+  "value": 1.0,
+  "unit": "proportion",
+  "label": "Share of split-vote replicates > 0",
+  "source_file": "reports/ch3_extension/q4_checks/split_summary.csv",
+  "locator": "mode=split, sample=all, positive_share",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q4_checks_passed",
+  "value": 5,
+  "unit": "checks",
+  "label": "Pre-specified checks passed (of 5)",
+  "source_file": "reports/ch3_extension/q4_checks/confirmation.csv",
+  "locator": "sum(met)",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q5_covid_share_P3",
+  "value": 0.6993,
+  "unit": "proportion",
+  "label": "Share of topical captions (>=20 votes) about COVID in P3",
+  "source_file": "reports/ch3_extension/q5_time/covid.csv",
+  "locator": "n_group(COVID vs plain, Q3, P3) / n_group(all topical vs plain, Q3, P3) (computed by A8)",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q5_covid_share_P4",
+  "value": 0.7012,
+  "unit": "proportion",
+  "label": "Share of topical captions (>=20 votes) about COVID in P4",
+  "source_file": "reports/ch3_extension/q5_time/covid.csv",
+  "locator": "n_group(COVID vs plain, Q3, P4) / n_group(all topical vs plain, Q3, P4) (computed by A8)",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q5_covid_share_P3_P4",
+  "value": 0.7002,
+  "unit": "proportion",
+  "label": "Share of topical captions (>=20 votes) about COVID in P3-P4",
+  "source_file": "reports/ch3_extension/q5_time/covid.csv",
+  "locator": "n_group(COVID vs plain, Q3, P3-P4) / n_group(all topical vs plain, Q3, P3-P4) (computed by A8)",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q5_covid_vs_plain",
+  "value": 0.2342,
+  "unit": "pp",
+  "label": "COVID captions vs plain, Q3 gap, P3–P4",
+  "source_file": "reports/ch3_extension/q5_time/covid.csv",
+  "locator": "label=\"COVID vs plain\", question=Q3, epochs=P3-P4",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q5_covid_vs_other",
+  "value": -0.7256,
+  "unit": "pp",
+  "label": "COVID vs other topical captions, Q3 gap, P3–P4",
+  "source_file": "reports/ch3_extension/q5_time/covid.csv",
+  "locator": "label=\"COVID vs other topical\", question=Q3, epochs=P3-P4",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q5_P3_nocovid",
+  "value": 1.191,
+  "unit": "pp",
+  "label": "P3 gap without COVID captions (planned COVID row)",
+  "source_file": "reports/ch3_extension/q5_time/covid.csv",
+  "locator": "label=\"other topical (no COVID) vs plain\", Q3, P3",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q5_P4_nocovid",
+  "value": 0.8406,
+  "unit": "pp",
+  "label": "P4 gap without COVID captions (planned COVID row)",
+  "source_file": "reports/ch3_extension/q5_time/covid.csv",
+  "locator": "label=\"other topical (no COVID) vs plain\", Q3, P4",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q5_covid_top10_vs_other",
+  "value": -1.9242,
+  "unit": "pp",
+  "label": "COVID vs other topical captions, top-10% share, P3–P4",
+  "source_file": "reports/ch3_extension/q5_time/covid.csv",
+  "locator": "label=\"COVID vs other topical\", Q2, P3-P4",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q5_P5_nocovid",
+  "value": 0.695,
+  "unit": "pp",
+  "label": "P5 gap without COVID captions (post hoc series)",
+  "source_file": "reports/ch3_extension/q5_time/effects_by_time.csv",
+  "locator": "question=Q3, group=topical_no_covid, by=epoch, level=P5",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": true
+ },
+ {
+  "id": "a8_q5_P6_nocovid",
+  "value": 0.5089,
+  "unit": "pp",
+  "label": "P6 gap without COVID captions (post hoc series)",
+  "source_file": "reports/ch3_extension/q5_time/effects_by_time.csv",
+  "locator": "question=Q3, group=topical_no_covid, by=epoch, level=P6",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": true
+ },
+ {
+  "id": "a8_q5_topical_share_P0",
+  "value": 3.4109,
+  "unit": "%",
+  "label": "Topical share of all captions in P0",
+  "source_file": "reports/ch3_extension/q5_time/composition_by_epoch.csv",
+  "locator": "epoch=P0, topical x100",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q5_topical_share_P1",
+  "value": 2.189,
+  "unit": "%",
+  "label": "Topical share of all captions in P1",
+  "source_file": "reports/ch3_extension/q5_time/composition_by_epoch.csv",
+  "locator": "epoch=P1, topical x100",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q5_topical_share_P2",
+  "value": 2.0345,
+  "unit": "%",
+  "label": "Topical share of all captions in P2",
+  "source_file": "reports/ch3_extension/q5_time/composition_by_epoch.csv",
+  "locator": "epoch=P2, topical x100",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q5_topical_share_P3",
+  "value": 5.4122,
+  "unit": "%",
+  "label": "Topical share of all captions in P3",
+  "source_file": "reports/ch3_extension/q5_time/composition_by_epoch.csv",
+  "locator": "epoch=P3, topical x100",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q5_topical_share_P4",
+  "value": 3.8749,
+  "unit": "%",
+  "label": "Topical share of all captions in P4",
+  "source_file": "reports/ch3_extension/q5_time/composition_by_epoch.csv",
+  "locator": "epoch=P4, topical x100",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q5_topical_share_P5",
+  "value": 2.2491,
+  "unit": "%",
+  "label": "Topical share of all captions in P5",
+  "source_file": "reports/ch3_extension/q5_time/composition_by_epoch.csv",
+  "locator": "epoch=P5, topical x100",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q5_topical_share_P6",
+  "value": 1.7122,
+  "unit": "%",
+  "label": "Topical share of all captions in P6",
+  "source_file": "reports/ch3_extension/q5_time/composition_by_epoch.csv",
+  "locator": "epoch=P6, topical x100",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a8_q5_trend_per_year",
+  "value": -0.1165,
+  "unit": "pp/year",
+  "label": "Linear trend of the Q3 gap per year (meta-regression, descriptive)",
+  "source_file": "reports/ch3_extension/q5_time/time_trend.csv",
+  "locator": "model=\"M1 time\", term=\"years since 2016\"",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ }
+]

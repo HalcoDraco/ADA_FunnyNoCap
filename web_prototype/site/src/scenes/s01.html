@@ -1,0 +1,46 @@
+<div class="wrap">
+  <div class="s01-top">
+    <figure class="card card--tilt s01-card">
+      <img src="img/cartoon_636.jpg" alt="{{@alt:636}}" loading="lazy">
+      <figcaption class="s01-cardcap"><span class="s01-ring" aria-hidden="true"></span>The Reaper, drawing {{a10_hero_drawing}}</figcaption>
+    </figure>
+    <div class="s01-text">
+      <h2 id="s01-title">One drawing, {{a2_c636_captions}} punchlines, and a very tough crowd.</h2>
+      <p class="lede">Meet the Reaper, drawing {{a10_hero_drawing}}: workers eat lunch on a steel beam high above the city, and Death has quietly sat down among them. Contestants sent {{a2_c636_captions}} captions and voters cast {{a2_c636_total_ratings}} ratings. The crowd is harsh: {{a2_c636_share_not_funny}} of ratings were 'not funny', only {{a2_c636_share_funny}} 'funny'. On the {{a10_scale}} scale the typical caption averages {{a2_c636_median_mean}}. The very best, "Yes, we all had the potato salad. Why?", reaches {{a2_c636_best_mean}}: still closer to 'not funny' than to 'funny'. Draw a random caption below and see where it lands.</p>
+    </div>
+  </div>
+
+  <div class="s01-lab">
+    <div class="s01-drawcol">
+      <button type="button" class="btn btn--primary s01-draw" id="s01-draw" aria-controls="s01-slip" hidden>
+        <svg class="s01-hat" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5 L20 9.5 L18.4 20 L5.6 20 Z"/><path d="M8 9.3 Q8.6 4.2 12.2 6 Q15.4 3.6 16.2 9.2"/></svg>
+        Draw a random caption
+      </button>
+      <div class="caption-slip s01-slip" id="s01-slip" aria-live="polite" aria-atomic="true">
+        <p class="s01-slip__label">The best caption of all</p>
+        <p class="s01-slip__text">"Yes, we all had the potato salad. Why?"</p>
+        <p class="s01-slip__meta">Average {{a2_c636_best_mean}}: the top of all {{a2_c636_captions}}, and still nearer 'not funny' than 'funny'.</p>
+      </div>
+      <p class="s01-pool note" id="s01-pool">Draws come only from hand-checked captions in a random sample of this drawing's captions.</p>
+    </div>
+
+    <figure class="chart-panel s01-chart" aria-labelledby="s01-chart-title">
+      <div class="s01-chart__head">
+        <figcaption class="s01-chart__title" id="s01-chart-title">How the {{a2_c636_captions}} captions rated: average vote, from 'not funny' to 'funny'</figcaption>
+        <button type="button" class="btn btn--ghost s01-zoom" id="s01-zoom" aria-pressed="false" hidden>Zoom in</button>
+      </div>
+      <div class="s01-plot" id="s01-plot" role="img" aria-label="Histogram of the average rating of every caption for drawing {{a10_hero_drawing|raw}}. All captions sit at the 'not funny' end of the scale; the median is {{a2_c636_median_mean|raw}} and the best is {{a2_c636_best_mean|raw}}.">
+        <svg class="s01-static" viewBox="0 0 640 210" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g class="s01-sbars"><rect x="31.8" y="194.4" width="14.0" height="1.6"/><rect x="47.0" y="169.2" width="14.0" height="26.8"/><rect x="62.2" y="112.7" width="14.0" height="83.3"/><rect x="77.4" y="47.2" width="14.0" height="148.8"/><rect x="92.6" y="26.0" width="14.0" height="170.0"/><rect x="107.8" y="52.3" width="14.0" height="143.7"/><rect x="123.0" y="95.0" width="14.0" height="101.0"/><rect x="138.2" y="139.8" width="14.0" height="56.2"/><rect x="153.4" y="168.7" width="14.0" height="27.3"/><rect x="168.6" y="184.9" width="14.0" height="11.1"/><rect x="183.8" y="190.2" width="14.0" height="5.8"/><rect x="199.0" y="194.9" width="14.0" height="1.1"/><rect x="214.2" y="195.7" width="14.0" height="0.3"/></g><line class="baseline" x1="16" x2="624" y1="196" y2="196"/><line class="s01-stick" x1="16.0" x2="16.0" y1="196" y2="202"/><line class="s01-stick" x1="320.0" x2="320.0" y1="196" y2="202"/><line class="s01-stick" x1="624.0" x2="624.0" y1="196" y2="202"/></svg>
+        <div class="s01-static-axis" aria-hidden="true">
+          <span><svg class="stamp stamp--unfunny"><use href="#st-unfunny"/></svg>not funny</span>
+          <span><svg class="stamp stamp--somewhat"><use href="#st-somewhat"/></svg>somewhat</span>
+          <span><svg class="stamp stamp--funny"><use href="#st-funny"/></svg>funny</span>
+        </div>
+      </div>
+      <p class="s01-chart__note">Not one caption averages as high as 'somewhat funny'. The median caption scores {{a2_c636_median_mean}}; the best, {{a2_c636_best_mean}}.</p>
+    </figure>
+  </div>
+
+  <p class="caveat">Ratings come from anonymous online voters and are stored as totals, so we never see who voted.</p>
+  <p class="bridge">So before testing any advice, we wrote down what contestants are usually told.</p>
+</div>

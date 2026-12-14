@@ -1,0 +1,1198 @@
+[
+ {
+  "id": "a4_clip_median_rho",
+  "value": 0.02,
+  "unit": "Spearman rho (median over 22 drawings)",
+  "label": "Median per-drawing correlation between CLIP image fit and within-drawing rating z",
+  "source_file": "results.ipynb",
+  "locator": "cell 30 (0-based) markdown output",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_clip_positive_drawings",
+  "value": 14,
+  "unit": "of 22 drawings",
+  "label": "Drawings where image fit and rating correlate positively",
+  "source_file": "results.ipynb",
+  "locator": "cell 30 markdown output \"positive in 14/22\"",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_clip_params",
+  "value": 151277313,
+  "unit": "parameters",
+  "label": "CLIP ViT-B/32 (frozen, never trained on ratings)",
+  "source_file": "results.ipynb",
+  "locator": "cell 19 markdown model table",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_clip_example_drawing",
+  "value": 635,
+  "unit": "contest/drawing id",
+  "label": "Drawing used to illustrate image fit (chosen before inspecting ratings)",
+  "source_file": "src/utils/project_plots.py; results.ipynb",
+  "locator": "multimodal(df, cartoon=635); cell 29 markdown",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_635_high_fit",
+  "value": 0.264,
+  "unit": "CLIP cosine similarity",
+  "label": "Image fit of 635 example (high fit): \"Date knight. The women says,\"You disgust me!\" The knight says \" but whyyyyyyyyyy!!\"\"",
+  "source_file": "results.ipynb",
+  "locator": "cell 30 figure 07_image_and_language (printed under example); also reports/figures/project/07_image_and_language.png",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_635_high_rating",
+  "value": 1.078,
+  "unit": "mean rating, 1-3 scale",
+  "label": "Crowd mean rating of 635 example (high fit), recomputed from counts",
+  "source_file": "data/raw/nextml/summaries/635_lil-KLUCB.csv",
+  "locator": "source_row 7783; (1*not_funny+2*somewhat_funny+3*funny)/votes; matches figure",
+  "branch": "local raw data (not committed)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_635_high_votes",
+  "value": 193,
+  "unit": "ratings",
+  "label": "Ratings received by 635 example (high fit)",
+  "source_file": "data/raw/nextml/summaries/635_lil-KLUCB.csv",
+  "locator": "source_row 7783, sum of three counts",
+  "branch": "local raw data (not committed)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_635_mid_fit",
+  "value": 0.226,
+  "unit": "CLIP cosine similarity",
+  "label": "Image fit of 635 example (mid fit): \"You said you wanted a knight out on the town.\"",
+  "source_file": "results.ipynb",
+  "locator": "cell 30 figure 07_image_and_language (printed under example); also reports/figures/project/07_image_and_language.png",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_635_mid_rating",
+  "value": 1.291,
+  "unit": "mean rating, 1-3 scale",
+  "label": "Crowd mean rating of 635 example (mid fit), recomputed from counts",
+  "source_file": "data/raw/nextml/summaries/635_lil-KLUCB.csv",
+  "locator": "source_row 3880; (1*not_funny+2*somewhat_funny+3*funny)/votes; matches figure",
+  "branch": "local raw data (not committed)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_635_mid_votes",
+  "value": 189,
+  "unit": "ratings",
+  "label": "Ratings received by 635 example (mid fit)",
+  "source_file": "data/raw/nextml/summaries/635_lil-KLUCB.csv",
+  "locator": "source_row 3880, sum of three counts",
+  "branch": "local raw data (not committed)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_635_low_fit",
+  "value": 0.194,
+  "unit": "CLIP cosine similarity",
+  "label": "Image fit of 635 example (low fit): \"something tells me this is going to be a one knight stand.\"",
+  "source_file": "results.ipynb",
+  "locator": "cell 30 figure 07_image_and_language (printed under example); also reports/figures/project/07_image_and_language.png",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_635_low_rating",
+  "value": 1.361,
+  "unit": "mean rating, 1-3 scale",
+  "label": "Crowd mean rating of 635 example (low fit), recomputed from counts",
+  "source_file": "data/raw/nextml/summaries/635_lil-KLUCB.csv",
+  "locator": "source_row 1908; (1*not_funny+2*somewhat_funny+3*funny)/votes; matches figure",
+  "branch": "local raw data (not committed)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_635_low_votes",
+  "value": 166,
+  "unit": "ratings",
+  "label": "Ratings received by 635 example (low fit)",
+  "source_file": "data/raw/nextml/summaries/635_lil-KLUCB.csv",
+  "locator": "source_row 1908, sum of three counts",
+  "branch": "local raw data (not committed)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_635_one_knight_stand_rows",
+  "value": 51,
+  "unit": "caption rows",
+  "label": "Rows of 635 containing the phrase \"one knight stand\" (the low-fit example's pun)",
+  "source_file": "data/raw/nextml/summaries/635_lil-KLUCB.csv",
+  "locator": "case-insensitive substring count over column caption",
+  "branch": "local raw data (not committed)",
+  "post_hoc": true
+ },
+ {
+  "id": "a4_635_rows",
+  "value": 7794,
+  "unit": "caption rows",
+  "label": "Rows in the 635 raw summary file",
+  "source_file": "data/raw/nextml/summaries/635_lil-KLUCB.csv",
+  "locator": "row count",
+  "branch": "local raw data (not committed)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_deschelp_beta_uniform",
+  "value": 0.007,
+  "unit": "z per within-family SD",
+  "label": "Within-family coefficient of \"Description help\" (how much reading the scene description lowers LM surprise), approx. uniform group, main cut",
+  "source_file": "results.ipynb",
+  "locator": "cell 44 table, row Approximately uniform exposure / Description help, column Main",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_deschelp_beta_uneven",
+  "value": 0.007,
+  "unit": "z per within-family SD",
+  "label": "Same coefficient, predominantly uneven-exposure group, main cut",
+  "source_file": "results.ipynb",
+  "locator": "cell 44 table, row Predominantly uneven exposure / Description help, column Main",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_deschelp_holm_uniform",
+  "value": "not significant",
+  "unit": "",
+  "label": "Description help after Holm adjustment, uniform group (grey dot)",
+  "source_file": "results.ipynb",
+  "locator": "cell 42 figure 09_wording, left panel",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_deschelp_holm_uneven",
+  "value": "significant",
+  "unit": "",
+  "label": "Description help after Holm adjustment, uneven group (teal dot); provenance of descriptions changes in this group",
+  "source_file": "results.ipynb",
+  "locator": "cell 42 figure 09_wording right panel; cell 41 markdown caveat",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_deschelp_rho_surprise",
+  "value": 0.36,
+  "unit": "Spearman rho",
+  "label": "Correlation of Description help with Caption surprise (uniform group)",
+  "source_file": "results.ipynb",
+  "locator": "cell 40 correlation table",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_deschelp_rho_words",
+  "value": -0.23,
+  "unit": "Spearman rho",
+  "label": "Correlation of Description help with word count (uniform group)",
+  "source_file": "results.ipynb",
+  "locator": "cell 40 correlation table",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_pred_tfidf",
+  "value": 0.5064,
+  "unit": "pairwise accuracy",
+  "label": "Held-out pair accuracy, TF-IDF (uniform group, 11,137 pairs); Style+LM adds all three LM scores, not only description help",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[cohort=uniform, model=TF-IDF].accuracy",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_pred_style",
+  "value": 0.5118,
+  "unit": "pairwise accuracy",
+  "label": "Held-out pair accuracy, Style (uniform group, 11,137 pairs); Style+LM adds all three LM scores, not only description help",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[cohort=uniform, model=Style].accuracy",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_pred_style_lm",
+  "value": 0.5375,
+  "unit": "pairwise accuracy",
+  "label": "Held-out pair accuracy, Style + LM (uniform group, 11,137 pairs); Style+LM adds all three LM scores, not only description help",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[cohort=uniform, model=Style + LM].accuracy",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_pilot_offimage_drawings",
+  "value": 21,
+  "unit": "of 22 drawings",
+  "label": "P2 pilot: least image-related CLIP decile rated below the middle deciles",
+  "source_file": "notebooks/pablo_ch1_eda.ipynb",
+  "locator": "cell 32 (0-based) printed output",
+  "branch": "zhiqian/ch3-extension HEAD (file last changed in ff2e379); NOT in the P3 results.ipynb",
+  "post_hoc": true
+ },
+ {
+  "id": "a4_pilot_offimage_dz",
+  "value": -0.217,
+  "unit": "z (median difference)",
+  "label": "P2 pilot: least-related decile minus middle deciles (CLIP)",
+  "source_file": "notebooks/pablo_ch1_eda.ipynb",
+  "locator": "cell 32 printed output",
+  "branch": "zhiqian/ch3-extension HEAD (file last changed in ff2e379); NOT in the P3 results.ipynb",
+  "post_hoc": true
+ },
+ {
+  "id": "a4_pilot_literal_clip_drawings",
+  "value": 15,
+  "unit": "of 22 drawings",
+  "label": "P2 pilot: most literal CLIP decile below the middle (sign test p = 0.1338)",
+  "source_file": "notebooks/pablo_ch1_eda.ipynb",
+  "locator": "cell 32 printed output",
+  "branch": "zhiqian/ch3-extension HEAD (file last changed in ff2e379); NOT in the P3 results.ipynb",
+  "post_hoc": true
+ },
+ {
+  "id": "a4_pilot_literal_clip_dz",
+  "value": -0.041,
+  "unit": "z (median difference)",
+  "label": "P2 pilot: most literal CLIP decile minus middle deciles",
+  "source_file": "notebooks/pablo_ch1_eda.ipynb",
+  "locator": "cell 32 printed output",
+  "branch": "zhiqian/ch3-extension HEAD (file last changed in ff2e379); NOT in the P3 results.ipynb",
+  "post_hoc": true
+ },
+ {
+  "id": "a4_pilot_literal_desc_drawings",
+  "value": 16,
+  "unit": "of 22 drawings",
+  "label": "P2 pilot: most description-similar decile below the middle (sign test p = 0.0525)",
+  "source_file": "notebooks/pablo_ch1_eda.ipynb",
+  "locator": "cell 32 printed output",
+  "branch": "zhiqian/ch3-extension HEAD (file last changed in ff2e379); NOT in the P3 results.ipynb",
+  "post_hoc": true
+ },
+ {
+  "id": "a4_pilot_clip_median_rho",
+  "value": 0.036,
+  "unit": "Spearman rho",
+  "label": "P2 pilot median CLIP/rating correlation (17/22 positive); superseded by P3 value 0.020",
+  "source_file": "notebooks/pablo_ch1_eda.ipynb",
+  "locator": "cell 32 printed summary table, row clip_sim",
+  "branch": "zhiqian/ch3-extension HEAD (file last changed in ff2e379); NOT in the P3 results.ipynb",
+  "post_hoc": true
+ },
+ {
+  "id": "a4_cut_percentiles",
+  "value": "75th / 90th / 97th",
+  "unit": "percentile of nearest-neighbour MiniLM similarity",
+  "label": "Where the Broader / Main / Stricter anchors sit (frozen on the 22 uniform pools)",
+  "source_file": "results.ipynb",
+  "locator": "cell 33 markdown",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_anchor_broader",
+  "value": 0.79,
+  "unit": "MiniLM cosine similarity",
+  "label": "Broader cut similarity anchor",
+  "source_file": "results.ipynb",
+  "locator": "cell 35 second table \"Similarity anchor\"",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_anchor_main",
+  "value": 0.878,
+  "unit": "MiniLM cosine similarity",
+  "label": "Main cut similarity anchor",
+  "source_file": "results.ipynb",
+  "locator": "cell 35 second table \"Similarity anchor\"",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_anchor_stricter",
+  "value": 0.939,
+  "unit": "MiniLM cosine similarity",
+  "label": "Stricter cut similarity anchor",
+  "source_file": "results.ipynb",
+  "locator": "cell 35 second table \"Similarity anchor\"",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uniform_broader_pools",
+  "value": 22,
+  "unit": "caption pools",
+  "label": "Broader cut, Approximately uniform exposure: pools",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[0].pools",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uniform_broader_families",
+  "value": 9835,
+  "unit": "families (>=2 captions)",
+  "label": "Broader cut, Approximately uniform exposure: families",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[0].families",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uniform_broader_members",
+  "value": 31694,
+  "unit": "captions in a family",
+  "label": "Broader cut, Approximately uniform exposure: members",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[0].members",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uniform_broader_coverage",
+  "value": 0.2299,
+  "unit": "share of captions",
+  "label": "Broader cut, Approximately uniform exposure: coverage",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[0].coverage",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uniform_broader_largest",
+  "value": 124,
+  "unit": "captions in largest family",
+  "label": "Broader cut, Approximately uniform exposure: largest",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[0].largest",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uniform_main_pools",
+  "value": 22,
+  "unit": "caption pools",
+  "label": "Main cut, Approximately uniform exposure: pools",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[1].pools",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uniform_main_families",
+  "value": 4887,
+  "unit": "families (>=2 captions)",
+  "label": "Main cut, Approximately uniform exposure: families",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[1].families",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uniform_main_members",
+  "value": 13236,
+  "unit": "captions in a family",
+  "label": "Main cut, Approximately uniform exposure: members",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[1].members",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uniform_main_coverage",
+  "value": 0.096,
+  "unit": "share of captions",
+  "label": "Main cut, Approximately uniform exposure: coverage",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[1].coverage",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uniform_main_largest",
+  "value": 37,
+  "unit": "captions in largest family",
+  "label": "Main cut, Approximately uniform exposure: largest",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[1].largest",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uniform_stricter_pools",
+  "value": 22,
+  "unit": "caption pools",
+  "label": "Stricter cut, Approximately uniform exposure: pools",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[2].pools",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uniform_stricter_families",
+  "value": 1825,
+  "unit": "families (>=2 captions)",
+  "label": "Stricter cut, Approximately uniform exposure: families",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[2].families",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uniform_stricter_members",
+  "value": 4322,
+  "unit": "captions in a family",
+  "label": "Stricter cut, Approximately uniform exposure: members",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[2].members",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uniform_stricter_coverage",
+  "value": 0.0313,
+  "unit": "share of captions",
+  "label": "Stricter cut, Approximately uniform exposure: coverage",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[2].coverage",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uniform_stricter_largest",
+  "value": 19,
+  "unit": "captions in largest family",
+  "label": "Stricter cut, Approximately uniform exposure: largest",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[2].largest",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uneven_broader_pools",
+  "value": 359,
+  "unit": "caption pools",
+  "label": "Broader cut, Predominantly uneven exposure: pools",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[3].pools",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uneven_broader_families",
+  "value": 152290,
+  "unit": "families (>=2 captions)",
+  "label": "Broader cut, Predominantly uneven exposure: families",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[3].families",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uneven_broader_members",
+  "value": 485020,
+  "unit": "captions in a family",
+  "label": "Broader cut, Predominantly uneven exposure: members",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[3].members",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uneven_broader_coverage",
+  "value": 0.2269,
+  "unit": "share of captions",
+  "label": "Broader cut, Predominantly uneven exposure: coverage",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[3].coverage",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uneven_broader_largest",
+  "value": 468,
+  "unit": "captions in largest family",
+  "label": "Broader cut, Predominantly uneven exposure: largest",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[3].largest",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uneven_main_pools",
+  "value": 359,
+  "unit": "caption pools",
+  "label": "Main cut, Predominantly uneven exposure: pools",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[4].pools",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uneven_main_families",
+  "value": 78177,
+  "unit": "families (>=2 captions)",
+  "label": "Main cut, Predominantly uneven exposure: families",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[4].families",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uneven_main_members",
+  "value": 210655,
+  "unit": "captions in a family",
+  "label": "Main cut, Predominantly uneven exposure: members",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[4].members",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uneven_main_coverage",
+  "value": 0.0985,
+  "unit": "share of captions",
+  "label": "Main cut, Predominantly uneven exposure: coverage",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[4].coverage",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uneven_main_largest",
+  "value": 125,
+  "unit": "captions in largest family",
+  "label": "Main cut, Predominantly uneven exposure: largest",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[4].largest",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uneven_stricter_pools",
+  "value": 359,
+  "unit": "caption pools",
+  "label": "Stricter cut, Predominantly uneven exposure: pools",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[5].pools",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uneven_stricter_families",
+  "value": 35888,
+  "unit": "families (>=2 captions)",
+  "label": "Stricter cut, Predominantly uneven exposure: families",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[5].families",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uneven_stricter_members",
+  "value": 83908,
+  "unit": "captions in a family",
+  "label": "Stricter cut, Predominantly uneven exposure: members",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[5].members",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uneven_stricter_coverage",
+  "value": 0.0393,
+  "unit": "share of captions",
+  "label": "Stricter cut, Predominantly uneven exposure: coverage",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[5].coverage",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_uneven_stricter_largest",
+  "value": 104,
+  "unit": "captions in largest family",
+  "label": "Stricter cut, Predominantly uneven exposure: largest",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[5].largest",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_c540_broader_pools",
+  "value": 1,
+  "unit": "caption pools",
+  "label": "Broader cut, Random sampling · Contest 540: pools",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[6].pools",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_c540_broader_families",
+  "value": 363,
+  "unit": "families (>=2 captions)",
+  "label": "Broader cut, Random sampling · Contest 540: families",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[6].families",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_c540_broader_members",
+  "value": 1118,
+  "unit": "captions in a family",
+  "label": "Broader cut, Random sampling · Contest 540: members",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[6].members",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_c540_broader_coverage",
+  "value": 0.2498,
+  "unit": "share of captions",
+  "label": "Broader cut, Random sampling · Contest 540: coverage",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[6].coverage",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_c540_broader_largest",
+  "value": 26,
+  "unit": "captions in largest family",
+  "label": "Broader cut, Random sampling · Contest 540: largest",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[6].largest",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_c540_main_pools",
+  "value": 1,
+  "unit": "caption pools",
+  "label": "Main cut, Random sampling · Contest 540: pools",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[7].pools",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_c540_main_families",
+  "value": 184,
+  "unit": "families (>=2 captions)",
+  "label": "Main cut, Random sampling · Contest 540: families",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[7].families",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_c540_main_members",
+  "value": 466,
+  "unit": "captions in a family",
+  "label": "Main cut, Random sampling · Contest 540: members",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[7].members",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_c540_main_coverage",
+  "value": 0.1041,
+  "unit": "share of captions",
+  "label": "Main cut, Random sampling · Contest 540: coverage",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[7].coverage",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_c540_main_largest",
+  "value": 8,
+  "unit": "captions in largest family",
+  "label": "Main cut, Random sampling · Contest 540: largest",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[7].largest",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_c540_stricter_pools",
+  "value": 1,
+  "unit": "caption pools",
+  "label": "Stricter cut, Random sampling · Contest 540: pools",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[8].pools",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_c540_stricter_families",
+  "value": 64,
+  "unit": "families (>=2 captions)",
+  "label": "Stricter cut, Random sampling · Contest 540: families",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[8].families",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_c540_stricter_members",
+  "value": 138,
+  "unit": "captions in a family",
+  "label": "Stricter cut, Random sampling · Contest 540: members",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[8].members",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_c540_stricter_coverage",
+  "value": 0.0308,
+  "unit": "share of captions",
+  "label": "Stricter cut, Random sampling · Contest 540: coverage",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[8].coverage",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_fam_c540_stricter_largest",
+  "value": 4,
+  "unit": "captions in largest family",
+  "label": "Stricter cut, Random sampling · Contest 540: largest",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "families[8].largest",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_icc_uniform_broader",
+  "value": 0.578,
+  "unit": "mean ICC over pools",
+  "label": "Rating similarity within families, Approximately uniform exposure, broader cut",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "mean_family_icc[0].icc",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_icc_null_uniform_broader",
+  "value": 0.019,
+  "unit": "mean ICC, shuffled",
+  "label": "Shuffled-rating baseline, Approximately uniform exposure, broader cut",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "mean_family_icc[0].null_icc",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_icc_uniform_main",
+  "value": 0.662,
+  "unit": "mean ICC over pools",
+  "label": "Rating similarity within families, Approximately uniform exposure, main cut",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "mean_family_icc[1].icc",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_icc_null_uniform_main",
+  "value": 0.038,
+  "unit": "mean ICC, shuffled",
+  "label": "Shuffled-rating baseline, Approximately uniform exposure, main cut",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "mean_family_icc[1].null_icc",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_icc_uniform_stricter",
+  "value": 0.715,
+  "unit": "mean ICC over pools",
+  "label": "Rating similarity within families, Approximately uniform exposure, stricter cut",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "mean_family_icc[2].icc",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_icc_null_uniform_stricter",
+  "value": 0.09,
+  "unit": "mean ICC, shuffled",
+  "label": "Shuffled-rating baseline, Approximately uniform exposure, stricter cut",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "mean_family_icc[2].null_icc",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_icc_uneven_broader",
+  "value": 0.128,
+  "unit": "mean ICC over pools",
+  "label": "Rating similarity within families, Predominantly uneven exposure, broader cut",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "mean_family_icc[3].icc",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_icc_null_uneven_broader",
+  "value": 0.031,
+  "unit": "mean ICC, shuffled",
+  "label": "Shuffled-rating baseline, Predominantly uneven exposure, broader cut",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "mean_family_icc[3].null_icc",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_icc_uneven_main",
+  "value": 0.148,
+  "unit": "mean ICC over pools",
+  "label": "Rating similarity within families, Predominantly uneven exposure, main cut",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "mean_family_icc[4].icc",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_icc_null_uneven_main",
+  "value": 0.052,
+  "unit": "mean ICC, shuffled",
+  "label": "Shuffled-rating baseline, Predominantly uneven exposure, main cut",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "mean_family_icc[4].null_icc",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_icc_uneven_stricter",
+  "value": 0.199,
+  "unit": "mean ICC over pools",
+  "label": "Rating similarity within families, Predominantly uneven exposure, stricter cut",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "mean_family_icc[5].icc",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_icc_null_uneven_stricter",
+  "value": 0.093,
+  "unit": "mean ICC, shuffled",
+  "label": "Shuffled-rating baseline, Predominantly uneven exposure, stricter cut",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "mean_family_icc[5].null_icc",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_icc_c540_broader",
+  "value": 0.569,
+  "unit": "mean ICC over pools",
+  "label": "Rating similarity within families, Random sampling · Contest 540, broader cut",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "mean_family_icc[6].icc",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_icc_null_c540_broader",
+  "value": 0.019,
+  "unit": "mean ICC, shuffled",
+  "label": "Shuffled-rating baseline, Random sampling · Contest 540, broader cut",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "mean_family_icc[6].null_icc",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_icc_c540_main",
+  "value": 0.64,
+  "unit": "mean ICC over pools",
+  "label": "Rating similarity within families, Random sampling · Contest 540, main cut",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "mean_family_icc[7].icc",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_icc_null_c540_main",
+  "value": 0.055,
+  "unit": "mean ICC, shuffled",
+  "label": "Shuffled-rating baseline, Random sampling · Contest 540, main cut",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "mean_family_icc[7].null_icc",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_icc_c540_stricter",
+  "value": 0.705,
+  "unit": "mean ICC over pools",
+  "label": "Rating similarity within families, Random sampling · Contest 540, stricter cut",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "mean_family_icc[8].icc",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_icc_null_c540_stricter",
+  "value": 0.02,
+  "unit": "mean ICC, shuffled",
+  "label": "Shuffled-rating baseline, Random sampling · Contest 540, stricter cut",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "mean_family_icc[8].null_icc",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_review_families",
+  "value": 24,
+  "unit": "families",
+  "label": "Main-cut families drawn for semantic review (size-weighted, seed 42, no replacement)",
+  "source_file": "reports/review/family_review.csv",
+  "locator": "row count; sampling.json sampled_families",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_review_captions",
+  "value": 78,
+  "unit": "captions",
+  "label": "Captions inspected in the 24 reviewed families",
+  "source_file": "reports/review/family_review.csv",
+  "locator": "sum of column size",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_review_drawings",
+  "value": 22,
+  "unit": "drawings",
+  "label": "Distinct drawings among reviewed families",
+  "source_file": "reports/review/family_review.csv",
+  "locator": "nunique(cartoon)",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_review_same_punchline",
+  "value": 19,
+  "unit": "families",
+  "label": "Families judged to share one punchline",
+  "source_file": "reports/review/family_review.csv",
+  "locator": "count of human_label == same_punchline",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_review_shared_topic_only",
+  "value": 3,
+  "unit": "families",
+  "label": "Families sharing a topic but not the joke (contrastive)",
+  "source_file": "reports/review/family_review.csv",
+  "locator": "count of human_label == shared_topic_only",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_review_uncertain",
+  "value": 2,
+  "unit": "families",
+  "label": "Families judged uncertain",
+  "source_file": "reports/review/family_review.csv",
+  "locator": "count of human_label == uncertain",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_review_quota_uneven",
+  "value": 20,
+  "unit": "families",
+  "label": "Review quota: Predominantly uneven exposure",
+  "source_file": "reports/review/sampling.json",
+  "locator": "quotas[\"Predominantly uneven exposure\"]",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_review_quota_uniform",
+  "value": 2,
+  "unit": "families",
+  "label": "Review quota: Approximately uniform exposure",
+  "source_file": "reports/review/sampling.json",
+  "locator": "quotas[\"Approximately uniform exposure\"]",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_review_quota_c540",
+  "value": 2,
+  "unit": "families",
+  "label": "Review quota: Random sampling · Contest 540",
+  "source_file": "reports/review/sampling.json",
+  "locator": "quotas[\"Random sampling · Contest 540\"]",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_review_distinct_texts",
+  "value": 71,
+  "unit": "distinct texts",
+  "label": "Distinct caption strings among the 78 reviewed rows",
+  "source_file": "reports/review/protocol.json",
+  "locator": "distinct_texts",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_review_exact_repeats",
+  "value": 7,
+  "unit": "rows",
+  "label": "Extra rows repeating an identical string inside a family",
+  "source_file": "reports/review/protocol.json",
+  "locator": "exact_duplicate_excess",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_review_strict_splits_good",
+  "value": 18,
+  "unit": "of 19 shared-punchline families",
+  "label": "Stricter cut fragments families that do share a punchline",
+  "source_file": "reports/review/cut_diagnostics.csv",
+  "locator": "strict_groups > 1 where family_review.human_label == same_punchline; matches protocol.json",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_review_strict_splits_flagged",
+  "value": 5,
+  "unit": "of 5 flagged families",
+  "label": "Stricter cut separates all flagged (contrastive/uncertain) families",
+  "source_file": "reports/review/cut_diagnostics.csv",
+  "locator": "strict_groups > 1 where human_label != same_punchline",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_review_conf_high",
+  "value": 15,
+  "unit": "families",
+  "label": "Reviewed families with high confidence",
+  "source_file": "reports/review/family_review.csv",
+  "locator": "confidence == high",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_review_confirmed_date",
+  "value": "2026-12-12",
+  "unit": "date",
+  "label": "Author (Roger Baiges) confirmation of LLM-assisted assessments; not independent blind annotation",
+  "source_file": "reports/review/protocol.json",
+  "locator": "confirmation_date; reviewer_provenance",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_wording_r2_uniform",
+  "value": 0.0169,
+  "unit": "within-family R2",
+  "label": "Share of within-family rating variation explained by 17 wording features (uniform group)",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "wording_fits[0].r2",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_wording_r2_uneven",
+  "value": 0.0044,
+  "unit": "within-family R2",
+  "label": "Same, uneven group",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "wording_fits[1].r2",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_636_pair_sim_scotty",
+  "value": 0.93,
+  "unit": "MiniLM cosine",
+  "label": "636 nearest-neighbour pair \"beam me up, Scotty\" (selected by similarity, rating-blind)",
+  "source_file": "results.ipynb",
+  "locator": "cell 32 table row 1",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_636_pair_sim_fork",
+  "value": 0.55,
+  "unit": "MiniLM cosine",
+  "label": "636 nearest-neighbour pair \"fork\" (related, below every anchor)",
+  "source_file": "results.ipynb",
+  "locator": "cell 32 table row 0",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_review_rows_matched_raw",
+  "value": 78,
+  "unit": "of 78 caption rows",
+  "label": "Reviewed caption IDs whose text matches the local raw summary row (A4 check)",
+  "source_file": "reports/review/family_review.csv + data/raw/nextml/summaries/*.csv",
+  "locator": "caption_id = <file>:<source_row>; whitespace-collapsed text equality",
+  "branch": "origin/roger/p3-preparation + local raw data",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_ex649_rating_range",
+  "value": [
+   1.294,
+   1.4
+  ],
+  "unit": "mean rating, 1-3",
+  "label": "Rating range inside reviewed family 'Eminent domain through the living room' (5 captions)",
+  "source_file": "data/raw/nextml/summaries + reports/review/family_review.csv",
+  "locator": "case_id 21; recomputed from counts",
+  "branch": "origin/roger/p3-preparation + local raw data",
+  "post_hoc": false
+ },
+ {
+  "id": "a4_ex774_rating_range",
+  "value": [
+   1.188,
+   1.505
+  ],
+  "unit": "mean rating, 1-3",
+  "label": "Rating range inside reviewed family 'Shivering timbers need a towel' (5 captions)",
+  "source_file": "data/raw/nextml/summaries + reports/review/family_review.csv",
+  "locator": "case_id 10; recomputed from counts",
+  "branch": "origin/roger/p3-preparation + local raw data",
+  "post_hoc": false
+ }
+]

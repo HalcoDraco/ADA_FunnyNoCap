@@ -1,0 +1,432 @@
+[
+ {
+  "id": "a1_course_csv_exports",
+  "value": 384,
+  "unit": "CSV files",
+  "label": "Original course exports audited",
+  "source_file": "results.ipynb",
+  "locator": "cell 3 output (\"Audited 384 course CSVs\"); cell 9 sample-flow table row \"Original course exports\"",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_course_rows_raw",
+  "value": 2292678,
+  "unit": "caption rows",
+  "label": "Caption rows in the 384 original exports",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 sample-flow table, row \"Original course exports\", column captions",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_course_images",
+  "value": 385,
+  "unit": "JPG files",
+  "label": "Drawing image files in the course archive",
+  "source_file": "results.ipynb",
+  "locator": "cell 6 markdown (\"385 JPG files\")",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_pools_after_snapshots",
+  "value": 381,
+  "unit": "caption pools",
+  "label": "Pools after keeping the latest of 3 cumulative snapshots (643->644, 646->647, 655->656)",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 sample-flow table row \"Keep latest cumulative snapshot\"; cell 8 markdown",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_rows_dropped_no_text",
+  "value": 146,
+  "unit": "rows",
+  "label": "Rows excluded for no usable text (after snapshot replacement)",
+  "source_file": "results.ipynb",
+  "locator": "cell 10 markdown",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_course_captions_usable",
+  "value": 2275470,
+  "unit": "captions",
+  "label": "Usable course captions in 381 pools (22 uniform + 359 uneven)",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 sample-flow row \"Keep usable text and rating counts\"; reports/execution_summary.json analysis_scope.eda_course_captions",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_ch12_pools",
+  "value": 382,
+  "unit": "caption pools",
+  "label": "Pools in Chapters 1-2 (381 course + contest 540)",
+  "source_file": "reports/execution_summary.json",
+  "locator": "analysis_scope.ch1_caption_pools",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_ch12_captions",
+  "value": 2279945,
+  "unit": "captions",
+  "label": "Captions in Chapters 1-2 incl. contest 540",
+  "source_file": "reports/execution_summary.json",
+  "locator": "analysis_scope.ch1_captions",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_uniform_pools",
+  "value": 22,
+  "unit": "caption pools",
+  "label": "Approximately uniform-exposure pools (main P2 sample; Ch3 core)",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 scope table row \"Approximately uniform exposure\", column Caption pools",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_uniform_captions",
+  "value": 137879,
+  "unit": "captions",
+  "label": "Captions in the 22 uniform pools",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 scope table row \"Approximately uniform exposure\", column Captions",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_uniform_ratings",
+  "value": 26690143,
+  "unit": "ratings",
+  "label": "Ratings (vote counts) in the 22 uniform pools",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 scope table row \"Approximately uniform exposure\", column Ratings; also docs/reproduction.md line 288",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_uneven_pools",
+  "value": 359,
+  "unit": "caption pools",
+  "label": "Predominantly uneven (adaptive) exposure pools added in P3",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 scope table row \"Predominantly uneven exposure\"",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_uneven_captions",
+  "value": 2137591,
+  "unit": "captions",
+  "label": "Captions in the 359 uneven-exposure pools",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 scope table row \"Predominantly uneven exposure\", column Captions",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_uneven_ratings",
+  "value": 260816348,
+  "unit": "ratings",
+  "label": "Ratings in the 359 uneven-exposure pools",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 scope table row \"Predominantly uneven exposure\", column Ratings",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_c540_captions",
+  "value": 4475,
+  "unit": "captions",
+  "label": "Contest 540 (random allocation) captions; sanity check only",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 scope table row \"Random sampling · Contest 540\"; cell 10 markdown",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_c540_ratings",
+  "value": 456690,
+  "unit": "ratings",
+  "label": "Ratings in contest 540",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 scope table row \"Random sampling · Contest 540\", column Ratings",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_all_ratings_derived",
+  "value": 287963181,
+  "unit": "ratings",
+  "label": "DERIVED: sum of the three Ratings rows (26,690,143 + 260,816,348 + 456,690); not printed in any file",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 scope table, column Ratings, sum of 3 rows",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_median_ratings_uniform",
+  "value": 171,
+  "unit": "ratings per caption",
+  "label": "Median ratings per caption, uniform group",
+  "source_file": "results.ipynb",
+  "locator": "cell 9 scope table, column Median ratings; cell 16 markdown",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_median_ratings_all",
+  "value": 83,
+  "unit": "ratings per caption",
+  "label": "Median ratings per caption across all course data",
+  "source_file": "results.ipynb",
+  "locator": "cell 16 markdown (\"from 171 ... to 83\")",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_median_words_uniform",
+  "value": 10,
+  "unit": "words",
+  "label": "Median caption length, uniform group (all data: 9)",
+  "source_file": "results.ipynb",
+  "locator": "cell 16 markdown (\"from 10 to 9 words\")",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_median_score_uniform",
+  "value": 1.26,
+  "unit": "mean rating (1-3)",
+  "label": "Median caption mean rating, uniform group (all data: 1.20)",
+  "source_file": "results.ipynb",
+  "locator": "cell 16 markdown (\"from 1.26 to 1.20\")",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_uniform_gini",
+  "value": 0.04,
+  "unit": "Gini",
+  "label": "Median exposure Gini, files 635-659",
+  "source_file": "results.ipynb",
+  "locator": "cell 13 output markdown",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_rho_exposure_uniform",
+  "value": 0.03,
+  "unit": "Spearman rho",
+  "label": "Median within-pool exposure-rating rank correlation, uniform group",
+  "source_file": "results.ipynb",
+  "locator": "cell 18 markdown (cell 13 output gives 0.031 for files 635-659 incl. superseded snapshots)",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_rho_exposure_uneven",
+  "value": 0.96,
+  "unit": "Spearman rho",
+  "label": "Median within-pool exposure-rating rank correlation, uneven group",
+  "source_file": "results.ipynb",
+  "locator": "cell 18 markdown",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_longest_below_avg",
+  "value": 371,
+  "unit": "pools of 381",
+  "label": "Pools where the longest-caption group sits below the pool average",
+  "source_file": "results.ipynb",
+  "locator": "cell 18 markdown",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_longest_z_uniform",
+  "value": -0.22,
+  "unit": "SD (z)",
+  "label": "Longest group mean z, uniform group (uneven: -0.20)",
+  "source_file": "results.ipynb",
+  "locator": "cell 18 markdown",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_window",
+  "value": "Oct 2018 - Apr 2019",
+  "unit": "dates",
+  "label": "Time window of the 22 uniform contests (files 635-659)",
+  "source_file": "README.md",
+  "locator": "line 44 (Methods, Data and sample)",
+  "branch": "zhiqian/ch3-extension (working tree, HEAD 432accd)",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_ch3x_contests",
+  "value": 378,
+  "unit": "contests",
+  "label": "Ch3 EXTENSION: usable contests 2016-2024 (excludes 591, 592, 599, 600; one file per contest)",
+  "source_file": "reports/ch3_extension_report.md",
+  "locator": "line 3; line 22",
+  "branch": "zhiqian/ch3-extension (working tree, HEAD 432accd)",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_ch3x_captions",
+  "value": 2255721,
+  "unit": "captions",
+  "label": "Ch3 EXTENSION: captions in 378 contests",
+  "source_file": "reports/ch3_extension_report.md",
+  "locator": "line 3",
+  "branch": "zhiqian/ch3-extension (working tree, HEAD 432accd)",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_ch3x_span",
+  "value": "Feb 2016 - May 2024",
+  "unit": "dates",
+  "label": "Ch3 EXTENSION: submission deadlines span",
+  "source_file": "reports/ch3_extension_report.md",
+  "locator": "line 3",
+  "branch": "zhiqian/ch3-extension (working tree, HEAD 432accd)",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_ch3x_adaptive",
+  "value": 345,
+  "unit": "contests",
+  "label": "Ch3 EXTENSION: contests with adaptive allocation (of 355 non-anchor)",
+  "source_file": "reports/ch3_extension_report.md",
+  "locator": "line 3",
+  "branch": "zhiqian/ch3-extension (working tree, HEAD 432accd)",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_ch3x_anchor",
+  "value": 23,
+  "unit": "contests",
+  "label": "Ch3 EXTENSION: uniform anchor = 22 core contests + 540",
+  "source_file": "reports/ch3_extension_report.md",
+  "locator": "line 3; reports/ch3_story.md line 23",
+  "branch": "zhiqian/ch3-extension (working tree, HEAD 432accd)",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_head_ch1_rho_uniform",
+  "value": 0.203,
+  "unit": "Spearman rho",
+  "label": "Median MiniLM neighbour-rating correlation, uniform group (uneven: 0.133)",
+  "source_file": "results.ipynb",
+  "locator": "cell 63 output",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_head_ch2_r2_uniform",
+  "value": 0.017,
+  "unit": "R2",
+  "label": "Within-family R2 of 17 wording features, uniform group (extension: 0.004)",
+  "source_file": "results.ipynb",
+  "locator": "cell 63 output",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_head_ch2_pair_acc",
+  "value": 0.538,
+  "unit": "accuracy",
+  "label": "Style+LM pair prediction on unseen drawings, uniform group (uneven 0.524; 540 0.475; chance 0.50)",
+  "source_file": "results.ipynb",
+  "locator": "cell 63 output; cell 48 markdown",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_head_ch3_divided",
+  "value": 22,
+  "unit": "drawings of 22",
+  "label": "Drawings where topical captions have more extreme votes at comparable rating",
+  "source_file": "results.ipynb",
+  "locator": "cell 63 output",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_head_ch3_gap_pp",
+  "value": 1.4,
+  "unit": "percentage points",
+  "label": "Extra extreme-vote share of topical captions at equal rating (core)",
+  "source_file": "README.md",
+  "locator": "line 58",
+  "branch": "zhiqian/ch3-extension (working tree, HEAD 432accd)",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_head_ch3_topical_share",
+  "value": 2.6,
+  "unit": "% of captions",
+  "label": "Share of captions tagged topical (core, 22 contests)",
+  "source_file": "README.md",
+  "locator": "line 58",
+  "branch": "zhiqian/ch3-extension (working tree, HEAD 432accd)",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_head_ch3_rating_split",
+  "value": 11,
+  "unit": "drawings of 22",
+  "label": "Drawings where topical captions rate above plain ones (no consistent advantage)",
+  "source_file": "README.md",
+  "locator": "line 58",
+  "branch": "zhiqian/ch3-extension (working tree, HEAD 432accd)",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_label_sample",
+  "value": 877,
+  "unit": "captions",
+  "label": "Blind human-labelled sample for the Ch3 lexicon check",
+  "source_file": "README.md",
+  "locator": "line 30; line 58",
+  "branch": "zhiqian/ch3-extension (working tree, HEAD 432accd)",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_family_audit",
+  "value": 24,
+  "unit": "families",
+  "label": "Families in the author-confirmed semantic audit (78 caption rows)",
+  "source_file": "reports/execution_summary.json",
+  "locator": "family_review_status.families / .captions",
+  "branch": "origin/roger/p3-preparation",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_deadline",
+  "value": "Fri 18 Dec 2026",
+  "unit": "date",
+  "label": "P3 submission deadline",
+  "source_file": "website/AGENTS.md",
+  "locator": "line 17 (Mission, Deadline); also README.md line 71 on zhiqian/ch3-extension",
+  "branch": "origin/website",
+  "post_hoc": false
+ },
+ {
+  "id": "a1_readme_ratings_rounded",
+  "value": "26.7M",
+  "unit": "votes",
+  "label": "README abstract rounding of uniform ratings (exact 26,690,143)",
+  "source_file": "README.md",
+  "locator": "line 11",
+  "branch": "zhiqian/ch3-extension (working tree, HEAD 432accd)",
+  "post_hoc": false
+ }
+]

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T2 snippets demo (placeholder data only)</title>
+<link rel="stylesheet" href="snippets.css">
+<!-- Optional libraries, pinned (see ../T2_libraries.md). Uncomment to try them:
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"
+  integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"
+  integrity="sha384-1NLkwxMO2sOqcq7rQkFBhIAUJtbt8ziLxhVKVgKfFGMEU8pF+GEq5LVogviveup6" crossorigin="anonymous"></script>
+-->
+<script src="scrolly.js" defer></script>
+<script src="chart.js" defer></script>
+<script src="ink.js" defer></script>
+<script src="reveal.js" defer></script>
+<style>
+  body { font: 17px/1.55 Georgia, serif; }
+  header, .game { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; }
+  #chart { width: 100%; max-width: 44rem; color: var(--ink); }
+  .ink-demo { width: 100%; max-width: 28rem; height: auto; display: block; margin: 1rem auto; }
+  [data-result] { margin-top: 1rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Snippet demo</h1>
+  <p>All labels and numbers on this page are placeholders, not project results.</p>
+  <button type="button" id="theme">Toggle theme</button>
+</header>
+
+<section class="scrolly" id="scene">
+  <figure class="scrolly__graphic">
+    <div id="chart"></div>
+  </figure>
+  <div class="scrolly__steps">
+    <div class="step" data-step="0"><p>Step 0: placeholder bars, none highlighted.</p></div>
+    <div class="step" data-step="1"><p>Step 1: highlight item B.</p></div>
+    <div class="step" data-step="2"><p>Step 2: new placeholder values, highlight item D.</p></div>
+    <div class="step" data-step="3"><p>Step 3: end of scene.</p></div>
+  </div>
+</section>
+
+<section class="game" id="game" aria-labelledby="game-h">
+  <h2 id="game-h">Which caption did the crowd prefer?</h2>
+  <svg class="ink-demo ink-host" id="ink" viewBox="0 0 300 120" aria-hidden="true">
+    <path class="ink" d="M10 90 C 60 20, 120 20, 150 70 S 240 120, 290 40"/>
+  </svg>
+  <div class="choice">
+    <button type="button" data-a></button>
+    <button type="button" data-b></button>
+  </div>
+  <p data-result class="reveal" hidden></p>
+  <p>Score: <span data-score>0 / 0</span></p>
+  <button type="button" data-next hidden>Next pair</button>
+</section>
+<div style="height:60vh"></div>
+
+<pre id="selftest-out" hidden></pre>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // PLACEHOLDER data: shapes the demo, carries no project numbers.
+  var STATES = [
+    { data: [{label:'Item A',value:10},{label:'Item B',value:20},{label:'Item C',value:30},{label:'Item D',value:40}], highlight: -1 },
+    { data: null, highlight: 1 },
+    { data: [{label:'Item A',value:40},{label:'Item B',value:30},{label:'Item C',value:20},{label:'Item D',value:10}], highlight: 3 },
+    { data: null, highlight: 3 }
+  ];
+  var chart = BarChart.mount(document.getElementById('chart'), STATES[0].data, {
+    title: 'Placeholder chart', desc: 'Four placeholder bars.', animate: true
+  });
+  var params = new URLSearchParams(location.search);
+  var log = [];
+  var scrolly = Scrolly.create({
+    steps: '#scene .step', offset: 0.5,
+    root: params.get('root') === 'null' ? null : undefined,
+    onStep: function (e) {
+      log.push(e.index + e.direction[0]);
+      var s = STATES[e.index];
+      chart.update(s.data, { highlight: s.highlight, animate: !!s.data });
+    }
+  });
+  var ink = document.getElementById('ink');
+  Ink.onView(ink, { duration: 1200 });
+  if (window.rough) Ink.drawOn(Ink.circle(ink, 150, 70, 60, { seed: 3 }));
+  Reveal.choiceGame(document.getElementById('game'), [
+    { a: 'Caption A (placeholder)', b: 'Caption B (placeholder)', winner: 'b', detail: 'Placeholder detail.' },
+    { a: 'Caption C (placeholder)', b: 'Caption D (placeholder)', winner: 'a', detail: 'Placeholder detail.' }
+  ]);
+  document.getElementById('theme').addEventListener('click', function () {
+    var r = document.documentElement;
+    r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
+  });
+
+  if (location.hash === '#selftest') selftest();
+
+  // ---- self-test (used by headless Chrome; harmless otherwise) ----
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function stepTopToFraction(i, f) {  // scroll so step i's top sits at f * viewport height
+    var top = document.querySelectorAll('#scene .step')[i].getBoundingClientRect().top + scrollY;
+    window.scrollTo(0, Math.max(0, top - innerHeight * f));
+  }
+  async function selftest() {
+    var R = { ua: navigator.userAgent, inIframe: window !== window.parent,
+              reducedMotion: Ink.reducedMotion(), viewport: [innerWidth, innerHeight] };
+    await wait(300);
+    R.scrolly_initial = scrolly.index;
+    // walk: step 1 top just below the line, then just above it (no viewport-edge crossing)
+    stepTopToFraction(1, 0.9); await wait(300);
+    R.scrolly_s1_below_line = scrolly.index;
+    stepTopToFraction(1, 0.3); await wait(300);
+    R.scrolly_s1_above_line = scrolly.index;
+    stepTopToFraction(2, 0.9); await wait(300);
+    stepTopToFraction(2, 0.3); await wait(300);
+    R.scrolly_s2_above_line = scrolly.index;
+    window.scrollTo(0, 0); await wait(300);
+    R.scrolly_back_top = scrolly.index;
+    R.scrolly_log = log.join(' ');
+
+    var box = document.getElementById('chart');
+    R.chart_width_match = box.querySelector('svg').getAttribute('width') == Math.floor(box.clientWidth);
+    box.style.width = '360px'; await wait(300);
+    var svg = box.querySelector('svg');
+    R.chart_after_resize_width = +svg.getAttribute('width');
+    R.chart_narrow_labels_above = svg.querySelector('.chart__label').getAttribute('text-anchor') === null;
+    R.chart_sr_table_rows = box.querySelectorAll('table tr').length;
+    box.style.width = '';
+
+    var p = document.querySelector('#ink path');
+    document.getElementById('ink').scrollIntoView(); await wait(100);
+    R.ink_state_during = document.getElementById('ink').getAttribute('data-ink');
+    R.ink_dasharray_during = p.style.strokeDasharray;
+    await wait(1600);
+    R.ink_dasharray_after = p.style.strokeDasharray;
+
+    var game = document.getElementById('game');
+    game.querySelector('[data-b]').click(); await wait(700);
+    var res = document.querySelector('[data-result]');
+    R.reveal_visible = !res.hidden && res.classList.contains('is-revealed') && getComputedStyle(res).opacity === '1';
+    var live = document.querySelector('[aria-live="polite"]');
+    R.live_text = live && live.textContent;
+    game.querySelector('[data-a]').click(); await wait(100);
+    R.second_click_ignored = document.querySelector('[data-score]').textContent === '1 / 1';
+    R.next_visible = !document.querySelector('[data-next]').hidden;
+
+    var out = document.getElementById('selftest-out');
+    out.textContent = JSON.stringify(R); out.hidden = false;
+    if (window.parent !== window) window.parent.postMessage({ selftest: R }, '*');
+  }
+});
+</script>
+</body>
+</html>

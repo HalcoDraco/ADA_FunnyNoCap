@@ -1,0 +1,97 @@
+<div class="s10-band">
+<div class="wrap">
+  <p class="ribbon s10-ribbon">Extension · {{a10_ext_years}} · different voting regimes</p>
+  <p class="s10-kicker">Does it hold beyond {{a10_core_years}}?</p>
+  <h2 id="s10-title">Across {{a10_ext_years}} the split holds almost everywhere but shrinks, and editors shortlist news jokes less often than chance.</h2>
+  <div class="prose">
+    <p>An extension with its own rules: {{a8_n_contests}} contests, {{a8_n_captions}} captions, mostly adaptive voting. A topic's share of captions rises and falls with its own Wikipedia views (average correlation {{a8_q1_mean_rho}}; chance alone rarely exceeds {{a8_q1_null_q95}}). The split shows up in {{a8_q3_all_above}} contests: {{a8_q3_all}} more extreme votes at equal rating, {{a8_q3_anchor}} in the {{a1_ch3x_anchor}} evenly voted ones. It dips to {{a8_q3_epoch_P3}} once COVID arrives, {{a8_q5_P3_nocovid}} without COVID jokes. Naming any specific thing divides a little too ({{a8_q4_canon}}), so the split is only partly about the news. In the {{a8_fin_contests}} contests with finalist data (numbers {{a10_fin_range}}), editors shortlisted {{a8_fin_observed}} news captions where a random draw predicts {{a8_fin_expected}}.</p>
+  </div>
+  <details class="s10-checks" open>
+    <summary>Does it survive the checks?</summary>
+    <p class="prose">With the crowd, news captions still do no better ({{a8_q2_top10_share_topical}} reach a contest's top tenth, against {{a8_q2_top10_share_plain}} of plain ones), while the split passes all {{a8_q4_checks_passed}} checks fixed in advance (overall, in the evenly voted contests, against simulated no-effect contests, in replays of adaptive voting, and with votes split in halves).</p>
+  </details>
+
+  <div class="scrolly s10-scrolly">
+    <figure class="scrolly__graphic s10-stage" aria-labelledby="s10-stage-cap">
+      <div class="s10-stage__in">
+        <div class="s10-views" role="group" aria-label="Chart view">
+          <button class="btn s10-view" type="button" data-view="0" aria-pressed="true">Timeline</button>
+          <button class="btn s10-view" type="button" data-view="1" aria-pressed="false">Split by era</button>
+          <button class="btn s10-view" type="button" data-view="2" aria-pressed="false">COVID era</button>
+        </div>
+        <div class="s10-stage__top">
+          <p class="s10-stage__title">Every contest, {{a10_ext_years}}</p>
+          <div class="s10-covid">
+            <button class="btn s10-covid__btn" type="button" id="s10-covid" aria-pressed="false">Remove COVID captions</button>
+            <span class="badge badge--ph">post hoc</span>
+          </div>
+        </div>
+        <div class="s10-stepcap" id="s10-stepcap" aria-live="polite"></div>
+        <div class="chart-panel s10-panel">
+          <p class="s10-swipe note" id="s10-swipe" hidden>Swipe the chart sideways to see every year →</p>
+          <div class="scroll s10-scroll" id="s10-tl-scroll">
+            <div class="s10-tl" id="s10-tl">
+              <p class="s10-static">The split shows up in {{a8_q3_all_above}} contests. It dips to {{a8_q3_epoch_P3}} once COVID arrives and is back to {{a8_q5_P3_nocovid}} without COVID jokes.</p>
+            </div>
+          </div>
+          <p class="s10-readout" id="s10-readout" aria-live="polite"></p>
+        </div>
+        <figcaption class="note s10-cap" id="s10-stage-cap">Top: share of each contest's captions that name a news topic; the pale layer is COVID captions. Hollow dot: too few news captions to measure a split. Bottom: the split in each era, with its likely range. Underline: how votes were collected.</figcaption>
+        <p class="s10-covid__note">Removing COVID captions was planned for the two COVID eras; for the other eras it was added afterwards (post hoc).</p>
+      </div>
+    </figure>
+    <div class="scrolly__steps">
+      <div class="step" data-step="0"><div>
+        <p><b>Every dot is one contest.</b> Its height is the share of captions that name a news topic. Most weeks it is a few in a hundred; the Reaper is ringed.</p>
+        <button class="linkish" type="button" data-go="0">Show the timeline</button>
+      </div></div>
+      <div class="step" data-step="1"><div>
+        <p><b>The split, era by era.</b> The lower lane gives the extra extreme votes at equal rating: {{a8_q3_all}} overall, against {{a7_extreme_gap_pp}} in the core season. Positive in every era.</p>
+        <button class="linkish" type="button" data-go="1">Show the split by era</button>
+      </div></div>
+      <div class="step" data-step="2"><div>
+        <p><b>Then COVID arrives.</b> COVID jokes flood in, and the split dips to {{a8_q3_epoch_P3}}.</p>
+        <button class="linkish" type="button" data-go="2">Show the COVID era</button>
+      </div></div>
+      <div class="step" data-step="3"><div>
+        <p><b>Remove COVID captions.</b> Count them as plain and the COVID era is back to {{a8_q5_P3_nocovid}}; a smaller dip remains in later years, when voting rules also changed.</p>
+        <button class="linkish" type="button" data-go="3">Remove COVID captions</button>
+      </div></div>
+    </div>
+  </div>
+
+  <details class="s10-twin">
+    <summary>Table: the seven eras</summary>
+    <div class="scroll"><table class="table stack" id="s10-table"><caption class="sr-only">One row per era: dates, contests, share of news captions, share of COVID captions, the split, and the split without COVID captions.</caption><thead><tr><th scope="col">Era</th><th scope="col">Dates</th><th scope="col" class="num">Contests</th><th scope="col" class="num">News share</th><th scope="col" class="num">COVID share</th><th scope="col" class="num">Split (pp)</th><th scope="col" class="num">Without COVID</th></tr></thead><tbody></tbody></table></div>
+  </details>
+
+  <div class="s10-grid">
+    <section class="s10-block" aria-labelledby="s10-forest-title">
+      <h3 id="s10-forest-title">The split under each voting regime</h3>
+      <p class="s10-sub">Extra extreme votes for news captions at equal rating, with likely range. Grey band: what no extra split would look like.</p>
+      <div class="chart-panel s10-forest" id="s10-forest" role="img" aria-label="The split is positive under every voting regime, largest under even voting and smallest under the floor-and-boost rule.">
+        <p class="s10-static">The split shows up in {{a8_q3_all_above}} contests: {{a8_q3_all}} overall, {{a8_q3_anchor}} in the {{a1_ch3x_anchor}} evenly voted ones.</p>
+      </div>
+      <p class="note s10-forest__note">Regime and era change together, so these rows describe; they do not explain.</p>
+    </section>
+
+    <section class="s10-block" aria-labelledby="s10-fin-title">
+      <h3 id="s10-fin-title">Who reaches the shortlist?</h3>
+      <p class="s10-sub">Editors pick a few finalists per contest. In the {{a8_fin_contests}} contests numbered {{a10_fin_range}}, how many shortlisted captions were news captions?</p>
+      <div class="chart-panel s10-fin">
+        <div class="s10-fin__toggle" role="group" aria-label="Which captions count as news">
+          <button class="btn s10-fin__btn" type="button" data-fin="all" aria-pressed="true">All news captions</button>
+          <button class="btn s10-fin__btn" type="button" data-fin="nocovid" aria-pressed="false">Without COVID <span class="badge badge--ph">post hoc</span></button>
+        </div>
+        <div class="s10-fin__ink" id="s10-fin-ink" role="img" aria-label="Shortlist: {{a8_fin_observed|raw}} news captions where a random draw predicts {{a8_fin_expected|raw}}."></div>
+        <p class="s10-fin__legend" aria-hidden="true"><span class="s10-key s10-key--exp"></span> expected by a random draw <span class="s10-key s10-key--obs"></span> picked by the editors</p>
+        <p class="s10-fin__read" id="s10-fin-read" aria-live="polite">Editors shortlisted {{a8_fin_observed}} news captions where a random draw predicts {{a8_fin_expected}}.</p>
+        <p class="note s10-fin__alt" id="s10-fin-alt" hidden>Without COVID captions (post hoc): {{a8_fin_nocovid_observed}} where a random draw predicts {{a8_fin_nocovid_expected}}.</p>
+      </div>
+    </section>
+  </div>
+
+  <p class="caveat">Voting rules and the news changed together after COVID, so the decline is described, not explained; captions and Wikipedia views may both just follow the same events; an LLM check suggests this list catches about {{a8_llm_recall}} of news captions; and how editors use crowd ratings is not documented.</p>
+  <p class="bridge">So we put the four pieces of advice side by side.</p>
+</div>
+</div>

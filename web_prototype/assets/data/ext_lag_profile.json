@@ -1,0 +1,122 @@
+{
+ "source": "reports/ch3_extension/q1_news/lag_profile.csv",
+ "note": "mean Spearman rho over topics; lag k = Wikipedia views taken k weeks after the submission window (negative = before)",
+ "branch": "zhiqian/ch3-extension",
+ "series": {
+  "control": [
+   {
+    "lag_weeks": -4,
+    "mean_rho": 0.0834
+   },
+   {
+    "lag_weeks": -3,
+    "mean_rho": 0.0866
+   },
+   {
+    "lag_weeks": -2,
+    "mean_rho": 0.0799
+   },
+   {
+    "lag_weeks": -1,
+    "mean_rho": 0.08
+   },
+   {
+    "lag_weeks": 0,
+    "mean_rho": 0.0817
+   },
+   {
+    "lag_weeks": 1,
+    "mean_rho": 0.0767
+   },
+   {
+    "lag_weeks": 2,
+    "mean_rho": 0.0658
+   },
+   {
+    "lag_weeks": 3,
+    "mean_rho": 0.0632
+   },
+   {
+    "lag_weeks": 4,
+    "mean_rho": 0.0566
+   }
+  ],
+  "topical confirmatory": [
+   {
+    "lag_weeks": -4,
+    "mean_rho": 0.2304
+   },
+   {
+    "lag_weeks": -3,
+    "mean_rho": 0.2662
+   },
+   {
+    "lag_weeks": -2,
+    "mean_rho": 0.2896
+   },
+   {
+    "lag_weeks": -1,
+    "mean_rho": 0.3152
+   },
+   {
+    "lag_weeks": 0,
+    "mean_rho": 0.3138
+   },
+   {
+    "lag_weeks": 1,
+    "mean_rho": 0.2737
+   },
+   {
+    "lag_weeks": 2,
+    "mean_rho": 0.2428
+   },
+   {
+    "lag_weeks": 3,
+    "mean_rho": 0.2024
+   },
+   {
+    "lag_weeks": 4,
+    "mean_rho": 0.1623
+   }
+  ],
+  "topical exploratory": [
+   {
+    "lag_weeks": -4,
+    "mean_rho": 0.1284
+   },
+   {
+    "lag_weeks": -3,
+    "mean_rho": 0.1949
+   },
+   {
+    "lag_weeks": -2,
+    "mean_rho": 0.2719
+   },
+   {
+    "lag_weeks": -1,
+    "mean_rho": 0.342
+   },
+   {
+    "lag_weeks": 0,
+    "mean_rho": 0.3803
+   },
+   {
+    "lag_weeks": 1,
+    "mean_rho": 0.3225
+   },
+   {
+    "lag_weeks": 2,
+    "mean_rho": 0.2758
+   },
+   {
+    "lag_weeks": 3,
+    "mean_rho": 0.2216
+   },
+   {
+    "lag_weeks": 4,
+    "mean_rho": 0.1487
+   }
+  ]
+ },
+ "null_q95_headline": 0.0623
+}

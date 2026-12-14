@@ -1,0 +1,71 @@
+<div class="wrap">
+  <h2 id="s03-title">Winning means beating the other captions written for the same drawing.</h2>
+  <p class="lede prose">Voters press 'not funny', 'somewhat funny' or 'funny'; a caption's score is the average. On the Reaper drawing the typical caption collected {{a2_c636_median_votes}} votes, so one extra vote barely moves it. Try it: vote on three captions, then compare with the crowd. Some drawings are simply funnier, so we only compare a caption with its own drawing's average. "Yes, we all had the potato salad. Why?" sits far above; "The Grim Reaper is not allowed!!!" far below.</p>
+
+  <div class="s03-contest" id="s03-contest">
+    <div class="s03-booth">
+      <p class="s03-booth__head"><span class="s03-booth__badge" aria-hidden="true">Ballot</span> Rate each caption for the Reaper drawing, as a voter would.</p>
+      <ol class="s03-ballot">
+        <li class="caption-slip s03-slip" data-ex="1" data-tag="A">
+          <p class="s03-text"><span class="s03-tag" aria-hidden="true">A</span>"Can you at least wait till' we're finished?"</p>
+          <div class="s03-votes" role="group" aria-label="Your vote on caption A">
+            <button type="button" class="s03-vote" data-v="1" aria-pressed="false"><svg class="stamp stamp--unfunny" aria-hidden="true"><use href="#st-unfunny"/></svg><span>not funny</span></button>
+            <button type="button" class="s03-vote" data-v="2" aria-pressed="false"><svg class="stamp stamp--somewhat" aria-hidden="true"><use href="#st-somewhat"/></svg><span>somewhat funny</span></button>
+            <button type="button" class="s03-vote" data-v="3" aria-pressed="false"><svg class="stamp stamp--funny" aria-hidden="true"><use href="#st-funny"/></svg><span>funny</span></button>
+          </div>
+          <p class="s03-crowd">The crowd: right about average for this drawing.</p>
+        </li>
+        <li class="caption-slip s03-slip" data-ex="2" data-tag="B">
+          <p class="s03-text"><span class="s03-tag" aria-hidden="true">B</span>"The Grim Reaper is not allowed!!!"</p>
+          <div class="s03-votes" role="group" aria-label="Your vote on caption B">
+            <button type="button" class="s03-vote" data-v="1" aria-pressed="false"><svg class="stamp stamp--unfunny" aria-hidden="true"><use href="#st-unfunny"/></svg><span>not funny</span></button>
+            <button type="button" class="s03-vote" data-v="2" aria-pressed="false"><svg class="stamp stamp--somewhat" aria-hidden="true"><use href="#st-somewhat"/></svg><span>somewhat funny</span></button>
+            <button type="button" class="s03-vote" data-v="3" aria-pressed="false"><svg class="stamp stamp--funny" aria-hidden="true"><use href="#st-funny"/></svg><span>funny</span></button>
+          </div>
+          <p class="s03-crowd">The crowd: far below average, near the very bottom of the drawing's captions.</p>
+        </li>
+        <li class="caption-slip s03-slip" data-ex="0" data-tag="C">
+          <p class="s03-text"><span class="s03-tag" aria-hidden="true">C</span>"Yes, we all had the potato salad. Why?"</p>
+          <div class="s03-votes" role="group" aria-label="Your vote on caption C">
+            <button type="button" class="s03-vote" data-v="1" aria-pressed="false"><svg class="stamp stamp--unfunny" aria-hidden="true"><use href="#st-unfunny"/></svg><span>not funny</span></button>
+            <button type="button" class="s03-vote" data-v="2" aria-pressed="false"><svg class="stamp stamp--somewhat" aria-hidden="true"><use href="#st-somewhat"/></svg><span>somewhat funny</span></button>
+            <button type="button" class="s03-vote" data-v="3" aria-pressed="false"><svg class="stamp stamp--funny" aria-hidden="true"><use href="#st-funny"/></svg><span>funny</span></button>
+          </div>
+          <p class="s03-crowd">The crowd: far above average, the top caption of all {{a2_c636_captions}}.</p>
+        </li>
+      </ol>
+      <button type="button" class="linkish s03-skip" id="s03-skip" hidden>Skip the vote: show the crowd's verdict</button>
+      <p class="sr-only" id="s03-live" aria-live="polite" aria-atomic="true"></p>
+    </div>
+
+    <figure class="chart-panel s03-ladder" aria-labelledby="s03-ladder-title">
+      <figcaption class="s03-ladder__title" id="s03-ladder-title">The drawing's ladder: how far each caption sits above or below the Reaper's average</figcaption>
+      <div class="s03-rails" id="s03-rails"></div>
+      <p class="s03-ladder__note" id="s03-ladder-note">"Yes, we all had the potato salad. Why?" stands at the very top of the ladder, "Can you at least wait till' we're finished?" on the middle rung, and "The Grim Reaper is not allowed!!!" near the bottom.</p>
+    </figure>
+  </div>
+
+  <aside class="s03-gloss" aria-labelledby="s03-gloss-title">
+    <h3 id="s03-gloss-title">How to read the numbers</h3>
+    <dl>
+      <dt>z within drawing</dt>
+      <dd>How far a caption's average rating sits above or below the other captions for the same drawing, in units of that drawing's usual spread (shown as SD). Zero means exactly average; negative means below it. It lets us compare a caption on a hard drawing with one on an easy drawing.</dd>
+    </dl>
+    <details class="s03-more">
+      <summary>pp, ρ, likely range and post hoc</summary>
+      <dl>
+        <dt>pp (percentage points)</dt>
+        <dd>The plain difference between two percentages. When news captions get {{a7_matched_topical_somewhat_funny}} 'somewhat funny' votes and plain ones {{a7_matched_plain_somewhat_funny}}, the difference is {{a7_extreme_gap_pp}}.</dd>
+        <dt>ρ (rho)</dt>
+        <dd>A rank correlation: zero means no link, one a perfect match in rank order, negative values opposite directions. We report the typical ρ across drawings.</dd>
+        <dt>Likely range</dt>
+        <dd>A conventional confidence interval: the range of values compatible with the data, given how much results vary across drawings or contests.</dd>
+        <dt>Post hoc</dt>
+        <dd>An analysis added after we had seen the results. Treat it as a lead, not a finding.</dd>
+      </dl>
+    </details>
+  </aside>
+
+  <p class="caveat">On the Reaper drawing every caption got roughly the same number of votes; most contests were not run that way, as the next scene shows.</p>
+  <p class="bridge">So we checked whether the votes themselves can be trusted.</p>
+</div>

@@ -1,0 +1,94 @@
+{
+ "image_pairs": [
+  [
+   "amazon",
+   638
+  ],
+  [
+   "anti_vax",
+   652
+  ],
+  [
+   "banksy",
+   647
+  ],
+  [
+   "border_wall",
+   637
+  ],
+  [
+   "climate",
+   653
+  ],
+  [
+   "climate",
+   654
+  ],
+  [
+   "dating_apps",
+   635
+  ],
+  [
+   "fake_news_media",
+   641
+  ],
+  [
+   "fyre",
+   651
+  ],
+  [
+   "game_of_thrones",
+   635
+  ],
+  [
+   "kavanaugh",
+   635
+  ],
+  [
+   "metoo",
+   635
+  ],
+  [
+   "mueller_russia",
+   647
+  ],
+  [
+   "polar_vortex",
+   653
+  ],
+  [
+   "trump",
+   647
+  ],
+  [
+   "trump_taxes",
+   647
+  ],
+  [
+   "us_elections",
+   647
+  ]
+ ],
+ "kinds": {
+  "shutdown": "news_event",
+  "border_wall": "news_event",
+  "us_elections": "news_event",
+  "kavanaugh": "news_event",
+  "amazon_hq2": "news_event",
+  "kondo": "news_event",
+  "fyre": "news_event",
+  "polar_vortex": "news_event",
+  "brexit": "news_event",
+  "banksy": "news_event",
+  "anti_vax": "news_event",
+  "trump": "persistent_politics",
+  "mueller_russia": "persistent_politics",
+  "trump_taxes": "persistent_politics",
+  "fake_news_media": "persistent_politics",
+  "climate": "persistent_issue",
+  "metoo": "persistent_issue",
+  "game_of_thrones": "pop_culture",
+  "dating_apps": "brand",
+  "amazon": "brand"
+ }
+}

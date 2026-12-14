@@ -1,0 +1,80 @@
+<div class="wrap">
+  <div class="s00-head">
+    <p class="s00-kicker" aria-hidden="true"><svg class="stamp stamp--funny"><use href="#st-funny"/></svg> Warm-up round</p>
+    <h2 id="s00-title">Before we explain anything: which caption did the crowd prefer?</h2>
+    <p class="lede prose">You are a contestant. Every week The New Yorker Cartoon Caption Contest runs a cartoon without words; thousands send captions and thousands more vote online. Test your instincts first: here are {{a6_game_hook_pairs}} pairs of real captions, each pair written for the same drawing. Tap the one you think the crowd rated higher. These verdicts were clear-cut. Later in the story you will play again, on much harder pairs, against a computer model and a coin.</p>
+  </div>
+
+  <div class="s00-game" id="s00-game">
+    <div class="s00-bar">
+      <p class="s00-progress" id="s00-progress">{{a6_game_hook_pairs}} pairs, each written for one drawing. The crowd's pick is named under each pair.</p>
+      <ol class="s00-dots" id="s00-dots" aria-hidden="true"></ol>
+    </div>
+
+    <ol class="s00-rounds" id="s00-rounds">
+      <li class="s00-round" data-round="0" data-pair="1" data-win="B">
+        <figure class="card s00-thumb"><img src="img/uniform/635.jpg" alt="{{@alt:635}}" loading="lazy"></figure>
+        <div class="s00-pair">
+          <p class="s00-ask">Which caption did the crowd rate higher?</p>
+          <div class="s00-opts">
+            <div class="caption-slip s00-slip" data-opt="A"><button type="button" class="s00-pick"><span class="s00-tag" aria-hidden="true">A</span><span class="s00-text">You know knight in shining armor is just a metaphor, right?</span></button></div>
+            <span class="s00-vs" aria-hidden="true">or</span>
+            <div class="caption-slip s00-slip" data-opt="B"><button type="button" class="s00-pick"><span class="s00-tag" aria-hidden="true">B</span><span class="s00-text">I don't normally date Middle-Aged men.</span></button></div>
+          </div>
+          <p class="s00-answer">The crowd preferred B.</p>
+        </div>
+      </li>
+      <li class="s00-round" data-round="1" data-pair="2" data-win="A">
+        <figure class="card s00-thumb"><img src="img/uniform/654.jpg" alt="{{@alt:654}}" loading="lazy"></figure>
+        <div class="s00-pair">
+          <p class="s00-ask">Which caption did the crowd rate higher?</p>
+          <div class="s00-opts">
+            <div class="caption-slip s00-slip" data-opt="A"><button type="button" class="s00-pick"><span class="s00-tag" aria-hidden="true">A</span><span class="s00-text">Pardon me waiter, but there appears to be a fly, a house, and a cow in my soup.</span></button></div>
+            <span class="s00-vs" aria-hidden="true">or</span>
+            <div class="caption-slip s00-slip" data-opt="B"><button type="button" class="s00-pick"><span class="s00-tag" aria-hidden="true">B</span><span class="s00-text">Waiter, there’s a polar vortex in my soup!</span></button></div>
+          </div>
+          <p class="s00-answer">The crowd preferred A.</p>
+        </div>
+      </li>
+      <li class="s00-round" data-round="2" data-pair="3" data-win="B">
+        <figure class="card s00-thumb"><img src="img/uniform/659.jpg" alt="{{@alt:659}}" loading="lazy"></figure>
+        <div class="s00-pair">
+          <p class="s00-ask">Which caption did the crowd rate higher?</p>
+          <div class="s00-opts">
+            <div class="caption-slip s00-slip" data-opt="A"><button type="button" class="s00-pick"><span class="s00-tag" aria-hidden="true">A</span><span class="s00-text">I'm leaving you for a toaster.</span></button></div>
+            <span class="s00-vs" aria-hidden="true">or</span>
+            <div class="caption-slip s00-slip" data-opt="B"><button type="button" class="s00-pick"><span class="s00-tag" aria-hidden="true">B</span><span class="s00-text">We had a good run, Ted, but I simply don’t have the counter space.</span></button></div>
+          </div>
+          <p class="s00-answer">The crowd preferred B.</p>
+        </div>
+      </li>
+      <li class="s00-round" data-round="3" data-pair="0" data-win="A">
+        <figure class="card s00-thumb"><img src="img/cartoon_636.jpg" alt="{{@alt:636}}" loading="lazy"></figure>
+        <div class="s00-pair">
+          <p class="s00-ask">Which caption did the crowd rate higher?</p>
+          <div class="s00-opts">
+            <div class="caption-slip s00-slip" data-opt="A"><button type="button" class="s00-pick"><span class="s00-tag" aria-hidden="true">A</span><span class="s00-text">Yes, we all had the potato salad. Why?</span></button></div>
+            <span class="s00-vs" aria-hidden="true">or</span>
+            <div class="caption-slip s00-slip" data-opt="B"><button type="button" class="s00-pick"><span class="s00-tag" aria-hidden="true">B</span><span class="s00-text">What line of work are you in?</span></button></div>
+          </div>
+          <p class="s00-answer">The crowd preferred A.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="s00-foot">
+      <p class="s00-result" id="s00-result" aria-live="polite" aria-atomic="true"></p>
+      <button type="button" class="btn btn--primary s00-next" id="s00-next" hidden>Next pair <span aria-hidden="true">&#8594;</span></button>
+    </div>
+
+    <div class="s00-summary" id="s00-summary" hidden>
+      <p class="s00-score" id="s00-score"></p>
+      <ol class="s00-marks" id="s00-marks" aria-hidden="true"></ol>
+      <p class="s00-sumnote">Your calls are kept for the last screen. Now meet the drawing behind the last pair.</p>
+      <button type="button" class="btn btn--ghost s00-again" id="s00-again">Play the pairs again</button>
+    </div>
+  </div>
+
+  <p class="caveat">These pairs were hand-picked to be clear-cut, and 'preferred' means a higher average crowd rating, not the contest's official winner.</p>
+  <p class="bridge">So we started with one drawing, the one where the Grim Reaper joins the lunch break.</p>
+</div>

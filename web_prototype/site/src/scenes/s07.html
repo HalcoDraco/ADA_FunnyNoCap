@@ -1,0 +1,142 @@
+<div class="wrap">
+  <p class="kicker">Advice three: polish the wording</p>
+  <h2 id="s07-title">Same joke, different words: wording goes with only hair-thin rating differences.</h2>
+
+  <!-- guess first (story: Guess) -->
+  <div class="s07-guess" role="group" aria-labelledby="s07-guess-q">
+    <p class="s07-kicker"><svg class="s07-pencil" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L5.2 15.6 L16.4 4.4 Q18 3 19.6 4.4 Q21 6 19.6 7.6 L8.4 18.8 Z M14.6 6.2 L17.8 9.4 M5.2 15.6 L8.4 18.8"/></svg>Your guess</p>
+    <p id="s07-guess-q" class="s07-guess__q">Guess first: which writing habits go with a lower rating inside a family? Exclamation marks, long words, unusual phrasing? Pick any.</p>
+    <div class="s07-guess__opts">
+      <button type="button" class="btn s07-opt" aria-pressed="false" data-feat="exclamation">Exclamation marks</button>
+      <button type="button" class="btn s07-opt" aria-pressed="false" data-feat="mean_word_len">Long words</button>
+      <button type="button" class="btn s07-opt" aria-pressed="false" data-feat="surprisal">Unusual phrasing</button>
+    </div>
+    <div class="s07-guess__go">
+      <button type="button" class="btn btn--primary" id="s07-reveal">Check my guess</button>
+      <a class="linkish" href="#s07-coef-h">Skip to the answer</a>
+    </div>
+    <p class="s07-guess__out" id="s07-guess-out" aria-live="polite"></p>
+  </div>
+
+  <p class="lede prose">Many contestants send the same joke in different words. We grouped very similar captions into provisional joke families; {{a4_fam_uniform_main_coverage}} of captions in the even contests belong to one. Ratings agree strongly within a family ({{a3_icc_main_uniform22}} on a zero-to-one scale, against {{a3_icc_main_uniform22_shuffled}} for shuffled ratings), so captions with the same idea get similar ratings; in the uneven contests the agreement is weaker ({{a3_icc_main_uneven359}}).</p>
+
+  <!-- family lab -->
+  <div class="s07-lab chart-panel" id="s07-lab">
+    <div class="s07-lab__head">
+      <h3 class="s07-h" id="s07-lab-h">Group the captions by idea</h3>
+      <div class="s07-tabs" role="group" aria-label="Choose a family">
+        <button type="button" class="btn s07-tab" aria-pressed="true" data-fam="0">Eminent domain</button>
+        <button type="button" class="btn s07-tab" aria-pressed="false" data-fam="1">Shivering timbers</button>
+      </div>
+    </div>
+    <div class="s07-lab__grid">
+      <figure class="card s07-lab__card" id="s07-lab-fig">
+        <img src="img/uniform/649.jpg" alt="{{@alt:649}}" loading="lazy" id="s07-lab-img">
+        <figcaption class="s07-lab__cap" id="s07-lab-cap">Even-exposure contest</figcaption>
+      </figure>
+      <div class="s07-desk">
+        <div class="s07-folder is-grouped" id="s07-folder">
+          <p class="s07-folder__tab" id="s07-folder-tab">Provisional family: similar captions, mostly one punchline</p>
+          <ul class="s07-chips" id="s07-chips" aria-labelledby="s07-lab-h">
+            <li class="caption-slip s07-chip">What is eminent domain?</li>
+            <li class="caption-slip s07-chip">Now I know what 'eminent domain' means.</li>
+            <li class="caption-slip s07-chip">It's called 'eminent domain'.</li>
+            <li class="caption-slip s07-chip">Wait. What is eminent domain?</li>
+            <li class="caption-slip s07-chip">The administration calls it eminent domain.</li>
+          </ul>
+        </div>
+        <p class="s07-prompt note" id="s07-prompt">Entries sent for one drawing, loose on the desk.</p>
+        <div class="s07-lab__btns">
+          <button type="button" class="btn btn--primary" id="s07-group" hidden>Group by idea</button>
+          <button type="button" class="linkish" id="s07-show" hidden>Just show the ratings</button>
+        </div>
+        <p class="s07-lab__out" id="s07-lab-out" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- contrast: families are not perfect -->
+  <div class="s07-album" id="s07-album">
+    <div class="s07-mini">
+      <p class="s07-mini__k">False friend <span class="s07-mini__tag">uneven-exposure contest</span></p>
+      <p class="s07-mini__lead">Close in words, opposite in meaning: the machine put these two together, a human reviewer marked them 'shared topic only'.</p>
+      <div class="s07-mini__slips" id="s07-ff"></div>
+    </div>
+    <div class="s07-mini s07-mini--reaper">
+      <p class="s07-mini__k">Meanwhile, on the Reaper <span class="s07-mini__tag">nearest twins, family not verified</span></p>
+      <p class="s07-mini__lead">The Reaper drawing's closest pair of captions by meaning, picked without looking at ratings.</p>
+      <div class="s07-mini__slips" id="s07-reaper"></div>
+    </div>
+  </div>
+
+  <p class="prose">Less predictable phrasing and exclamation marks go with slightly lower ratings, but all {{a5_n_features}} wording features together explain {{a5_orig_r2}} of the rating differences inside families ({{a5_ext_r2}} in the uneven contests).</p>
+
+  <!-- coefficient plot -->
+  <div class="s07-coef chart-panel" id="s07-coef">
+    <div class="s07-coef__head">
+      <h3 class="s07-h" id="s07-coef-h">Which wording features go with the rating, inside a family</h3>
+      <div class="s07-tabs" role="group" aria-label="Choose contests">
+        <button type="button" class="btn s07-coh" aria-pressed="true" data-coh="original">Even exposure</button>
+        <button type="button" class="btn s07-coh" aria-pressed="false" data-coh="extension">Uneven exposure</button>
+      </div>
+    </div>
+    <p class="s07-legend">
+      <span class="s07-key"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5"/></svg> clear after correcting for testing many features (Holm)</span>
+      <span class="s07-key s07-key--h"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5"/></svg> not clear</span>
+      <span class="s07-key s07-key--l">line: likely range</span>
+    </p>
+    <div class="s07-coef__plot" id="s07-coef-plot" role="img" aria-label="Dot and whisker plot of the wording coefficients. Caption surprise and exclamation marks sit clearly below zero; every coefficient is tiny.">
+      <p class="note s07-nojs">Caption surprise {{a5_beta_surprisal_orig}} and exclamation mark {{a5_beta_exclamation_orig}} per within-family spread of the feature, both clearly below zero.</p>
+    </div>
+    <p class="note s07-coef__axis" id="s07-coef-axis">Change in rating (in SD units of the pool) for one within-family SD more of the feature. Left of zero: lower rated.</p>
+    <details class="s07-twin">
+      <summary>Show the numbers as a table</summary>
+      <div class="scroll"><table class="table" id="s07-coef-table"><caption class="sr-only">Wording coefficients by feature</caption><thead><tr><th scope="col">Feature</th><th scope="col" class="num">Estimate</th><th scope="col" class="num">Likely range</th><th scope="col">Holm</th></tr></thead><tbody></tbody></table></div>
+    </details>
+
+    <!-- R² sliver -->
+    <div class="s07-r2" id="s07-r2">
+      <h3 class="s07-h s07-h--sm">How much of the gap between versions of a joke do all the features explain?</h3>
+      <div class="s07-r2__row" data-coh="original">
+        <p class="s07-r2__lab"><b>Even exposure:</b> {{a5_orig_r2}} explained</p>
+        <div class="s07-r2__bar" aria-hidden="true"><span class="s07-r2__fill"></span><span class="s07-r2__rest">the rest: the joke's execution, taste and vote noise</span></div>
+      </div>
+      <div class="s07-r2__row" data-coh="extension">
+        <p class="s07-r2__lab"><b>Uneven exposure:</b> {{a5_ext_r2}} explained</p>
+        <div class="s07-r2__bar" aria-hidden="true"><span class="s07-r2__fill"></span><span class="s07-r2__rest">the rest</span></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="prose">One illustration, not evidence, from an uneven-exposure contest: the identical caption "Oh? You think I'm the bad cop?" scored {{a10_badcop_high}} and {{a10_badcop_low}}, the lower copy with far fewer votes. Among {{a5_excl_pairs_n}} pairs differing only by an exclamation mark, the plainer one wins {{a5_excl_pairs_without_higher}} times, never clearly (post hoc).</p>
+
+  <div class="s07-pair-row">
+    <!-- bad cop twins -->
+    <div class="s07-twins">
+      <p class="s07-mini__k">Same words, twice <span class="s07-mini__tag">illustration, uneven-exposure contest</span></p>
+      <div class="s07-twins__slips">
+        <div class="caption-slip s07-twin"><span class="quote">"Oh? You think I'm the bad cop?"</span><span class="s07-twin__r">{{a10_badcop_high}}</span><small class="meta" id="s07-cop-hi"></small></div>
+        <div class="caption-slip s07-twin"><span class="quote">"Oh? You think I'm the bad cop?"</span><span class="s07-twin__r">{{a10_badcop_low}}</span><small class="meta" id="s07-cop-lo"></small></div>
+      </div>
+      <p class="note">Same text, same drawing, different crowd luck: this is the noise floor any wording difference has to beat.</p>
+    </div>
+
+    <!-- with / without ! mini-duel -->
+    <div class="s07-bang chart-panel" id="s07-bang">
+      <p class="s07-mini__k">With or without '!' <span class="badge badge--ph">post hoc</span></p>
+      <p class="s07-bang__q" id="s07-bang-q">Same words; one has an exclamation mark. Which did the crowd rate higher?</p>
+      <p class="s07-bang__round note" id="s07-bang-round" aria-live="off"></p>
+      <div class="s07-bang__opts" id="s07-bang-opts"></div>
+      <div class="s07-bang__res" id="s07-bang-res" aria-live="polite"></div>
+      <div class="s07-bang__btns">
+        <button type="button" class="btn" id="s07-bang-next" hidden>Next pair</button>
+        <button type="button" class="linkish" id="s07-bang-all">Show all pairs</button>
+      </div>
+      <div class="s07-strip" id="s07-strip" role="img" aria-label="Gap between the two versions of each pair, in standard errors. Every pair sits inside two standard errors of zero."></div>
+    </div>
+  </div>
+
+  <p class="caveat">Families are machine-made ({{a4_review_same_punchline}} of {{a4_review_families}} audited shared one punchline), and family agreement is not the share of humour an idea causes.</p>
+
+  <p class="bridge">So if wording barely goes with the rating, can anyone, human or machine, tell the better version apart?</p>
+</div>

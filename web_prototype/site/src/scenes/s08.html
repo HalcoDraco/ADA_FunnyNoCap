@@ -1,0 +1,62 @@
+<div class="band-field s08-turn">
+  <div class="wrap s08-turn__in">
+    <svg class="s08-turn__coin" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="13.5"/><path d="M20 30 Q24 33.5 28.4 29.6 M19.5 18.6 L19.6 19.4 M28.4 18.4 L28.5 19.2"/></svg>
+    <p class="s08-turn__k">Rematch: you against the Model and the Coin</p>
+  </div>
+</div>
+<div class="wrap">
+  <h2 id="s08-title">A model picks the better-rated wording {{a6_acc_stylelm_orig}} of the time. A coin gets {{a6_chance}}.</h2>
+
+  <p class="lede prose">Your turn again, on the hard version. Each round shows two similar captions from one provisional joke family on the same drawing; pick the one the crowd liked more. Your opponents are a model trained on other drawings, which reads length, punctuation, word choice and how predictable the phrasing is, and a coin. Over {{a6_pairs_orig}} pairs on drawings it had never seen, the model was right {{a6_acc_stylelm_orig}} of the time (likely range {{a6_acc_stylelm_orig_ci}}), against {{a6_chance}} for the coin; models that read only the words or only the style were barely above the coin ({{a6_acc_tfidf_orig}}, {{a6_acc_style_orig}}). In these rounds the crowd's own gaps are only {{a6_game_vs_gap_range}} (post hoc), so do not be surprised if you feel like a coin.</p>
+
+  <div class="s08-arena">
+    <!-- the game -->
+    <div class="s08-game chart-panel" id="s08-game">
+      <div class="s08-game__top">
+        <h3 class="s08-h" id="s08-game-h">Rematch: one joke, two wordings</h3>
+        <p class="s08-round" id="s08-round"></p>
+      </div>
+      <ol class="s08-pips" id="s08-pips" aria-label="Your rounds so far"></ol>
+      <div class="s08-stage" id="s08-stage">
+        <p class="note">The rounds need JavaScript. The scoreboard still shows the Model against the Coin.</p>
+      </div>
+      <div class="s08-res" id="s08-res" aria-live="polite"></div>
+      <div class="s08-btns">
+        <button type="button" class="btn btn--primary" id="s08-next" hidden>Next round</button>
+        <button type="button" class="btn" id="s08-again" hidden>Play again</button>
+      </div>
+    </div>
+
+    <!-- the scoreboard -->
+    <div class="s08-board chart-panel" id="s08-board">
+      <h3 class="s08-h" id="s08-board-h">Scoreboard</h3>
+      <p class="note s08-board__sub">Share of rounds won, with a likely range.</p>
+      <p class="sr-only">The Coin's level is drawn as a dashed line across every row.</p>
+      <div class="s08-lanes" id="s08-lanes" role="group" aria-labelledby="s08-board-h">
+        <div class="s08-axis" id="s08-axis" aria-hidden="true"></div>
+        <div class="s08-overlay" aria-hidden="true"><span class="s08-coinline"></span></div>
+
+        <p class="s08-name s08-name--you">You</p>
+        <div class="s08-track s08-track--you" id="s08-you-track"><span class="s08-wh"></span><span class="s08-dot"></span></div>
+        <p class="s08-val s08-val--you" id="s08-you-val">Play a round to get on the board.</p>
+
+        <p class="s08-name">The Model</p>
+        <div class="s08-track s08-track--model" id="s08-model-track"><span class="s08-band"></span><span class="s08-dot"></span></div>
+        <p class="s08-val">{{a6_acc_stylelm_orig}}, likely range {{a6_acc_stylelm_orig_ci}}, over {{a6_pairs_orig}} pairs</p>
+
+        <p class="s08-name">The Coin</p>
+        <div class="s08-track s08-track--coin" id="s08-coin-track"><span class="s08-coin"></span></div>
+        <p class="s08-val">{{a6_chance}}, every time, in the long run</p>
+
+        <p class="s08-name s08-name--crowd">Coin players <span class="s08-sim">simulated</span></p>
+        <div class="s08-track s08-track--crowd" id="s08-crowd"></div>
+        <p class="s08-val" id="s08-crowd-val">Each one flips a coin every time you play a round.</p>
+      </div>
+      <p class="s08-sum" id="s08-sum" aria-live="polite"></p>
+    </div>
+  <p class="caveat s08-caveat">With only {{a6_game_vs_pairs}} rounds nobody can be told apart from a coin; {{a10_game_pairs_unchecked}} of the pairs come from an earlier family review we could not re-check, and the model's per-pair answers were not saved, so you face its overall score.</p>
+  </div>
+
+
+  <p class="bridge">The words inside a caption explain little. So we turned to the world outside it: the news.</p>
+</div>

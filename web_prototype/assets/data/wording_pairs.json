@@ -1,0 +1,232 @@
+{
+ "title": "Same words, with and without '!': exact-wording pairs from the 22 approximately uniform-exposure pools",
+ "selection_rule": "Fixed before looking at ratings: (1) the 22 approximately uniform-exposure pools (P2 reference set, EVEN_EXPOSURE_CONTESTS in src/data/nextml.py); (2) two captions of the same drawing whose words are identical after the project's normalize_caption (lower-case, punctuation removed), where exactly one of them contains '!'; (3) feature the 2 pairs with the largest smaller vote count (best measured). All 7 qualifying pairs are listed in all_pairs.",
+ "rating_definition": "Mean rating recomputed from raw counts: (1*not_funny + 2*somewhat_funny + 3*funny)/votes; se with NextML's formula, as in read_summary() in src/data/nextml.py (origin/roger/p3-preparation@f11858d).",
+ "why_not_predictability": "Caption-surprise scores (SmolLM2) live in the 5 GB feature bundle, which is not available locally, so no predictability pair was recomputed.",
+ "featured": [
+  {
+   "cartoon": 654,
+   "official_contest": 653,
+   "source_file": "data/raw/nextml/summaries/654_lil-KLUCB.csv",
+   "with_exclamation": {
+    "caption": "But I asked for tomato - not tornado - soup!",
+    "source_row": 4737,
+    "votes": 199,
+    "mean_rating": 1.2211,
+    "se": 0.0335
+   },
+   "without_exclamation": {
+    "caption": "But I asked for tomato, not tornado soup.",
+    "source_row": 1900,
+    "votes": 182,
+    "mean_rating": 1.3187,
+    "se": 0.0446
+   },
+   "gap_without_minus_with": 0.0976,
+   "se_of_gap": 0.0558,
+   "gap_in_se": 1.75,
+   "crowd_preferred": "without '!'"
+  },
+  {
+   "cartoon": 650,
+   "official_contest": 649,
+   "source_file": "data/raw/nextml/summaries/650_lil-KLUCB.csv",
+   "with_exclamation": {
+    "caption": "Weight, Weight, don't tell me!",
+    "source_row": 1153,
+    "votes": 147,
+    "mean_rating": 1.3673,
+    "se": 0.0572
+   },
+   "without_exclamation": {
+    "caption": "Weight, Weight - - don't tell me.",
+    "source_row": 2915,
+    "votes": 143,
+    "mean_rating": 1.2867,
+    "se": 0.0482
+   },
+   "gap_without_minus_with": -0.0806,
+   "se_of_gap": 0.0748,
+   "gap_in_se": -1.08,
+   "crowd_preferred": "with '!'"
+  }
+ ],
+ "all_pairs": [
+  {
+   "cartoon": 654,
+   "official_contest": 653,
+   "source_file": "data/raw/nextml/summaries/654_lil-KLUCB.csv",
+   "with_exclamation": {
+    "caption": "But I asked for tomato - not tornado - soup!",
+    "source_row": 4737,
+    "votes": 199,
+    "mean_rating": 1.2211,
+    "se": 0.0335
+   },
+   "without_exclamation": {
+    "caption": "But I asked for tomato, not tornado soup.",
+    "source_row": 1900,
+    "votes": 182,
+    "mean_rating": 1.3187,
+    "se": 0.0446
+   },
+   "gap_without_minus_with": 0.0976,
+   "se_of_gap": 0.0558,
+   "gap_in_se": 1.75,
+   "crowd_preferred": "without '!'"
+  },
+  {
+   "cartoon": 650,
+   "official_contest": 649,
+   "source_file": "data/raw/nextml/summaries/650_lil-KLUCB.csv",
+   "with_exclamation": {
+    "caption": "Weight, Weight, don't tell me!",
+    "source_row": 1153,
+    "votes": 147,
+    "mean_rating": 1.3673,
+    "se": 0.0572
+   },
+   "without_exclamation": {
+    "caption": "Weight, Weight - - don't tell me.",
+    "source_row": 2915,
+    "votes": 143,
+    "mean_rating": 1.2867,
+    "se": 0.0482
+   },
+   "gap_without_minus_with": -0.0806,
+   "se_of_gap": 0.0748,
+   "gap_in_se": -1.08,
+   "crowd_preferred": "with '!'"
+  },
+  {
+   "cartoon": 641,
+   "official_contest": 641,
+   "source_file": "data/raw/nextml/summaries/641_lil-KLUCB.csv",
+   "with_exclamation": {
+    "caption": "Hello ?...Bo Peep ?...I found your sheep !",
+    "source_row": 6895,
+    "votes": 164,
+    "mean_rating": 1.1951,
+    "se": 0.0366
+   },
+   "without_exclamation": {
+    "caption": "Hello, Bo Peep? I found your sheep",
+    "source_row": 7467,
+    "votes": 140,
+    "mean_rating": 1.1786,
+    "se": 0.0383
+   },
+   "gap_without_minus_with": -0.0166,
+   "se_of_gap": 0.053,
+   "gap_in_se": -0.31,
+   "crowd_preferred": "with '!'"
+  },
+  {
+   "cartoon": 652,
+   "official_contest": 651,
+   "source_file": "data/raw/nextml/summaries/652_lil-KLUCB.csv",
+   "with_exclamation": {
+    "caption": "Just my luck - I'm on a low carb diet!",
+    "source_row": 8465,
+    "votes": 136,
+    "mean_rating": 1.1691,
+    "se": 0.0355
+   },
+   "without_exclamation": {
+    "caption": "Just my luck..I’m on a low carb diet.",
+    "source_row": 5994,
+    "votes": 162,
+    "mean_rating": 1.2222,
+    "se": 0.0392
+   },
+   "gap_without_minus_with": 0.0531,
+   "se_of_gap": 0.0528,
+   "gap_in_se": 1.0,
+   "crowd_preferred": "without '!'"
+  },
+  {
+   "cartoon": 650,
+   "official_contest": 649,
+   "source_file": "data/raw/nextml/summaries/650_lil-KLUCB.csv",
+   "with_exclamation": {
+    "caption": "Wait Weight...don't tell me!",
+    "source_row": 3447,
+    "votes": 138,
+    "mean_rating": 1.2681,
+    "se": 0.0499
+   },
+   "without_exclamation": {
+    "caption": "Wait...Weight? Don’t tell me...",
+    "source_row": 1902,
+    "votes": 132,
+    "mean_rating": 1.3258,
+    "se": 0.0499
+   },
+   "gap_without_minus_with": 0.0576,
+   "se_of_gap": 0.0705,
+   "gap_in_se": 0.82,
+   "crowd_preferred": "without '!'"
+  },
+  {
+   "cartoon": 650,
+   "official_contest": 649,
+   "source_file": "data/raw/nextml/summaries/650_lil-KLUCB.csv",
+   "with_exclamation": {
+    "caption": "Now...take a deep breath!",
+    "source_row": 2788,
+    "votes": 141,
+    "mean_rating": 1.2908,
+    "se": 0.0478
+   },
+   "without_exclamation": {
+    "caption": "Now take a deep breath . . .",
+    "source_row": 2277,
+    "votes": 126,
+    "mean_rating": 1.3095,
+    "se": 0.0534
+   },
+   "gap_without_minus_with": 0.0187,
+   "se_of_gap": 0.0717,
+   "gap_in_se": 0.26,
+   "crowd_preferred": "without '!'"
+  },
+  {
+   "cartoon": 650,
+   "official_contest": 649,
+   "source_file": "data/raw/nextml/summaries/650_lil-KLUCB.csv",
+   "with_exclamation": {
+    "caption": "Weight . . . Weight . . . Don’t tell me!",
+    "source_row": 1067,
+    "votes": 115,
+    "mean_rating": 1.3739,
+    "se": 0.0623
+   },
+   "without_exclamation": {
+    "caption": "Weight, Weight - - don't tell me.",
+    "source_row": 2915,
+    "votes": 143,
+    "mean_rating": 1.2867,
+    "se": 0.0482
+   },
+   "gap_without_minus_with": -0.0872,
+   "se_of_gap": 0.0788,
+   "gap_in_se": -1.11,
+   "crowd_preferred": "with '!'"
+  }
+ ],
+ "summary": {
+  "pairs": 7,
+  "drawings": 4,
+  "without_rated_higher": 4,
+  "max_abs_gap_in_se": 1.75,
+  "mean_gap_without_minus_with": 0.0061
+ },
+ "caveats": [
+  "Post-hoc illustration, not part of the notebook analysis.",
+  "Every gap is under 2 standard errors: these pairs are within vote noise.",
+  "Versions also differ in other punctuation (commas, dashes, ellipses).",
+  "One word-key in drawing 650 appears in two pairs (same no-'!' caption)."
+ ],
+ "branch": "raw data local (untracked); code mirrors origin/roger/p3-preparation@f11858d",
+ "post_hoc": true
+}

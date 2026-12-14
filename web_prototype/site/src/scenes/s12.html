@@ -1,0 +1,78 @@
+<div class="wrap">
+  <p class="kicker">Methods, data and team</p>
+  <h2 id="s12-title">How we did it, who did it, and where to check every number.</h2>
+  <p class="lede prose">Tap any number on this page to see its source file and location. Here is how each chapter was tested.</p>
+
+  <div class="s12-acc s12-methods">
+    <h3 class="s12-acc__h">How each chapter was tested</h3>
+    <details class="s12-det">
+      <summary><span>Meet the data</span> <span class="s12-tag" data-nolint>results.ipynb §0 Meet the data</span></summary>
+      <p class="prose">Each caption's votes are averaged and compared only with captions for the same drawing. Of {{a2_course_pools}} pools, the {{a2_uniform_pools}} even contests carry the main results, the {{a2_uneven_pools}} uneven ones are a separate replication, and one random-allocation contest is a sanity check.</p>
+    </details>
+    <details class="s12-det">
+      <summary><span>The idea</span> <span class="s12-tag" data-nolint>results.ipynb §1 The idea</span></summary>
+      <p class="prose">For each caption, how close are its nearest neighbours in the same pool, by meaning (MiniLM) and by shared words (TF-IDF)? We correlated that with rating pool by pool, controlling for length and predictability. Image fit is CLIP similarity between drawing and caption.</p>
+    </details>
+    <details class="s12-det">
+      <summary><span>The wording</span> <span class="s12-tag" data-nolint>results.ipynb §2 The wording</span></summary>
+      <p class="prose">Similar captions form provisional joke families ({{a4_review_same_punchline}} of {{a4_review_families}} audited share a punchline). Inside families, {{a5_n_features}} wording features were fitted together, checked at stricter and looser cuts. A model trained on other drawings then picked the better caption of a pair on unseen drawings.</p>
+    </details>
+    <details class="s12-det">
+      <summary><span>The news</span> <span class="s12-tag" data-nolint>results.ipynb §3 The outside world</span></summary>
+      <p class="prose">A frozen list of {{a7_lexicon_topics}} Wikipedia topics tags news captions, which are compared with plain captions of the same drawing on rating and, at equal rating, on extreme votes, then checked with vote halves, simulated null contests, leave-outs, a stricter list and a placebo.</p>
+    </details>
+    <details class="s12-det">
+      <summary><span>The extension</span> <span class="s12-tag" data-nolint>Extension notebook (zhiqian_ch3_extension.ipynb)</span></summary>
+      <p class="prose">The same comparison over {{a8_n_contests}} contests, with {{a8_lex_topics}} dated topics and voting regimes tracked separately. Its {{a8_q4_checks_passed}} checks were fixed in advance; later additions, such as removing COVID jokes, are labelled post hoc.</p>
+    </details>
+  </div>
+
+  <div class="s12-credits">
+    <section class="s12-block" aria-labelledby="s12-data">
+      <h3 id="s12-data">Data credits</h3>
+      <p>Crowd ratings: NEXT/NextML data from The New Yorker Cartoon Caption Contest. Scene descriptions: Hessel et al. (2023). News topics and attention: Wikipedia Current events and pageviews. Drawings shown are contest drawings from the NextML dataset.</p>
+      <ul class="s12-links">
+        <li><a href="https://arxiv.org/abs/2406.10522">The NextML caption-contest dataset paper (arXiv)</a></li>
+        <li><a href="https://aclanthology.org/2023.acl-long.41/">Hessel et al., caption-contest annotations (ACL Anthology)</a></li>
+      </ul>
+    </section>
+    <section class="s12-block" aria-labelledby="s12-team">
+      <h3 id="s12-team">Team</h3>
+      <p class="s12-team">Roger Baiges, Pablo, Nathan, Zhihao Chen, Zhiqian Zhou.</p>
+      <h3 id="s12-code">Code</h3>
+      <p>Code and full analysis: results.ipynb in the project repository.</p>
+    </section>
+    <section class="s12-block s12-ai" aria-labelledby="s12-ai">
+      <h3 id="s12-ai">AI disclosure</h3>
+      <p>LLMs assisted with debugging, presentation, and code refinement. The authors take responsibility for the final work.</p>
+    </section>
+  </div>
+
+  <p class="caveat">Frozen pretrained models may have seen public captions, and all results are associations in past contests.</p>
+
+  <div class="s12-acc">
+    <details class="s12-det">
+      <summary><span>How to read the numbers</span></summary>
+      <dl class="s12-gloss">
+        <dt>z within drawing</dt>
+        <dd>How far a caption's average rating sits above or below the other captions for the same drawing, in units of that drawing's usual spread (shown as SD). Zero means exactly average; negative means below it.</dd>
+        <dt>pp (percentage points)</dt>
+        <dd>The plain difference between two percentages. When news captions get {{a7_matched_topical_somewhat_funny}} 'somewhat funny' votes and plain ones {{a7_matched_plain_somewhat_funny}}, the difference is {{a7_extreme_gap_pp}}.</dd>
+        <dt>ρ (rho)</dt>
+        <dd>A rank correlation: zero means no link, one a perfect match in rank order, negative values opposite directions. We report the typical ρ across drawings.</dd>
+        <dt>Likely range</dt>
+        <dd>A conventional confidence interval: the range of values compatible with the data, given how much results vary across drawings or contests.</dd>
+        <dt>Post hoc</dt>
+        <dd>An analysis added after we had seen the results. Treat it as a lead, not a finding.</dd>
+      </dl>
+    </details>
+    <details class="s12-det" id="s12-index">
+      <summary><span>Every number on this page, with its source</span></summary>
+      <p class="s12-hint">Each row gives the file and the exact place (notebook cell, table row or JSON key) the number was read from, and the git branch of the project repository. Select a number to open the same card you get from the text.</p>
+      {{@facts_table}}
+    </details>
+  </div>
+
+  <p class="bridge">Want a rematch? Play the first game again.</p>
+  <p><a class="btn" href="#s00">Play the first game again <span aria-hidden="true">&#8593;</span></a></p>
+</div>

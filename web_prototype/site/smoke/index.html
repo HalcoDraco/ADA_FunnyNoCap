@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Frame smoke test</title>
+<meta name="claude:search" content="A throw-away technical test page that reports whether relative data and image files, web fonts and scroll observers work inside the artifact frame. It prints a short list of pass or fail lines. Plain text on a light or dark background.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark}body{margin:0;font:16px/1.5 Figtree,system-ui,sans-serif;padding:16px;background:light-dark(#F4F6F8,#15171B);color:light-dark(#16181C,#E9ECF1)}
+#log{position:sticky;top:0;background:inherit;border-bottom:1px solid #888;padding:8px 0;white-space:pre-wrap;font-size:15px}.step{min-height:70vh;border-top:1px dashed #888;padding-top:8px}.step.on{font-weight:600}img{max-width:100%;width:240px}</style></head>
+<body><h1>Frame smoke test</h1><div id="log">running…</div><img id="im" src="img/t.jpg" alt="test drawing" width="480" height="307">
+<div class="step">Step A</div><div class="step">Step B</div><div class="step">Step C</div><div class="step">Step D (end)</div>
+<script>{
+const L=[];const out=()=>document.getElementById('log').textContent=L.join('\n');
+const add=s=>{L.push(s);out();};
+add('location: '+location.href.replace(/[?#].*$/,''));
+fetch('data/t.json').then(r=>r.json().then(j=>add('fetch data/t.json: HTTP '+r.status+' '+JSON.stringify(j)))).catch(e=>add('fetch FAILED: '+e.message));
+const im=document.getElementById('im');const ic=()=>add('img naturalWidth: '+im.naturalWidth+(im.naturalWidth?' (ok)':' (FAILED)'));
+if(im.complete)ic();else{im.onload=ic;im.onerror=()=>add('img FAILED to load');}
+document.fonts.ready.then(()=>add('font Figtree loaded: '+document.fonts.check('16px Figtree')));
+add('innerHeight '+innerHeight+' vs scrollHeight '+document.documentElement.scrollHeight+(innerHeight>=document.documentElement.scrollHeight-4?'  -> frame sized to content (no internal scroll)':'  -> frame scrolls internally'));
+let io=null;try{io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('on');add('IO(root:document) step in view: '+e.target.textContent+' at scrollY '+Math.round(scrollY));}},{root:document,rootMargin:'-50% 0px -50% 0px'});document.querySelectorAll('.step').forEach(s=>io.observe(s));add('IO root:document supported');}catch(e){add('IO root:document NOT supported: '+e.message);}
+}</script></body></html>

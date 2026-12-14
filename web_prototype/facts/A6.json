@@ -1,0 +1,426 @@
+[
+ {
+  "id": "a6_acc_tfidf_orig",
+  "value": 50.64087989,
+  "unit": "%",
+  "label": "TF-IDF held-out pair accuracy, 22 approximately uniform drawings (mean of per-drawing accuracies)",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[0].accuracy = 0.5064087989",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_acc_style_orig",
+  "value": 51.18150773,
+  "unit": "%",
+  "label": "Style (14 surface features) held-out pair accuracy, 22 uniform drawings",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[1].accuracy = 0.5118150773",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_acc_stylelm_orig",
+  "value": 53.75380009,
+  "unit": "%",
+  "label": "Style + LM held-out pair accuracy, 22 uniform drawings (notebook rounds to 53.8%)",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[2].accuracy = 0.5375380009; also results.ipynb cell 49 and 63 outputs",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_acc_stylelm_orig_ci",
+  "value": [
+   52.2,
+   55.3
+  ],
+  "unit": "%",
+  "label": "Approximate 95% interval across the 22 drawings, Style + LM (t interval on per-drawing accuracies)",
+  "source_file": "results.ipynb",
+  "locator": "cell 49 output (analysis.mean_interval)",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_gain_lm_orig",
+  "value": 2.57,
+  "unit": "percentage points",
+  "label": "Paired change from adding the 3 language scores (Style + LM minus Style), uniform group",
+  "source_file": "results.ipynb",
+  "locator": "cell 49 output",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_gain_lm_orig_ci",
+  "value": [
+   0.83,
+   4.31
+  ],
+  "unit": "percentage points",
+  "label": "Paired 95% interval of that change",
+  "source_file": "results.ipynb",
+  "locator": "cell 49 output",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_pairs_orig",
+  "value": 11137,
+  "unit": "pairs",
+  "label": "Held-out within-family pairs, uniform group (all 22 test folds summed)",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[0..2].pairs",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_pools_orig",
+  "value": 22,
+  "unit": "drawings",
+  "label": "Test drawings, uniform group, leave-one-drawing-out (train on 21, test on 1)",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[0].pools; methods.original_prediction",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_acc_tfidf_ext",
+  "value": 50.93234596,
+  "unit": "%",
+  "label": "TF-IDF accuracy, predominantly uneven-exposure pools (extension)",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[3].accuracy",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_acc_style_ext",
+  "value": 52.11695757,
+  "unit": "%",
+  "label": "Style accuracy, extension pools",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[4].accuracy",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_acc_stylelm_ext",
+  "value": 52.39211958,
+  "unit": "%",
+  "label": "Style + LM accuracy, extension pools (notebook: 52.4%)",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[5].accuracy; results.ipynb cell 48 markdown, cell 63 output",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_pairs_ext",
+  "value": 169089,
+  "unit": "pairs",
+  "label": "Held-out pairs, extension pools",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[3..5].pairs",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_pools_ext",
+  "value": 356,
+  "unit": "pools",
+  "label": "Extension pools evaluated (two lack complete scene scores, one has no eligible non-tied family pair)",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[5].pools; cell 48 markdown",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_acc_stylelm_ext_onerow",
+  "value": 52.779346909,
+  "unit": "%",
+  "label": "Style + LM, extension, keeping one row per exact caption text (sensitivity; 155,760 pairs)",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "repeated_text_sensitivity.prediction_one_row_per_text[2]",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_acc_tfidf_540",
+  "value": 52.58397933,
+  "unit": "%",
+  "label": "TF-IDF accuracy on contest 540 (random sampling; sanity check only, trained on the uniform group)",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[6].accuracy",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_acc_style_540",
+  "value": 54.52196382,
+  "unit": "%",
+  "label": "Style accuracy on contest 540 (sanity check only)",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[7].accuracy",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_acc_stylelm_540",
+  "value": 47.54521964,
+  "unit": "%",
+  "label": "Style + LM accuracy on contest 540 (sanity check only; one drawing)",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[8].accuracy",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_pairs_540",
+  "value": 387,
+  "unit": "pairs",
+  "label": "Held-out pairs, contest 540",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "prediction[6..8].pairs",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_chance",
+  "value": 50,
+  "unit": "%",
+  "label": "Accuracy of guessing (dashed line)",
+  "source_file": "results.ipynb",
+  "locator": "cell 48 markdown",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_clear_tfidf",
+  "value": 56.7,
+  "unit": "%",
+  "label": "TF-IDF accuracy on 'clearer pairs' (z gap > 2 SE of the gap), uniform group, same models not retrained",
+  "source_file": "reports/figures/project/10_prediction.svg",
+  "locator": "text_ '56.7%' annotation, right panel",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_clear_style",
+  "value": 54.7,
+  "unit": "%",
+  "label": "Style accuracy on clearer pairs, uniform group",
+  "source_file": "reports/figures/project/10_prediction.svg",
+  "locator": "'54.7%' annotation, right panel",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_clear_stylelm",
+  "value": 57.4,
+  "unit": "%",
+  "label": "Style + LM accuracy on clearer pairs, uniform group",
+  "source_file": "reports/figures/project/10_prediction.svg",
+  "locator": "'57.4%' annotation (text_22), right panel",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_clear_tfidf_ci",
+  "value": [
+   52.0,
+   61.4
+  ],
+  "unit": "%",
+  "label": "Approx. 95% interval, TF-IDF clearer pairs, read from errorbar coordinates (method checked: reproduces cell 49's [52.2, 55.3] for Style + LM all pairs)",
+  "source_file": "reports/figures/project/10_prediction.svg",
+  "locator": "LineCollection_4 x-coords mapped with xtick_6 (40) and xtick_10 (80)",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": true
+ },
+ {
+  "id": "a6_clear_style_ci",
+  "value": [
+   50.3,
+   59.0
+  ],
+  "unit": "%",
+  "label": "Approx. 95% interval, Style clearer pairs (from SVG errorbar)",
+  "source_file": "reports/figures/project/10_prediction.svg",
+  "locator": "LineCollection_5",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": true
+ },
+ {
+  "id": "a6_clear_stylelm_ci",
+  "value": [
+   54.9,
+   59.9
+  ],
+  "unit": "%",
+  "label": "Approx. 95% interval, Style + LM clearer pairs (from SVG errorbar)",
+  "source_file": "reports/figures/project/10_prediction.svg",
+  "locator": "LineCollection_6",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": true
+ },
+ {
+  "id": "a6_all_tfidf_ci",
+  "value": [
+   49.8,
+   51.5
+  ],
+  "unit": "%",
+  "label": "Approx. 95% interval, TF-IDF all pairs (from SVG errorbar): includes 50%",
+  "source_file": "reports/figures/project/10_prediction.svg",
+  "locator": "LineCollection_1",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": true
+ },
+ {
+  "id": "a6_all_style_ci",
+  "value": [
+   49.8,
+   52.5
+  ],
+  "unit": "%",
+  "label": "Approx. 95% interval, Style all pairs (from SVG errorbar): includes 50%",
+  "source_file": "reports/figures/project/10_prediction.svg",
+  "locator": "LineCollection_2",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": true
+ },
+ {
+  "id": "a6_max_pairs_per_family",
+  "value": 10,
+  "unit": "pairs",
+  "label": "At most 10 sampled pairs per family (seed 42); ties excluded (gap must be > 0)",
+  "source_file": "src/models/project_analysis.py",
+  "locator": "prediction(): same_joke_pairs(..., max_per_cluster=10, seed=42); wording.py same_joke_pairs",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_tfidf_max_features",
+  "value": 12000,
+  "unit": "features",
+  "label": "TF-IDF vocabulary cap (word 1-2 grams, min_df=3, sublinear tf), fitted on training drawings only",
+  "source_file": "src/models/project_analysis.py",
+  "locator": "prediction(): TfidfVectorizer(ngram_range=(1,2), sublinear_tf=True, min_df=3, max_features=12000)",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_n_style_features",
+  "value": 14,
+  "unit": "features",
+  "label": "Surface features in 'Style'",
+  "source_file": "results.ipynb",
+  "locator": "cell 39/46 markdown; wording.py FEATURES minus LM_FEATURES",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_n_lm_features",
+  "value": 3,
+  "unit": "features",
+  "label": "Language scores added in 'Style + LM' (surprisal, end_surprisal, scene_fit from SmolLM2)",
+  "source_file": "src/models/project_analysis.py",
+  "locator": "LM_FEATURES",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_family_cut_quantile",
+  "value": 0.9,
+  "unit": "quantile",
+  "label": "Main family cut: 90th percentile of nearest-neighbour MiniLM similarity (1000 captions per uniform drawing), average-linkage cosine tree",
+  "source_file": "src/models/project_analysis.py",
+  "locator": "calibration(): quantiles Primary=.90; families()",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_ext_folds",
+  "value": 5,
+  "unit": "folds",
+  "label": "Extension pools use five grouped folds; identical images share a fold",
+  "source_file": "reports/ch12_replication.json",
+  "locator": "methods.extension_prediction; known_identical_images",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_game_hook_pairs",
+  "value": 4,
+  "unit": "pairs",
+  "label": "Hook-game rounds (same drawing, mean gap >= 0.25, both >= 100 votes)",
+  "source_file": "ch3_website_artifact/assets/data/game_pairs.json",
+  "locator": "hook_pairs",
+  "branch": "local raw data; built by A6",
+  "post_hoc": true
+ },
+ {
+  "id": "a6_game_vs_pairs",
+  "value": 7,
+  "unit": "pairs",
+  "label": "Vs-model rounds (within reviewed families, uniform drawings)",
+  "source_file": "ch3_website_artifact/assets/data/game_pairs.json",
+  "locator": "vs_model_pairs",
+  "branch": "local raw data; built by A6",
+  "post_hoc": true
+ },
+ {
+  "id": "a6_game_vs_gap_range",
+  "value": [
+   0.06,
+   0.215
+  ],
+  "unit": "rating points (1-3 scale)",
+  "label": "Mean-rating gaps of the 7 vs-model pairs: none reaches 0.25",
+  "source_file": "ch3_website_artifact/assets/data/game_pairs.json",
+  "locator": "vs_model_pairs[].mean_gap",
+  "branch": "local raw data; built by A6",
+  "post_hoc": true
+ },
+ {
+  "id": "a6_game_vs_clearer",
+  "value": 3,
+  "unit": "pairs of 7",
+  "label": "Vs-model pairs that meet the notebook's clearer-pair rule (z gap > 2 SE)",
+  "source_file": "ch3_website_artifact/assets/data/game_pairs.json",
+  "locator": "vs_model_pairs[].clearer_pair_notebook_rule",
+  "branch": "local raw data; built by A6",
+  "post_hoc": true
+ },
+ {
+  "id": "a6_game_vs_shorter_wins",
+  "value": 3,
+  "unit": "pairs of 7",
+  "label": "Vs-model pairs where the shorter caption won (keep-it-short heuristic scores 3/7)",
+  "source_file": "ch3_website_artifact/assets/data/game_pairs.json",
+  "locator": "vs_model_pairs[].shorter_caption_wins",
+  "branch": "local raw data; built by A6",
+  "post_hoc": true
+ },
+ {
+  "id": "a6_game_636_top",
+  "value": 1.66,
+  "unit": "mean rating (1-3)",
+  "label": "636 top caption 'Yes, we all had the potato salad. Why?' (397 votes: 219/94/84)",
+  "source_file": "data/raw/nextml/summaries/636_lil-KLUCB.csv",
+  "locator": "row 0; recomputed mean 1.6599",
+  "branch": "local raw data",
+  "post_hoc": false
+ },
+ {
+  "id": "a6_within_family_r2_orig",
+  "value": 0.017,
+  "unit": "R2",
+  "label": "Within-family R2 of wording features, uniform group (bridge from Ch2 wording)",
+  "source_file": "results.ipynb",
+  "locator": "cell 63 output",
+  "branch": "origin/roger/p3-preparation (f11858d)",
+  "post_hoc": false
+ }
+]

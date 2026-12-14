@@ -1,0 +1,43 @@
+<div class="wrap">
+  <p class="kicker">Advice one: keep it short</p>
+  <h2 id="s05-title">Long captions rate lower: the longest tenth sits below its drawing's average in {{a2_longest_below_avg}} of {{a2_course_pools}} pools.</h2>
+
+  <div class="chart-panel s05-panel" id="s05-panel">
+    <div class="s05-guess">
+      <label class="s05-q" for="s05-range">Guess first: in how many of the {{a2_course_pools}} pools do the longest captions score below average? Drag the slider.</label>
+      <div class="s05-guess__row">
+        <input type="range" id="s05-range" class="s05-range" min="0" step="1" value="0" disabled>
+        <output class="s05-out" id="s05-out" for="s05-range">?</output>
+      </div>
+      <div class="s05-guess__btns">
+        <button class="btn btn--primary" id="s05-lock" type="button" disabled>Lock in my guess</button>
+        <button class="linkish" id="s05-skip" type="button">Skip, just show me</button>
+      </div>
+    </div>
+
+    <div class="s05-stage">
+      <div class="s05-top">
+        <p class="s05-counter" id="s05-counter" aria-hidden="true"></p>
+        <div class="s05-toggle" role="group" aria-label="Which length group">
+          <button class="btn s05-g" type="button" data-g="longest_z" aria-pressed="true">Longest tenth</button>
+          <button class="btn s05-g" type="button" data-g="shortest_z" aria-pressed="false">Shortest tenth</button>
+        </div>
+      </div>
+      <p class="s05-src"><span class="badge">website recomputation</span> Per-pool values recomputed from the raw files with the project code; they reproduce the notebook's counts.</p>
+      <div class="s05-box" id="s05-box">
+        <p class="note s05-nojs">The strip needs JavaScript; the headline and text carry the finding.</p>
+      </div>
+      <div class="s05-tally" id="s05-tally" aria-hidden="true"></div>
+      <div class="s05-readout" id="s05-readout"></div>
+      <p class="sr-only" id="s05-live" aria-live="polite"></p>
+      <div class="sr-only"><table id="s05-table"></table></div>
+    </div>
+  </div>
+
+  <div class="s05-body">
+    <p>On the Reaper drawing, the longest tenth of captions scores {{a2_c636_longest_z}} relative to the drawing's average. Zoom out, and the same happens almost everywhere: the longest tenth falls below its pool's average in {{a2_longest_below_avg}} of {{a2_course_pools}} pools, including {{a10_longest_below_uniform}} even contests and {{a10_longest_below_uneven}} uneven ones. In the even contests the longest group averages {{a2_longest_z_uniform}}. The shortest captions, though, are only about average: rambling tends to go with doing worse, but brevity alone is no guarantee.</p>
+  </div>
+
+  <p class="caveat">We compared different captions, not one caption before and after trimming, so this does not show that cutting words would help.</p>
+  <p class="bridge">Length goes with rating at the long end. Next we looked at the idea itself: does it pay to stand out?</p>
+</div>

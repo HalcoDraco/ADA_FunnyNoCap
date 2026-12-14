@@ -1,0 +1,1039 @@
+[
+ {
+  "id": "a7_contests",
+  "value": 22,
+  "unit": "contests",
+  "label": "Uniform contests in the Ch3 core (Oct 2018-Apr 2019)",
+  "source_file": "W/facts/A7_derived/A7_per_contest.csv (A7_compute.py: repo estimators on data/raw summaries)",
+  "locator": "rows",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_captions",
+  "value": 137879,
+  "unit": "captions",
+  "label": "Captions in the 22 core contests",
+  "source_file": "reports/ch3_checks/summary.md",
+  "locator": "Caption counts table, main, captions",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_window_span",
+  "value": "2018-10-08 to 2019-04-14",
+  "unit": "dates",
+  "label": "Span of the 22 assumed submission windows (UTC dates)",
+  "source_file": "reports/ch3_checks/attention/summary.md",
+  "locator": "header line",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_votes_per_caption_median",
+  "value": 171,
+  "unit": "votes",
+  "label": "Median votes per caption (mean about 194)",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 89 markdown; recomputed by A7 (median 171, mean 193.6)",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_lexicon_topics",
+  "value": 20,
+  "unit": "topics",
+  "label": "Topics in the frozen lexicon",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 36 output (TOPICS table; kind counts)",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_lexicon_news_events",
+  "value": 11,
+  "unit": "topics",
+  "label": "Dated news-event topics",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 36 output: news_event 11",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_lexicon_politics",
+  "value": 4,
+  "unit": "topics",
+  "label": "Persistent-politics topics",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 36 output: persistent_politics 4",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_lexicon_issues",
+  "value": 2,
+  "unit": "topics",
+  "label": "Persistent-issue topics (climate, #MeToo)",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 36 output: persistent_issue 2",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_lexicon_controls",
+  "value": 3,
+  "unit": "topics",
+  "label": "Non-news control topics (Game of Thrones, dating apps, Amazon)",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 36 output: brand 2 + pop_culture 1",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_lexicon_frozen_on",
+  "value": "2026-11-05",
+  "unit": "date",
+  "label": "Lexicon v1 frozen on (before ratings were read for tests)",
+  "source_file": "data/lexicon/world_topics_v1.json",
+  "locator": "key frozen_on",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_lexicon_candidates",
+  "value": 43,
+  "unit": "topics",
+  "label": "Candidate topics from Wikipedia before crossing with captions",
+  "source_file": "reports/ch3_world_report.md",
+  "locator": "What was done, World (§2)",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_topical_captions",
+  "value": 3597,
+  "unit": "captions",
+  "label": "Topical captions (news, politics, issues)",
+  "source_file": "reports/ch3_checks/summary.md",
+  "locator": "Caption counts, main, topical",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_topical_share",
+  "value": 2.61,
+  "unit": "%",
+  "label": "Share of captions that are topical",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 68 output: 3597 (2.6%)",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_image_triggered_share",
+  "value": 54.2,
+  "unit": "%",
+  "label": "Share of topical captions prompted by the drawing (image-triggered)",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 68 output: image-triggered 1948 (54%)",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_image_triggered_captions",
+  "value": 1948,
+  "unit": "captions",
+  "label": "Image-triggered topical captions",
+  "source_file": "reports/ch3_checks/summary.md",
+  "locator": "Caption counts, main, image",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_free_captions",
+  "value": 1649,
+  "unit": "captions",
+  "label": "Free topical captions (not prompted by the drawing)",
+  "source_file": "reports/ch3_checks/summary.md",
+  "locator": "Caption counts, main, free",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_share_in_3_cartoons",
+  "value": 54,
+  "unit": "%",
+  "label": "Share of topical captions in contests 647/653/654 (shredder, soup tornado, Earth debate)",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 68 output",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_image_pairs",
+  "value": 17,
+  "unit": "pairs",
+  "label": "Topic-contest pairs flagged image-triggered (14 topical + 3 control) in 9 contests",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 62 output",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_max_topical_share_contest",
+  "value": 647,
+  "unit": "contest",
+  "label": "Contest with the highest topical share (paper shredder, 22.3%)",
+  "source_file": "W/facts/A7_derived/A7_per_contest.csv (A7_compute.py: repo estimators on data/raw summaries)",
+  "locator": "topical_share max",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_max_topical_share",
+  "value": 22.3,
+  "unit": "%",
+  "label": "Highest topical share in a contest (647)",
+  "source_file": "W/facts/A7_derived/A7_per_contest.csv (A7_compute.py: repo estimators on data/raw summaries)",
+  "locator": "official 647, topical_share",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_min_topical_share",
+  "value": 0.27,
+  "unit": "%",
+  "label": "Lowest topical share in a contest (655)",
+  "source_file": "W/facts/A7_derived/A7_per_contest.csv (A7_compute.py: repo estimators on data/raw summaries)",
+  "locator": "official 655, topical_share",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_trump_contests",
+  "value": 22,
+  "unit": "contests",
+  "label": "Contests with at least one Trump caption",
+  "source_file": "W/facts/A7_derived/A7_topic_counts_by_contest.csv",
+  "locator": "column trump > 0",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_trump_captions",
+  "value": 964,
+  "unit": "captions",
+  "label": "Trump-tagged captions (removed in the without-Trump check)",
+  "source_file": "reports/ch3_world_report.md",
+  "locator": "Robustness, without trump",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_shutdown_peak_captions",
+  "value": 26,
+  "unit": "captions",
+  "label": "Most shutdown captions in one contest (645, window Dec 31-Jan 6)",
+  "source_file": "W/facts/A7_derived/A7_topic_counts_by_contest.csv",
+  "locator": "official 645, shutdown",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_validation_sample",
+  "value": 877,
+  "unit": "captions",
+  "label": "Stratified validation sample labelled blind by two annotators",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 51 output",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_precision",
+  "value": 0.938,
+  "unit": "",
+  "label": "Lexicon precision vs blind human labels (pooled, all 20 topics)",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 87 output: Human labels / Frozen / Precision",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_recall",
+  "value": 0.857,
+  "unit": "",
+  "label": "Lexicon recall vs human labels (in-sample, optimistic)",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 87 output: Human labels / Frozen / Recall",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_precision_ci_bootstrap",
+  "value": [
+   0.9,
+   0.97
+  ],
+  "unit": "",
+  "label": "Precision 95% bootstrap interval",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 87 output: All topics bootstrap",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_recall_ci_jeffreys",
+  "value": [
+   0.52,
+   0.861
+  ],
+  "unit": "",
+  "label": "Recall 95% Jeffreys interval (allows misses in the untagged stratum)",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 87 output: All topics jeffreys",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_precision_topical_only",
+  "value": 0.921,
+  "unit": "",
+  "label": "Precision, 17 topical topics only",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 87 output: Topical only",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_recall_topical_only",
+  "value": 0.823,
+  "unit": "",
+  "label": "Recall, 17 topical topics only",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 87 output: Topical only",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_kappa_annotators",
+  "value": 0.989,
+  "unit": "Cohen's kappa",
+  "label": "Agreement between the two human annotators",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 87 printed: Annotator 1 vs 2",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_kappa_llm_human",
+  "value": 0.976,
+  "unit": "Cohen's kappa",
+  "label": "Agreement of LLM draft labels with final human labels",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 87 printed: LLM vs final human",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_annotator_disagreements",
+  "value": 8,
+  "unit": "captions",
+  "label": "Annotator disagreements adjudicated together",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 87 printed",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_precision_before_fixes",
+  "value": 0.926,
+  "unit": "",
+  "label": "Precision before post-validation fixes (human labels)",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 87 output: Human labels / Before fixes",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_recall_before_fixes",
+  "value": 0.689,
+  "unit": "",
+  "label": "Recall before post-validation fixes (human labels)",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 87 output: Human labels / Before fixes",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_trump_precision",
+  "value": 0.76,
+  "unit": "",
+  "label": "Precision of the least precise topic, trump",
+  "source_file": "reports/ch3_world_report.md",
+  "locator": "Human validation row",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_rating_gap_sd",
+  "value": 0.0608084,
+  "unit": "SD",
+  "label": "Topical minus plain mean rating z, per contest averaged",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "main,full,z,topical,mean",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_rating_gap_ci",
+  "value": [
+   -0.08,
+   0.202
+  ],
+  "unit": "SD",
+  "label": "95% CI of the rating gap",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "main,full,z,topical,low/high",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_rating_above",
+  "value": 11,
+  "unit": "of 22 contests",
+  "label": "Contests where topical captions are rated above plain",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "main,full,z,topical,above",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_rating_holm_p",
+  "value": 1.0,
+  "unit": "p",
+  "label": "Holm-adjusted Wilcoxon p for the rating gap",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "main,full,z,topical,p",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_score_extreme_spearman",
+  "value": -0.85,
+  "unit": "Spearman rho",
+  "label": "Rank correlation of mean rating and extreme-vote share (all captions)",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 78 output",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_extreme_gap_pp",
+  "value": 1.394,
+  "unit": "pp",
+  "label": "Extra extreme-vote share of topical captions at equal rating (20 score bins)",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "main,full,polar_matched,topical,mean x100",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_extreme_gap_ci_pp",
+  "value": [
+   1.074,
+   1.713
+  ],
+  "unit": "pp",
+  "label": "95% CI of the extreme-vote gap",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "main,full,polar_matched,topical,low/high",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_extreme_gap_above",
+  "value": 22,
+  "unit": "of 22 contests",
+  "label": "Contests where topical captions get more extreme votes at equal rating",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "main,full,polar_matched,topical,above",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_extreme_gap_holm_p",
+  "value": 2.38419e-06,
+  "unit": "p",
+  "label": "Holm-adjusted Wilcoxon p (sign test equal)",
+  "source_file": "reports/ch3_checks/formal_tests.csv",
+  "locator": "main,polar_matched,topical,p_wilcoxon_holm",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_extreme_gap_quadratic_pp",
+  "value": 1.396,
+  "unit": "pp",
+  "label": "Same gap with a within-contest quadratic rating adjustment",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "main,full,polar_adjusted,topical,mean x100",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_matched_topical_not_funny",
+  "value": 78.91,
+  "unit": "%",
+  "label": "Share of 'not funny' (1) votes, topical captions, at matched rating (A7 derivation)",
+  "source_file": "W/facts/A7_derived/A7_matched_vote_shares_by_contest.csv",
+  "locator": "column mean of sh_not_funny_topical",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_matched_topical_somewhat_funny",
+  "value": 15.31,
+  "unit": "%",
+  "label": "Share of 'somewhat funny' (2) votes, topical captions, at matched rating (A7 derivation)",
+  "source_file": "W/facts/A7_derived/A7_matched_vote_shares_by_contest.csv",
+  "locator": "column mean of sh_somewhat_funny_topical",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_matched_topical_funny",
+  "value": 5.79,
+  "unit": "%",
+  "label": "Share of 'funny' (3) votes, topical captions, at matched rating (A7 derivation)",
+  "source_file": "W/facts/A7_derived/A7_matched_vote_shares_by_contest.csv",
+  "locator": "column mean of sh_funny_topical",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_matched_plain_not_funny",
+  "value": 78.21,
+  "unit": "%",
+  "label": "Share of 'not funny' (1) votes, plain captions, at matched rating (A7 derivation)",
+  "source_file": "W/facts/A7_derived/A7_matched_vote_shares_by_contest.csv",
+  "locator": "column mean of sh_not_funny_plain",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_matched_plain_somewhat_funny",
+  "value": 16.7,
+  "unit": "%",
+  "label": "Share of 'somewhat funny' (2) votes, plain captions, at matched rating (A7 derivation)",
+  "source_file": "W/facts/A7_derived/A7_matched_vote_shares_by_contest.csv",
+  "locator": "column mean of sh_somewhat_funny_plain",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_matched_plain_funny",
+  "value": 5.08,
+  "unit": "%",
+  "label": "Share of 'funny' (3) votes, plain captions, at matched rating (A7 derivation)",
+  "source_file": "W/facts/A7_derived/A7_matched_vote_shares_by_contest.csv",
+  "locator": "column mean of sh_funny_plain",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_matched_mean_rating",
+  "value": [
+   1.2688,
+   1.2687
+  ],
+  "unit": "rating 1-3",
+  "label": "Mean rating of topical vs matched plain captions (A7 derivation; equal by design)",
+  "source_file": "W/facts/A7_derived/A7_matched_vote_shares_by_contest.csv",
+  "locator": "score_topical / score_plain",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_raw_somewhat_plain",
+  "value": 16.6,
+  "unit": "%",
+  "label": "Unmatched 'somewhat funny' share, plain captions",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 76 output",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_raw_somewhat_topical",
+  "value": 15.3,
+  "unit": "%",
+  "label": "Unmatched 'somewhat funny' share, topical captions",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 76 output",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_contest_gap_max",
+  "value": [
+   636,
+   2.88
+  ],
+  "unit": "contest, pp",
+  "label": "Largest per-contest gap: 636 (the hero drawing; only 24 topical captions)",
+  "source_file": "W/facts/A7_derived/A7_per_contest.csv (A7_compute.py: repo estimators on data/raw summaries)",
+  "locator": "polar_matched max",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_contest_gap_min",
+  "value": [
+   653,
+   0.21
+  ],
+  "unit": "contest, pp",
+  "label": "Smallest per-contest gap (still positive): 653",
+  "source_file": "W/facts/A7_derived/A7_per_contest.csv (A7_compute.py: repo estimators on data/raw summaries)",
+  "locator": "polar_matched min",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_split_halves_pp",
+  "value": 1.371,
+  "unit": "pp",
+  "label": "Gap with rating and extreme share from disjoint vote halves (200 replicates)",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "main,split,polar_matched,topical,mean",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_split_halves_range_pp",
+  "value": [
+   1.2,
+   1.556
+  ],
+  "unit": "pp",
+  "label": "2.5-97.5% over split replicates",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "main,split,...,low/high",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_split_halves_above",
+  "value": [
+   21,
+   18,
+   22
+  ],
+  "unit": "contests (median, min, max)",
+  "label": "Contests above plain with split halves",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "main,split,polar_matched,topical,above/above_min/above_max",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_null_mean_pp",
+  "value": 0.0028,
+  "unit": "pp",
+  "label": "Mean gap in 200 simulations with no topical effect",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "main,null_model,polar_matched,topical,mean",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_null_p",
+  "value": 0.00497512,
+  "unit": "p",
+  "label": "Share of null simulations >= observed (1/201, the floor)",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "main,null_model,polar_matched,topical,p",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_null_planted_pp",
+  "value": 1.388,
+  "unit": "pp",
+  "label": "Recovered gap when +1.4 pp is planted",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "main,null_planted,polar_matched,topical,mean",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_no_dominant_pp",
+  "value": 1.534,
+  "unit": "pp",
+  "label": "Gap without contests 647/653/654 (19/19 above)",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "no_dominant,full,polar_matched,topical",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_no_trump_pp",
+  "value": 1.015,
+  "unit": "pp",
+  "label": "Gap without Trump captions (21/22 above)",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "no_trump,full,polar_matched,topical",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_strict_pp",
+  "value": 1.421,
+  "unit": "pp",
+  "label": "Gap with the strict lexicon (22/22)",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "strict,full,polar_matched,topical",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_length_adjusted",
+  "value": 0.014,
+  "unit": "fraction (1.4 pp)",
+  "label": "Gap after also removing a quadratic in word count (22/22)",
+  "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+  "locator": "cell 81 output: topical all mean 0.014",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_kind_persistent_politics_pp",
+  "value": 1.77,
+  "unit": "pp",
+  "label": "Gap for persistent_politics (22/22 contests)",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "main_by_kind,full,polar_matched,persistent_politics",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_kind_news_event_pp",
+  "value": 1.24,
+  "unit": "pp",
+  "label": "Gap for news_event (18/20 contests)",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "main_by_kind,full,polar_matched,news_event",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_kind_persistent_issue_pp",
+  "value": 0.52,
+  "unit": "pp",
+  "label": "Gap for persistent_issue (13/16 contests)",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "main_by_kind,full,polar_matched,persistent_issue",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_controls_free_pp",
+  "value": 0.48,
+  "unit": "pp",
+  "label": "Gap for free non-news controls (14/16)",
+  "source_file": "reports/ch3_checks/summary.csv",
+  "locator": "main,full,polar_matched,control_free",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_placebo_canon_pp",
+  "value": 0.238,
+  "unit": "pp",
+  "label": "Gap for evergreen names (myths, fairy tales, classics) vs plain'",
+  "source_file": "reports/ch3_checks/placebo/summary.csv",
+  "locator": "plain',placebo,full,polar_matched,canon",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_placebo_canon_ci_pp",
+  "value": [
+   0.057,
+   0.419
+  ],
+  "unit": "pp",
+  "label": "95% CI, evergreen-name gap",
+  "source_file": "reports/ch3_checks/placebo/summary.csv",
+  "locator": "canon low/high",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_placebo_auto_pp",
+  "value": 0.28,
+  "unit": "pp",
+  "label": "Gap for any capitalized name (automatic rule)",
+  "source_file": "reports/ch3_checks/placebo/summary.csv",
+  "locator": "plain',placebo,full,polar_matched,auto",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_placebo_topical_pp",
+  "value": 1.417,
+  "unit": "pp",
+  "label": "Topical gap vs plain' (plain minus all named captions)",
+  "source_file": "reports/ch3_checks/placebo/summary.csv",
+  "locator": "plain',topic,full,polar_matched,topical",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_topical_minus_canon_pp",
+  "value": 1.179,
+  "unit": "pp",
+  "label": "Per-contest topical minus evergreen gap (19/22)",
+  "source_file": "reports/ch3_checks/placebo/paired.csv",
+  "locator": "polar_matched,topical - canon,full",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_topical_minus_canon_ci_pp",
+  "value": [
+   0.833,
+   1.526
+  ],
+  "unit": "pp",
+  "label": "95% CI of topical minus evergreen",
+  "source_file": "reports/ch3_checks/placebo/paired.csv",
+  "locator": "low/high",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_attention_rho",
+  "value": 0.391,
+  "unit": "Spearman rho",
+  "label": "Mean rho of weekly caption share vs Wikipedia views, 5 testable news events",
+  "source_file": "reports/ch3_checks/attention/pooled.csv",
+  "locator": "free,news events,mean_rho",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_attention_null_q95",
+  "value": 0.356,
+  "unit": "Spearman rho",
+  "label": "95% point of the rotation null",
+  "source_file": "reports/ch3_checks/attention/pooled.csv",
+  "locator": "free,news events,null_q95",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_attention_p",
+  "value": 0.0142,
+  "unit": "p (one-sided, uncorrected)",
+  "label": "Pooled rotation-test p",
+  "source_file": "reports/ch3_checks/attention/pooled.csv",
+  "locator": "free,news events,p_shift",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_attention_p_holm",
+  "value": 0.04,
+  "unit": "p",
+  "label": "Holm over the three primary families (approx.)",
+  "source_file": "reports/ch3_world_report.md",
+  "locator": "Key findings, free topics",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_attention_loo_p",
+  "value": [
+   0.08,
+   0.1
+  ],
+  "unit": "p",
+  "label": "Pooled p when border wall, Kondo or Brexit is left out",
+  "source_file": "reports/ch3_world_report.md",
+  "locator": "Key findings, free topics",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_attention_shutdown",
+  "value": [
+   0.738,
+   0.0755,
+   0.6038
+  ],
+  "unit": "rho, p, Holm p",
+  "label": "Single-topic rotation test, shutdown",
+  "source_file": "reports/ch3_checks/attention/summary.csv",
+  "locator": "shutdown,free: rho/p_shift/p_shift_holm",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_attention_kondo",
+  "value": [
+   0.664,
+   0.0896,
+   0.6274
+  ],
+  "unit": "rho, p, Holm p",
+  "label": "Single-topic rotation test, kondo",
+  "source_file": "reports/ch3_checks/attention/summary.csv",
+  "locator": "kondo,free: rho/p_shift/p_shift_holm",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_attention_border_wall",
+  "value": [
+   0.492,
+   0.0377,
+   0.3774
+  ],
+  "unit": "rho, p, Holm p",
+  "label": "Single-topic rotation test, border_wall",
+  "source_file": "reports/ch3_checks/attention/summary.csv",
+  "locator": "border_wall,free: rho/p_shift/p_shift_holm",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_attention_brexit",
+  "value": [
+   0.355,
+   0.0377,
+   0.3774
+  ],
+  "unit": "rho, p, Holm p",
+  "label": "Single-topic rotation test, brexit",
+  "source_file": "reports/ch3_checks/attention/summary.csv",
+  "locator": "brexit,free: rho/p_shift/p_shift_holm",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_attention_amazon",
+  "value": [
+   0.506,
+   0.0142,
+   0.0283
+  ],
+  "unit": "rho, p, Holm p",
+  "label": "Single-topic rotation test, amazon",
+  "source_file": "reports/ch3_checks/attention/summary.csv",
+  "locator": "amazon,free: rho/p_shift/p_shift_holm",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_attention_mismatch_kondo_fyre",
+  "value": 0.759,
+  "unit": "Spearman rho",
+  "label": "Kondo caption shares vs Fyre Festival views (mismatch placebo)",
+  "source_file": "reports/ch3_checks/attention/summary.md",
+  "locator": "Mismatch placebo table",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_attention_mismatch_shutdown_wall",
+  "value": 0.734,
+  "unit": "Spearman rho",
+  "label": "Shutdown caption shares vs border-wall views",
+  "source_file": "reports/ch3_checks/attention/summary.md",
+  "locator": "Mismatch placebo table",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_attention_naive_fpr",
+  "value": [
+   0.165,
+   0.145
+  ],
+  "unit": "false-positive rate",
+  "label": "Naive Spearman test false-positive rate at 5% (smooth, spike series)",
+  "source_file": "reports/ch3_checks/attention/summary.md",
+  "locator": "Calibration table, naive",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_attention_rotation_fpr",
+  "value": [
+   0.06,
+   0.04
+  ],
+  "unit": "false-positive rate",
+  "label": "Rotation test false-positive rate at 5%",
+  "source_file": "reports/ch3_checks/attention/summary.md",
+  "locator": "Calibration table, rotation",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_utc_shifted_windows",
+  "value": 7,
+  "unit": "of 22 windows",
+  "label": "Windows shifted by one day because the end date is read in UTC (637, 638, 639, 641, 643, 644, 648)",
+  "source_file": "reports/ch3_world_report.md",
+  "locator": "Caveats 6",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_long_windows",
+  "value": [
+   642,
+   644,
+   651
+  ],
+  "unit": "contests",
+  "label": "Contests that probably ran about two weeks",
+  "source_file": "reports/ch3_world_report.md",
+  "locator": "Caveats 6",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_ext_gap_pp",
+  "value": 0.79,
+  "unit": "pp",
+  "label": "Extension: topical extreme-vote gap, 366 cartoons 2016-2024 (CI +0.72 to +0.86; 332/366)",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.md",
+  "locator": "line 18 / line 44",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_ext_anchor_gap_pp",
+  "value": 1.36,
+  "unit": "pp",
+  "label": "Extension: gap on the 23-contest uniform anchor (23/23)",
+  "source_file": "reports/ch3_extension/q3_divisive/summary.md",
+  "locator": "line 44",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ },
+ {
+  "id": "a7_ext_core_reproduced_pp",
+  "value": 1.394,
+  "unit": "pp",
+  "label": "Extension code on the core data reproduces the core gap",
+  "source_file": "reports/ch3_extension_report.md",
+  "locator": "line 87, Code check",
+  "branch": "zhiqian/ch3-extension",
+  "post_hoc": false
+ }
+]

@@ -1,0 +1,1487 @@
+{
+ "meta": {
+  "description": "Chapter 3 core: the 22 uniform contests (Oct 2018-Apr 2019), one row per contest in date order.",
+  "branch": "zhiqian/ch3-extension",
+  "sources": [
+   "data via src/models/project_analysis.world_flags + polarization_checks.observed_diffs (script W/cards/A7_compute.py) -> W/facts/A7_derived/*.csv",
+   "topic table and event dates: notebooks/zhiqian_ch3_world_eda.ipynb cell 36 ('reason')",
+   "UTC caveat: reports/ch3_world_report.md Caveats 6"
+  ],
+  "definitions": {
+   "topical": "caption naming one of the 17 news/politics/issue topics of the frozen lexicon (data/lexicon/world_topics_v1.json)",
+   "window": "assumed submission window [end-6 days, end]; end date read in UTC",
+   "extreme_gap_pp": "topical minus plain extreme-vote share at equal rating (20 score bins), this contest, pp",
+   "rating_gap_sd": "topical minus plain mean z-score of rating, this contest (SD units)",
+   "mean_rating": "mean of 1/2/3 votes (1 = not funny, 3 = funny)"
+  },
+  "totals": {
+   "captions": 137879,
+   "topical": 3597,
+   "image_triggered": 1948,
+   "free": 1649
+  },
+  "note": "Examples were chosen by A7 for readability and inoffensiveness, not at random; they are illustrations only."
+ },
+ "weeks": [
+  {
+   "contest": 635,
+   "cartoon_file_id": 635,
+   "issue_date": "October 15, 2018",
+   "window_start": "2018-10-08",
+   "window_end": "2018-10-14",
+   "voting_end": "2018-10-28",
+   "captions": 7793,
+   "topical": 117,
+   "topical_share": 0.01501,
+   "free": 27,
+   "image_triggered": 90,
+   "control_only": 267,
+   "extreme_gap_pp": 1.053,
+   "rating_gap_sd": -0.409,
+   "top_topics": [
+    {
+     "topic": "dating_apps",
+     "label": "Dating apps (control)",
+     "kind": "brand",
+     "captions": 255,
+     "prompted_by_drawing": true
+    },
+    {
+     "topic": "metoo",
+     "label": "#MeToo",
+     "kind": "persistent_issue",
+     "captions": 65,
+     "prompted_by_drawing": true
+    },
+    {
+     "topic": "kavanaugh",
+     "label": "Kavanaugh",
+     "kind": "news_event",
+     "captions": 25,
+     "prompted_by_drawing": true
+    },
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 18,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Kavanaugh confirmed Oct 6, just before this window; the date-in-armour drawing also invites dating jokes",
+   "date_caveat": null,
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "Clerking for Kavanaugh?",
+     "topics": [
+      "kavanaugh"
+     ],
+     "mean_rating": 1.433,
+     "votes": 157,
+     "rank_in_contest": 770,
+     "contest_captions": 7793,
+     "prompted_by_drawing": true,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 636,
+   "cartoon_file_id": 636,
+   "issue_date": "October 22, 2018",
+   "window_start": "2018-10-15",
+   "window_end": "2018-10-21",
+   "voting_end": "2018-11-05",
+   "captions": 2930,
+   "topical": 24,
+   "topical_share": 0.00819,
+   "free": 24,
+   "image_triggered": 0,
+   "control_only": 1,
+   "extreme_gap_pp": 2.883,
+   "rating_gap_sd": 0.632,
+   "top_topics": [
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 18,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "climate",
+     "label": "Climate change",
+     "kind": "persistent_issue",
+     "captions": 4,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "mueller_russia",
+     "label": "Mueller / Russia",
+     "kind": "persistent_politics",
+     "captions": 1,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "trump_taxes",
+     "label": "Trump's taxes",
+     "kind": "persistent_politics",
+     "captions": 1,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "No dated event: Trump is the steady background (18 of 24 topical captions)",
+   "date_caveat": null,
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "Still managing Trump Tower?",
+     "topics": [
+      "trump"
+     ],
+     "mean_rating": 1.452,
+     "votes": 383,
+     "rank_in_contest": 163,
+     "contest_captions": 2930,
+     "prompted_by_drawing": false,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 637,
+   "cartoon_file_id": 637,
+   "issue_date": "October 29, 2018",
+   "window_start": "2018-10-23",
+   "window_end": "2018-10-29",
+   "voting_end": "2018-11-12",
+   "captions": 3795,
+   "topical": 104,
+   "topical_share": 0.0274,
+   "free": 85,
+   "image_triggered": 19,
+   "control_only": 4,
+   "extreme_gap_pp": 1.274,
+   "rating_gap_sd": 0.063,
+   "top_topics": [
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 32,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "climate",
+     "label": "Climate change",
+     "kind": "persistent_issue",
+     "captions": 24,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "border_wall",
+     "label": "Border wall",
+     "kind": "news_event",
+     "captions": 19,
+     "prompted_by_drawing": true
+    },
+    {
+     "topic": "us_elections",
+     "label": "US elections / midterms",
+     "kind": "news_event",
+     "captions": 12,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Roped-off yard prompts border-wall jokes; midterm run-up",
+   "date_caveat": "window end read in UTC: shifted by one day",
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "I told you building a wall wouldn't stop 'em from coming in.",
+     "topics": [
+      "border_wall"
+     ],
+     "mean_rating": 1.405,
+     "votes": 210,
+     "rank_in_contest": 118,
+     "contest_captions": 3795,
+     "prompted_by_drawing": true,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 638,
+   "cartoon_file_id": 638,
+   "issue_date": "November 5, 2018",
+   "window_start": "2018-10-30",
+   "window_end": "2018-11-05",
+   "voting_end": "2018-11-19",
+   "captions": 5423,
+   "topical": 44,
+   "topical_share": 0.00811,
+   "free": 44,
+   "image_triggered": 0,
+   "control_only": 258,
+   "extreme_gap_pp": 0.871,
+   "rating_gap_sd": -0.082,
+   "top_topics": [
+    {
+     "topic": "amazon",
+     "label": "Amazon (control)",
+     "kind": "brand",
+     "captions": 249,
+     "prompted_by_drawing": true
+    },
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 18,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "dating_apps",
+     "label": "Dating apps (control)",
+     "kind": "brand",
+     "captions": 12,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "metoo",
+     "label": "#MeToo",
+     "kind": "persistent_issue",
+     "captions": 11,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Midterm eve; drone drawing prompts Amazon jokes (a non-news control)",
+   "date_caveat": "window end read in UTC: shifted by one day",
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "You must be the fellow who ordered a friend on Amazon.",
+     "topics": [
+      "amazon"
+     ],
+     "mean_rating": 1.497,
+     "votes": 161,
+     "rank_in_contest": 35,
+     "contest_captions": 5423,
+     "prompted_by_drawing": true,
+     "control_topic": true
+    }
+   ]
+  },
+  {
+   "contest": 639,
+   "cartoon_file_id": 639,
+   "issue_date": "November 12, 2018",
+   "window_start": "2018-11-06",
+   "window_end": "2018-11-12",
+   "voting_end": "2018-11-26",
+   "captions": 4586,
+   "topical": 118,
+   "topical_share": 0.02573,
+   "free": 118,
+   "image_triggered": 0,
+   "control_only": 8,
+   "extreme_gap_pp": 1.782,
+   "rating_gap_sd": -0.002,
+   "top_topics": [
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 77,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "metoo",
+     "label": "#MeToo",
+     "kind": "persistent_issue",
+     "captions": 17,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "us_elections",
+     "label": "US elections / midterms",
+     "kind": "news_event",
+     "captions": 15,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "dating_apps",
+     "label": "Dating apps (control)",
+     "kind": "brand",
+     "captions": 6,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Midterms Nov 6 and recounts: polling-place jokes",
+   "date_caveat": "window end read in UTC: shifted by one day",
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "...I didn't think getting to my polling place would be THIS hard.",
+     "topics": [
+      "us_elections"
+     ],
+     "mean_rating": 1.345,
+     "votes": 238,
+     "rank_in_contest": 490,
+     "contest_captions": 4586,
+     "prompted_by_drawing": false,
+     "control_topic": false
+    },
+    {
+     "caption": "Yank once for 'Yes,' twice for 'Come back after the midterms.'",
+     "topics": [
+      "us_elections"
+     ],
+     "mean_rating": 1.252,
+     "votes": 250,
+     "rank_in_contest": 1908,
+     "contest_captions": 4586,
+     "prompted_by_drawing": false,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 640,
+   "cartoon_file_id": 640,
+   "issue_date": "November 19, 2018",
+   "window_start": "2018-11-12",
+   "window_end": "2018-11-18",
+   "voting_end": "2018-12-09",
+   "captions": 4931,
+   "topical": 91,
+   "topical_share": 0.01845,
+   "free": 91,
+   "image_triggered": 0,
+   "control_only": 9,
+   "extreme_gap_pp": 2.236,
+   "rating_gap_sd": 0.326,
+   "top_topics": [
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 49,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "fake_news_media",
+     "label": "Fox / fake news",
+     "kind": "persistent_politics",
+     "captions": 20,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "us_elections",
+     "label": "US elections / midterms",
+     "kind": "news_event",
+     "captions": 18,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "amazon",
+     "label": "Amazon (control)",
+     "kind": "brand",
+     "captions": 8,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Post-midterm: 'fake news' and 'alternative facts'",
+   "date_caveat": null,
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "The trick is to use alternative facts.",
+     "topics": [
+      "fake_news_media"
+     ],
+     "mean_rating": 1.382,
+     "votes": 306,
+     "rank_in_contest": 429,
+     "contest_captions": 4931,
+     "prompted_by_drawing": false,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 641,
+   "cartoon_file_id": 641,
+   "issue_date": "November 26, 2018",
+   "window_start": "2018-11-20",
+   "window_end": "2018-11-26",
+   "voting_end": "2018-12-17",
+   "captions": 9061,
+   "topical": 183,
+   "topical_share": 0.0202,
+   "free": 91,
+   "image_triggered": 92,
+   "control_only": 53,
+   "extreme_gap_pp": 1.885,
+   "rating_gap_sd": 0.266,
+   "top_topics": [
+    {
+     "topic": "fake_news_media",
+     "label": "Fox / fake news",
+     "kind": "persistent_politics",
+     "captions": 92,
+     "prompted_by_drawing": true
+    },
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 65,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "amazon",
+     "label": "Amazon (control)",
+     "kind": "brand",
+     "captions": 41,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "us_elections",
+     "label": "US elections / midterms",
+     "kind": "news_event",
+     "captions": 21,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Sheep watching TV prompt Fox News jokes",
+   "date_caveat": "window end read in UTC: shifted by one day",
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "They’ll watch anything except Fox.",
+     "topics": [
+      "fake_news_media"
+     ],
+     "mean_rating": 1.544,
+     "votes": 158,
+     "rank_in_contest": 45,
+     "contest_captions": 9061,
+     "prompted_by_drawing": true,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 642,
+   "cartoon_file_id": 642,
+   "issue_date": "December 10, 2018",
+   "window_start": "2018-12-03",
+   "window_end": "2018-12-09",
+   "voting_end": "2018-12-30",
+   "captions": 3503,
+   "topical": 37,
+   "topical_share": 0.01056,
+   "free": 37,
+   "image_triggered": 0,
+   "control_only": 13,
+   "extreme_gap_pp": 0.598,
+   "rating_gap_sd": 0.255,
+   "top_topics": [
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 16,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "mueller_russia",
+     "label": "Mueller / Russia",
+     "kind": "persistent_politics",
+     "captions": 8,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "dating_apps",
+     "label": "Dating apps (control)",
+     "kind": "brand",
+     "captions": 8,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "amazon",
+     "label": "Amazon (control)",
+     "kind": "brand",
+     "captions": 5,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Brexit: delayed Commons vote (Dec 10); only 3 captions",
+   "date_caveat": null,
+   "long_window_probable": true,
+   "examples": [
+    {
+     "caption": "Care to try a Brexit waffle?",
+     "topics": [
+      "brexit"
+     ],
+     "mean_rating": 1.181,
+     "votes": 259,
+     "rank_in_contest": 1972,
+     "contest_captions": 3503,
+     "prompted_by_drawing": false,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 643,
+   "cartoon_file_id": 643,
+   "issue_date": "December 17, 2018",
+   "window_start": "2018-12-11",
+   "window_end": "2018-12-17",
+   "voting_end": "2019-01-07",
+   "captions": 5707,
+   "topical": 49,
+   "topical_share": 0.00859,
+   "free": 49,
+   "image_triggered": 0,
+   "control_only": 4,
+   "extreme_gap_pp": 2.248,
+   "rating_gap_sd": 0.618,
+   "top_topics": [
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 40,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "brexit",
+     "label": "Brexit",
+     "kind": "news_event",
+     "captions": 3,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "us_elections",
+     "label": "US elections / midterms",
+     "kind": "news_event",
+     "captions": 2,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "mueller_russia",
+     "label": "Mueller / Russia",
+     "kind": "persistent_politics",
+     "captions": 2,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Brexit again (3 captions); Trump 40",
+   "date_caveat": "window end read in UTC: shifted by one day",
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "Now, a new work, “Brexit Compromise,” in B flat minor.",
+     "topics": [
+      "brexit"
+     ],
+     "mean_rating": 1.279,
+     "votes": 265,
+     "rank_in_contest": 1465,
+     "contest_captions": 5707,
+     "prompted_by_drawing": false,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 644,
+   "cartoon_file_id": 645,
+   "issue_date": "December 24 & 31, 2018",
+   "window_start": "2018-12-25",
+   "window_end": "2018-12-31",
+   "voting_end": "2019-01-14",
+   "captions": 7565,
+   "topical": 110,
+   "topical_share": 0.01454,
+   "free": 110,
+   "image_triggered": 0,
+   "control_only": 6,
+   "extreme_gap_pp": 1.371,
+   "rating_gap_sd": -0.321,
+   "top_topics": [
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 54,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "climate",
+     "label": "Climate change",
+     "kind": "persistent_issue",
+     "captions": 39,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "border_wall",
+     "label": "Border wall",
+     "kind": "news_event",
+     "captions": 10,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "amazon",
+     "label": "Amazon (control)",
+     "kind": "brand",
+     "captions": 9,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Shutdown began Dec 22, yet only 2 shutdown captions this window",
+   "date_caveat": "window end read in UTC: shifted by one day",
+   "long_window_probable": true,
+   "examples": [
+    {
+     "caption": "And yes, it is carbon neutral.",
+     "topics": [
+      "climate"
+     ],
+     "mean_rating": 1.371,
+     "votes": 151,
+     "rank_in_contest": 1088,
+     "contest_captions": 7565,
+     "prompted_by_drawing": false,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 645,
+   "cartoon_file_id": 646,
+   "issue_date": "January 7, 2019",
+   "window_start": "2018-12-31",
+   "window_end": "2019-01-06",
+   "voting_end": "2019-01-20",
+   "captions": 6076,
+   "topical": 205,
+   "topical_share": 0.03374,
+   "free": 205,
+   "image_triggered": 0,
+   "control_only": 25,
+   "extreme_gap_pp": 1.378,
+   "rating_gap_sd": 0.259,
+   "top_topics": [
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 74,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "climate",
+     "label": "Climate change",
+     "kind": "persistent_issue",
+     "captions": 58,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "shutdown",
+     "label": "Government shutdown",
+     "kind": "news_event",
+     "captions": 26,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "border_wall",
+     "label": "Border wall",
+     "kind": "news_event",
+     "captions": 24,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Shutdown: closed parks and restrooms, wall funding",
+   "date_caveat": null,
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "He said, due to the government shutdown, the rest rooms are closed.",
+     "topics": [
+      "shutdown"
+     ],
+     "mean_rating": 1.53,
+     "votes": 283,
+     "rank_in_contest": 47,
+     "contest_captions": 6076,
+     "prompted_by_drawing": false,
+     "control_topic": false
+    },
+    {
+     "caption": "Furloughed. He works in the park.",
+     "topics": [
+      "shutdown"
+     ],
+     "mean_rating": 1.471,
+     "votes": 276,
+     "rank_in_contest": 141,
+     "contest_captions": 6076,
+     "prompted_by_drawing": false,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 647,
+   "cartoon_file_id": 648,
+   "issue_date": "January 21, 2019",
+   "window_start": "2019-01-14",
+   "window_end": "2019-01-20",
+   "voting_end": "2019-02-03",
+   "captions": 4246,
+   "topical": 948,
+   "topical_share": 0.22327,
+   "free": 64,
+   "image_triggered": 884,
+   "control_only": 6,
+   "extreme_gap_pp": 0.746,
+   "rating_gap_sd": 0.495,
+   "top_topics": [
+    {
+     "topic": "mueller_russia",
+     "label": "Mueller / Russia",
+     "kind": "persistent_politics",
+     "captions": 283,
+     "prompted_by_drawing": true
+    },
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 268,
+     "prompted_by_drawing": true
+    },
+    {
+     "topic": "us_elections",
+     "label": "US elections / midterms",
+     "kind": "news_event",
+     "captions": 242,
+     "prompted_by_drawing": true
+    },
+    {
+     "topic": "banksy",
+     "label": "Banksy",
+     "kind": "news_event",
+     "captions": 145,
+     "prompted_by_drawing": true
+    }
+   ],
+   "hook": "Magician's paper shredder: Mueller, Trump's taxes, ballots, Banksy (image-triggered)",
+   "date_caveat": null,
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "Watch closely as I turn collusion into an illusion.",
+     "topics": [
+      "mueller_russia"
+     ],
+     "mean_rating": 1.556,
+     "votes": 142,
+     "rank_in_contest": 16,
+     "contest_captions": 4246,
+     "prompted_by_drawing": true,
+     "control_topic": false
+    },
+    {
+     "caption": "Florida officially adopts the Banksy Ballot.",
+     "topics": [
+      "us_elections",
+      "banksy"
+     ],
+     "mean_rating": 1.483,
+     "votes": 172,
+     "rank_in_contest": 73,
+     "contest_captions": 4246,
+     "prompted_by_drawing": true,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 648,
+   "cartoon_file_id": 649,
+   "issue_date": "January 28, 2019",
+   "window_start": "2019-01-22",
+   "window_end": "2019-01-28",
+   "voting_end": "2019-02-11",
+   "captions": 7500,
+   "topical": 97,
+   "topical_share": 0.01293,
+   "free": 97,
+   "image_triggered": 0,
+   "control_only": 77,
+   "extreme_gap_pp": 1.647,
+   "rating_gap_sd": -0.314,
+   "top_topics": [
+    {
+     "topic": "amazon",
+     "label": "Amazon (control)",
+     "kind": "brand",
+     "captions": 77,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 28,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "border_wall",
+     "label": "Border wall",
+     "kind": "news_event",
+     "captions": 25,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "shutdown",
+     "label": "Government shutdown",
+     "kind": "news_event",
+     "captions": 22,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Shutdown ends Jan 25; Marie Kondo (Netflix show Jan 1) arrives",
+   "date_caveat": "window end read in UTC: shifted by one day",
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "It's been pretty quiet since the shutdown, so that's a plus.",
+     "topics": [
+      "shutdown"
+     ],
+     "mean_rating": 1.452,
+     "votes": 166,
+     "rank_in_contest": 302,
+     "contest_captions": 7500,
+     "prompted_by_drawing": false,
+     "control_topic": false
+    },
+    {
+     "caption": "But does it spark joy?",
+     "topics": [
+      "kondo"
+     ],
+     "mean_rating": 1.429,
+     "votes": 191,
+     "rank_in_contest": 417,
+     "contest_captions": 7500,
+     "prompted_by_drawing": false,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 649,
+   "cartoon_file_id": 650,
+   "issue_date": "February 4, 2019",
+   "window_start": "2019-01-28",
+   "window_end": "2019-02-03",
+   "voting_end": "2019-02-24",
+   "captions": 7591,
+   "topical": 67,
+   "topical_share": 0.00883,
+   "free": 67,
+   "image_triggered": 0,
+   "control_only": 11,
+   "extreme_gap_pp": 1.175,
+   "rating_gap_sd": -0.069,
+   "top_topics": [
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 29,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "kondo",
+     "label": "Marie Kondo",
+     "kind": "news_event",
+     "captions": 12,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "amazon",
+     "label": "Amazon (control)",
+     "kind": "brand",
+     "captions": 9,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "us_elections",
+     "label": "US elections / midterms",
+     "kind": "news_event",
+     "captions": 8,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Marie Kondo: 'does it spark joy?'",
+   "date_caveat": null,
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "Ask yourself, does it spark joy?",
+     "topics": [
+      "kondo"
+     ],
+     "mean_rating": 1.569,
+     "votes": 137,
+     "rank_in_contest": 33,
+     "contest_captions": 7591,
+     "prompted_by_drawing": false,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 650,
+   "cartoon_file_id": 651,
+   "issue_date": "February 11, 2019",
+   "window_start": "2019-02-04",
+   "window_end": "2019-02-10",
+   "voting_end": "2019-03-03",
+   "captions": 9250,
+   "topical": 35,
+   "topical_share": 0.00378,
+   "free": 35,
+   "image_triggered": 0,
+   "control_only": 42,
+   "extreme_gap_pp": 1.025,
+   "rating_gap_sd": -0.395,
+   "top_topics": [
+    {
+     "topic": "amazon",
+     "label": "Amazon (control)",
+     "kind": "brand",
+     "captions": 35,
+     "prompted_by_drawing": false,
+     "note": "lexicon slip: 'trip to the Amazon' (the river) tagged as the company; left frozen (reports/ch3_world_report.md Caveats 7)"
+    },
+    {
+     "topic": "polar_vortex",
+     "label": "Polar vortex",
+     "kind": "news_event",
+     "captions": 9,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 9,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "dating_apps",
+     "label": "Dating apps (control)",
+     "kind": "brand",
+     "captions": 7,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Polar vortex (cold wave Jan 29-31) one week later",
+   "date_caveat": null,
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "You might want to just keep it on until the polar vortex goes away.",
+     "topics": [
+      "polar_vortex"
+     ],
+     "mean_rating": 1.229,
+     "votes": 253,
+     "rank_in_contest": 6571,
+     "contest_captions": 9250,
+     "prompted_by_drawing": false,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 651,
+   "cartoon_file_id": 652,
+   "issue_date": "February 18 & 25, 2019",
+   "window_start": "2019-02-18",
+   "window_end": "2019-02-24",
+   "voting_end": "2019-03-10",
+   "captions": 10024,
+   "topical": 208,
+   "topical_share": 0.02075,
+   "free": 182,
+   "image_triggered": 26,
+   "control_only": 17,
+   "extreme_gap_pp": 1.157,
+   "rating_gap_sd": 0.064,
+   "top_topics": [
+    {
+     "topic": "climate",
+     "label": "Climate change",
+     "kind": "persistent_issue",
+     "captions": 112,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 32,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "fyre",
+     "label": "Fyre Festival",
+     "kind": "news_event",
+     "captions": 26,
+     "prompted_by_drawing": true
+    },
+    {
+     "topic": "amazon",
+     "label": "Amazon (control)",
+     "kind": "brand",
+     "captions": 19,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Desert-island drawing recalls the Fyre Festival documentaries (Jan 14/18)",
+   "date_caveat": null,
+   "long_window_probable": true,
+   "examples": [
+    {
+     "caption": "So far it's better than the Fyre Festival",
+     "topics": [
+      "fyre"
+     ],
+     "mean_rating": 1.288,
+     "votes": 146,
+     "rank_in_contest": 3059,
+     "contest_captions": 10024,
+     "prompted_by_drawing": true,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 652,
+   "cartoon_file_id": 653,
+   "issue_date": "March 4, 2019",
+   "window_start": "2019-02-25",
+   "window_end": "2019-03-03",
+   "voting_end": "2019-03-17",
+   "captions": 6071,
+   "topical": 81,
+   "topical_share": 0.01334,
+   "free": 62,
+   "image_triggered": 19,
+   "control_only": 29,
+   "extreme_gap_pp": 0.367,
+   "rating_gap_sd": 0.449,
+   "top_topics": [
+    {
+     "topic": "climate",
+     "label": "Climate change",
+     "kind": "persistent_issue",
+     "captions": 34,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "anti_vax",
+     "label": "Anti-vax / measles",
+     "kind": "news_event",
+     "captions": 19,
+     "prompted_by_drawing": true
+    },
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 17,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "dating_apps",
+     "label": "Dating apps (control)",
+     "kind": "brand",
+     "captions": 16,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Mosquito drawing recalls the measles outbreaks: anti-vax jokes",
+   "date_caveat": null,
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "Jim, these are the anti-vaxers I told you about.",
+     "topics": [
+      "anti_vax"
+     ],
+     "mean_rating": 1.519,
+     "votes": 187,
+     "rank_in_contest": 105,
+     "contest_captions": 6071,
+     "prompted_by_drawing": true,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 653,
+   "cartoon_file_id": 654,
+   "issue_date": "March 11, 2019",
+   "window_start": "2019-03-04",
+   "window_end": "2019-03-10",
+   "voting_end": "2019-03-24",
+   "captions": 6873,
+   "topical": 317,
+   "topical_share": 0.04612,
+   "free": 18,
+   "image_triggered": 299,
+   "control_only": 1,
+   "extreme_gap_pp": 0.209,
+   "rating_gap_sd": -0.196,
+   "top_topics": [
+    {
+     "topic": "climate",
+     "label": "Climate change",
+     "kind": "persistent_issue",
+     "captions": 275,
+     "prompted_by_drawing": true
+    },
+    {
+     "topic": "polar_vortex",
+     "label": "Polar vortex",
+     "kind": "news_event",
+     "captions": 24,
+     "prompted_by_drawing": true
+    },
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 16,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "us_elections",
+     "label": "US elections / midterms",
+     "kind": "news_event",
+     "captions": 3,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Soup tornado: climate change and polar vortex (image-triggered)",
+   "date_caveat": null,
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "Waiter, there's a polar vortex in my gazpacho.",
+     "topics": [
+      "polar_vortex"
+     ],
+     "mean_rating": 1.443,
+     "votes": 183,
+     "rank_in_contest": 327,
+     "contest_captions": 6873,
+     "prompted_by_drawing": true,
+     "control_topic": false
+    },
+    {
+     "caption": "It’s getting harder and harder to deny climate change.",
+     "topics": [
+      "climate"
+     ],
+     "mean_rating": 1.448,
+     "votes": 192,
+     "rank_in_contest": 300,
+     "contest_captions": 6873,
+     "prompted_by_drawing": true,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 654,
+   "cartoon_file_id": 655,
+   "issue_date": "March 18, 2019",
+   "window_start": "2019-03-11",
+   "window_end": "2019-03-17",
+   "voting_end": "2019-03-31",
+   "captions": 5278,
+   "topical": 660,
+   "topical_share": 0.12505,
+   "free": 141,
+   "image_triggered": 519,
+   "control_only": 1,
+   "extreme_gap_pp": 0.569,
+   "rating_gap_sd": -0.228,
+   "top_topics": [
+    {
+     "topic": "climate",
+     "label": "Climate change",
+     "kind": "persistent_issue",
+     "captions": 519,
+     "prompted_by_drawing": true
+    },
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 60,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "fake_news_media",
+     "label": "Fox / fake news",
+     "kind": "persistent_politics",
+     "captions": 59,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "border_wall",
+     "label": "Border wall",
+     "kind": "news_event",
+     "captions": 25,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Debating the Earth: climate change (519 captions, the most of any topic-week)",
+   "date_caveat": null,
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "What makes you an expert on climate change?",
+     "topics": [
+      "climate"
+     ],
+     "mean_rating": 1.545,
+     "votes": 156,
+     "rank_in_contest": 95,
+     "contest_captions": 5278,
+     "prompted_by_drawing": true,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 655,
+   "cartoon_file_id": 656,
+   "issue_date": "March 25, 2019",
+   "window_start": "2019-03-18",
+   "window_end": "2019-03-24",
+   "voting_end": "2019-04-07",
+   "captions": 7083,
+   "topical": 19,
+   "topical_share": 0.00268,
+   "free": 19,
+   "image_triggered": 0,
+   "control_only": 1,
+   "extreme_gap_pp": 2.515,
+   "rating_gap_sd": -0.148,
+   "top_topics": [
+    {
+     "topic": "border_wall",
+     "label": "Border wall",
+     "kind": "news_event",
+     "captions": 6,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 5,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "climate",
+     "label": "Climate change",
+     "kind": "persistent_issue",
+     "captions": 4,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "metoo",
+     "label": "#MeToo",
+     "kind": "persistent_issue",
+     "captions": 2,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Mueller report (Mar 22) barely shows: 1 caption; topical share lowest (0.27%)",
+   "date_caveat": null,
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "When it gets down to it, the question you need to ask yourself is, “Zeke, does being home on the range still spark joy?”",
+     "topics": [
+      "kondo"
+     ],
+     "mean_rating": 1.332,
+     "votes": 208,
+     "rank_in_contest": 1643,
+     "contest_captions": 7083,
+     "prompted_by_drawing": false,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 657,
+   "cartoon_file_id": 658,
+   "issue_date": "April 8, 2019",
+   "window_start": "2019-04-01",
+   "window_end": "2019-04-07",
+   "voting_end": "2019-04-21",
+   "captions": 5683,
+   "topical": 51,
+   "topical_share": 0.00897,
+   "free": 51,
+   "image_triggered": 0,
+   "control_only": 26,
+   "extreme_gap_pp": 1.44,
+   "rating_gap_sd": -0.035,
+   "top_topics": [
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 20,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "dating_apps",
+     "label": "Dating apps (control)",
+     "kind": "brand",
+     "captions": 19,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "metoo",
+     "label": "#MeToo",
+     "kind": "persistent_issue",
+     "captions": 11,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "mueller_russia",
+     "label": "Mueller / Russia",
+     "kind": "persistent_politics",
+     "captions": 10,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "After the Mueller report: 10 Mueller captions",
+   "date_caveat": null,
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "They're redacting the Mueller report !",
+     "topics": [
+      "mueller_russia"
+     ],
+     "mean_rating": 1.398,
+     "votes": 181,
+     "rank_in_contest": 1323,
+     "contest_captions": 5683,
+     "prompted_by_drawing": false,
+     "control_topic": false
+    }
+   ]
+  },
+  {
+   "contest": 658,
+   "cartoon_file_id": 659,
+   "issue_date": "April 15, 2019",
+   "window_start": "2019-04-08",
+   "window_end": "2019-04-14",
+   "voting_end": "2019-04-28",
+   "captions": 6910,
+   "topical": 32,
+   "topical_share": 0.00463,
+   "free": 32,
+   "image_triggered": 0,
+   "control_only": 171,
+   "extreme_gap_pp": 2.233,
+   "rating_gap_sd": 0.112,
+   "top_topics": [
+    {
+     "topic": "dating_apps",
+     "label": "Dating apps (control)",
+     "kind": "brand",
+     "captions": 166,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "trump",
+     "label": "Trump",
+     "kind": "persistent_politics",
+     "captions": 19,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "fake_news_media",
+     "label": "Fox / fake news",
+     "kind": "persistent_politics",
+     "captions": 8,
+     "prompted_by_drawing": false
+    },
+    {
+     "topic": "amazon",
+     "label": "Amazon (control)",
+     "kind": "brand",
+     "captions": 5,
+     "prompted_by_drawing": false
+    }
+   ],
+   "hook": "Game of Thrones final season Apr 14: just 1 caption; dinner-date drawing brings dating-app jokes",
+   "date_caveat": null,
+   "long_window_probable": false,
+   "examples": [
+    {
+     "caption": "Is it a Game of Thrones thing?",
+     "topics": [
+      "game_of_thrones"
+     ],
+     "mean_rating": 1.238,
+     "votes": 172,
+     "rank_in_contest": 3894,
+     "contest_captions": 6910,
+     "prompted_by_drawing": false,
+     "control_topic": true
+    },
+    {
+     "caption": "In your Tinder pic, you looked more like a toaster.",
+     "topics": [
+      "dating_apps"
+     ],
+     "mean_rating": 1.414,
+     "votes": 152,
+     "rank_in_contest": 479,
+     "contest_captions": 6910,
+     "prompted_by_drawing": false,
+     "control_topic": true
+    }
+   ]
+  }
+ ]
+}

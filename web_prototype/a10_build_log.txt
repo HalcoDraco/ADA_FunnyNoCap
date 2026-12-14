@@ -1,0 +1,12 @@
+facts merged: 645 from agents + 25 A10-derived = 670 unique ids
+within-agent repeated ids: [('a2_random540_captions', 'A2', 'DIFFERENT')]
+duplicate groups: 68; duplicate ids: 85; disagreements: []
+ids used in story: 105; displays written: 134
+a10_ch3x_rows_contests_csv 2255867
+a10_ch3x_no_text_rows 146
+a8_n_captions 2255721
+a10_core_recall_floor 0.5
+a10_core_rest_weight 1285
+a10_core_rest_sample 100
+a10_core_rest_missrate_bound 3
+a10_636_top10_in_top_decile 0

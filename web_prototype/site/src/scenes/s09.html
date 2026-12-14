@@ -1,0 +1,97 @@
+<div class="wrap">
+  <p class="s09-kicker"><svg class="s09-doodle" viewBox="0 0 48 40" aria-hidden="true"><path d="M5 9.5 L30 7.2 L31.6 33.4 L7.2 35.8 Z"/><path d="M30.2 11.5 L42.6 12.6 L41.4 31.8 Q40.6 35.4 36.2 34.6 L31.4 33.6"/><path d="M10.4 14.6 L25.2 13.4 M10.8 19.6 L18.6 19 M11.2 24.4 L18.8 23.8 M11.4 29.2 L18.9 28.7 M22.2 18.8 L26.2 18.5 L26.6 28.6 L22.6 28.9 Z"/></svg>Advice four: joke about the news</p>
+  <h2 id="s09-title">News jokes do not score higher, but they split the crowd.</h2>
+
+  <div class="s09-guess" role="group" aria-labelledby="s09-guess-q">
+    <p id="s09-guess-q" class="s09-guess__q">Guess first: do news captions score higher, lower, or the same as plain ones?</p>
+    <div class="s09-guess__btns">
+      <button class="btn" type="button" data-guess="higher" aria-pressed="false">Higher</button>
+      <button class="btn" type="button" data-guess="lower" aria-pressed="false">Lower</button>
+      <button class="btn" type="button" data-guess="same" aria-pressed="false">The same</button>
+      <a class="linkish" href="#s09-body">Skip the guess</a>
+    </div>
+    <p class="s09-guess__out" id="s09-guess-out" aria-live="polite"></p>
+  </div>
+
+  <div class="prose s09-body" id="s09-body">
+    <p>On the Reaper drawing, one contestant wrote <span class="quote">"Still managing Trump Tower?"</span>. Captions that name a current topic are rare: {{a7_topical_share}} of the {{a2_uniform_captions}} captions in the even contests of {{a10_core_years}}. Do they score higher? Not detectably: against plain captions on the same drawing the gap is {{a7_rating_gap_sd}} (likely range {{a7_rating_gap_ci}}), and news captions are ahead in only {{a7_rating_above}} contests. But look at how people vote. At the same average rating, news captions get {{a7_extreme_gap_pp}} more love-it-or-hate-it votes, in {{a7_extreme_gap_above}} contests: their lukewarm 'somewhat funny' share is {{a7_matched_topical_somewhat_funny}}, against {{a7_matched_plain_somewhat_funny}} for plain captions. The split is largest for political topics ({{a7_kind_persistent_politics_pp}}) and survives without Trump ({{a7_no_trump_pp}}). Naming evergreen things, like fairy tales, goes with only {{a7_placebo_canon_pp}}.</p>
+  </div>
+
+  <div class="scrolly s09-scrolly">
+    <figure class="scrolly__graphic s09-stage" aria-labelledby="s09-stage-cap">
+      <div class="s09-stage__in">
+        <div class="s09-tiles" aria-label="The season, week by week">
+          <div class="s09-tiles__head">
+            <p class="s09-tiles__title" id="s09-tiles-title">The season, week by week. Tap a contest.</p>
+            <div class="s09-tiles__nav">
+              <button class="s09-arrow" type="button" data-move="-1" aria-label="Previous contest">&#8592;</button>
+              <button class="s09-arrow" type="button" data-move="1" aria-label="Next contest">&#8594;</button>
+            </div>
+          </div>
+          <div class="s09-tiles__row" id="s09-tiles-row" role="group" aria-labelledby="s09-tiles-title"></div>
+        </div>
+        <div class="s09-modes" role="group" aria-label="Chart view">
+          <button class="btn s09-mode" type="button" data-mode="mix" aria-pressed="true">Vote mix</button>
+          <button class="btn s09-mode" type="button" data-mode="magnify" aria-pressed="false">Magnify</button>
+          <button class="btn s09-mode" type="button" data-mode="strips" aria-pressed="false">Points vs split</button>
+        </div>
+        <div class="s09-stepcap" id="s09-stepcap" aria-live="polite"></div>
+        <div class="chart-panel s09-panel">
+          <div class="s09-panel__head"><p class="s09-panel__title" id="s09-panel-title">All contests, pooled</p><span class="badge s09-recomp" id="s09-recomp" hidden>website recomputation</span></div>
+          <div class="s09-chart" id="s09-chart">
+            <p class="s09-static">At the same average rating, news captions get {{a7_extreme_gap_pp}} more love-it-or-hate-it votes than plain captions, in {{a7_extreme_gap_above}} contests; their rating is ahead in only {{a7_rating_above}}.</p>
+          </div>
+        </div>
+        <figcaption class="note s09-cap" id="s09-stage-cap">Vote shares of news captions and of plain captions with the same average rating, on the same drawing.</figcaption>
+        <p class="sr-only" id="s09-live" aria-live="polite"></p>
+      </div>
+    </figure>
+    <div class="scrolly__steps">
+      <div class="step" data-step="0"><div>
+        <p><b>Start with every contest pooled.</b> At the same average rating, news captions and plain ones get almost the same mix of votes. At this scale the bars look identical.</p>
+        <button class="linkish" type="button" data-go="0">Show the vote mix</button>
+      </div></div>
+      <div class="step" data-step="1"><div>
+        <p><b>Magnify the difference.</b> News captions get fewer lukewarm 'somewhat funny' votes ({{a7_matched_topical_somewhat_funny}} against {{a7_matched_plain_somewhat_funny}}) and more of both extremes: {{a7_extreme_gap_pp}} in all. Small, but it is there.</p>
+        <button class="linkish" type="button" data-go="1">Magnify</button>
+      </div></div>
+      <div class="step" data-step="2"><div>
+        <p><b>One contest at a time.</b> Reaper: {{a10_636_extreme_gap_pp}} from only {{a10_636_topical_captions}} news captions. Tap any week to see its own split.</p>
+        <button class="linkish" type="button" data-go="2">Show the Reaper's week</button>
+      </div></div>
+      <div class="step" data-step="3"><div>
+        <p><b>Points against split.</b> One dot per contest. The rating gap scatters around zero: news captions are ahead in only {{a7_rating_above}}. The split sits to the right of zero in {{a7_extreme_gap_above}}.</p>
+        <button class="linkish" type="button" data-go="3">Show both strips</button>
+      </div></div>
+    </div>
+  </div>
+
+  <details class="s09-twin">
+    <summary>Table: the contests behind the chart</summary>
+    <p class="note s09-twin__note">Per-contest values: website recomputation from the raw files with the project code; pooled, it reproduces the {{a7_extreme_gap_pp}} core gap.</p>
+    <div class="scroll"><table class="table stack" id="s09-table"><caption class="sr-only">One row per contest: week, share of news captions, rating gap and split.</caption><thead><tr><th scope="col">Contest</th><th scope="col">Week</th><th scope="col">Top topics</th><th scope="col" class="num">News share</th><th scope="col" class="num">Rating gap (SD)</th><th scope="col" class="num">Split (pp)</th></tr></thead><tbody></tbody></table></div>
+  </details>
+
+  <section class="s09-checks" aria-labelledby="s09-checks-title">
+    <h3 id="s09-checks-title">Does the split survive our checks?</h3>
+    <p class="prose">Each stamp is one robustness check on the split. Tap a stamp to read the question and the result.</p>
+    <div class="s09-stamps" id="s09-stamps"></div>
+
+    <div class="s09-attn">
+      <p class="s09-attn__head"><span class="badge s09-fragile">weak, fragile</span> The attention test</p>
+      <p class="prose">Weekly Wikipedia reading tracks caption choice only weakly in this season: the news events pass as a set, fragilely, and no single topic passes.</p>
+      <details class="s09-attn__more">
+        <summary>The attention checks, one by one</summary>
+        <ul id="s09-attn-list"></ul>
+      </details>
+    </div>
+
+    <details class="s09-how">
+      <summary>How we measured this</summary>
+      <p class="prose">A frozen list of {{a7_lexicon_topics}} topics from Wikipedia's news pages finds the news captions; when it tags one it is right {{a7_precision}} of the time (two people labelling blind). Its recall, {{a7_recall}}, was measured on the captions used to tune it, so true recall could be as low as {{a10_core_recall_floor}}; missed allusions count as plain, pulling gaps toward zero.</p>
+    </details>
+  </section>
+
+  <p class="caveat">Associations only, from {{a2_uniform_pools}} contests in one Trump-heavy season; 'splitting the crowd' means fewer lukewarm votes, not two camps we can see.</p>
+  <p class="bridge">One season is a narrow window. So we looked at nearly every contest from {{a10_ext_years}}.</p>
+</div>

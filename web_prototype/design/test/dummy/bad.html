@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dummy bad page</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
+<style>body{font:16px sans-serif}.wide{width:900px;background:#fc0}</style>
+</head>
+<body>
+<h1>Deliberately broken page</h1>
+<img src="missing.jpg" alt="missing">
+<img src="https://example.com/remote.png" alt="remote">
+<div class="wide">This box is 900px wide.</div>
+<button onclick="doThing(">broken handler</button>
+<script>
+  // alert("this is only a comment and must not be flagged")
+  const msg = "please confirm (just prose in a string)";
+  console.error('deliberate console error');
+  fetch('missing.json').then(r => r.json()).catch(e => console.warn('json failed', e.message));
+  fetch('https://api.example.com/data').catch(() => {});
+  if (false) { alert('x'); }
+  window.print && false;
+  setTimeout(() => confirm('really?'), 10);
+  undefinedFunction();
+</script>
+<script>
+  let x = ;
+</script>
+<script type="module">
+  import x from "./nothere.mjs";
+</script>
+</body>
+</html>

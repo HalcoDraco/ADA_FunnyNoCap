@@ -1,0 +1,67 @@
+<div class="wrap">
+  <h2 id="s02-title">Contestants hear four pieces of advice. We tested each one.</h2>
+  <p class="lede prose">Ask around and you will hear the same tips: keep it short, be original, polish the wording, joke about the news. Tell us what you expect for each card below; we will check your answers on the last screen. Our cast: you, the Reaper, the crowd, a computer model, and a coin. Do not underestimate the coin.</p>
+
+  <ul class="s02-cast" aria-label="The cast">
+    <li class="s02-cast__you"><span class="s02-chip" aria-hidden="true"></span>You</li>
+    <li class="s02-cast__reaper"><span class="s02-chip" aria-hidden="true"></span>the Reaper</li>
+    <li class="s02-cast__crowd"><span class="s02-chip" aria-hidden="true"><svg class="stamp stamp--unfunny"><use href="#st-unfunny"/></svg><svg class="stamp stamp--somewhat"><use href="#st-somewhat"/></svg><svg class="stamp stamp--funny"><use href="#st-funny"/></svg></span>the Crowd</li>
+    <li class="s02-cast__model"><span class="s02-chip" aria-hidden="true"></span>the Model</li>
+    <li class="s02-cast__coin"><span class="s02-chip" aria-hidden="true"></span>the Coin</li>
+  </ul>
+
+  <div class="s02-cards" id="s02-cards">
+    <fieldset class="card s02-card" data-key="short" data-dir="hurts">
+      <legend class="s02-legend"><span class="s02-advice">Keep it short?</span></legend>
+      <svg class="s02-doodle" viewBox="0 0 96 48" aria-hidden="true" focusable="false"><path d="M6 30 L90 18 L92 30 L8 42 Z"/><path d="M18 28.5 L19.5 36.5 M30 26.8 L31 32.5 M42 25.2 L43.5 33 M54 23.5 L55 29.2 M66 21.8 L67.5 29.6 M78 20.2 L79 25.8"/></svg>
+      <p class="s02-q">Writing a long caption…</p>
+      <div class="s02-opts">
+        <label class="s02-opt"><input type="radio" name="s02-short" value="helps"><span>goes with higher ratings</span></label>
+        <label class="s02-opt"><input type="radio" name="s02-short" value="none"><span>makes no difference</span></label>
+        <label class="s02-opt"><input type="radio" name="s02-short" value="hurts"><span>goes with lower ratings</span></label>
+      </div>
+      <p class="s02-said" aria-hidden="true"></p>
+    </fieldset>
+
+    <fieldset class="card s02-card" data-key="original" data-dir="hurts">
+      <legend class="s02-legend"><span class="s02-advice">Be original?</span></legend>
+      <svg class="s02-doodle" viewBox="0 0 96 48" aria-hidden="true" focusable="false"><path d="M14 10 L52 7 L54 37 L16 40 Z"/><path d="M40 14 L80 12.5 L81.5 43 L42 44.5"/><path d="M24 18 L44 16.6 M24 25 L40 24"/></svg>
+      <p class="s02-q">Writing an idea few others had…</p>
+      <div class="s02-opts">
+        <label class="s02-opt"><input type="radio" name="s02-original" value="helps"><span>goes with higher ratings</span></label>
+        <label class="s02-opt"><input type="radio" name="s02-original" value="none"><span>makes no difference</span></label>
+        <label class="s02-opt"><input type="radio" name="s02-original" value="hurts"><span>goes with lower ratings</span></label>
+      </div>
+      <p class="s02-said" aria-hidden="true"></p>
+    </fieldset>
+
+    <fieldset class="card s02-card" data-key="wording" data-dir="none helps">
+      <legend class="s02-legend"><span class="s02-advice">Polish the wording?</span></legend>
+      <svg class="s02-doodle" viewBox="0 0 96 48" aria-hidden="true" focusable="false"><path d="M10 34 L70 12 L78 22 L18 44 Z"/><path d="M70 12 L74.5 10.3 Q79.5 9 81.5 14 Q83 18.5 78 22"/><path d="M10 34 L4 46 L18 44"/><path d="M62 15 L70 25.2"/></svg>
+      <p class="s02-q">Plainer, calmer phrasing (no '!')…</p>
+      <div class="s02-opts">
+        <label class="s02-opt"><input type="radio" name="s02-wording" value="helps"><span>goes with higher ratings</span></label>
+        <label class="s02-opt"><input type="radio" name="s02-wording" value="none"><span>makes no difference</span></label>
+        <label class="s02-opt"><input type="radio" name="s02-wording" value="hurts"><span>goes with lower ratings</span></label>
+      </div>
+      <p class="s02-said" aria-hidden="true"></p>
+    </fieldset>
+
+    <fieldset class="card s02-card" data-key="news" data-dir="none">
+      <legend class="s02-legend"><span class="s02-advice">Joke about the news?</span></legend>
+      <svg class="s02-doodle" viewBox="0 0 96 48" aria-hidden="true" focusable="false"><path d="M12 8 L74 6 L76 42 L14 44 Z"/><path d="M76 14 L86 14.5 L85 40 Q84 44 76 42"/><path d="M22 15 L64 14 M22 22 L44 21.6 M22 29 L44 28.6 M22 36 L44 35.6"/><path d="M50 21.5 L65 21.2 L65.5 36 L50.5 36.2 Z"/></svg>
+      <p class="s02-q">Naming a current news topic…</p>
+      <div class="s02-opts">
+        <label class="s02-opt"><input type="radio" name="s02-news" value="helps"><span>goes with higher ratings</span></label>
+        <label class="s02-opt"><input type="radio" name="s02-news" value="none"><span>makes no difference</span></label>
+        <label class="s02-opt"><input type="radio" name="s02-news" value="hurts"><span>goes with lower ratings</span></label>
+      </div>
+      <p class="s02-said" aria-hidden="true"></p>
+    </fieldset>
+  </div>
+
+  <p class="s02-status" id="s02-status" aria-live="polite">Your answers stay on this page only, and we check them in <a href="#s11">the verdicts</a>.</p>
+
+  <p class="caveat">We test associations, not recipes: a pattern in past contests is not a promise about your next caption.</p>
+  <p class="bridge">So first we looked at how a caption earns its score.</p>
+</div>
