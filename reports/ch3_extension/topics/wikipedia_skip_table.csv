@@ -1,0 +1,631 @@
+source,epoch,rank,article,class,topic,n_all,n_contests_all,note
+news,P0,3,United_States,place_or_institution,,,,
+news,P0,4,Russia,place_or_institution,,,,
+news,P0,7,China,place_or_institution,,,,
+news,P0,8,Turkey,place_or_institution,,,,
+news,P0,10,War_in_Iraq_(2013–2017),already_covered,isis_syria,,,war against the Islamic State in Iraq; 'isis'/'islamic state' already in the topic
+news,P0,11,Philippines,place_or_institution,,,,
+news,P0,13,European_Union,place_or_institution,,,,
+news,P0,14,India,place_or_institution,,,,
+news,P0,15,War_in_Afghanistan_(2001–2021),new_topic,afghanistan_war,30,13,news_event
+news,P0,16,Rodrigo_Duterte,low_support,duterte,0,0,persistent_politics
+news,P0,17,United_Nations,place_or_institution,,,,
+news,P0,18,South_Korea,place_or_institution,,,,
+news,P0,19,Pakistan,place_or_institution,,,,
+news,P0,20,Germany,place_or_institution,,,,
+news,P0,21,2015_European_migrant_crisis,low_support,european_migrant_crisis,1,1,news_event
+news,P0,22,Yemen,place_or_institution,,,,
+news,P0,23,Iraq,place_or_institution,,,,
+news,P0,26,Republican_Party_(United_States),place_or_institution,,,,political party (institution)
+news,P0,27,United_Kingdom,place_or_institution,,,,
+news,P0,29,Indonesia,place_or_institution,,,,
+news,P0,30,Australia,place_or_institution,,,,
+news,P0,31,Afghanistan,place_or_institution,,,,country; Afghan war articles form the candidate afghanistan_war
+news,P0,32,Japan,place_or_institution,,,,
+news,P0,33,Syrian_Observatory_for_Human_Rights,already_covered,isis_syria,,,monitor cited for Syrian civil war casualties; 'syria\w*' already matches
+news,P0,34,Yemeni_civil_war_(2014–present),low_support,yemen_war_houthis,0,0,news_event
+news,P0,35,Baghdad,place_or_institution,,,,
+news,P0,36,Israel,place_or_institution,,,,country; 'israel\w*' is already a pattern of israel_gaza (map addition possible)
+news,P0,37,Saudi_Arabia,place_or_institution,,,,
+news,P0,38,Taliban,new_topic,afghanistan_war,30,13,news_event
+news,P0,39,France,place_or_institution,,,,
+news,P0,40,Iran,place_or_institution,,,,
+news,P0,42,Somali_Civil_War_(2009–present),low_support,al_shabaab_somalia,0,0,news_event
+news,P0,44,Philippine_drug_war,low_support,duterte,0,0,persistent_politics
+news,P0,45,Brazil,place_or_institution,,,,
+news,P0,46,Libya,place_or_institution,,,,
+news,P0,48,Ukraine,place_or_institution,,,,country; 'ukrain\w*' is already a pattern of ukraine_war (map addition possible)
+news,P0,49,Democratic_Party_(United_States),place_or_institution,,,,political party (institution)
+news,P0,51,Al-Shabaab_(militant_group),low_support,al_shabaab_somalia,0,0,news_event
+news,P0,52,Taiwan,place_or_institution,,,,
+news,P0,53,Syrian_Arab_Army,place_or_institution,,,,armed forces; matched by isis_syria's 'syria\w*'
+news,P0,54,Moro_conflict,low_support,moro_conflict,0,0,news_event
+news,P0,55,United_Nations_Security_Council,place_or_institution,,,,
+news,P0,56,2016_Pacific_typhoon_season,low_support,typhoon_season_2016,0,0,news_event
+news,P0,57,Belgium,place_or_institution,,,,
+news,P0,58,Nigeria,place_or_institution,,,,
+news,P0,59,Venezuela,place_or_institution,,,,
+news,P1,1,United_States,place_or_institution,,,,
+news,P1,3,Russia,place_or_institution,,,,
+news,P1,8,United_Kingdom,place_or_institution,,,,
+news,P1,9,Israel,place_or_institution,,,,country; 'israel\w*' is already a pattern of israel_gaza (map addition possible)
+news,P1,10,China,place_or_institution,,,,
+news,P1,12,War_in_Afghanistan_(2001–2021),new_topic,afghanistan_war,30,13,news_event
+news,P1,13,Iran,place_or_institution,,,,
+news,P1,14,India,place_or_institution,,,,
+news,P1,15,France,place_or_institution,,,,
+news,P1,16,South_Korea,place_or_institution,,,,
+news,P1,17,European_Union,place_or_institution,,,,
+news,P1,18,Afghanistan,place_or_institution,,,,country; Afghan war articles form the candidate afghanistan_war
+news,P1,20,Japan,place_or_institution,,,,
+news,P1,21,Philippines,place_or_institution,,,,
+news,P1,22,Saudi_Arabia,place_or_institution,,,,
+news,P1,23,Germany,place_or_institution,,,,
+news,P1,24,Turkey,place_or_institution,,,,
+news,P1,25,Italy,place_or_institution,,,,
+news,P1,26,Indonesia,place_or_institution,,,,
+news,P1,27,United_States_dollar,place_or_institution,,,,
+news,P1,28,Pakistan,place_or_institution,,,,
+news,P1,29,California,place_or_institution,,,,
+news,P1,30,Australia,place_or_institution,,,,
+news,P1,31,Iraq,place_or_institution,,,,
+news,P1,32,Spain,place_or_institution,,,,
+news,P1,33,Taliban,new_topic,afghanistan_war,30,13,news_event
+news,P1,34,2017–2018_Spanish_constitutional_crisis,low_support,catalonia_crisis,0,0,news_event
+news,P1,35,United_Nations,place_or_institution,,,,
+news,P1,36,Canada,place_or_institution,,,,
+news,P1,37,Mexico,place_or_institution,,,,
+news,P1,38,Venezuela,place_or_institution,,,,
+news,P1,39,London,place_or_institution,,,,
+news,P1,40,Yemen,place_or_institution,,,,
+news,P1,41,Myanmar,place_or_institution,,,,
+news,P1,42,Egypt,place_or_institution,,,,
+news,P1,43,Israel_Defense_Forces,place_or_institution,,,,armed forces (listed in rule 1); matched by israel_gaza's 'israel\w*'
+news,P1,44,United_States_Senate,place_or_institution,,,,
+news,P1,47,Brazil,place_or_institution,,,,
+news,P1,49,Ukraine,place_or_institution,,,,country; 'ukrain\w*' is already a pattern of ukraine_war (map addition possible)
+news,P1,50,Pope_Francis,low_support,pope_francis,11,7,persistent_politics
+news,P1,53,Nigeria,place_or_institution,,,,
+news,P1,56,Palestinians,place_or_institution,,,,"a people (nation), treated as place; matched by israel_gaza's 'palestin\w*'"
+news,P1,57,New_Zealand,place_or_institution,,,,
+news,P1,58,Kabul,place_or_institution,,,,"city (rule 1); the rule-2 example groups Kabul with Taliban: if the lead prefers, map Kabul -> afghanistan_war"
+news,P1,59,Poland,place_or_institution,,,,
+news,P1,60,Libya,place_or_institution,,,,
+news,P2,2,United_States,place_or_institution,,,,
+news,P2,4,China,place_or_institution,,,,
+news,P2,5,Iran,place_or_institution,,,,
+news,P2,6,United_Kingdom,place_or_institution,,,,
+news,P2,8,War_in_Afghanistan_(2001–2021),new_topic,afghanistan_war,30,13,news_event
+news,P2,10,Russia,place_or_institution,,,,
+news,P2,11,Nicolás_Maduro,low_support,venezuela_crisis,1,1,news_event
+news,P2,12,Venezuelan_presidential_crisis,low_support,venezuela_crisis,1,1,news_event
+news,P2,14,Afghanistan,place_or_institution,,,,country; Afghan war articles form the candidate afghanistan_war
+news,P2,15,Iraq,place_or_institution,,,,
+news,P2,16,Turkey,place_or_institution,,,,
+news,P2,17,Japan,place_or_institution,,,,
+news,P2,18,Saudi_Arabia,place_or_institution,,,,
+news,P2,19,2019–2020_Hong_Kong_protests,low_support,hong_kong_protests,1,1,news_event
+news,P2,21,Israel,place_or_institution,,,,country; 'israel\w*' is already a pattern of israel_gaza (map addition possible)
+news,P2,22,France,place_or_institution,,,,
+news,P2,23,India,place_or_institution,,,,
+news,P2,24,Taliban,new_topic,afghanistan_war,30,13,news_event
+news,P2,25,European_Union,place_or_institution,,,,
+news,P2,26,Venezuela,place_or_institution,,,,
+news,P2,27,Juan_Guaidó,low_support,venezuela_crisis,1,1,news_event
+news,P2,28,Germany,place_or_institution,,,,
+news,P2,31,Italy,place_or_institution,,,,
+news,P2,32,Brazil,place_or_institution,,,,
+news,P2,33,Car_bomb,generic_concept,,,,
+news,P2,34,South_Korea,place_or_institution,,,,
+news,P2,35,Hong_Kong,place_or_institution,,,,
+news,P2,36,Canada,place_or_institution,,,,
+news,P2,38,Syrian_Arab_Army,place_or_institution,,,,armed forces; matched by isis_syria's 'syria\w*'
+news,P2,39,United_States_Senate,place_or_institution,,,,
+news,P2,40,United_States_House_of_Representatives,place_or_institution,,,,
+news,P2,42,United_States_Armed_Forces,place_or_institution,,,,
+news,P2,43,Libya,place_or_institution,,,,
+news,P2,45,Libyan_civil_war_(2014–2020),low_support,libyan_civil_war,0,0,news_event
+news,P2,46,Indonesia,place_or_institution,,,,
+news,P2,47,Australia,place_or_institution,,,,
+news,P2,49,Democratic_Party_(United_States),place_or_institution,,,,political party (institution)
+news,P2,50,United_States_dollar,place_or_institution,,,,
+news,P2,51,Pakistan,place_or_institution,,,,
+news,P2,52,Benjamin_Netanyahu,already_covered,israel_gaza,,,'netanyahu' already in the topic
+news,P2,53,Suicide_attack,generic_concept,,,,
+news,P2,54,United_Nations,place_or_institution,,,,
+news,P2,55,California,place_or_institution,,,,
+news,P2,56,President_of_Venezuela,place_or_institution,,,,
+news,P2,57,Idlib_Governorate,place_or_institution,,,,
+news,P2,58,Pope_Francis,low_support,pope_francis,11,7,persistent_politics
+news,P2,60,2019–2021_Iraqi_protests,low_support,iraqi_protests,0,0,news_event
+news,P3,3,COVID-19_pandemic_in_the_United_States,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,4,COVID-19_pandemic_in_Europe,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,5,COVID-19_pandemic_in_Asia,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,6,United_States,place_or_institution,,,,
+news,P3,7,Russia,place_or_institution,,,,
+news,P3,9,United_Kingdom,place_or_institution,,,,
+news,P3,10,COVID-19_pandemic_in_the_United_Kingdom,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,13,COVID-19_pandemic_in_North_America,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,14,Iran,place_or_institution,,,,
+news,P3,15,China,place_or_institution,,,,
+news,P3,16,France,place_or_institution,,,,
+news,P3,17,India,place_or_institution,,,,
+news,P3,18,War_in_Afghanistan_(2001–2021),new_topic,afghanistan_war,30,13,news_event
+news,P3,19,COVID-19_pandemic_in_Canada,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,21,Italy,place_or_institution,,,,
+news,P3,22,COVID-19_pandemic_in_France,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,23,Indonesia,place_or_institution,,,,
+news,P3,24,COVID-19_pandemic_in_Spain,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,25,COVID-19_pandemic_in_India,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,26,Turkey,place_or_institution,,,,
+news,P3,27,COVID-19_pandemic_in_Italy,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,29,South_Korea,place_or_institution,,,,
+news,P3,30,COVID-19_pandemic_in_Russia,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,31,COVID-19_pandemic_in_Indonesia,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,32,United_States_dollar,place_or_institution,,,,
+news,P3,33,Germany,place_or_institution,,,,
+news,P3,35,Taliban,new_topic,afghanistan_war,30,13,news_event
+news,P3,36,COVID-19_pandemic_in_Iran,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,37,COVID-19_pandemic_in_Australia,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,38,COVID-19_pandemic_in_Japan,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,39,Japan,place_or_institution,,,,
+news,P3,40,COVID-19_pandemic_in_Germany,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,41,Israel,place_or_institution,,,,country; 'israel\w*' is already a pattern of israel_gaza (map addition possible)
+news,P3,43,Spain,place_or_institution,,,,
+news,P3,44,Saudi_Arabia,place_or_institution,,,,
+news,P3,45,Brazil,place_or_institution,,,,
+news,P3,47,European_Union,place_or_institution,,,,
+news,P3,48,COVID-19_pandemic_in_South_Korea,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,49,California,place_or_institution,,,,
+news,P3,50,Michigan,place_or_institution,,,,
+news,P3,51,Canada,place_or_institution,,,,
+news,P3,52,COVID-19_pandemic_in_Michigan,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,53,COVID-19_pandemic_in_New_York_(state),already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,55,Malaysia,place_or_institution,,,,
+news,P3,56,COVID-19_pandemic_in_Brazil,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P3,59,United_States_Senate,place_or_institution,,,,
+news,P3,60,Hong_Kong,place_or_institution,,,,
+news,P4,3,COVID-19_pandemic_in_Asia,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P4,5,COVID-19_pandemic_in_Europe,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P4,6,Russia,place_or_institution,,,,
+news,P4,7,United_States,place_or_institution,,,,
+news,P4,8,COVID-19_pandemic_in_the_United_States,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P4,9,United_Kingdom,place_or_institution,,,,
+news,P4,10,India,place_or_institution,,,,
+news,P4,13,COVID-19_pandemic_in_Australia,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P4,14,COVID-19_pandemic_in_the_United_Kingdom,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P4,15,China,place_or_institution,,,,
+news,P4,16,France,place_or_institution,,,,
+news,P4,18,Israel,place_or_institution,,,,country; 'israel\w*' is already a pattern of israel_gaza (map addition possible)
+news,P4,19,Ukraine,place_or_institution,,,,country; 'ukrain\w*' is already a pattern of ukraine_war (map addition possible)
+news,P4,20,COVID-19_pandemic_in_India,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P4,21,Germany,place_or_institution,,,,
+news,P4,22,COVID-19_pandemic_in_Russia,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P4,23,Brazil,place_or_institution,,,,
+news,P4,24,Taliban,new_topic,afghanistan_war,30,13,news_event
+news,P4,26,Iran,place_or_institution,,,,
+news,P4,27,Indonesia,place_or_institution,,,,
+news,P4,28,Malaysia,place_or_institution,,,,
+news,P4,29,COVID-19_pandemic_in_Malaysia,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P4,30,War_in_Afghanistan_(2001–2021),new_topic,afghanistan_war,30,13,news_event
+news,P4,31,COVID-19_pandemic_in_the_Philippines,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P4,32,South_Africa,place_or_institution,,,,
+news,P4,35,Afghanistan,place_or_institution,,,,country; Afghan war articles form the candidate afghanistan_war
+news,P4,36,Italy,place_or_institution,,,,
+news,P4,37,South_Korea,place_or_institution,,,,
+news,P4,38,COVID-19_pandemic_in_France,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P4,40,Thailand,place_or_institution,,,,
+news,P4,41,Japan,place_or_institution,,,,
+news,P4,42,Philippines,place_or_institution,,,,
+news,P4,43,COVID-19_pandemic_in_Japan,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P4,44,Australia,place_or_institution,,,,
+news,P4,45,COVID-19_pandemic_in_Thailand,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P4,46,United_States_dollar,place_or_institution,,,,
+news,P4,47,Pakistan,place_or_institution,,,,
+news,P4,48,Turkey,place_or_institution,,,,
+news,P4,49,COVID-19_pandemic_in_North_America,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P4,50,European_Union,place_or_institution,,,,
+news,P4,51,COVID-19_pandemic_in_South_Korea,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P4,52,COVID-19_pandemic_in_Indonesia,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P4,53,COVID-19_pandemic_in_Canada,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P4,56,COVID-19_pandemic_in_Germany,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P4,58,Spain,place_or_institution,,,,
+news,P4,59,Argentina,place_or_institution,,,,
+news,P4,60,COVID-19_pandemic_in_Italy,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P5,3,Russia,place_or_institution,,,,
+news,P5,4,United_States,place_or_institution,,,,
+news,P5,5,Ukraine,place_or_institution,,,,country; 'ukrain\w*' is already a pattern of ukraine_war (map addition possible)
+news,P5,7,Iran,place_or_institution,,,,
+news,P5,9,Russian_Armed_Forces,place_or_institution,,,,
+news,P5,10,Israeli–Palestinian_conflict,already_covered,israel_gaza,,,'israel\w*' and 'palestin\w*' already in the topic
+news,P5,12,India,place_or_institution,,,,
+news,P5,14,China,place_or_institution,,,,
+news,P5,16,United_Kingdom,place_or_institution,,,,
+news,P5,17,European_Union,place_or_institution,,,,
+news,P5,18,Israel,place_or_institution,,,,country; 'israel\w*' is already a pattern of israel_gaza (map addition possible)
+news,P5,19,Israel_Defense_Forces,place_or_institution,,,,armed forces (listed in rule 1); matched by israel_gaza's 'israel\w*'
+news,P5,20,Palestinians,place_or_institution,,,,"a people (nation), treated as place; matched by israel_gaza's 'palestin\w*'"
+news,P5,21,Airstrike,generic_concept,,,,
+news,P5,22,Democratic_Republic_of_the_Congo,place_or_institution,,,,
+news,P5,23,Pakistan,place_or_institution,,,,
+news,P5,24,Nigeria,place_or_institution,,,,
+news,P5,25,Mexico,place_or_institution,,,,
+news,P5,26,Turkey,place_or_institution,,,,
+news,P5,27,West_Bank,place_or_institution,,,,region; 'west bank' is already a pattern of israel_gaza (map addition possible)
+news,P5,28,Afghanistan,place_or_institution,,,,country; Afghan war articles form the candidate afghanistan_war
+news,P5,29,COVID-19_pandemic_in_the_United_States,already_covered,covid,,,country/continent page of the COVID-19 pandemic
+news,P5,31,Germany,place_or_institution,,,,
+news,P5,33,Poland,place_or_institution,,,,
+news,P5,34,Spain,place_or_institution,,,,
+news,P5,36,United_States_dollar,place_or_institution,,,,
+news,P5,37,Afghan_conflict,new_topic,afghanistan_war,30,13,news_event
+news,P5,38,France,place_or_institution,,,,
+news,P5,39,South_Korea,place_or_institution,,,,
+news,P5,40,President_of_Russia,place_or_institution,,,,
+news,P5,41,Philippines,place_or_institution,,,,
+news,P5,44,Shell_(projectile),generic_concept,,,,
+news,P5,46,Russian_Ground_Forces,place_or_institution,,,,
+news,P5,47,Canada,place_or_institution,,,,
+news,P5,48,Mahsa_Amini_protests,low_support,mahsa_amini_protests,0,0,news_event
+news,P5,51,Kabul,place_or_institution,,,,"city (rule 1); the rule-2 example groups Kabul with Taliban: if the lead prefers, map Kabul -> afghanistan_war"
+news,P5,52,Belarus,place_or_institution,,,,
+news,P5,55,Missile,generic_concept,,,,
+news,P5,58,Militant,generic_concept,,,,
+news,P5,59,Egypt,place_or_institution,,,,
+news,P6,1,United_States,place_or_institution,,,,
+news,P6,3,Russia,place_or_institution,,,,
+news,P6,4,Ukraine,place_or_institution,,,,country; 'ukrain\w*' is already a pattern of ukraine_war (map addition possible)
+news,P6,5,Israel,place_or_institution,,,,country; 'israel\w*' is already a pattern of israel_gaza (map addition possible)
+news,P6,6,China,place_or_institution,,,,
+news,P6,7,Civilian,generic_concept,,,,
+news,P6,8,Russian_Armed_Forces,place_or_institution,,,,
+news,P6,10,United_Kingdom,place_or_institution,,,,
+news,P6,11,Iran,place_or_institution,,,,
+news,P6,12,Airstrike,generic_concept,,,,
+news,P6,13,India,place_or_institution,,,,
+news,P6,14,Pakistan,place_or_institution,,,,
+news,P6,15,Israel_Defense_Forces,place_or_institution,,,,armed forces (listed in rule 1); matched by israel_gaza's 'israel\w*'
+news,P6,18,West_Bank,place_or_institution,,,,region; 'west bank' is already a pattern of israel_gaza (map addition possible)
+news,P6,19,Israeli–Palestinian_conflict,already_covered,israel_gaza,,,'israel\w*' and 'palestin\w*' already in the topic
+news,P6,20,Sudanese_civil_war_(2023–present),low_support,sudan_war,0,0,news_event
+news,P6,22,Palestinians,place_or_institution,,,,"a people (nation), treated as place; matched by israel_gaza's 'palestin\w*'"
+news,P6,23,Philippines,place_or_institution,,,,
+news,P6,24,Hezbollah–Israel_conflict_(2023–present),already_covered,israel_gaza,,,front of the Gaza war; 'hezbollah' and 'israel\w*' already in the topic
+news,P6,26,Turkey,place_or_institution,,,,
+news,P6,27,Japan,place_or_institution,,,,
+news,P6,28,Mexico,place_or_institution,,,,
+news,P6,29,France,place_or_institution,,,,
+news,P6,31,Explosion,generic_concept,,,,
+news,P6,32,Germany,place_or_institution,,,,
+news,P6,33,United_States_dollar,place_or_institution,,,,
+news,P6,34,Democratic_Republic_of_the_Congo,place_or_institution,,,,
+news,P6,35,2024_Iran–Israel_conflict,already_covered,israel_gaza,,,"Iran-Israel strikes of Apr/Oct 2024, part of the Gaza-war crisis; 'israel\w*' already matches"
+news,P6,36,Drone_warfare,generic_concept,,,,
+news,P6,37,Canada,place_or_institution,,,,
+news,P6,38,Egypt,place_or_institution,,,,
+news,P6,39,Sudan,place_or_institution,,,,
+news,P6,40,Sentence_(law),generic_concept,,,,
+news,P6,41,Shootout,generic_concept,,,,
+news,P6,43,Emergency_evacuation,generic_concept,,,,
+news,P6,44,United_Nations,place_or_institution,,,,
+news,P6,45,South_Korea,place_or_institution,,,,
+news,P6,46,Lebanon,place_or_institution,,,,
+news,P6,47,Ceasefire,generic_concept,,,,
+news,P6,49,Donetsk_Oblast,place_or_institution,,,,
+news,P6,50,Indonesia,place_or_institution,,,,
+news,P6,51,Yemen,place_or_institution,,,,
+news,P6,52,Afghanistan,place_or_institution,,,,country; Afghan war articles form the candidate afghanistan_war
+news,P6,54,Missile,generic_concept,,,,
+news,P6,55,Rapid_Support_Forces,low_support,sudan_war,0,0,news_event
+news,P6,56,Flood,generic_concept,,,,
+news,P6,57,Houthis,low_support,yemen_war_houthis,0,0,news_event
+news,P6,58,Iraq,place_or_institution,,,,
+news,P6,59,European_Union,place_or_institution,,,,
+news,P6,60,Australia,place_or_institution,,,,
+trend,P0,2,Prince_(musician),low_support,prince_musician,0,0,news_event; person rule: death in the listed epoch
+trend,P0,3,Suicide_Squad_(film),new_topic,dc_films,384,102,control
+trend,P0,4,David_Bowie,new_topic,david_bowie,45,28,news_event; person rule: death in the listed epoch
+trend,P0,5,Captain_America:_Civil_War,new_topic,marvel_mcu,173,75,control
+trend,P0,7,Batman_v_Superman:_Dawn_of_Justice,new_topic,dc_films,384,102,control
+trend,P0,9,Deadpool_(film),low_support,deadpool,5,5,control
+trend,P0,10,Pablo_Escobar,evergreen_historical,,,,
+trend,P0,11,Muhammad_Ali,new_topic,muhammad_ali,59,3,news_event; person rule: death in the listed epoch
+trend,P0,14,The_Revenant_(2015_film),low_support,the_revenant,6,3,control
+trend,P0,17,O._J._Simpson,evergreen_historical,,,,fame from the 1994-95 trial; listed 2016 (The People v. O. J. Simpson series); death (Apr 2024) is not in the listed epoch
+trend,P0,19,Stranger_Things_(TV_series),new_topic,stranger_things,124,27,control
+trend,P0,20,Carrie_Fisher,low_support,carrie_fisher,1,1,news_event; person rule: death in the listed epoch
+trend,P0,22,UEFA_Euro_2016,low_support,uefa_euro,0,0,news_event
+trend,P0,23,Leonardo_DiCaprio,new_topic,leonardo_dicaprio,31,21,control
+trend,P0,26,XXXX,site_or_bot,,,,
+trend,P0,28,Cristiano_Ronaldo,low_support,cristiano_ronaldo,0,0,control
+trend,P0,29,Google,site_or_bot,,,,
+trend,P0,30,The_Walking_Dead_(TV_series),new_topic,walking_dead,30,12,control
+trend,P0,32,Westworld_(TV_series),new_topic,westworld,50,20,control
+trend,P0,33,Dwayne_Johnson,low_support,dwayne_johnson,26,9,control
+trend,P0,34,X-Men:_Apocalypse,low_support,x_men,5,5,control
+trend,P0,37,Lionel_Messi,new_topic,lionel_messi,43,4,control
+trend,P0,38,Adolf_Hitler,evergreen_historical,,,,
+trend,P0,39,XXX,site_or_bot,,,,
+trend,P0,40,United_Kingdom,place_or_institution,,,,
+trend,P0,41,World_War_II,evergreen_historical,,,,
+trend,P0,42,Ronald_Reagan,evergreen_historical,,,,died 2004
+trend,P0,43,Stephen_Curry,low_support,stephen_curry,4,4,control
+trend,P0,44,Stephen_Hawking,low_support,stephen_hawking,21,13,news_event; person rule: death in the listed epoch
+trend,P0,45,World_War_I,evergreen_historical,,,,
+trend,P0,46,Margot_Robbie,low_support,margot_robbie,6,6,control
+trend,P0,47,Bill_Clinton,low_support,bill_clinton,15,14,persistent_politics
+trend,P0,48,Steve_Jobs,evergreen_historical,,,,died 2011
+trend,P0,49,Deadpool,low_support,deadpool,5,5,control
+trend,P0,50,Conor_McGregor,low_support,conor_mcgregor,0,0,control
+trend,P0,51,Alan_Rickman,low_support,alan_rickman,1,1,news_event; person rule: death in the listed epoch
+trend,P0,53,Sunny_Leone,low_support,sunny_leone,0,0,control
+trend,P0,55,Ryan_Reynolds,low_support,ryan_reynolds,4,4,control
+trend,P0,57,Hamilton_(musical),low_support,hamilton_musical,2,2,control
+trend,P0,58,LeBron_James,low_support,lebron_james,27,20,control
+trend,P0,59,Kim_Kardashian,new_topic,kim_kardashian,39,25,control
+trend,P0,60,Wikipedia,site_or_bot,,,,
+trend,P1,2,Avengers:_Infinity_War,new_topic,marvel_mcu,173,75,control
+trend,P1,4,Cristiano_Ronaldo,low_support,cristiano_ronaldo,0,0,control
+trend,P1,5,XXX,site_or_bot,,,,
+trend,P1,6,Exo_(band),low_support,exo_band,0,0,control
+trend,P1,7,Freddie_Mercury,evergreen_historical,,,,
+trend,P1,8,Stephen_Hawking,low_support,stephen_hawking,21,13,news_event; person rule: death in the listed epoch
+trend,P1,9,Queen_Victoria,evergreen_historical,,,,
+trend,P1,10,Cardi_B,low_support,cardi_b,14,12,control
+trend,P1,13,Dwayne_Johnson,low_support,dwayne_johnson,26,9,control
+trend,P1,15,Black_Panther_(film),new_topic,marvel_mcu,173,75,control
+trend,P1,16,XXX_(franchise),site_or_bot,,,,"adult-search spillover (title 'XXX'; listed next to XXX/XXXX, mobile share 91%)"
+trend,P1,18,Riverdale_(2017_TV_series),low_support,riverdale,7,7,control
+trend,P1,19,BTS_(band),low_support,bts,0,0,control
+trend,P1,20,13_Reasons_Why,low_support,thirteen_reasons_why,0,0,control
+trend,P1,21,Ariana_Grande,low_support,ariana_grande,6,5,control
+trend,P1,22,LeBron_James,low_support,lebron_james,27,20,control
+trend,P1,23,"Princess_Margaret,_Countess_of_Snowdon",evergreen_historical,,,,
+trend,P1,24,Lionel_Messi,new_topic,lionel_messi,43,4,control
+trend,P1,27,Stranger_Things,new_topic,stranger_things,124,27,control
+trend,P1,28,World_War_II,evergreen_historical,,,,
+trend,P1,29,Jason_Momoa,low_support,jason_momoa,3,3,control
+trend,P1,30,AMGTV,site_or_bot,,,,
+trend,P1,31,Pablo_Escobar,evergreen_historical,,,,
+trend,P1,33,Gal_Gadot,low_support,gal_gadot,3,3,control
+trend,P1,34,Adolf_Hitler,evergreen_historical,,,,
+trend,P1,36,Google,site_or_bot,,,,
+trend,P1,37,World_War_I,evergreen_historical,,,,
+trend,P1,38,Eminem,low_support,eminem,12,7,control
+trend,P1,40,Earth,generic_concept,,,,
+trend,P1,41,It_(2017_film),new_topic,it_2017,54,7,control
+trend,P1,42,United_Kingdom,place_or_institution,,,,
+trend,P1,43,George_VI,evergreen_historical,,,,
+trend,P1,44,Winston_Churchill,evergreen_historical,,,,
+trend,P1,45,XXXTentacion,low_support,xxxtentacion,0,0,news_event; person rule: death in the listed epoch
+trend,P1,46,Michael_Jackson,evergreen_historical,,,,
+trend,P1,48,Ed_Sheeran,low_support,ed_sheeran,10,8,control
+trend,P1,49,Justice_League_(film),new_topic,dc_films,384,102,control
+trend,P1,51,Marvel_Cinematic_Universe,new_topic,marvel_mcu,173,75,control
+trend,P1,52,Albert_Einstein,evergreen_historical,,,,
+trend,P1,53,Conor_McGregor,low_support,conor_mcgregor,0,0,control
+trend,P1,54,HTTP_404,site_or_bot,,,,
+trend,P1,55,The_Handmaid's_Tale_(TV_series),new_topic,handmaids_tale,52,5,control
+trend,P1,56,Tom_Cruise,new_topic,tom_cruise,50,25,control
+trend,P1,57,Donald_Glover,low_support,donald_glover,1,1,control
+trend,P1,58,XXXX,site_or_bot,,,,
+trend,P1,59,Tupac_Shakur,evergreen_historical,,,,
+trend,P1,60,XVideos,site_or_bot,,,,
+trend,P2,1,Avengers:_Endgame,new_topic,marvel_mcu,173,75,control
+trend,P2,2,Ted_Bundy,evergreen_historical,,,,
+trend,P2,3,Freddie_Mercury,evergreen_historical,,,,
+trend,P2,4,Kobe_Bryant,low_support,kobe_bryant,1,1,news_event; person rule: death in the listed epoch
+trend,P2,5,Billie_Eilish,low_support,billie_eilish,6,6,control
+trend,P2,7,Joker_(2019_film),low_support,joker_2019,1,1,control
+trend,P2,8,Keanu_Reeves,low_support,keanu_reeves,11,9,control
+trend,P2,10,Once_Upon_a_Time_in_Hollywood,low_support,once_upon_a_time_in_hollywood,0,0,control
+trend,P2,12,Captain_Marvel_(film),new_topic,marvel_mcu,173,75,control
+trend,P2,14,Parasite_(2019_film),low_support,parasite_2019,0,0,control
+trend,P2,17,Joaquin_Phoenix,low_support,joaquin_phoenix,1,1,control
+trend,P2,18,Jason_Momoa,low_support,jason_momoa,3,3,control
+trend,P2,19,Media,generic_concept,,,,
+trend,P2,21,Spider-Man:_Far_From_Home,new_topic,marvel_mcu,173,75,control
+trend,P2,22,Cristiano_Ronaldo,low_support,cristiano_ronaldo,0,0,control
+trend,P2,23,Dwayne_Johnson,low_support,dwayne_johnson,26,9,control
+trend,P2,25,F5_Networks,site_or_bot,,,,
+trend,P2,26,Kayden_Boche,site_or_bot,,,,
+trend,P2,27,Elton_John,new_topic,elton_john,261,36,control
+trend,P2,28,Scarlett_Johansson,low_support,scarlett_johansson,5,5,control
+trend,P2,29,Lady_Gaga,new_topic,lady_gaga,78,39,control
+trend,P2,30,Us_(2019_film),low_support,us_2019,0,0,control
+trend,P2,31,"Princess_Margaret,_Countess_of_Snowdon",evergreen_historical,,,,
+trend,P2,32,Jennifer_Aniston,low_support,jennifer_aniston,5,5,control
+trend,P2,33,Alexandria_Ocasio-Cortez,new_topic,alexandria_ocasio_cortez,31,26,persistent_politics
+trend,P2,34,Queen_Victoria,evergreen_historical,,,,
+trend,P2,35,Marvel_Cinematic_Universe,new_topic,marvel_mcu,173,75,control
+trend,P2,36,Queen_(band),evergreen_historical,,,,"band of the 1970s-80s; listed 2019 (Bohemian Rhapsody film), like Freddie Mercury"
+trend,P2,37,United_Kingdom,place_or_institution,,,,
+trend,P2,38,Michael_Jackson,evergreen_historical,,,,
+trend,P2,39,Pete_Buttigieg,low_support,pete_buttigieg,22,12,persistent_politics
+trend,P2,41,Jennifer_Lopez,low_support,jennifer_lopez,13,12,control
+trend,P2,42,Periodic_table,generic_concept,,,,
+trend,P2,44,Google,site_or_bot,,,,
+trend,P2,45,Charles_Manson,evergreen_historical,,,,died Nov 2017 (P1) but listed in P2 (Once Upon a Time in Hollywood)
+trend,P2,46,Bradley_Cooper,low_support,bradley_cooper,7,3,control
+trend,P2,47,World_War_II,evergreen_historical,,,,
+trend,P2,48,Nipsey_Hussle,low_support,nipsey_hussle,3,3,news_event; person rule: death in the listed epoch
+trend,P2,49,Luke_Perry,low_support,luke_perry,0,0,news_event; person rule: death in the listed epoch
+trend,P2,50,Clint_Eastwood,low_support,clint_eastwood,15,7,control
+trend,P2,53,Cameron_Boyce,low_support,cameron_boyce,0,0,news_event; person rule: death in the listed epoch
+trend,P2,54,Ariana_Grande,low_support,ariana_grande,6,5,control
+trend,P2,55,Cardi_B,low_support,cardi_b,14,12,control
+trend,P2,56,Jimmy_Hoffa,evergreen_historical,,,,disappeared 1975; listed 2019 (The Irishman)
+trend,P2,57,Rami_Malek,low_support,rami_malek,0,0,control
+trend,P2,59,The_Witcher_(TV_series),low_support,the_witcher,4,3,control
+trend,P2,60,Adolf_Hitler,evergreen_historical,,,,
+trend,P3,9,Michael_Jordan,evergreen_historical,,,,"career 1984-2003; listed 2020 (The Last Dance) and 2023 (Air): retrospective, like Dahmer/Bundy"
+trend,P3,12,Sushant_Singh_Rajput,low_support,sushant_singh_rajput,0,0,news_event; person rule: death in the listed epoch
+trend,P3,13,Chadwick_Boseman,low_support,chadwick_boseman,0,0,news_event; person rule: death in the listed epoch
+trend,P3,14,Microsoft_Office,site_or_bot,,,,
+trend,P3,15,"Princess_Margaret,_Countess_of_Snowdon",evergreen_historical,,,,
+trend,P3,16,The_Queen's_Gambit_(miniseries),new_topic,queens_gambit,43,8,control
+trend,P3,17,Alexander_Hamilton,evergreen_historical,,,,
+trend,P3,18,Cleopatra,evergreen_historical,,,,
+trend,P3,19,Tenet_(film),low_support,tenet,0,0,control
+trend,P3,24,"Diana,_Princess_of_Wales",evergreen_historical,,,,
+trend,P3,34,Money_Heist,low_support,money_heist,1,1,control
+trend,P3,36,Wikipedia,site_or_bot,,,,
+trend,P3,37,Cristiano_Ronaldo,low_support,cristiano_ronaldo,0,0,control
+trend,P3,39,Naya_Rivera,low_support,naya_rivera,0,0,news_event; person rule: death in the listed epoch
+trend,P3,40,Schitt's_Creek,low_support,schitts_creek,4,4,control
+trend,P3,42,Margaret_Thatcher,evergreen_historical,,,,
+trend,P3,43,George_VI,evergreen_historical,,,,
+trend,P3,44,Sean_Connery,low_support,sean_connery,16,8,news_event; person rule: death in the listed epoch
+trend,P3,45,BBC_World_Service,place_or_institution,,,,public broadcaster (institution)
+trend,P3,47,Sex,generic_concept,,,,
+trend,P3,48,LeBron_James,low_support,lebron_james,27,20,control
+trend,P3,49,Periodic_table,generic_concept,,,,
+trend,P3,50,Winston_Churchill,evergreen_historical,,,,
+trend,P3,51,The_Boys_(2019_TV_series),low_support,the_boys,0,0,control
+trend,P3,54,Google,site_or_bot,,,,
+trend,P3,56,Anya_Taylor-Joy,low_support,anya_taylor_joy,1,1,control
+trend,P3,57,Hamilton_(musical),low_support,hamilton_musical,2,2,control
+trend,P4,1,Microsoft_Office,site_or_bot,,,,
+trend,P4,2,Spider-Man:_No_Way_Home,new_topic,marvel_mcu,173,75,control
+trend,P4,4,Cristiano_Ronaldo,low_support,cristiano_ronaldo,0,0,control
+trend,P4,7,Skathi_(moon),site_or_bot,,,,
+trend,P4,10,Ukraine,place_or_institution,,,,country; 'ukrain\w*' is already a pattern of ukraine_war (map addition possible)
+trend,P4,11,Wikipedia,site_or_bot,,,,
+trend,P4,12,Eternals_(film),new_topic,marvel_mcu,173,75,control
+trend,P4,13,UEFA_Euro_2020,low_support,uefa_euro,0,0,news_event
+trend,P4,14,Google,site_or_bot,,,,
+trend,P4,15,Tom_Brady,new_topic,tom_brady,43,24,control
+trend,P4,16,Lionel_Messi,new_topic,lionel_messi,43,4,control
+trend,P4,17,Google_logo,site_or_bot,,,,
+trend,P4,18,Zendaya,low_support,zendaya,4,3,control
+trend,P4,19,Dune_(2021_film),low_support,dune_2021,0,0,control
+trend,P4,20,Betty_White,low_support,betty_white,16,11,news_event; person rule: death in the listed epoch
+trend,P4,21,No_Time_to_Die,low_support,no_time_to_die,4,1,control
+trend,P4,23,WandaVision,new_topic,marvel_mcu,173,75,control
+trend,P4,24,Shang-Chi_and_the_Legend_of_the_Ten_Rings,new_topic,marvel_mcu,173,75,control
+trend,P4,27,United_Kingdom,place_or_institution,,,,
+trend,P4,28,Anna_Sorokin,low_support,anna_sorokin,1,1,control
+trend,P4,29,Marvel_Cinematic_Universe:_Phase_Four,new_topic,marvel_mcu,173,75,control
+trend,P4,30,Dwayne_Johnson,low_support,dwayne_johnson,26,9,control
+trend,P4,31,Russia,place_or_institution,,,,
+trend,P4,32,Critical_race_theory,low_support,critical_race_theory,25,18,persistent_politics
+trend,P4,33,Sex,generic_concept,,,,
+trend,P4,34,"Diana,_Princess_of_Wales",evergreen_historical,,,,
+trend,P4,35,Godzilla_vs._Kong,new_topic,godzilla_vs_kong,563,69,control
+trend,P4,36,Keanu_Reeves,low_support,keanu_reeves,11,9,control
+trend,P4,37,World_War_II,evergreen_historical,,,,
+trend,P4,38,Afghanistan,place_or_institution,,,,country; Afghan war articles form the candidate afghanistan_war
+trend,P4,39,Black_Widow_(2021_film),new_topic,marvel_mcu,173,75,control
+trend,P4,41,Scarlett_Johansson,low_support,scarlett_johansson,5,5,control
+trend,P4,43,BBC_World_Service,place_or_institution,,,,public broadcaster (institution)
+trend,P4,45,Kanye_West,new_topic,kanye_west,88,53,control
+trend,P4,46,Adolf_Hitler,evergreen_historical,,,,
+trend,P4,48,Michael_Jackson,evergreen_historical,,,,
+trend,P4,49,Freddie_Mercury,evergreen_historical,,,,
+trend,P4,50,The_Suicide_Squad_(film),new_topic,dc_films,384,102,control
+trend,P4,51,Taliban,new_topic,afghanistan_war,30,13,news_event
+trend,P4,52,George_VI,evergreen_historical,,,,
+trend,P4,54,Tom_Holland,low_support,tom_holland,0,0,control
+trend,P4,55,Zack_Snyder's_Justice_League,new_topic,dc_films,384,102,control
+trend,P4,56,Marvel_Cinematic_Universe,new_topic,marvel_mcu,173,75,control
+trend,P4,58,Ryan_Reynolds,low_support,ryan_reynolds,4,4,control
+trend,P4,59,Ariana_Grande,low_support,ariana_grande,6,5,control
+trend,P5,1,Jeffrey_Dahmer,evergreen_historical,,,,
+trend,P5,4,Amber_Heard,new_topic,depp_heard,107,21,news_event; person rule: trial Depp v. Heard 11 Apr-1 Jun 2022 in the listed epoch P5
+trend,P5,5,Johnny_Depp,new_topic,depp_heard,107,21,news_event; person rule: trial Depp v. Heard 11 Apr-1 Jun 2022 in the listed epoch P5
+trend,P5,7,Cristiano_Ronaldo,low_support,cristiano_ronaldo,0,0,control
+trend,P5,9,Top_Gun:_Maverick,low_support,top_gun_maverick,15,11,control
+trend,P5,11,K.G.F:_Chapter_2,low_support,kgf,0,0,control
+trend,P5,12,Lionel_Messi,new_topic,lionel_messi,43,4,control
+trend,P5,13,Wikipedia,site_or_bot,,,,
+trend,P5,14,Rishi_Sunak,low_support,rishi_sunak,1,1,persistent_politics
+trend,P5,15,Elvis_Presley,evergreen_historical,,,,
+trend,P5,16,RRR_(film),low_support,rrr,0,0,control
+trend,P5,17,Doctor_Strange_in_the_Multiverse_of_Madness,new_topic,marvel_mcu,173,75,control
+trend,P5,18,Microsoft_Office,site_or_bot,,,,
+trend,P5,19,Thor:_Love_and_Thunder,new_topic,marvel_mcu,173,75,control
+trend,P5,20,Google,site_or_bot,,,,
+trend,P5,21,Andrew_Tate,low_support,andrew_tate,1,1,news_event; person rule: arrest 29 Dec 2022 in the listed epoch P6
+trend,P5,22,Stranger_Things,new_topic,stranger_things,124,27,control
+trend,P5,23,Marilyn_Monroe,evergreen_historical,,,,
+trend,P5,24,George_VI,evergreen_historical,,,,
+trend,P5,25,Stranger_Things_(season_4),new_topic,stranger_things,124,27,control
+trend,P5,26,"Diana,_Princess_of_Wales",evergreen_historical,,,,
+trend,P5,27,Anne_Heche,low_support,anne_heche,0,0,news_event; person rule: death in the listed epoch
+trend,P5,28,Christopher_Scarver,evergreen_historical,,,,
+trend,P5,29,Liz_Truss,low_support,liz_truss,3,2,persistent_politics
+trend,P5,31,Tom_Cruise,new_topic,tom_cruise,50,25,control
+trend,P5,33,Ponniyin_Selvan:_I,low_support,ponniyin_selvan,0,0,control
+trend,P5,34,The_Lord_of_the_Rings:_The_Rings_of_Power,low_support,rings_of_power,0,0,control
+trend,P5,35,Black_Panther:_Wakanda_Forever,new_topic,marvel_mcu,173,75,control
+trend,P5,36,ICC_Men's_T20_World_Cup,low_support,cricket_world_cup,0,0,news_event
+trend,P5,37,United_Kingdom,place_or_institution,,,,
+trend,P5,38,Premier_League,low_support,premier_league,0,0,control
+trend,P5,39,Brahmāstra:_Part_One_–_Shiva,low_support,brahmastra,0,0,control
+trend,P5,40,Jenna_Ortega,low_support,jenna_ortega,0,0,control
+trend,P5,41,Null,generic_concept,,,,
+trend,P5,43,XNXX,site_or_bot,,,,
+trend,P5,44,Millie_Bobby_Brown,low_support,millie_bobby_brown,1,1,control
+trend,P5,46,Edward_VIII,evergreen_historical,,,,
+trend,P5,47,Google_Translate,site_or_bot,,,,
+trend,P5,48,XXXTentacion,low_support,xxxtentacion,0,0,news_event; person rule: death in the listed epoch
+trend,P5,49,Black_Adam_(film),new_topic,dc_films,384,102,control
+trend,P5,50,Val_Kilmer,low_support,val_kilmer,0,0,control
+trend,P5,51,Queen_Victoria,evergreen_historical,,,,
+trend,P5,53,Kylian_Mbappé,low_support,kylian_mbappe,1,1,control
+trend,P5,54,"Princess_Margaret,_Countess_of_Snowdon",evergreen_historical,,,,
+trend,P5,55,The_Boys_(TV_series),low_support,the_boys,0,0,control
+trend,P5,56,John_Wayne_Gacy,evergreen_historical,,,,
+trend,P5,57,WhatsApp,site_or_bot,,,,
+trend,P5,58,Vikram_(2022_film),low_support,vikram_2022,0,0,control
+trend,P5,59,2026_FIFA_World_Cup,already_covered,world_cup,,,FIFA World Cup edition (read in 2022 next to the 2022 edition)
+trend,P5,60,Harry_Styles,low_support,harry_styles,11,9,control
+trend,P6,2,Indian_Premier_League,low_support,indian_premier_league,0,0,control
+trend,P6,4,Pornhub,site_or_bot,,,,
+trend,P6,6,2023_Cricket_World_Cup,low_support,cricket_world_cup,0,0,news_event
+trend,P6,10,Cristiano_Ronaldo,low_support,cristiano_ronaldo,0,0,control
+trend,P6,11,Premier_League,low_support,premier_league,0,0,control
+trend,P6,12,Lionel_Messi,new_topic,lionel_messi,43,4,control
+trend,P6,13,Cricket_World_Cup,low_support,cricket_world_cup,0,0,news_event
+trend,P6,14,Wikipedia,site_or_bot,,,,
+trend,P6,15,Jawan_(film),low_support,jawan,0,0,control
+trend,P6,17,The_Last_of_Us_(TV_series),low_support,the_last_of_us,5,5,control
+trend,P6,18,Pathaan_(film),low_support,pathaan,0,0,control
+trend,P6,19,Index_(statistics),generic_concept,,,,
+trend,P6,20,Andrew_Tate,low_support,andrew_tate,1,1,news_event; person rule: arrest 29 Dec 2022 in the listed epoch P6
+trend,P6,21,Avatar:_The_Way_of_Water,low_support,avatar_way_of_water,0,0,control
+trend,P6,22,Animal_(2023_film),low_support,animal_2023,2,2,control
+trend,P6,23,The_Idol_(TV_series),low_support,the_idol,0,0,control
+trend,P6,25,Elvis_Presley,evergreen_historical,,,,
+trend,P6,26,Google_Translate,site_or_bot,,,,
+trend,P6,28,UEFA_Champions_League,low_support,champions_league,0,0,control
+trend,P6,29,Lisa_Marie_Presley,low_support,lisa_marie_presley,0,0,news_event; person rule: death in the listed epoch
+trend,P6,31,WhatsApp,site_or_bot,,,,
+trend,P6,32,Israel,place_or_institution,,,,country; 'israel\w*' is already a pattern of israel_gaza (map addition possible)
+trend,P6,33,Matthew_Perry,low_support,matthew_perry,2,2,news_event; person rule: death in the listed epoch
+trend,P6,34,2024_Indian_general_election,low_support,indian_election_2024,0,0,news_event
+trend,P6,35,Google,site_or_bot,,,,
+trend,P6,36,Killers_of_the_Flower_Moon_(film),low_support,killers_of_the_flower_moon,1,1,control
+trend,P6,37,Saltburn_(film),low_support,saltburn,0,0,control
+trend,P6,39,Napoleon,evergreen_historical,,,,
+trend,P6,40,World_War_II,evergreen_historical,,,,
+trend,P6,41,Tom_Cruise,new_topic,tom_cruise,50,25,control
+trend,P6,42,LeBron_James,low_support,lebron_james,27,20,control
+trend,P6,43,Adolf_Hitler,evergreen_historical,,,,
+trend,P6,44,Arnold_Schwarzenegger,low_support,arnold_schwarzenegger,8,8,control
+trend,P6,45,United_Kingdom,place_or_institution,,,,
+trend,P6,46,Ryan_Gosling,low_support,ryan_gosling,7,6,control
+trend,P6,47,Virat_Kohli,low_support,virat_kohli,0,0,control
+trend,P6,48,Flipkart,site_or_bot,,,,
+trend,P6,49,Jenna_Ortega,low_support,jenna_ortega,0,0,control
+trend,P6,50,Michael_Jackson,evergreen_historical,,,,
+trend,P6,51,Michael_Jordan,evergreen_historical,,,,"career 1984-2003; listed 2020 (The Last Dance) and 2023 (Air): retrospective, like Dahmer/Bundy"
+trend,P6,52,Manchester_United_F.C.,low_support,manchester_united,1,1,control
+trend,P6,53,UEFA_Euro_2024,low_support,uefa_euro,0,0,news_event
+trend,P6,54,Robert_F._Kennedy_Jr.,low_support,rfk_jr,2,2,persistent_politics
+trend,P6,55,Timothée_Chalamet,low_support,timothee_chalamet,4,4,control
+trend,P6,56,Margot_Robbie,low_support,margot_robbie,6,6,control
+trend,P6,57,Keanu_Reeves,low_support,keanu_reeves,11,9,control
+trend,P6,58,David_Beckham,evergreen_historical,,,,playing career ended 2013; listed 2023 (Netflix series Beckham): retrospective
+trend,P6,59,Leo_(2023_Indian_film),low_support,leo_2023,0,0,control
+trend,P6,60,Cillian_Murphy,low_support,cillian_murphy,1,1,control

@@ -1,0 +1,540 @@
+{
+ "note": "Topics added on 13 Dec 2026 by one written rule (wiki_rule) applied to every W1/W2 epoch top-60 article row not in reports/ch3_extension/topics/wikipedia_epoch_hits.csv. Patterns written from the article subject only; support counted with ch3x_topics.candidate_counts (no votes, ratings or finalists read). Every unmapped row and its class: wikipedia_skip_table.csv; rule and report: wikipedia_rule_README.md. Not yet merged into world_topics_ext_v1.json.",
+ "rule": "wiki_rule (13 Dec 2026). Scope: every row of the epoch top-60 lists (W1 news: epoch_top_news.csv, rank <= 60; W2 trends: epoch_top_trends.csv, trend_rank 1-60) whose article is not in wikipedia_epoch_hits.csv. Each article gets exactly one class, decided in this order.\n1. Skip classes (no topic), checked first on the article's type:\n - place_or_institution: countries, cities, regions, peoples, governments, offices, legislatures, political parties, armed forces, public broadcasters, international organisations, currencies (United_States, Kabul, President_of_Russia, United_States_Senate, Israel_Defense_Forces, United_States_dollar). A place stays here even when an existing topic's patterns name it (Ukraine, Israel, West_Bank).\n - generic_concept: generic pages (Airstrike, Flood, Civilian, Explosion, Missile, Ceasefire, Sentence_(law), Media, Sex, Earth, Periodic_table, Index_(statistics), Null).\n - evergreen_historical: people and events whose prominence is not tied to 2016-2024 news: dead before 2016, or famous for acts that ended before 2016 and listed because of a retrospective (biopic, documentary, drama) (Hitler, World War II, Elvis Presley, Jeffrey Dahmer, Michael Jordan, O. J. Simpson). A person who died in 2016-2024 is not evergreen if the death falls in (or within 2 months before) an epoch where the article is listed.\n - site_or_bot: websites, apps, software, error pages, adult pages and bot-like pages (Wikipedia, Google, WhatsApp, Microsoft_Office, HTTP_404, Pornhub, XXX, AMGTV, Skathi_(moon)).\n - already_covered: a specific subject (rule 2 type) that an existing topic of world_topics_ext_v1.json is about (screen: the existing include patterns match the article name; then check it is the same subject, not a pattern collision such as 'world cup' in Cricket_World_Cup or a deliberate exclude such as 'bill clinton' in clinton_2016). These go to the hand map, not to a new topic.\n2. Every other article (a specific person, event, organisation, conflict, sports event or league, film, TV series, band or other work) becomes a candidate topic. Several articles of one subject form one topic: the parts of one conflict (Taliban + War_in_Afghanistan), the people of one trial (Johnny_Depp + Amber_Heard), the films of one franchise (as star_wars does: Marvel films, DC films). key = snake_case name; source = wiki_rule; wiki = the article(s).\n - include = the full name plus distinctive name forms that unambiguously mean the subject in English: surname alone only if unambiguous (yes: depp, kanye, messi, dicaprio, bowie; no: prince, jordan, curry, james, ronaldo, kobe, tate, truss, gosling); nicknames and birth names (cassius clay, the governator, aoc). A conflict: its name forms and its named belligerent organisations, not the country or city names. A work: its title (or the distinctive part of it) and the names of title characters (batman, superman, spider-man, godzilla, pennywise for It); if the title is a common word or phrase (It, Us, Joker, Dune, Tenet, Leo, The Boys), only title + (movie|film|series|show). No ambiguous/context patterns. exclude only for obvious collisions (penny-wise and pound-foolish, Black Panther Party, Indian Premier League in premier_league).\n - kind: news_event for conflicts, crises, protests, trials, deaths, elections, disasters and tournaments; a person is a news_event when Wikipedia dates a death, arrest or trial of that person in (or within 2 months before) an epoch where the article is listed. active = the event dates from Wikipedia, start to end + 2 months, with active_basis. persistent_politics: living political figures and standing political subjects, active 2016-01-01..2024-12-31. control: entertainment works, celebrities, athletes, sports leagues/clubs and brands without such a dated event, active 2016-01-01..2024-12-31.\n3. Patterns are written from the subject only. No votes, ratings, scores, finalists or other outcome column are read. Matches are counted with ch3x_topics.load_captions / tag_dated / candidate_counts. Patterns were changed after counting only to remove an obvious collision seen in the matched strings, never to reach the threshold.\n4. Support (pre-registered): a candidate is kept only with >= 30 matching captions (n_all) in >= 3 contests (n_contests_all) over the whole archive. Otherwise it is skipped as low_support with its counts.",
+ "topics": {
+  "afghanistan_war": {
+   "include": [
+    "taliban\\w*",
+    "war in afghanistan",
+    "afghan(?:istan)? war",
+    "afghan(?:istan)? withdrawal",
+    "withdrawal from afghanistan",
+    "fall of kabul"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "wiki": [
+    "Taliban",
+    "War_in_Afghanistan_(2001–2021)",
+    "Afghan_conflict"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2021-10-30"
+    ]
+   ],
+   "active_basis": "War in Afghanistan 7 Oct 2001-30 Aug 2021 (last US flight; Kabul fell 15 Aug 2021); archive start to end + 2 months",
+   "source": "wiki_rule"
+  },
+  "depp_heard": {
+   "include": [
+    "johnny depp",
+    "depp",
+    "amber heard"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "wiki": [
+    "Johnny_Depp",
+    "Amber_Heard"
+   ],
+   "active": [
+    [
+     "2022-04-11",
+     "2022-08-01"
+    ]
+   ],
+   "active_basis": "Depp v. Heard trial 11 Apr-1 Jun 2022 (verdict), listed P5; + 2 months",
+   "source": "wiki_rule"
+  },
+  "david_bowie": {
+   "include": [
+    "david bowie",
+    "bowie",
+    "ziggy stardust"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [
+    "bowie knife"
+   ],
+   "broad": [],
+   "kind": "news_event",
+   "wiki": [
+    "David_Bowie"
+   ],
+   "active": [
+    [
+     "2016-01-10",
+     "2016-03-10"
+    ]
+   ],
+   "active_basis": "died 10 Jan 2016 (listed P0); + 2 months",
+   "source": "wiki_rule"
+  },
+  "muhammad_ali": {
+   "include": [
+    "muhammad ali",
+    "cassius clay"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "news_event",
+   "wiki": [
+    "Muhammad_Ali"
+   ],
+   "active": [
+    [
+     "2016-06-03",
+     "2016-08-03"
+    ]
+   ],
+   "active_basis": "died 3 Jun 2016 (listed P0); + 2 months",
+   "source": "wiki_rule"
+  },
+  "alexandria_ocasio_cortez": {
+   "include": [
+    "alexandria ocasio-cortez",
+    "ocasio[- ]cortez",
+    "aoc"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "persistent_politics",
+   "wiki": [
+    "Alexandria_Ocasio-Cortez"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "living political figure / standing political subject: whole archive (wiki_rule)",
+   "source": "wiki_rule"
+  },
+  "elton_john": {
+   "include": [
+    "elton john",
+    "elton"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "Elton_John"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "entertainment work, celebrity, athlete or brand without a dated news event: control, whole archive (wiki_rule)",
+   "source": "wiki_rule"
+  },
+  "kanye_west": {
+   "include": [
+    "kanye(?: west)?"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "Kanye_West"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "entertainment work, celebrity, athlete or brand without a dated news event: control, whole archive (wiki_rule)",
+   "source": "wiki_rule"
+  },
+  "kim_kardashian": {
+   "include": [
+    "kim kardashian"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "Kim_Kardashian"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "entertainment work, celebrity, athlete or brand without a dated news event: control, whole archive (wiki_rule)",
+   "source": "wiki_rule"
+  },
+  "lady_gaga": {
+   "include": [
+    "lady gaga"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "Lady_Gaga"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "entertainment work, celebrity, athlete or brand without a dated news event: control, whole archive (wiki_rule)",
+   "source": "wiki_rule"
+  },
+  "leonardo_dicaprio": {
+   "include": [
+    "leonardo dicaprio",
+    "dicaprio"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "Leonardo_DiCaprio"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "entertainment work, celebrity, athlete or brand without a dated news event: control, whole archive (wiki_rule)",
+   "source": "wiki_rule"
+  },
+  "lionel_messi": {
+   "include": [
+    "lionel messi",
+    "messi"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "Lionel_Messi"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "entertainment work, celebrity, athlete or brand without a dated news event: control, whole archive (wiki_rule)",
+   "source": "wiki_rule"
+  },
+  "tom_brady": {
+   "include": [
+    "tom brady"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "Tom_Brady"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "entertainment work, celebrity, athlete or brand without a dated news event: control, whole archive (wiki_rule)",
+   "source": "wiki_rule"
+  },
+  "tom_cruise": {
+   "include": [
+    "tom cruise"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "Tom_Cruise"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "entertainment work, celebrity, athlete or brand without a dated news event: control, whole archive (wiki_rule)",
+   "source": "wiki_rule"
+  },
+  "queens_gambit": {
+   "include": [
+    "queen'?s gambit"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "The_Queen's_Gambit_(miniseries)"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "entertainment work, celebrity, athlete or brand without a dated news event: control, whole archive (wiki_rule)",
+   "source": "wiki_rule"
+  },
+  "walking_dead": {
+   "include": [
+    "the walking dead"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "The_Walking_Dead_(TV_series)"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "entertainment work, celebrity, athlete or brand without a dated news event: control, whole archive (wiki_rule)",
+   "source": "wiki_rule"
+  },
+  "westworld": {
+   "include": [
+    "westworld"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "Westworld_(TV_series)"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "entertainment work, celebrity, athlete or brand without a dated news event: control, whole archive (wiki_rule)",
+   "source": "wiki_rule"
+  },
+  "handmaids_tale": {
+   "include": [
+    "handmaid'?s tale"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "The_Handmaid's_Tale_(TV_series)"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "entertainment work, celebrity, athlete or brand without a dated news event: control, whole archive (wiki_rule)",
+   "source": "wiki_rule"
+  },
+  "godzilla_vs_kong": {
+   "include": [
+    "godzilla",
+    "king kong"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "Godzilla_vs._Kong"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "entertainment work, celebrity, athlete or brand without a dated news event: control, whole archive (wiki_rule)",
+   "source": "wiki_rule"
+  },
+  "it_2017": {
+   "include": [
+    "it \\(2017\\)",
+    "pennywise"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [
+    "pennywise,? (?:and |but |not |or )?(?:\\w+ )?foolish"
+   ],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "It_(2017_film)"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "entertainment work, celebrity, athlete or brand without a dated news event: control, whole archive (wiki_rule)",
+   "source": "wiki_rule"
+  },
+  "marvel_mcu": {
+   "include": [
+    "marvel cinematic universe",
+    "mcu",
+    "marvel (?:movies?|films?|universe|comics|heroes|superheroes?)",
+    "avengers",
+    "infinity war",
+    "black panther",
+    "wakanda\\w*",
+    "captain america",
+    "captain marvel",
+    "doctor strange",
+    "dr\\.? strange",
+    "shang-chi",
+    "spider-? ?man",
+    "wandavision",
+    "thor:? love and thunder",
+    "black widow (?:movie|film|series|show)",
+    "eternals (?:movie|film|series|show)"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [
+    "black panther party",
+    "black panthers"
+   ],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "Marvel_Cinematic_Universe",
+    "Marvel_Cinematic_Universe:_Phase_Four",
+    "Avengers:_Endgame",
+    "Avengers:_Infinity_War",
+    "Black_Panther_(film)",
+    "Black_Panther:_Wakanda_Forever",
+    "Black_Widow_(2021_film)",
+    "Captain_America:_Civil_War",
+    "Captain_Marvel_(film)",
+    "Doctor_Strange_in_the_Multiverse_of_Madness",
+    "Eternals_(film)",
+    "Shang-Chi_and_the_Legend_of_the_Ten_Rings",
+    "Spider-Man:_Far_From_Home",
+    "Spider-Man:_No_Way_Home",
+    "Thor:_Love_and_Thunder",
+    "WandaVision"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "entertainment work, celebrity, athlete or brand without a dated news event: control, whole archive (wiki_rule)",
+   "source": "wiki_rule"
+  },
+  "dc_films": {
+   "include": [
+    "batman",
+    "superman",
+    "suicide squad",
+    "justice league",
+    "black adam",
+    "snyder cut",
+    "dceu",
+    "dc extended universe"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "Batman_v_Superman:_Dawn_of_Justice",
+    "Suicide_Squad_(film)",
+    "The_Suicide_Squad_(film)",
+    "Justice_League_(film)",
+    "Zack_Snyder's_Justice_League",
+    "Black_Adam_(film)"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "entertainment work, celebrity, athlete or brand without a dated news event: control, whole archive (wiki_rule)",
+   "source": "wiki_rule"
+  },
+  "stranger_things": {
+   "include": [
+    "stranger things"
+   ],
+   "ambiguous": [],
+   "context": [],
+   "exclude": [],
+   "broad": [],
+   "kind": "control",
+   "wiki": [
+    "Stranger_Things",
+    "Stranger_Things_(TV_series)",
+    "Stranger_Things_(season_4)"
+   ],
+   "active": [
+    [
+     "2016-01-01",
+     "2024-12-31"
+    ]
+   ],
+   "active_basis": "entertainment work, celebrity, athlete or brand without a dated news event: control, whole archive (wiki_rule)",
+   "source": "wiki_rule"
+  }
+ }
+}

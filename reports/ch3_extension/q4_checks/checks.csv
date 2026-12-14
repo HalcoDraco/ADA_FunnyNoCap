@@ -1,0 +1,45 @@
+check,estimate,interval,verdict
+"Observed Q3 (pooled, >= 20 votes)",+0.79,"[+0.72, +0.86], p = 3.4e-69",positive
+"Observed Q3, uniform anchor",+1.36,"[+1.05, +1.67], p = 6.9e-09",positive
+"Group-prior null, all",excess +0.80,"null 95% [-0.04, +0.03], p = 0.00498",rejects
+"Group-prior null, U",excess +1.37,"null 95% [-0.12, +0.14], p = 0.00498",rejects
+"Group-prior null, A1",excess +1.21,"null 95% [-0.07, +0.16], p = 0.00498",rejects
+"Group-prior null, A2",excess +0.90,"null 95% [-0.08, +0.06], p = 0.00498",rejects
+"Group-prior null, A3",excess +0.49,"null 95% [-0.06, +0.05], p = 0.00498",rejects
+Replay lil-KLUCB-like (A2),"bias +0.04, ratio 1.03","FP 5.3% [3.7, 7.4]",no FP excess
+Replay floor + boosted top (A3),"bias -0.05, ratio 0.97","FP 4.7% [3.1, 6.7]",no FP excess
+Replay uniform subsample (reference),"bias +0.02, ratio 1.01","FP 2.8% [1.7, 4.5]",no FP excess
+"Label permutation in score bins, all",+0.79,p = 0.000999 (1000 perms),rejects
+"Label permutation in score bins, U",+1.37,p = 0.000999 (1000 perms),rejects
+"Label permutation in score bins, A1",+1.25,p = 0.000999 (1000 perms),rejects
+"Label permutation in score bins, A2",+0.89,p = 0.000999 (1000 perms),rejects
+"Label permutation in score bins, A3",+0.49,p = 0.000999 (1000 perms),rejects
+"Split-vote halves, all",+1.00,"reps 95% [+0.96, +1.05]",sign kept
+"Split-vote halves, U",+1.48,"reps 95% [+1.33, +1.67]",sign kept
+"Split-vote halves, A1",+1.68,"reps 95% [+1.53, +1.83]",sign kept
+"Split-vote halves, A2",+0.93,"reps 95% [+0.85, +1.01]",sign kept
+"Split-vote halves, A3",+0.82,"reps 95% [+0.76, +0.88]",sign kept
+Variant: primary,+0.79,"[+0.72, +0.86], p = 3.4e-69","positive, p < 0.05"
+Variant: strict lexicon,+0.80,"[+0.73, +0.87], p = 1.7e-68","positive, p < 0.05"
+Variant: without wiki topics,+0.80,"[+0.73, +0.88], p = 1.9e-67","positive, p < 0.05"
+Variant: without Trump,+0.53,"[+0.47, +0.60], p = 3.4e-41","positive, p < 0.05"
+Variant: without COVID,+0.95,"[+0.87, +1.02], p = 1.1e-80","positive, p < 0.05"
+Variant: without dominant cartoons,+0.80,"[+0.73, +0.87], p = 2.5e-69","positive, p < 0.05"
+Variant: without epoch P0,+0.74,"[+0.67, +0.81], p = 3.7e-61","positive, p < 0.05"
+Variant: without epoch P1,+0.70,"[+0.62, +0.78], p = 1.1e-47","positive, p < 0.05"
+Variant: without epoch P2,+0.74,"[+0.66, +0.81], p = 1.8e-57","positive, p < 0.05"
+Variant: without epoch P3,+0.83,"[+0.76, +0.91], p = 2.2e-64","positive, p < 0.05"
+Variant: without epoch P4,+0.86,"[+0.78, +0.94], p = 1.9e-62","positive, p < 0.05"
+Variant: without epoch P5,+0.82,"[+0.75, +0.90], p = 5.3e-65","positive, p < 0.05"
+Variant: without epoch P6,+0.85,"[+0.77, +0.93], p = 3.9e-60","positive, p < 0.05"
+Variant: without low_votes contests,+0.79,"[+0.72, +0.86], p = 1.8e-68","positive, p < 0.05"
+Variant: without approximate dates,+0.79,"[+0.72, +0.86], p = 3.4e-69","positive, p < 0.05"
+Variant: Hessel descriptions only,+0.96,"[+0.87, +1.05], p = 5.2e-53","positive, p < 0.05"
+Variant: Hessel descriptions only (free),+0.98,"[+0.89, +1.08], p = 7.7e-53","positive, p < 0.05"
+Variant: Hessel descriptions only (image),+0.76,"[+0.49, +1.02], p = 8.6e-07","positive, p < 0.05"
+Variant: topical_all (confirmatory + exploratory),+0.77,"[+0.70, +0.84], p = 1.5e-66","positive, p < 0.05"
+Variant: control topics,+0.25,"[+0.18, +0.32], p = 1.8e-11","positive, p < 0.05"
+Variant: length adjusted (tercile x score bin),+0.78,"[+0.71, +0.85], p = 6.7e-69","positive, p < 0.05"
+Variant: placebo: evergreen names (canon),+0.34,"[+0.29, +0.39], p = 4.1e-33",placebo shows a gap
+Variant: topical vs plain' (placebo baseline),+0.81,"[+0.74, +0.88], p = 8.6e-72","positive, p < 0.05"
+Variant: topical minus placebo (paired per cartoon; post hoc),+0.47,"[+0.38, +0.55], p = 4.4e-23","positive, p < 0.05"

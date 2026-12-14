@@ -515,6 +515,76 @@ def precision_recall(strata, pred, truth, stratum_sizes, n_tagged):
     return pd.DataFrame(rows).set_index("topic")
 
 
+def pooled_interval(strata, pred, truth, stratum_sizes, n_tagged, n_draws=4000, level=0.95, seed=0):
+    """Uncertainty of pooled precision (ΣTP / Σtagged) and recall (ΣTP / Σ(TP + FN)).
+
+    Same estimator as ``precision_recall`` + pooling; arguments as there. Two intervals:
+
+    - ``bootstrap``: rows resampled with replacement within each stratum (sizes fixed).
+      A stratum with no sampled miss never produces one, so the recall interval is conditional on
+      such strata having no misses at all (e.g. 'rest': 0 of 100 rows, each worth ~1,285). In a
+      simulation of this design it undercovers badly when the true 'rest' miss rate is 0.2-1%.
+    - ``jeffreys``: precision_t ~ Beta(k_t + 1/2, n_t - k_t + 1/2) per topic, and the number of
+      missed (caption, topic) pairs per row of stratum s ~ Gamma(m_s + 1/2, rate n_s), so
+      FN = Σ_s N_s λ_s. This allows misses in strata where none were sampled. It is a credible
+      interval, not centred on the point estimate: the prior's half miss per stratum is worth
+      ~640 references in 'rest' alone, so the point estimate sits near its upper end.
+
+    Neither interval accounts for lexicon fixes chosen on the same sample (in-sample optimism).
+
+    Returns a DataFrame indexed by method with point estimate and interval for both metrics.
+    """
+    strata = np.asarray(strata)
+    topics = list(pred.columns)
+    P, Y = np.asarray(pred, bool), np.asarray(truth[topics], bool)
+    own = np.column_stack([(strata == f"topic:{t}") & P[:, j] for j, t in enumerate(topics)])
+    hit, miss = own & Y, (Y & ~P)
+    names, codes = np.unique(strata, return_inverse=True)
+    n_s = np.bincount(codes, minlength=len(names))
+    N_s = np.array([stratum_sizes[s] for s in names], float)
+    w = (N_s / n_s)[codes]
+    tagged = np.asarray([n_tagged[t] for t in topics], float)
+    valid = own.sum(axis=0) > 0
+    tag_total = tagged[valid].sum()
+
+    def pooled(prec, fn):
+        tp = (prec[..., valid] * tagged[valid]).sum(axis=-1)
+        return tp / tag_total, tp / (tp + fn)
+
+    with np.errstate(invalid="ignore", divide="ignore"):
+        point_prec = hit.sum(0) / own.sum(0)
+        point = pooled(point_prec, w @ miss.sum(1))
+    rng = np.random.default_rng(seed)
+    # Stratified bootstrap of sample rows.
+    by_stratum = [np.flatnonzero(codes == k) for k in range(len(names))]
+    boot = np.empty((n_draws, 2))
+    for b in range(n_draws):
+        idx = np.concatenate([rng.choice(rows, rows.size) for rows in by_stratum])
+        with np.errstate(invalid="ignore", divide="ignore"):
+            prec = hit[idx].sum(0) / own[idx].sum(0)
+        # A resample with no own-tagged row for a topic (very rare) keeps that topic's point precision.
+        prec = np.where(valid, np.where(np.isnan(prec), point_prec, prec), np.nan)
+        boot[b] = pooled(prec, w[idx] @ miss[idx].sum(1))
+    # Jeffreys posterior draws.
+    k, n = hit.sum(0), own.sum(0)
+    prec = rng.beta(k[valid] + .5, n[valid] - k[valid] + .5, size=(n_draws, valid.sum()))
+    full = np.full((n_draws, len(topics)), np.nan)
+    full[:, valid] = prec
+    m_s = np.bincount(codes, weights=miss.sum(1), minlength=len(names))
+    fn = (rng.gamma(m_s + .5, 1 / n_s, size=(n_draws, len(names))) * N_s).sum(axis=1)
+    jeff = np.column_stack(pooled(full, fn))
+    q = [(1 - level) / 2, (1 + level) / 2]
+    rows = {}
+    for name, draws in [("bootstrap", boot), ("jeffreys", jeff)]:
+        lo, hi = np.nanquantile(draws, q, axis=0)
+        rows[name] = dict(precision=point[0], precision_low=lo[0], precision_high=hi[0],
+                          recall=point[1], recall_low=lo[1], recall_high=hi[1])
+    out = pd.DataFrame(rows).T
+    out.attrs.update(level=level, n_draws=n_draws, seed=seed,
+                     stratum_misses=dict(zip(names, m_s)), stratum_weights=dict(zip(names, N_s / n_s)))
+    return out
+
+
 # --- first look at the scores (descriptive; tests come later) -------------------------------
 
 def polarization(df):

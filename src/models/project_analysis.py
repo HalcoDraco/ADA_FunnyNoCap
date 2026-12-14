@@ -426,26 +426,61 @@ def contest_windows(df):
     return out.sort_values("submission_end")
 
 
-def world_tags(df):
-    """Tag captions with the frozen lexicon; split topical references into image-triggered and free."""
+def add_columns(df, columns):
+    """``df`` plus ``columns`` (name -> values, or a frame on df's index), without copying df's own columns.
+
+    Unlike ``df.copy()`` or, before pandas 3, ``df.assign``, the result shares df's data: only the new
+    columns are allocated, and df itself is left unchanged.
+    """
+    out = df.copy(deep=False)
+    for name, values in columns.items():
+        out[name] = values
+    return out
+
+
+def world_flags(df, variant="default"):
+    """Boolean caption groups from the lexicon (``variant``: 'default' or 'strict'), on df's index.
+
+    topical: any news-event / persistent-politics / persistent-issue topic; image: a topical topic in a
+    drawing whose description calls it (``IMAGE_CUES``, share at least 3x the other drawings'); free:
+    topical but not image; control: only pop-culture or brand topics, split the same way into
+    control_image / control_free; plain: no topic; then one column per topical kind (kinds may overlap).
+    Returns (flags, details); ``details`` holds lexicon, tags (caption x topic), kinds, windows,
+    share (topic x drawing), image_pairs {(topic, official)}, in_image (caption x topic) and official.
+    """
     from src.models import world
     lexicon = world.load_lexicon(LEXICON)
-    tags = world.tag_captions(df, lexicon)
+    tags = world.tag_captions(df, lexicon, variant=variant)
     kinds = pd.Series({topic: spec["kind"] for topic, spec in lexicon.items()})
     windows = contest_windows(df)
     share = tags.groupby(df.official).mean().T[windows.index]
-    flags = world.image_triggered(share, df.groupby("official").description.first(), IMAGE_CUES, min_ratio=3)
-    pairs = {(t, c) for t in flags.index for c in flags.columns if flags.at[t, c]}
+    triggered = world.image_triggered(share, df.groupby("official").description.first(), IMAGE_CUES, min_ratio=3)
+    pairs = {(t, c) for t in triggered.index for c in triggered.columns if triggered.at[t, c]}
     in_image = pd.DataFrame({t: df.official.isin([c for u, c in pairs if u == t]) for t in tags}, index=df.index)
     topical = kinds.index[kinds.isin(TOPICAL_KINDS)]
-    out = df.copy(deep=False)
-    out["topical"] = tags[topical].any(axis=1)
-    out["image"] = (tags[topical] & in_image[topical]).any(axis=1)
-    out["free"] = out.topical & ~out.image
-    out["control"] = tags.drop(columns=topical).any(axis=1) & ~out.topical
-    out["plain"] = ~tags.any(axis=1)
-    return out, dict(lexicon=lexicon, tags=tags, kinds=kinds, windows=windows, share=share,
-                     image_pairs=pairs, in_image=in_image, official=df.official)
+    other = kinds.index.difference(topical)
+    flags = pd.DataFrame(index=df.index)
+    flags["topical"] = tags[topical].any(axis=1)
+    flags["image"] = (tags[topical] & in_image[topical]).any(axis=1)
+    flags["free"] = flags.topical & ~flags.image
+    flags["control"] = tags[other].any(axis=1) & ~flags.topical
+    flags["control_image"] = flags.control & (tags[other] & in_image[other]).any(axis=1)
+    flags["control_free"] = flags.control & ~flags.control_image
+    flags["plain"] = ~tags.any(axis=1)
+    for kind in TOPICAL_KINDS:
+        flags[kind] = tags[kinds.index[kinds == kind]].any(axis=1)
+    return flags, dict(lexicon=lexicon, tags=tags, kinds=kinds, windows=windows, share=share,
+                       image_pairs=pairs, in_image=in_image, official=df.official)
+
+
+def world_tags(df):
+    """Tag captions with the frozen lexicon; split topical references into image-triggered and free.
+
+    Returns (df plus the boolean columns topical, image, free, control and plain; the ``details`` dict
+    of ``world_flags``). The new columns are added without copying df (see ``add_columns``).
+    """
+    flags, details = world_flags(df)
+    return add_columns(df, flags[["topical", "image", "free", "control", "plain"]]), details
 
 
 def topic_table(world):
@@ -466,9 +501,11 @@ def pooled_precision_recall(result):
 def lexicon_validation(df):
     """Pooled precision and recall on the stratified sample, before the fixes and for the frozen lexicon.
 
-    Each lexicon is scored against the LLM drafts (``label``) and supplied review labels
-    (``label_check``). ``attrs`` holds the frozen lexicon's per-topic results and agreement
-    between the two recorded reviews (Cohen's kappa).
+    Each lexicon is scored against the LLM draft labels (``label``) and against the blind human labels
+    (``label_check``: two annotators, disagreements adjudicated). ``attrs`` holds the per-topic table
+    for the frozen lexicon against human labels, the agreement between labellers (Cohen's kappa), and
+    95% intervals for that pooled precision/recall (``world.pooled_interval``), for all 20 topics and for
+    the 17 topical ones (controls excluded, as in the topical vs plain comparison).
     """
     from sklearn.metrics import cohen_kappa_score
     from src.models import world
@@ -480,8 +517,9 @@ def lexicon_validation(df):
     near = world.tag_captions(df, {"near": NEAR})["near"] & ~first.any(axis=1)
     sizes = {f"topic:{t}": int(first[t].sum()) for t in frozen}
     sizes.update(near=int(near.sum()), rest=int((~first.any(axis=1) & ~near).sum()))
-    rows, per_topic = [], None
-    for reference, column in [("LLM draft labels", "label"), ("Review labels", "label_check")]:
+    rows, per_topic, intervals = [], None, {}
+    topical = [t for t, spec in frozen.items() if spec["kind"] in TOPICAL_KINDS]
+    for reference, column in [("LLM draft labels", "label"), ("Human labels", "label_check")]:
         truth = world.labels_to_frame(sample[column], list(frozen))
         for name, lexicon in [("Before fixes", draft), ("Frozen (fixes chosen on LLM labels)", frozen)]:
             result = world.precision_recall(sample.stratum, world.tag_captions(sample, lexicon), truth, sizes,
@@ -490,10 +528,15 @@ def lexicon_validation(df):
             rows.append({"Reference": reference, "Lexicon": name, "Precision": precision, "Recall": recall})
             if column == "label_check" and lexicon is frozen:
                 per_topic = result
+                pred, n_tagged = world.tag_captions(sample, lexicon), world.tag_captions(df, lexicon).sum()
+                for scope, cols in [("All topics", list(frozen)), ("Topical only", topical)]:
+                    intervals[scope] = world.pooled_interval(sample.stratum, pred[cols], truth[cols], sizes,
+                                                             n_tagged[cols])
     table = pd.DataFrame(rows).set_index(["Reference", "Lexicon"])
     kappa = {"Annotator 1 vs 2": cohen_kappa_score(sample.label_check_1, sample.label_check_2),
              "LLM vs final human": cohen_kappa_score(sample.label, sample.label_check)}
     table.attrs.update(rows=len(sample), per_topic=per_topic, kappa=kappa,
+                       intervals=pd.concat(intervals, names=["Topics", "Method"]),
                        annotators_disagree=int((sample.label_check_1 != sample.label_check_2).sum()),
                        llm_corrected=int((sample.label != sample.label_check).sum()))
     return table
@@ -541,12 +584,16 @@ def _matched_polarization(d, group, min_n, bins=20):
 
 
 def world_scores(df, min_n=5):
-    """Per drawing: each group's mean z and polarization minus those of plain captions."""
+    """Per drawing and group of ``WORLD_GROUPS``: group minus plain captions, in tidy rows.
+
+    Outcomes: rating z, extreme-vote share adjusted for rating ('polar_adjusted', quadratic within the
+    drawing) and within rating bins ('polar_matched'); drawings with < ``min_n`` group captions are
+    dropped. ``attrs``: Spearman rho of score and extreme share, vote shares of plain and topical captions.
+    """
     from src.models import world
-    columns = ["official", "z", "score", "votes", "not_funny", "somewhat_funny", "funny",
-               "topical", "image", "free", "control", "plain"]
-    d = df[columns].copy()
-    d["polar"] = world.polarization(d)
+    # Only the columns used below: the row subsets taken per group then stay narrow.
+    cols = ["official", "plain", *WORLD_GROUPS, "z", "score", "votes", *world.VOTE_COLS]
+    d = add_columns(df[cols], {"polar": world.polarization(df)})
     d["polar_adjusted"] = world.residual_within(d, "polar", "score", degree=2)
     rows = []
     for group in WORLD_GROUPS:

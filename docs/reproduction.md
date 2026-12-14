@@ -108,8 +108,54 @@ Chapter 3 additionally needs the official dates. This command works without an e
 python src/scripts/download_v3_sources.py --dates-only
 ```
 
-Missing Wikipedia series are downloaded on first use and cached in `data/raw/wikipedia/`.
-The official dates are pinned to a NextML revision; pageviews are historical Wikimedia API counts.
+The official dates are pinned to a NextML revision.
+
+### Wikipedia data
+
+Pageviews, redirects and the daily *Current events* pages are cached in `data/raw/wikipedia/`
+(git-ignored); missing entries are downloaded on first use. Pageviews are historical Wikimedia
+API counts. The 212 *Current events* pages (1 October 2018 to 30 April 2019) were downloaded at
+their latest revision on 5 November 2026. Their revision IDs, timestamps and SHA-1 checksums are
+recorded in `data/lexicon/current_events_revisions.csv`, whose `matches_cache` column states
+whether the cached text equals that revision. To rebuild and check this file:
+
+```bash
+python -m src.scripts.wikipedia_revisions --as-of 2026-11-05T15:28:56Z
+```
+
+Pass `--as-of` explicitly: without it the download time is read from the cache files'
+modification times, which change if `data/raw/` is copied or unzipped. With `--as-of`, `revid`, `sha1`
+and `matches_cache` are reproduced; `fetched_at` then holds that single time instead of the original
+per-batch times (15:28:50–56 UTC).
+
+An exact page version is available at
+`https://en.wikipedia.org/w/index.php?oldid=<revid>&action=raw`. Only 15 of the 212 pinned
+revisions date from 2018–2019; most are later clean-ups, so the pages are a retrospective record of
+each day rather than the text readers saw that week.
+
+### Chapter 3 polarization checks
+
+The split-vote and simulated-null checks run outside the notebook. From the repository root:
+
+```bash
+python -m src.scripts.ch3_polarization_checks
+```
+
+The defaults (seed 0; 200 split-vote replicates and 200 null simulations for the main analysis, 100 each
+for the robustness variants and for the by-kind run) rewrite `reports/ch3_checks/` (`summary.md`,
+`summary.csv`, `formal_tests.csv`, the figure and the git-ignored `replicates.csv`) in about 7–15 minutes
+on a CPU. It needs the course data and the human descriptions, but not the model features or Wikipedia.
+
+Two further Chapter 3 checks run the same way:
+
+```bash
+python -m src.scripts.ch3_attention_test   # RQ6: caption shares vs Wikipedia views, rotation null (~3–6 min)
+python -m src.scripts.ch3_placebo_check    # placebo proper nouns vs topical captions (~15 min)
+```
+
+They write `reports/ch3_checks/attention/` and `reports/ch3_checks/placebo/`. The attention test needs the
+cached Wikipedia pageviews in `data/raw/wikipedia/`; the placebo check uses the frozen rules in
+`data/lexicon/placebo_names_v1.json` (`--freeze` refuses to overwrite them).
 
 ## Rebuild model features only when required
 
@@ -272,11 +318,21 @@ or GPU. Keep `BUILD_MISSING_FEATURES = False` after restoration.
 - `src/models/corpus_features.py`: the single optional frozen-model feature builder.
 - `src/models/gpu_preparation.py`: shared pinned model specifications and token scoring.
 - `src/utils/project_plots.py`: the main figures.
+<!-- [Roger P3 (HEAD)] -->
 - `data/lexicon/`: topic rules and provisional validation labels, with their provenance.
 - The [Chapter 3 source notebook](https://github.com/HalcoDraco/ADA_FunnyNoCap/blob/686211c/notebooks/zhiqian_ch3_world_eda.ipynb)
   records how the lexicon and validation sample were built. Its section numbers are the
   ones cited in `data/lexicon/` and `src/models/world.py`. The main results are in
   `results.ipynb`.
+
+<!-- [Zhiqian Ch3-Extension] -->
+- `src/models/world.py`, `src/models/polarization_checks.py`, `src/models/polarization_null.py`: Chapter 3
+  lexicon, validation and polarization checks; `src/scripts/ch3_polarization_checks.py` and
+  `src/scripts/wikipedia_revisions.py`: their command-line runs; `src/models/attention_test.py`, `src/models/placebo.py`
+  and their scripts: the RQ6 attention test and the placebo check; `src/models/ch3_results.py`: tables of the saved
+  check results for notebooks.
+- `data/lexicon/`: topic rules, blind human validation labels (with the LLM drafts they replaced) and the pinned
+  Wikipedia *Current events* revisions.
 - `reports/review/`: the outcome-blind family sample and review protocol.
 - `notebooks/family_review.ipynb`: self-contained English audit sheets with all sampled
   captions and drawings. No cells need execution; the confirmed labels and stable source IDs are in the CSV.
@@ -287,6 +343,7 @@ mocked model and is skipped if Torch is absent; no test downloads model weights.
 Neighbour calculations use blocks; average-linkage trees still have quadratic memory costs.
 The 22 cartoons contain 137,879 usable captions and 26,690,143 ratings.
 
+<!-- [Roger P3 (HEAD)] -->
 The topic-review labels are preserved as supplied by the contributors. The
 [Chapter 3 report](https://github.com/HalcoDraco/ADA_FunnyNoCap/blob/686211c/reports/ch3_world_report.md)
 documents the blind annotation procedure, agreement and limitations.
@@ -294,6 +351,12 @@ The fixed family pilot contains 24 size-weighted families and 78 caption rows. I
 assessments have been confirmed by a project author; the protocol records assisted review.
 Repeated text is displayed once with its multiplicity, without deleting any source rows. Its script renders the saved assessments without
 classifying captions or reading ratings:
+
+<!-- [Zhiqian Ch3-Extension] -->
+The topic lexicon was checked against blind human labels on a stratified sample (precision 0.94,
+recall 0.86 over all 20 topics; measured on the sample used to fix the rules, so optimistic, and recall
+could be much lower; see the README). Family boundaries are still provisional; their human validation is planned for P3, as
+described at the end of the notebook.
 
 ```bash
 python -m src.scripts.build_family_review

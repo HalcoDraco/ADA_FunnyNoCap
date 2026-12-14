@@ -1,0 +1,17 @@
+scope,comparison,measure,n,percent_agreement,kappa
+all news_event topics,adjudicated human vs LLM,full label,437,0.9862700228832952,0.9860649769609745
+all news_event topics,adjudicated human vs LLM,topic kept,437,0.9931350114416476,0.8386858619416765
+all news_event topics,reviewer 1 vs reviewer 2,full label,437,0.9794050343249427,0.9790964655859686
+all news_event topics,reviewer 1 vs reviewer 2,topic kept,437,0.9862700228832952,0.7429915702803386
+all news_event topics,reviewer 1 vs LLM,full label,437,0.9839816933638444,0.9837429051253163
+all news_event topics,reviewer 1 vs LLM,topic kept,437,0.9931350114416476,0.8386858619416765
+all news_event topics,reviewer 2 vs LLM,full label,437,0.9862700228832952,0.9860650510204082
+all news_event topics,reviewer 2 vs LLM,topic kept,437,0.988558352402746,0.7563830973352667
+confirmatory news_event topics,adjudicated human vs LLM,full label,277,0.9855595667870036,0.9852073375877813
+confirmatory news_event topics,adjudicated human vs LLM,topic kept,277,0.9927797833935018,0.8713423130515563
+confirmatory news_event topics,reviewer 1 vs reviewer 2,full label,277,0.9747292418772563,0.9741135319876107
+confirmatory news_event topics,reviewer 1 vs reviewer 2,topic kept,277,0.9855595667870036,0.7925870460501688
+confirmatory news_event topics,reviewer 1 vs LLM,full label,277,0.9819494584837545,0.9815104062370673
+confirmatory news_event topics,reviewer 1 vs LLM,topic kept,277,0.9927797833935018,0.8713423130515563
+confirmatory news_event topics,reviewer 2 vs LLM,full label,277,0.9855595667870036,0.9852081275198249
+confirmatory news_event topics,reviewer 2 vs LLM,topic kept,277,0.9855595667870036,0.7706953642384113

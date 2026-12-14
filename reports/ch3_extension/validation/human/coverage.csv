@@ -1,0 +1,37 @@
+scope,sample,level,category,n,share
+confirmatory topical (groups of Q2-Q4),all captions,captions,human-checked topics only,34173,0.5145606215744143
+confirmatory topical (groups of Q2-Q4),all captions,captions,both,1513,0.02278202734445582
+confirmatory topical (groups of Q2-Q4),all captions,captions,LLM-only topics only,30726,0.46265735108112993
+confirmatory topical (groups of Q2-Q4),all captions,captions,any human-checked topic,35686,0.5373426489188701
+confirmatory topical (groups of Q2-Q4),all captions,captions,total,66412,1.0
+confirmatory topical (groups of Q2-Q4),all captions,matches,LLM-only: news_event,0,0.0
+confirmatory topical (groups of Q2-Q4),all captions,matches,LLM-only: persistent_issue,12239,0.17637988182735265
+confirmatory topical (groups of Q2-Q4),all captions,matches,LLM-only: persistent_politics,20891,0.30106643608589134
+confirmatory topical (groups of Q2-Q4),all captions,matches,human-checked: news_event,36260,0.522553682086756
+confirmatory topical (groups of Q2-Q4),votes >= 20,captions,human-checked topics only,32855,0.5153321308132696
+confirmatory topical (groups of Q2-Q4),votes >= 20,captions,both,1408,0.02208454238883225
+confirmatory topical (groups of Q2-Q4),votes >= 20,captions,LLM-only topics only,29492,0.4625833267978982
+confirmatory topical (groups of Q2-Q4),votes >= 20,captions,any human-checked topic,34263,0.5374166732021018
+confirmatory topical (groups of Q2-Q4),votes >= 20,captions,total,63755,1.0
+confirmatory topical (groups of Q2-Q4),votes >= 20,matches,LLM-only: news_event,0,0.0
+confirmatory topical (groups of Q2-Q4),votes >= 20,matches,LLM-only: persistent_issue,11978,0.17985525090843568
+confirmatory topical (groups of Q2-Q4),votes >= 20,matches,LLM-only: persistent_politics,19791,0.2971710862188054
+confirmatory topical (groups of Q2-Q4),votes >= 20,matches,human-checked: news_event,34829,0.5229736628727589
+all topical (variant topical_all),all captions,captions,human-checked topics only,44257,0.5785531269608869
+all topical (variant topical_all),all captions,captions,both,1882,0.02460259359966534
+all topical (variant topical_all),all captions,captions,LLM-only topics only,30357,0.39684427943944783
+all topical (variant topical_all),all captions,captions,any human-checked topic,46139,0.6031557205605522
+all topical (variant topical_all),all captions,captions,total,76496,1.0
+all topical (variant topical_all),all captions,matches,LLM-only: news_event,0,0.0
+all topical (variant topical_all),all captions,matches,LLM-only: persistent_issue,12239,0.15210150871175404
+all topical (variant topical_all),all captions,matches,LLM-only: persistent_politics,20891,0.25962518330723533
+all topical (variant topical_all),all captions,matches,human-checked: news_event,47336,0.5882733079810106
+all topical (variant topical_all),votes >= 20,captions,human-checked topics only,42729,0.5803284032106915
+all topical (variant topical_all),votes >= 20,captions,both,1734,0.023550503198467996
+all topical (variant topical_all),votes >= 20,captions,LLM-only topics only,29166,0.3961210935908406
+all topical (variant topical_all),votes >= 20,captions,any human-checked topic,44463,0.6038789064091594
+all topical (variant topical_all),votes >= 20,captions,total,73629,1.0
+all topical (variant topical_all),votes >= 20,matches,LLM-only: news_event,0,0.0
+all topical (variant topical_all),votes >= 20,matches,LLM-only: persistent_issue,11978,0.1547185409077992
+all topical (variant topical_all),votes >= 20,matches,LLM-only: persistent_politics,19791,0.2556382236689142
+all topical (variant topical_all),votes >= 20,matches,human-checked: news_event,45649,0.5896432354232866

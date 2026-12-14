@@ -1,0 +1,865 @@
+topic,family,lag_weeks,rho,n
+shutdown,topical confirmatory,-4,-0.18471944174336213,40
+shutdown,topical confirmatory,-3,-0.06157023564370736,40
+shutdown,topical confirmatory,-2,0.050683301156502804,40
+shutdown,topical confirmatory,-1,0.23477378368383095,40
+shutdown,topical confirmatory,0,0.3706897444356633,40
+shutdown,topical confirmatory,1,0.381717991601629,40
+shutdown,topical confirmatory,2,0.3720382128408187,40
+shutdown,topical confirmatory,3,0.42362665753426043,40
+shutdown,topical confirmatory,4,0.3763151772034856,40
+border_wall,topical confirmatory,-4,-0.163291830642574,230
+border_wall,topical confirmatory,-3,-0.13913406202687031,230
+border_wall,topical confirmatory,-2,-0.11712343982366097,230
+border_wall,topical confirmatory,-1,-0.09117181049772168,230
+border_wall,topical confirmatory,0,-0.09932863499216346,230
+border_wall,topical confirmatory,1,-0.08668160389799329,230
+border_wall,topical confirmatory,2,-0.08756099367482863,230
+border_wall,topical confirmatory,3,-0.060512324515661915,230
+border_wall,topical confirmatory,4,-0.09523377998236159,230
+us_elections,topical confirmatory,-4,0.10384801040719106,184
+us_elections,topical confirmatory,-3,0.12827909594459366,184
+us_elections,topical confirmatory,-2,0.20462262532324266,184
+us_elections,topical confirmatory,-1,0.2559203900662612,184
+us_elections,topical confirmatory,0,0.2778773440609534,184
+us_elections,topical confirmatory,1,0.27721641951332904,184
+us_elections,topical confirmatory,2,0.23448947805845366,184
+us_elections,topical confirmatory,3,0.16900014103189778,184
+us_elections,topical confirmatory,4,0.12426537631572628,184
+kavanaugh,topical confirmatory,-4,0.44541707364379124,28
+kavanaugh,topical confirmatory,-3,0.5575961884874127,28
+kavanaugh,topical confirmatory,-2,0.6143456230553624,28
+kavanaugh,topical confirmatory,-1,0.513384419696103,28
+kavanaugh,topical confirmatory,0,0.513384419696103,28
+kavanaugh,topical confirmatory,1,0.48434982526598924,28
+kavanaugh,topical confirmatory,2,0.27252926135538635,28
+kavanaugh,topical confirmatory,3,0.11349886913589939,28
+kavanaugh,topical confirmatory,4,0.10096120335925934,28
+kondo,topical confirmatory,-4,0.23680238769388134,25
+kondo,topical confirmatory,-3,0.423458387405529,25
+kondo,topical confirmatory,-2,0.5952561980854036,25
+kondo,topical confirmatory,-1,0.6203293920765205,25
+kondo,topical confirmatory,0,0.5200366161120531,25
+kondo,topical confirmatory,1,0.423458387405529,25
+kondo,topical confirmatory,2,0.3955992829709547,25
+kondo,topical confirmatory,3,0.3110933328527461,25
+kondo,topical confirmatory,4,0.21080055688827867,25
+fyre,topical confirmatory,-4,0.09632617591083695,42
+fyre,topical confirmatory,-3,0.04148611080785294,42
+fyre,topical confirmatory,-2,0.00829531164900386,42
+fyre,topical confirmatory,-1,0.1392098659489809,42
+fyre,topical confirmatory,0,0.14879271773268007,42
+fyre,topical confirmatory,1,0.06879955601496443,42
+fyre,topical confirmatory,2,0.05303401201122136,42
+fyre,topical confirmatory,3,0.0374284257010477,42
+fyre,topical confirmatory,4,-0.05726088586475581,42
+polar_vortex,topical confirmatory,-4,0.2244511425381379,51
+polar_vortex,topical confirmatory,-3,0.30100640123873856,51
+polar_vortex,topical confirmatory,-2,0.31531890612624214,51
+polar_vortex,topical confirmatory,-1,0.35425421830496195,51
+polar_vortex,topical confirmatory,0,0.2548455807849977,51
+polar_vortex,topical confirmatory,1,0.1599857760086925,51
+polar_vortex,topical confirmatory,2,0.05491883434417669,51
+polar_vortex,topical confirmatory,3,0.05514072862435518,51
+polar_vortex,topical confirmatory,4,0.021190903757045954,51
+brexit,topical confirmatory,-4,0.27222791966963267,232
+brexit,topical confirmatory,-3,0.29596859326137,232
+brexit,topical confirmatory,-2,0.3507639101357011,232
+brexit,topical confirmatory,-1,0.3392590605600861,232
+brexit,topical confirmatory,0,0.30398939290254373,232
+brexit,topical confirmatory,1,0.2542638153558931,232
+brexit,topical confirmatory,2,0.22759562232859795,232
+brexit,topical confirmatory,3,0.23196396421625406,232
+brexit,topical confirmatory,4,0.22600932932310394,232
+banksy,topical confirmatory,-4,-0.06439902158797232,21
+banksy,topical confirmatory,-3,0.24433746426024794,21
+banksy,topical confirmatory,-2,0.08144582142008264,21
+banksy,topical confirmatory,-1,0.08144582142008264,21
+banksy,topical confirmatory,0,0.09091626577125504,21
+banksy,topical confirmatory,1,-0.10038671012242745,21
+banksy,topical confirmatory,2,0.043564044015393044,21
+banksy,topical confirmatory,3,0.03219951079398616,21
+banksy,topical confirmatory,4,-0.24812564200071688,21
+anti_vax,topical confirmatory,-4,-0.05110254465451828,378
+anti_vax,topical confirmatory,-3,-0.046842056622768975,378
+anti_vax,topical confirmatory,-2,-0.037672972627865745,378
+anti_vax,topical confirmatory,-1,-0.030210737891670034,378
+anti_vax,topical confirmatory,0,-0.012528188185992552,378
+anti_vax,topical confirmatory,1,-0.048305952055854806,378
+anti_vax,topical confirmatory,2,-0.05170691238247468,378
+anti_vax,topical confirmatory,3,-0.03931502406522026,378
+anti_vax,topical confirmatory,4,-0.05702440930434094,378
+trump,topical confirmatory,-4,0.5051506542126372,378
+trump,topical confirmatory,-3,0.5243061987652429,378
+trump,topical confirmatory,-2,0.5125529855809745,378
+trump,topical confirmatory,-1,0.5252052588070233,378
+trump,topical confirmatory,0,0.573697178070263,378
+trump,topical confirmatory,1,0.5797775256875578,378
+trump,topical confirmatory,2,0.504717399033724,378
+trump,topical confirmatory,3,0.5083866260348319,378
+trump,topical confirmatory,4,0.5251707094837818,378
+mueller_russia,topical confirmatory,-4,0.2094974965110235,150
+mueller_russia,topical confirmatory,-3,0.19296698862044012,150
+mueller_russia,topical confirmatory,-2,0.18783854223502355,150
+mueller_russia,topical confirmatory,-1,0.3031975142150257,150
+mueller_russia,topical confirmatory,0,0.2965137461093089,150
+mueller_russia,topical confirmatory,1,0.2668974818098925,150
+mueller_russia,topical confirmatory,2,0.265224367985683,150
+mueller_russia,topical confirmatory,3,0.1402227022820855,150
+mueller_russia,topical confirmatory,4,0.13886128203968806,150
+trump_taxes,topical confirmatory,-4,-0.06143531050255206,318
+trump_taxes,topical confirmatory,-3,-0.03168622596701918,318
+trump_taxes,topical confirmatory,-2,-0.05197306307322538,318
+trump_taxes,topical confirmatory,-1,-0.07013170150242952,318
+trump_taxes,topical confirmatory,0,-0.06382834720762916,318
+trump_taxes,topical confirmatory,1,-0.0688774567088293,318
+trump_taxes,topical confirmatory,2,-0.07706949382688656,318
+trump_taxes,topical confirmatory,3,-0.06631516030329584,318
+trump_taxes,topical confirmatory,4,-0.08377428271542814,318
+fake_news_media,topical confirmatory,-4,0.2136483033700357,352
+fake_news_media,topical confirmatory,-3,0.1932312992713749,352
+fake_news_media,topical confirmatory,-2,0.21115850607935321,352
+fake_news_media,topical confirmatory,-1,0.22504590017806295,352
+fake_news_media,topical confirmatory,0,0.21873804816048614,352
+fake_news_media,topical confirmatory,1,0.23427686250164703,352
+fake_news_media,topical confirmatory,2,0.2246534838211528,352
+fake_news_media,topical confirmatory,3,0.25748982178152335,352
+fake_news_media,topical confirmatory,4,0.27874511434697796,352
+climate,topical confirmatory,-4,0.021663529926207053,378
+climate,topical confirmatory,-3,0.015900716646755682,378
+climate,topical confirmatory,-2,0.05374967575774447,378
+climate,topical confirmatory,-1,0.027039788614350968,378
+climate,topical confirmatory,0,0.050551723981917894,378
+climate,topical confirmatory,1,0.03561455559227381,378
+climate,topical confirmatory,2,0.04996927370381139,378
+climate,topical confirmatory,3,0.03971661993510022,378
+climate,topical confirmatory,4,0.040240967381011364,378
+metoo,topical confirmatory,-4,0.38700165354024996,309
+metoo,topical confirmatory,-3,0.4041503290619391,309
+metoo,topical confirmatory,-2,0.3984046406558194,309
+metoo,topical confirmatory,-1,0.3977482053197874,309
+metoo,topical confirmatory,0,0.41748522949792893,309
+metoo,topical confirmatory,1,0.43430460952835587,309
+metoo,topical confirmatory,2,0.45380966617969565,309
+metoo,topical confirmatory,3,0.4543445503570756,309
+metoo,topical confirmatory,4,0.44297474396985487,309
+game_of_thrones,control,-4,0.17561046966767815,378
+game_of_thrones,control,-3,0.16588110761832003,378
+game_of_thrones,control,-2,0.16621123094856102,378
+game_of_thrones,control,-1,0.15308131726554303,378
+game_of_thrones,control,0,0.16215917169175198,378
+game_of_thrones,control,1,0.14810205648045385,378
+game_of_thrones,control,2,0.14015372343920568,378
+game_of_thrones,control,3,0.12364005412419704,378
+game_of_thrones,control,4,0.08987525817050919,378
+dating_apps,control,-4,0.03615171517961567,378
+dating_apps,control,-3,0.05670309122646342,378
+dating_apps,control,-2,0.045681569661328664,378
+dating_apps,control,-1,0.05360401596626006,378
+dating_apps,control,0,0.05045568859321896,378
+dating_apps,control,1,0.023172594816351776,378
+dating_apps,control,2,0.025443850449195796,378
+dating_apps,control,3,0.03028821232609369,378
+dating_apps,control,4,0.04852123210730127,378
+amazon,control,-4,0.12423621864653915,378
+amazon,control,-3,0.11703728519619674,378
+amazon,control,-2,0.12323881829743243,378
+amazon,control,-1,0.15955289405192694,378
+amazon,control,0,0.18537990945199978,378
+amazon,control,1,0.17141608198018307,378
+amazon,control,2,0.17292865374370792,378
+amazon,control,3,0.17317794818490398,378
+amazon,control,4,0.16286405843338456,378
+covid,topical confirmatory,-4,0.7574878362308634,169
+covid,topical confirmatory,-3,0.7700680475088378,169
+covid,topical confirmatory,-2,0.7684196917623365,169
+covid,topical confirmatory,-1,0.7380556363595888,169
+covid,topical confirmatory,0,0.703248727685351,169
+covid,topical confirmatory,1,0.6662365527258239,169
+covid,topical confirmatory,2,0.6334012068072055,169
+covid,topical confirmatory,3,0.5981119738270532,169
+covid,topical confirmatory,4,0.5886370360443731,169
+covid_vaccine,topical confirmatory,-4,0.6914193710112758,132
+covid_vaccine,topical confirmatory,-3,0.6811695391245703,132
+covid_vaccine,topical confirmatory,-2,0.6926555185080662,132
+covid_vaccine,topical confirmatory,-1,0.6933715954935218,132
+covid_vaccine,topical confirmatory,0,0.6877475163960741,132
+covid_vaccine,topical confirmatory,1,0.6781614931017254,132
+covid_vaccine,topical confirmatory,2,0.6738023091172723,132
+covid_vaccine,topical confirmatory,3,0.6744922519061787,132
+covid_vaccine,topical confirmatory,4,0.6678803001791606,132
+remote_work,topical exploratory,-4,0.385554291521359,201
+remote_work,topical exploratory,-3,0.3925028416552723,201
+remote_work,topical exploratory,-2,0.39855785883604883,201
+remote_work,topical exploratory,-1,0.3453785942120657,201
+remote_work,topical exploratory,0,0.3225372882577072,201
+remote_work,topical exploratory,1,0.2844474874118624,201
+remote_work,topical exploratory,2,0.2692707414412819,201
+remote_work,topical exploratory,3,0.21686518167572677,201
+remote_work,topical exploratory,4,0.22545360147611718,201
+karen,topical exploratory,-4,0.1284531187067522,88
+karen,topical exploratory,-3,0.17984046947221824,88
+karen,topical exploratory,-2,0.20781730246985694,88
+karen,topical exploratory,-1,0.2359982605301491,88
+karen,topical exploratory,0,0.25072917243715076,88
+karen,topical exploratory,1,0.22220081496907382,88
+karen,topical exploratory,2,0.1050855684076699,88
+karen,topical exploratory,3,0.2077792342989124,88
+karen,topical exploratory,4,0.10563906651064484,88
+biden,topical confirmatory,-4,0.2670506648715678,241
+biden,topical confirmatory,-3,0.23288898863163796,241
+biden,topical confirmatory,-2,0.21713664104130947,241
+biden,topical confirmatory,-1,0.34192234530663324,241
+biden,topical confirmatory,0,0.2912278171729715,241
+biden,topical confirmatory,1,0.24045764545043374,241
+biden,topical confirmatory,2,0.23250690254918996,241
+biden,topical confirmatory,3,0.1743331145654042,241
+biden,topical confirmatory,4,0.2416834154247214,241
+clinton_2016,topical confirmatory,-4,0.008202281837804502,46
+clinton_2016,topical confirmatory,-3,0.009189022510021586,46
+clinton_2016,topical confirmatory,-2,0.02954054887449892,46
+clinton_2016,topical confirmatory,-1,0.1731113166820845,46
+clinton_2016,topical confirmatory,0,0.08368794326241134,46
+clinton_2016,topical confirmatory,1,0.10847980265186556,46
+clinton_2016,topical confirmatory,2,0.11847055195806352,46
+clinton_2016,topical confirmatory,3,0.0734505087881591,46
+clinton_2016,topical confirmatory,4,-0.06037619488128276,46
+sanders,topical confirmatory,-4,0.3268836653569009,114
+sanders,topical confirmatory,-3,0.3757859041650685,114
+sanders,topical confirmatory,-2,0.40907469728790335,114
+sanders,topical confirmatory,-1,0.4185966373735,114
+sanders,topical confirmatory,0,0.344208182671788,114
+sanders,topical confirmatory,1,0.2347315842920366,114
+sanders,topical confirmatory,2,0.19704235620033844,114
+sanders,topical confirmatory,3,0.2344722751374716,114
+sanders,topical confirmatory,4,0.24825292133547394,114
+health_care_repeal,topical exploratory,-4,0.08177692136175525,50
+health_care_repeal,topical exploratory,-3,0.11012618088556037,50
+health_care_repeal,topical exploratory,-2,0.14039931567140634,50
+health_care_repeal,topical exploratory,-1,0.3539549538566668,50
+health_care_repeal,topical exploratory,0,0.44444779213810587,50
+health_care_repeal,topical exploratory,1,0.4006732471600939,50
+health_care_repeal,topical exploratory,2,0.39599150757542456,50
+health_care_repeal,topical exploratory,3,0.2951281379085761,50
+health_care_repeal,topical exploratory,4,0.2630851229753819,50
+pruitt_epa,topical exploratory,-4,0.31660087622478467,79
+pruitt_epa,topical exploratory,-3,0.23960638768350967,79
+pruitt_epa,topical exploratory,-2,0.3012282841251477,79
+pruitt_epa,topical exploratory,-1,0.2865358132504081,79
+pruitt_epa,topical exploratory,0,0.32333798394420443,79
+pruitt_epa,topical exploratory,1,0.15830859930820784,79
+pruitt_epa,topical exploratory,2,0.3847421142373349,79
+pruitt_epa,topical exploratory,3,0.2688653010162462,79
+pruitt_epa,topical exploratory,4,0.1894031318630618,79
+tax_reform_2017,topical exploratory,-4,0.14362466578178634,31
+tax_reform_2017,topical exploratory,-3,0.29746683598928914,31
+tax_reform_2017,topical exploratory,-2,0.3440595298138362,31
+tax_reform_2017,topical exploratory,-1,0.45311204565657964,31
+tax_reform_2017,topical exploratory,0,0.5133108866738054,31
+tax_reform_2017,topical exploratory,1,0.45224557395350745,31
+tax_reform_2017,topical exploratory,2,0.58680080239164,31
+tax_reform_2017,topical exploratory,3,0.527411854283065,31
+tax_reform_2017,topical exploratory,4,0.5465432034735775,31
+united_airlines,topical exploratory,-4,0.09172121795520624,22
+united_airlines,topical exploratory,-3,0.2911353392849628,22
+united_airlines,topical exploratory,-2,0.5198680944130664,22
+united_airlines,topical exploratory,-1,0.6937825929673318,22
+united_airlines,topical exploratory,0,0.7940836400781932,22
+united_airlines,topical exploratory,1,0.6557339580281157,22
+united_airlines,topical exploratory,2,0.5551993492068292,22
+united_airlines,topical exploratory,3,0.41409707946169094,22
+united_airlines,topical exploratory,4,0.3334856967199783,22
+solar_eclipse,topical exploratory,-4,0.1789645665327877,53
+solar_eclipse,topical exploratory,-3,0.20248902702545032,53
+solar_eclipse,topical exploratory,-2,0.26780166417385537,53
+solar_eclipse,topical exploratory,-1,0.3193172548729773,53
+solar_eclipse,topical exploratory,0,0.2629379571521656,53
+solar_eclipse,topical exploratory,1,0.19305939096299063,53
+solar_eclipse,topical exploratory,2,0.08437042792727097,53
+solar_eclipse,topical exploratory,3,-0.010322970005219036,53
+solar_eclipse,topical exploratory,4,-0.04258225127152852,53
+impeachment,topical exploratory,-4,-0.28016149036466925,56
+impeachment,topical exploratory,-3,-0.3136083936749018,56
+impeachment,topical exploratory,-2,-0.29723689060342184,56
+impeachment,topical exploratory,-1,-0.2201223787985417,56
+impeachment,topical exploratory,0,-0.20999563661893692,56
+impeachment,topical exploratory,1,-0.20972005179397768,56
+impeachment,topical exploratory,2,-0.2173445652845165,56
+impeachment,topical exploratory,3,-0.25978664341648716,56
+impeachment,topical exploratory,4,-0.25234934613337895,56
+capitol_attack,topical exploratory,-4,0.06814834485793841,60
+capitol_attack,topical exploratory,-3,0.029600481643980506,60
+capitol_attack,topical exploratory,-2,0.09892681439561322,60
+capitol_attack,topical exploratory,-1,0.13074810773501785,60
+capitol_attack,topical exploratory,0,0.27603484897087605,60
+capitol_attack,topical exploratory,1,0.28574447317237006,60
+capitol_attack,topical exploratory,2,0.17411252155400975,60
+capitol_attack,topical exploratory,3,0.055047067019691386,60
+capitol_attack,topical exploratory,4,0.07961270463283751,60
+blm_protests,topical confirmatory,-4,0.3560558069574185,31
+blm_protests,topical confirmatory,-3,0.39208027683781616,31
+blm_protests,topical confirmatory,-2,0.48256034072346604,31
+blm_protests,topical confirmatory,-1,0.470831443553104,31
+blm_protests,topical confirmatory,0,0.4188891846557865,31
+blm_protests,topical confirmatory,1,0.32086911544633245,31
+blm_protests,topical confirmatory,2,0.20358014374271224,31
+blm_protests,topical confirmatory,3,0.08000783426925522,31
+blm_protests,topical confirmatory,4,0.06367115606767955,31
+murder_hornets,topical exploratory,-4,0.459656234774061,25
+murder_hornets,topical exploratory,-3,0.38983503455521623,25
+murder_hornets,topical exploratory,-2,0.43011649621993436,25
+murder_hornets,topical exploratory,-1,0.6234675122105813,25
+murder_hornets,topical exploratory,0,0.4771115348287721,25
+murder_hornets,topical exploratory,1,0.3562671498346178,25
+murder_hornets,topical exploratory,2,0.29718767272636465,25
+murder_hornets,topical exploratory,3,0.23676548022928748,25
+murder_hornets,topical exploratory,4,0.10428422853199242,25
+tiger_king,topical confirmatory,-4,0.4889882402037086,24
+tiger_king,topical confirmatory,-3,0.5165749274331071,24
+tiger_king,topical confirmatory,-2,0.4315015621900387,24
+tiger_king,topical confirmatory,-1,0.3332115772588616,24
+tiger_king,topical confirmatory,0,0.48771135819320927,24
+tiger_king,topical confirmatory,1,0.3554364147486814,24
+tiger_king,topical confirmatory,2,0.22865564705495287,24
+tiger_king,topical confirmatory,3,0.043242010662910994,24
+tiger_king,topical confirmatory,4,-0.00971096356735826,24
+stimulus,topical exploratory,-4,0.4095879166119151,55
+stimulus,topical exploratory,-3,0.4568346161340863,55
+stimulus,topical exploratory,-2,0.4782113246275541,55
+stimulus,topical exploratory,-1,0.5035714315875373,55
+stimulus,topical exploratory,0,0.46207587579287185,55
+stimulus,topical exploratory,1,0.38344882832859684,55
+stimulus,topical exploratory,2,0.24942323948832557,55
+stimulus,topical exploratory,3,0.1614875923180483,55
+stimulus,topical exploratory,4,-0.00014848630184851117,55
+space_billionaires,topical exploratory,-4,-0.11901662073731638,31
+space_billionaires,topical exploratory,-3,0.1481285999104729,31
+space_billionaires,topical exploratory,-2,0.30738825068127035,31
+space_billionaires,topical exploratory,-1,0.5454214921559031,31
+space_billionaires,topical exploratory,0,0.5270124465022894,31
+space_billionaires,topical exploratory,1,0.5128845742564929,31
+space_billionaires,topical exploratory,2,0.30952883738517895,31
+space_billionaires,topical exploratory,3,0.2996821385471995,31
+space_billionaires,topical exploratory,4,-0.05265843291615077,31
+crypto,topical confirmatory,-4,0.1833214980171594,132
+crypto,topical confirmatory,-3,0.1187791041694174,132
+crypto,topical confirmatory,-2,0.1732861188973023,132
+crypto,topical confirmatory,-1,0.16888251895924786,132
+crypto,topical confirmatory,0,0.14860181554966218,132
+crypto,topical confirmatory,1,0.13815441903393227,132
+crypto,topical confirmatory,2,0.10558142592837101,132
+crypto,topical confirmatory,3,0.10436899257236318,132
+crypto,topical confirmatory,4,0.08291522052612055,132
+supply_chain,topical exploratory,-4,0.28324240428932856,96
+supply_chain,topical exploratory,-3,0.3479482364362866,96
+supply_chain,topical exploratory,-2,0.3640330513716349,96
+supply_chain,topical exploratory,-1,0.426243781476432,96
+supply_chain,topical exploratory,0,0.4350838070101651,96
+supply_chain,topical exploratory,1,0.4188970162486029,96
+supply_chain,topical exploratory,2,0.4510863397210886,96
+supply_chain,topical exploratory,3,0.48622957220669755,96
+supply_chain,topical exploratory,4,0.39550590935301666,96
+inflation,topical confirmatory,-4,0.21943149653784927,135
+inflation,topical confirmatory,-3,0.21792147762427896,135
+inflation,topical confirmatory,-2,0.2467551516276982,135
+inflation,topical confirmatory,-1,0.2492804903747354,135
+inflation,topical confirmatory,0,0.2707640618355737,135
+inflation,topical confirmatory,1,0.3287909325061072,135
+inflation,topical confirmatory,2,0.317806520223498,135
+inflation,topical confirmatory,3,0.3129744743043958,135
+inflation,topical confirmatory,4,0.32823794718885213,135
+ukraine_war,topical confirmatory,-4,0.3179201364613681,110
+ukraine_war,topical confirmatory,-3,0.36553697461639256,110
+ukraine_war,topical confirmatory,-2,0.4272542274985478,110
+ukraine_war,topical confirmatory,-1,0.5181343643201374,110
+ukraine_war,topical confirmatory,0,0.5392218212173625,110
+ukraine_war,topical confirmatory,1,0.5132949387280553,110
+ukraine_war,topical confirmatory,2,0.5175124301075004,110
+ukraine_war,topical confirmatory,3,0.48705708913242957,110
+ukraine_war,topical confirmatory,4,0.42681693000528736,110
+musk_twitter,topical confirmatory,-4,0.11818782722949377,96
+musk_twitter,topical confirmatory,-3,0.14462657527055742,96
+musk_twitter,topical confirmatory,-2,0.15607968637394093,96
+musk_twitter,topical confirmatory,-1,0.15049112011265137,96
+musk_twitter,topical confirmatory,0,0.33898449080207166,96
+musk_twitter,topical confirmatory,1,0.27116275456938493,96
+musk_twitter,topical confirmatory,2,0.2538450986239075,96
+musk_twitter,topical confirmatory,3,0.10022162161912589,96
+musk_twitter,topical confirmatory,4,0.021774710025468904,96
+wordle,topical exploratory,-4,0.4521761516949328,36
+wordle,topical exploratory,-3,0.5589636160814045,36
+wordle,topical exploratory,-2,0.6069815810431302,36
+wordle,topical exploratory,-1,0.6356120970901304,36
+wordle,topical exploratory,0,0.6322844607834407,36
+wordle,topical exploratory,1,0.6069815810431302,36
+wordle,topical exploratory,2,0.5733402522974901,36
+wordle,topical exploratory,3,0.5247472218871211,36
+wordle,topical exploratory,4,0.45536389045263076,36
+oscars_slap,topical exploratory,-4,-0.3910513916266887,21
+oscars_slap,topical exploratory,-3,-0.3910513916266887,21
+oscars_slap,topical exploratory,-2,-0.0821806351392449,21
+oscars_slap,topical exploratory,-1,0.25389389240523547,21
+oscars_slap,topical exploratory,0,0.6202990323125376,21
+oscars_slap,topical exploratory,1,0.5479960249282416,21
+oscars_slap,topical exploratory,2,0.4776614172535561,21
+oscars_slap,topical exploratory,3,0.40869525297593834,21
+oscars_slap,topical exploratory,4,0.32033736047858796,21
+roe_dobbs,topical confirmatory,-4,0.18961457434644646,39
+roe_dobbs,topical confirmatory,-3,0.36265670575909453,39
+roe_dobbs,topical confirmatory,-2,0.27828790536884823,39
+roe_dobbs,topical confirmatory,-1,0.4472407326809486,39
+roe_dobbs,topical confirmatory,0,0.5951013598954875,39
+roe_dobbs,topical confirmatory,1,0.4239962672673093,39
+roe_dobbs,topical confirmatory,2,0.39773863041116125,39
+roe_dobbs,topical confirmatory,3,0.3450081301672573,39
+roe_dobbs,topical confirmatory,4,0.1622808048322595,39
+british_royals,topical confirmatory,-4,0.13940041355288635,133
+british_royals,topical confirmatory,-3,0.14051655543516497,133
+british_royals,topical confirmatory,-2,0.2070443191626883,133
+british_royals,topical confirmatory,-1,0.21041494081286502,133
+british_royals,topical confirmatory,0,0.23145358112229342,133
+british_royals,topical confirmatory,1,0.14948691164245556,133
+british_royals,topical confirmatory,2,0.12001061920591502,133
+british_royals,topical confirmatory,3,0.09860098855493378,133
+british_royals,topical confirmatory,4,0.04395125747234169,133
+ai_chatbots,topical confirmatory,-4,0.3136620455450501,73
+ai_chatbots,topical confirmatory,-3,0.3219073705583934,73
+ai_chatbots,topical confirmatory,-2,0.285899696530085,73
+ai_chatbots,topical confirmatory,-1,0.3073622466584507,73
+ai_chatbots,topical confirmatory,0,0.277530846048377,73
+ai_chatbots,topical confirmatory,1,0.2214194020437146,73
+ai_chatbots,topical confirmatory,2,0.13939849104955757,73
+ai_chatbots,topical confirmatory,3,0.05308507002972739,73
+ai_chatbots,topical confirmatory,4,-0.02705207757186806,73
+taylor_swift,topical confirmatory,-4,0.09531725831273215,60
+taylor_swift,topical confirmatory,-3,0.24460488650418316,60
+taylor_swift,topical confirmatory,-2,0.3901311161613201,60
+taylor_swift,topical confirmatory,-1,0.4340995853919765,60
+taylor_swift,topical confirmatory,0,0.2697663630632691,60
+taylor_swift,topical confirmatory,1,0.22129561376881252,60
+taylor_swift,topical confirmatory,2,0.12070669841935228,60
+taylor_swift,topical confirmatory,3,-0.09223975042102062,60
+taylor_swift,topical confirmatory,4,-0.052460111376304894,60
+barbenheimer,topical confirmatory,-4,0.5494240133251709,27
+barbenheimer,topical confirmatory,-3,0.6246017574517622,27
+barbenheimer,topical confirmatory,-2,0.6462153588881571,27
+barbenheimer,topical confirmatory,-1,0.70761051659154,27
+barbenheimer,topical confirmatory,0,0.5638330809494342,27
+barbenheimer,topical confirmatory,1,0.5218588404787541,27
+barbenheimer,topical confirmatory,2,0.40345389347937294,27
+barbenheimer,topical confirmatory,3,0.32295105914381483,27
+barbenheimer,topical confirmatory,4,0.10900772898355729,27
+ozempic,topical exploratory,-4,0.3583931360882122,87
+ozempic,topical exploratory,-3,0.37784765793081254,87
+ozempic,topical exploratory,-2,0.40966278757395996,87
+ozempic,topical exploratory,-1,0.3260620854238246,87
+ozempic,topical exploratory,0,0.22150209178580488,87
+ozempic,topical exploratory,1,0.26632273050604977,87
+ozempic,topical exploratory,2,0.2880129101073577,87
+ozempic,topical exploratory,3,0.27505039444869694,87
+ozempic,topical exploratory,4,0.33322048959353273,87
+trump_indictments,topical exploratory,-4,-0.14805461234682388,84
+trump_indictments,topical exploratory,-3,0.08402469742811478,84
+trump_indictments,topical exploratory,-2,0.09848721081192223,84
+trump_indictments,topical exploratory,-1,0.0539870460512684,84
+trump_indictments,topical exploratory,0,0.12342220431237054,84
+trump_indictments,topical exploratory,1,-0.002012933147113978,84
+trump_indictments,topical exploratory,2,-0.14359677023625445,84
+trump_indictments,topical exploratory,3,0.0023861173822530865,84
+trump_indictments,topical exploratory,4,-0.0602519860412983,84
+super_bowl,topical exploratory,-4,0.14281375837720856,148
+super_bowl,topical exploratory,-3,0.1739805282313059,148
+super_bowl,topical exploratory,-2,0.2535927408407679,148
+super_bowl,topical exploratory,-1,0.3164219515695646,148
+super_bowl,topical exploratory,0,0.26992661358069986,148
+super_bowl,topical exploratory,1,0.23946029901862698,148
+super_bowl,topical exploratory,2,0.0929906759777294,148
+super_bowl,topical exploratory,3,-0.015112148393377746,148
+super_bowl,topical exploratory,4,-0.0994693056554571,148
+olympics,topical confirmatory,-4,0.4639895404833725,83
+olympics,topical confirmatory,-3,0.5262236424027686,83
+olympics,topical confirmatory,-2,0.5496000152908439,83
+olympics,topical confirmatory,-1,0.5562009616218596,83
+olympics,topical confirmatory,0,0.4827951142033884,83
+olympics,topical confirmatory,1,0.39103483687889157,83
+olympics,topical confirmatory,2,0.2917950700066611,83
+olympics,topical confirmatory,3,0.24679941066394626,83
+olympics,topical confirmatory,4,0.19592700953372644,83
+pokemon_go,topical confirmatory,-4,0.6466317246377415,27
+pokemon_go,topical confirmatory,-3,0.6826610582685834,27
+pokemon_go,topical confirmatory,-2,0.6978313040078853,27
+pokemon_go,topical confirmatory,-1,0.6921424618556471,27
+pokemon_go,topical confirmatory,0,0.664330344666927,27
+pokemon_go,topical confirmatory,1,0.5309586008755649,27
+pokemon_go,topical confirmatory,2,0.40896454138867916,27
+pokemon_go,topical confirmatory,3,0.42097431926562645,27
+pokemon_go,topical confirmatory,4,0.34765146485900084,27
+spy_balloon,topical exploratory,-4,0.00924951054041454,20
+spy_balloon,topical exploratory,-3,0.20964294487389049,20
+spy_balloon,topical exploratory,-2,0.4218641065268684,20
+spy_balloon,topical exploratory,-1,0.38580734528525573,20
+spy_balloon,topical exploratory,0,0.5453890166081061,20
+spy_balloon,topical exploratory,1,0.4035818639715834,20
+spy_balloon,topical exploratory,2,0.37725418851949855,20
+spy_balloon,topical exploratory,3,0.18731628489299007,20
+spy_balloon,topical exploratory,4,-0.019416530402917305,20
+space_force,topical exploratory,-4,-0.0042442136715792,105
+space_force,topical exploratory,-3,0.1119077457950306,105
+space_force,topical exploratory,-2,0.16885589252469907,105
+space_force,topical exploratory,-1,0.17157159567819205,105
+space_force,topical exploratory,0,0.3136414543665259,105
+space_force,topical exploratory,1,0.27403374006776754,105
+space_force,topical exploratory,2,0.2052952864777156,105
+space_force,topical exploratory,3,0.1502021282408702,105
+space_force,topical exploratory,4,0.14969015141685105,105
+tiktok_social,control,-4,0.017976046417994766,378
+tiktok_social,control,-3,0.017304526484806307,378
+tiktok_social,control,-2,0.014588115027737372,378
+tiktok_social,control,-1,0.003360155085939538,378
+tiktok_social,control,0,0.014846656868327965,378
+tiktok_social,control,1,0.01985727995683444,378
+tiktok_social,control,2,0.0135516144558123,378
+tiktok_social,control,3,-0.005823913278933264,378
+tiktok_social,control,4,-0.00878786716008292,378
+streaming,control,-4,0.10241002467597485,378
+streaming,control,-3,0.09288401718004703,378
+streaming,control,-2,0.07746842581814226,378
+streaming,control,-1,0.10816269535055849,378
+streaming,control,0,0.1054170182872867,378
+streaming,control,1,0.09538644745657943,378
+streaming,control,2,0.06535774746540347,378
+streaming,control,3,0.059706777114037546,378
+streaming,control,4,0.08184038139847177,378
+rideshare,control,-4,0.14115328965935295,378
+rideshare,control,-3,0.16298490975910554,378
+rideshare,control,-2,0.16313242564944042,378
+rideshare,control,-1,0.20548480637304858,378
+rideshare,control,0,0.1750290488028991,378
+rideshare,control,1,0.1555178167245619,378
+rideshare,control,2,0.1614012948768649,378
+rideshare,control,3,0.15621201116653788,378
+rideshare,control,4,0.1592116973878203,378
+coffee_chains,control,-4,0.012606516230934839,378
+coffee_chains,control,-3,0.04136306877380002,378
+coffee_chains,control,-2,0.0022258980033643466,378
+coffee_chains,control,-1,0.046249685427577236,378
+coffee_chains,control,0,0.034088229499428684,378
+coffee_chains,control,1,0.028623476240908892,378
+coffee_chains,control,2,-0.013068025263550267,378
+coffee_chains,control,3,-0.021367277923241876,378
+coffee_chains,control,4,-0.02066819111566282,378
+food_fads,control,-4,0.08908972223157555,378
+food_fads,control,-3,0.0868251871298768,378
+food_fads,control,-2,0.10477956060352495,378
+food_fads,control,-1,0.11888567506737224,378
+food_fads,control,0,0.1310955894593163,378
+food_fads,control,1,0.13677529672123592,378
+food_fads,control,2,0.12153166230570694,378
+food_fads,control,3,0.11703449557403159,378
+food_fads,control,4,0.10458557723971859,378
+isis_syria,topical confirmatory,-4,0.38782350836803237,147
+isis_syria,topical confirmatory,-3,0.36892486830352433,147
+isis_syria,topical confirmatory,-2,0.3431907024204882,147
+isis_syria,topical confirmatory,-1,0.35269019583344446,147
+isis_syria,topical confirmatory,0,0.31938701709018563,147
+isis_syria,topical confirmatory,1,0.34182646430710845,147
+isis_syria,topical confirmatory,2,0.3511061505284168,147
+isis_syria,topical confirmatory,3,0.3289056241719808,147
+isis_syria,topical confirmatory,4,0.27193494498889687,147
+north_korea,topical confirmatory,-4,0.13252182645353658,378
+north_korea,topical confirmatory,-3,0.1597372624492009,378
+north_korea,topical confirmatory,-2,0.18681678238603644,378
+north_korea,topical confirmatory,-1,0.2174144863151369,378
+north_korea,topical confirmatory,0,0.2179147595081968,378
+north_korea,topical confirmatory,1,0.17466632369730872,378
+north_korea,topical confirmatory,2,0.11701143665853277,378
+north_korea,topical confirmatory,3,0.05362319240699757,378
+north_korea,topical confirmatory,4,0.070565161045182,378
+obama,topical confirmatory,-4,0.3429274715063815,378
+obama,topical confirmatory,-3,0.37221089333303703,378
+obama,topical confirmatory,-2,0.37380724371401713,378
+obama,topical confirmatory,-1,0.39060218001391234,378
+obama,topical confirmatory,0,0.36894588873823453,378
+obama,topical confirmatory,1,0.3688724763287388,378
+obama,topical confirmatory,2,0.34902686025370977,378
+obama,topical confirmatory,3,0.3484561896275461,378
+obama,topical confirmatory,4,0.3516323849148882,378
+israel_gaza,topical confirmatory,-4,0.3558048840166117,58
+israel_gaza,topical confirmatory,-3,0.36643734212223544,58
+israel_gaza,topical confirmatory,-2,0.47184401312618923,58
+israel_gaza,topical confirmatory,-1,0.45348581208050787,58
+israel_gaza,topical confirmatory,0,0.44522462160995124,58
+israel_gaza,topical confirmatory,1,0.3813533804718516,58
+israel_gaza,topical confirmatory,2,0.3808179329413525,58
+israel_gaza,topical confirmatory,3,0.30776759128041214,58
+israel_gaza,topical confirmatory,4,0.26393738628384794,58
+zika,topical confirmatory,-4,0.09738076919693792,44
+zika,topical confirmatory,-3,0.07478786665287351,44
+zika,topical confirmatory,-2,0.033594549726424464,44
+zika,topical confirmatory,-1,0.11758092404248563,44
+zika,topical confirmatory,0,0.1355732269312606,44
+zika,topical confirmatory,1,0.1746716618216177,44
+zika,topical confirmatory,2,0.27315568408509416,44
+zika,topical confirmatory,3,0.21436522206385136,44
+zika,topical confirmatory,4,0.1773649738761477,44
+guns,topical confirmatory,-4,0.007281532284091577,378
+guns,topical confirmatory,-3,0.06378965962950012,378
+guns,topical confirmatory,-2,0.0718778654266406,378
+guns,topical confirmatory,-1,0.08956284880945176,378
+guns,topical confirmatory,0,0.13581964677460845,378
+guns,topical confirmatory,1,0.09517945521029188,378
+guns,topical confirmatory,2,0.03989365799760298,378
+guns,topical confirmatory,3,-0.022803532969068355,378
+guns,topical confirmatory,4,-0.020312466606229828,378
+mpox,topical confirmatory,-4,0.37052301860448994,62
+mpox,topical confirmatory,-3,0.36024783783342806,62
+mpox,topical confirmatory,-2,0.516101779768894,62
+mpox,topical confirmatory,-1,0.5132247291529968,62
+mpox,topical confirmatory,0,0.5295006154943587,62
+mpox,topical confirmatory,1,0.5133069305991652,62
+mpox,topical confirmatory,2,0.47565866825399467,62
+mpox,topical confirmatory,3,0.4504228242802668,62
+mpox,topical confirmatory,4,0.4406408521862159,62
+trade_war,topical confirmatory,-4,-0.03182476937761185,99
+trade_war,topical confirmatory,-3,0.0037056792611479404,99
+trade_war,topical confirmatory,-2,0.0092498951537716,99
+trade_war,topical confirmatory,-1,-0.0037612176545537357,99
+trade_war,topical confirmatory,0,0.005432819545993932,99
+trade_war,topical confirmatory,1,0.0556938821589105,99
+trade_war,topical confirmatory,2,0.08518303420398729,99
+trade_war,topical confirmatory,3,0.022385725704227005,99
+trade_war,topical confirmatory,4,0.022831489999519637,99
+epstein,topical confirmatory,-4,0.011097039427379503,48
+epstein,topical confirmatory,-3,0.07054546493119827,48
+epstein,topical confirmatory,-2,0.23766159440304435,48
+epstein,topical confirmatory,-1,0.30794284410978123,48
+epstein,topical confirmatory,0,0.39513386818204876,48
+epstein,topical confirmatory,1,0.2952605133356332,48
+epstein,topical confirmatory,2,0.18534697995968386,48
+epstein,topical confirmatory,3,0.25589244489088214,48
+epstein,topical confirmatory,4,0.20291729238636805,48
+qanon,topical confirmatory,-4,0.2566869450593045,352
+qanon,topical confirmatory,-3,0.24493263850329047,352
+qanon,topical confirmatory,-2,0.26763362359572096,352
+qanon,topical confirmatory,-1,0.23644604927472643,352
+qanon,topical confirmatory,0,0.23564909459810301,352
+qanon,topical confirmatory,1,0.20960988093747562,352
+qanon,topical confirmatory,2,0.2296030964906267,352
+qanon,topical confirmatory,3,0.22328332272189652,352
+qanon,topical confirmatory,4,0.20401794063841114,352
+supreme_court,topical confirmatory,-4,0.03835567423748067,378
+supreme_court,topical confirmatory,-3,0.07412712375482049,378
+supreme_court,topical confirmatory,-2,0.0019213656461536245,378
+supreme_court,topical confirmatory,-1,0.06669615290535147,378
+supreme_court,topical confirmatory,0,0.08102912206255067,378
+supreme_court,topical confirmatory,1,0.0729913729173651,378
+supreme_court,topical confirmatory,2,0.08050967451458901,378
+supreme_court,topical confirmatory,3,0.016288410133203625,378
+supreme_court,topical confirmatory,4,0.02443697658953255,378
+world_cup,topical confirmatory,-4,0.3290945940507923,45
+world_cup,topical confirmatory,-3,0.4061167330839564,45
+world_cup,topical confirmatory,-2,0.4451107000239439,45
+world_cup,topical confirmatory,-1,0.4821730772703097,45
+world_cup,topical confirmatory,0,0.48024148757668805,45
+world_cup,topical confirmatory,1,0.42989943118667323,45
+world_cup,topical confirmatory,2,0.35855133687852275,45
+world_cup,topical confirmatory,3,0.20233402040687007,45
+world_cup,topical confirmatory,4,0.03682092853466311,45
+millennials,control,-4,0.11535657001777953,378
+millennials,control,-3,0.10469131416568889,378
+millennials,control,-2,0.08829671386068288,378
+millennials,control,-1,0.10730076448398342,378
+millennials,control,0,0.11447627216214752,378
+millennials,control,1,0.13010062598162683,378
+millennials,control,2,0.1268157113444534,378
+millennials,control,3,0.1230718157618663,378
+millennials,control,4,0.11192427929093779,378
+facebook,control,-4,-0.06859031844516725,378
+facebook,control,-3,-0.05679620350485806,378
+facebook,control,-2,-0.07627490789791629,378
+facebook,control,-1,-0.0873041374914022,378
+facebook,control,0,-0.06424687444697212,378
+facebook,control,1,-0.09970914612285882,378
+facebook,control,2,-0.08095846377398405,378
+facebook,control,3,-0.09427310539932675,378
+facebook,control,4,-0.08961908525809578,378
+star_wars,control,-4,0.08397153334786223,378
+star_wars,control,-3,0.11510381746381108,378
+star_wars,control,-2,0.1239003281396237,378
+star_wars,control,-1,0.11971845919765213,378
+star_wars,control,0,0.1463309833111874,378
+star_wars,control,1,0.1119667151538303,378
+star_wars,control,2,0.0932161633684475,378
+star_wars,control,3,0.11089565920947496,378
+star_wars,control,4,0.10372828521054873,378
+afghanistan_war,topical confirmatory,-4,0.14428744176244376,268
+afghanistan_war,topical confirmatory,-3,0.14354600383235533,268
+afghanistan_war,topical confirmatory,-2,0.1691784992790814,268
+afghanistan_war,topical confirmatory,-1,0.15978407116372495,268
+afghanistan_war,topical confirmatory,0,0.1539334385369119,268
+afghanistan_war,topical confirmatory,1,0.12484733550694098,268
+afghanistan_war,topical confirmatory,2,0.1524809617588822,268
+afghanistan_war,topical confirmatory,3,0.1621934091182422,268
+afghanistan_war,topical confirmatory,4,0.145653484346262,268
+alexandria_ocasio_cortez,topical confirmatory,-4,0.29356756655149874,378
+alexandria_ocasio_cortez,topical confirmatory,-3,0.29783582611450254,378
+alexandria_ocasio_cortez,topical confirmatory,-2,0.3039450945388516,378
+alexandria_ocasio_cortez,topical confirmatory,-1,0.3074887116010064,378
+alexandria_ocasio_cortez,topical confirmatory,0,0.2999329997895079,378
+alexandria_ocasio_cortez,topical confirmatory,1,0.2851751352081952,378
+alexandria_ocasio_cortez,topical confirmatory,2,0.27710746549748305,378
+alexandria_ocasio_cortez,topical confirmatory,3,0.2639264220130489,378
+alexandria_ocasio_cortez,topical confirmatory,4,0.27685076173456846,378
+elton_john,control,-4,0.10558485345803113,378
+elton_john,control,-3,0.0743487203976948,378
+elton_john,control,-2,0.10414987461687221,378
+elton_john,control,-1,0.11133210558551604,378
+elton_john,control,0,0.10989515768701816,378
+elton_john,control,1,0.09222413412250012,378
+elton_john,control,2,0.08722988127846852,378
+elton_john,control,3,0.11796889621712853,378
+elton_john,control,4,0.12374482003122345,378
+kanye_west,control,-4,0.11234293904044299,378
+kanye_west,control,-3,0.13689614404551936,378
+kanye_west,control,-2,0.16309712376252822,378
+kanye_west,control,-1,0.13322223580908651,378
+kanye_west,control,0,0.12438564365836356,378
+kanye_west,control,1,0.11294139373814284,378
+kanye_west,control,2,0.06179928081717959,378
+kanye_west,control,3,0.04722878600011848,378
+kanye_west,control,4,0.05817947641873067,378
+kim_kardashian,control,-4,0.08189020057510435,378
+kim_kardashian,control,-3,0.10828497155863866,378
+kim_kardashian,control,-2,0.1092396330798494,378
+kim_kardashian,control,-1,0.09144609883685764,378
+kim_kardashian,control,0,0.13476225122306296,378
+kim_kardashian,control,1,0.12429502177010476,378
+kim_kardashian,control,2,0.08529572714150963,378
+kim_kardashian,control,3,0.08555669888807953,378
+kim_kardashian,control,4,0.031733083061206785,378
+lady_gaga,control,-4,0.1571393090069345,378
+lady_gaga,control,-3,0.14183221351609052,378
+lady_gaga,control,-2,0.10588936880854118,378
+lady_gaga,control,-1,0.08751496201889951,378
+lady_gaga,control,0,0.07506221686126706,378
+lady_gaga,control,1,0.11737705567746026,378
+lady_gaga,control,2,0.14122531685131742,378
+lady_gaga,control,3,0.06200510026770246,378
+lady_gaga,control,4,0.01841628350125396,378
+leonardo_dicaprio,control,-4,0.0016279009333895586,378
+leonardo_dicaprio,control,-3,-0.02903607724666214,378
+leonardo_dicaprio,control,-2,-0.07809530798878406,378
+leonardo_dicaprio,control,-1,-0.10375552672427579,378
+leonardo_dicaprio,control,0,-0.09801631538819996,378
+leonardo_dicaprio,control,1,-0.04551937877264547,378
+leonardo_dicaprio,control,2,-0.10226111534653809,378
+leonardo_dicaprio,control,3,-0.07989923603015059,378
+leonardo_dicaprio,control,4,-0.06795961673805292,378
+lionel_messi,control,-4,0.07901300671187521,378
+lionel_messi,control,-3,0.09222112118030698,378
+lionel_messi,control,-2,0.11665600758515111,378
+lionel_messi,control,-1,0.09582527162608728,378
+lionel_messi,control,0,0.12191493319212446,378
+lionel_messi,control,1,0.08688823213809849,378
+lionel_messi,control,2,0.09654046043628474,378
+lionel_messi,control,3,0.08261590354010917,378
+lionel_messi,control,4,0.10539852201885297,378
+tom_brady,control,-4,0.02504333884467021,378
+tom_brady,control,-3,0.06841789035870445,378
+tom_brady,control,-2,0.01851046534567485,378
+tom_brady,control,-1,0.044399621406992294,378
+tom_brady,control,0,0.034321309032739805,378
+tom_brady,control,1,0.025147424647274166,378
+tom_brady,control,2,0.006734208485928794,378
+tom_brady,control,3,-0.02144480450249578,378
+tom_brady,control,4,-0.020052019590498623,378
+tom_cruise,control,-4,0.12152696078733793,378
+tom_cruise,control,-3,0.1367107714968596,378
+tom_cruise,control,-2,0.12887388278316456,378
+tom_cruise,control,-1,0.12632631372746883,378
+tom_cruise,control,0,0.12373025688176637,378
+tom_cruise,control,1,0.15198587074223668,378
+tom_cruise,control,2,0.12669739904694916,378
+tom_cruise,control,3,0.1364441264514512,378
+tom_cruise,control,4,0.08156630678687134,378
+queens_gambit,control,-4,0.17529424686525227,378
+queens_gambit,control,-3,0.17311964337666574,378
+queens_gambit,control,-2,0.1730849796921847,378
+queens_gambit,control,-1,0.1714928471523941,378
+queens_gambit,control,0,0.1699830511346565,378
+queens_gambit,control,1,0.16623887385053548,378
+queens_gambit,control,2,0.16426186138738202,378
+queens_gambit,control,3,0.16284709526142996,378
+queens_gambit,control,4,0.1713912718634896,378
+walking_dead,control,-4,0.03522027812339134,378
+walking_dead,control,-3,-0.01905454647154563,378
+walking_dead,control,-2,-0.0564836816088858,378
+walking_dead,control,-1,-0.04246755298253723,378
+walking_dead,control,0,-0.05173897334842146,378
+walking_dead,control,1,-0.08074453222624159,378
+walking_dead,control,2,-0.04092914387495837,378
+walking_dead,control,3,-0.039424385180574284,378
+walking_dead,control,4,-0.055477095335928824,378
+westworld,control,-4,0.17302663846935304,378
+westworld,control,-3,0.17445165233586793,378
+westworld,control,-2,0.1728602532088134,378
+westworld,control,-1,0.15569422001214223,378
+westworld,control,0,0.14142947610037104,378
+westworld,control,1,0.13164481999562538,378
+westworld,control,2,0.14565010599681327,378
+westworld,control,3,0.16185305204857095,378
+westworld,control,4,0.14115398105624175,378
+handmaids_tale,control,-4,0.06530903485735436,378
+handmaids_tale,control,-3,0.08783178319419567,378
+handmaids_tale,control,-2,0.08565987801078324,378
+handmaids_tale,control,-1,0.06594802405763989,378
+handmaids_tale,control,0,0.07626494744563353,378
+handmaids_tale,control,1,0.08526596163772118,378
+handmaids_tale,control,2,0.0774131146725731,378
+handmaids_tale,control,3,0.06481890531184029,378
+handmaids_tale,control,4,0.06048044408089734,378
+godzilla_vs_kong,control,-4,0.09838290537337163,378
+godzilla_vs_kong,control,-3,0.11200964955677645,378
+godzilla_vs_kong,control,-2,0.09021604593836144,378
+godzilla_vs_kong,control,-1,0.08280748530141939,378
+godzilla_vs_kong,control,0,0.09396386760703458,378
+godzilla_vs_kong,control,1,0.08105963819346373,378
+godzilla_vs_kong,control,2,0.05941561460664737,378
+godzilla_vs_kong,control,3,0.04259421293260131,378
+godzilla_vs_kong,control,4,0.03770035851394025,378
+it_2017,control,-4,0.010799448174476343,378
+it_2017,control,-3,0.01611989409666162,378
+it_2017,control,-2,0.004242963209702831,378
+it_2017,control,-1,-0.010930627629722614,378
+it_2017,control,0,-0.023857794143338197,378
+it_2017,control,1,-0.011435791241897615,378
+it_2017,control,2,-0.014012259542659918,378
+it_2017,control,3,-0.01877987861904115,378
+it_2017,control,4,0.0184944330308748,378
+marvel_mcu,control,-4,0.14522709842128234,378
+marvel_mcu,control,-3,0.13334561074607323,378
+marvel_mcu,control,-2,0.1539072207008672,378
+marvel_mcu,control,-1,0.12489361047743829,378
+marvel_mcu,control,0,0.1062542873981313,378
+marvel_mcu,control,1,0.08999955719971885,378
+marvel_mcu,control,2,0.060477378465165245,378
+marvel_mcu,control,3,0.04956740341001551,378
+marvel_mcu,control,4,0.050079481490539424,378
+dc_films,control,-4,0.06300627922107668,378
+dc_films,control,-3,0.0696056969351772,378
+dc_films,control,-2,0.07603780146350503,378
+dc_films,control,-1,0.08191551225817661,378
+dc_films,control,0,0.04186824122243917,378
+dc_films,control,1,0.024817506563242307,378
+dc_films,control,2,0.012544792974726037,378
+dc_films,control,3,0.060216967979588684,378
+dc_films,control,4,0.03864380197615071,378
+stranger_things,control,-4,0.053954754866871596,378
+stranger_things,control,-3,0.04508898645723195,378
+stranger_things,control,-2,0.036744731015741286,378
+stranger_things,control,-1,0.036708404044890335,378
+stranger_things,control,0,0.05157409433402481,378
+stranger_things,control,1,0.07310355016990838,378
+stranger_things,control,2,0.04794488352180226,378
+stranger_things,control,3,0.08416187820072933,378
+stranger_things,control,4,0.04682770215963253,378

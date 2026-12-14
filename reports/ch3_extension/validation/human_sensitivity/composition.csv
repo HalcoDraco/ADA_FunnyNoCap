@@ -1,0 +1,3 @@
+sample,topical,news_only,persistent_only,both,any_news,status
+"Q3 (>= 20 votes, usable contests)",63755,0.515332,0.462583,0.0220845,0.537417,"post hoc (human check, 13 Dec 2026; not pre-registered)"
+Q2 (ranked captions),65205,0.517614,0.460486,0.0219002,0.539514,"post hoc (human check, 13 Dec 2026; not pre-registered)"

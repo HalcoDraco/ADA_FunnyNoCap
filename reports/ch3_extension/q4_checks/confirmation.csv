@@ -1,0 +1,6 @@
+item,value,met
+"1. pooled mean > 0, p < 0.05","+0.79 pp, p = 3.4e-69",True
+2. uniform anchor positive,+1.36 pp (23 cartoons),True
+3. group-prior null rejects (pooled and every regime),all: p = 0.00498; U: p = 0.00498; A1: p = 0.00498; A2: p = 0.00498; A3: p = 0.00498,True
+4. replay: no false-positive excess for adaptive allocators (randomised labels),klucb: 5.3% (excess p = 0.38); a3: 4.7% (excess p = 0.67),True
+5. split-vote estimate keeps the sign,+1.00 pp (100% of replicates > 0),True
