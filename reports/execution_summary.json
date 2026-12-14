@@ -98,7 +98,7 @@
     },
     "validation_labels": "LLM draft; human check pending"
   },
-  "notebook_sha256": "9af16c022dbd134815b0ebcae7923d99f17e06c69951322b6434aa5a0e0d1f9b",
+  "notebook_sha256": "c8596c77515bd49020a69003591ec6dd148949394f35945a9b4f94657a2eb54a",
   "submission_validation": {
     "date": "2026-11-06",
     "base_revision": "c3c02d0",

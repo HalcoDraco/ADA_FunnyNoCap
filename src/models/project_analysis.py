@@ -31,7 +31,7 @@ def load_data(build_missing=False, bundle=BUNDLE):
     bundle = Path(bundle)
     if not (bundle / "manifest.json").exists():
         if not build_missing:
-            raise FileNotFoundError("Missing GPU bundle. See docs/development.md; alternatively set BUILD_MISSING_FEATURES=True on a configured CUDA machine.")
+            raise FileNotFoundError("Missing GPU bundle. See docs/reproduction.md; alternatively set BUILD_MISSING_FEATURES=True on a configured CUDA machine.")
         prep.prepare_data(bundle, scope="uniform")
     manifest = json.loads((bundle / "manifest.json").read_text())
     status = prep.status(bundle)

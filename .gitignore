@@ -169,9 +169,8 @@ data/interim/
 # Private execution archives and local-only artifacts
 /.local/
 
-# Generated submission packages are shared separately from the repository.
-/ADA-ThatsFunnyNoCap-P2/
-/ADA-ThatsFunnyNoCap-P2*.zip
-
 # macOS Finder metadata
 .DS_Store
+
+# Local archives (data and model features are never committed)
+*.zip

@@ -3,30 +3,33 @@
 Open `results.ipynb` to read the complete, executed analysis. It contains the data audit and
 Chapters 1–3. All main figures are also exported under `reports/figures/project/`.
 
-## Run with the prepared data
+## Run the analysis
 
-1. Extract `ADA-ThatsFunnyNoCap-P2.zip` and enter its folder.
-2. Extract the private companion `ADA-ThatsFunnyNoCap-P2-data.zip` **inside that folder**.
-   It supplies `data/raw/` and `data/interim/`: original course data, auxiliary sources,
-   frozen model features and analysis caches. Keep this archive separate from GitHub.
+1. Clone this repository and enter its folder.
+2. Add the data, which are not stored in this repository: the course data are large and not
+   ours to redistribute. Place the course archive and auxiliary sources in `data/raw/` as
+   described in *Restore individual inputs* below. The frozen model features
+   (`data/interim/gpu_bundle/`) come from a one-off GPU run: the team can share this folder on
+   request, or it can be rebuilt as described in *Rebuild model features only when required*.
+   Git ignores `data/raw/` and `data/interim/`.
 3. Use a compatible Python 3.12 environment. If needed, create a new dedicated environment:
 
    ```bash
    python3.12 -m venv .venv
    source .venv/bin/activate
-   python -m pip install -r pip_requirements.txt
+   python -m pip install -r requirements.txt
    ```
 
    These commands are for the new environment. The notebook never installs packages.
    The default analysis needs no Torch, CUDA or pretrained-model downloads.
 4. Open `results.ipynb` with that environment and Run All, leaving
-   `BUILD_MISSING_FEATURES = False`. Complete companion data include the Wikipedia cache,
-   so this path works offline. The run recomputes statistical summaries and reuses compatible
-   neighbour, hierarchy and prediction caches.
+   `BUILD_MISSING_FEATURES = False`. The first run downloads missing Wikipedia series and
+   caches them in `data/raw/wikipedia/`; later runs work offline. The run recomputes
+   statistical summaries and reuses compatible neighbour, hierarchy and prediction caches.
 
 ## Restore individual inputs
 
-If using the original course ZIP instead of the companion, run:
+Starting from the original course ZIP, run:
 
 ```bash
 python src/scripts/prepare_course_data.py /path/to/newyorker_caption_contest.zip
@@ -60,7 +63,7 @@ Sentence Transformers, Hugging Face Hub and ftfy, and set `BUILD_MISSING_FEATURE
 The feature builder checks for missing descriptions before starting workers and computes only
 incomplete MiniLM, CLIP and SmolLM2 stages. It never installs packages or changes drivers.
 Existing model caches are preserved; new weights use temporary storage and workers release
-their resources on exit. The lighter requirements file is for analysis, not GPU configuration.
+their resources on exit. `requirements.txt` covers the analysis only, not GPU configuration.
 
 Frozen models are MiniLM-L6-v2 (22,713,216 parameters; 384 dimensions), CLIP ViT-B/32
 (151,277,313; 512-dimensional text and image vectors) and SmolLM2-135M Base
@@ -76,6 +79,10 @@ and a locally installed spaCy `en_core_web_sm` model; the notebook does not down
 - `src/models/gpu_preparation.py`: optional frozen-model feature builder.
 - `src/utils/project_plots.py`: the main figures.
 - `data/lexicon/`: topic rules and provisional validation labels, with their provenance.
+- `notebooks/ch3_world_eda.ipynb`: the executed working notebook that explored the
+  Wikipedia sources and built the Chapter 3 lexicon and validation sample. Its section numbers
+  are those cited in `data/lexicon/` and `src/models/world.py`. Main results are in `results.ipynb`;
+  re-running it first crawls about 25 minutes of Wikipedia data.
 - `reports/review/`: the outcome-blind family sample and review protocol.
 - `reports/execution_summary.json`: execution environment, notebook checksum and numerical checks.
 
@@ -86,10 +93,3 @@ The 22 cartoons contain 137,879 usable captions and 26,690,143 ratings.
 
 The topic labels and family boundaries are provisional measurements. Their systematic human
 validation is planned for P3, as described at the end of the notebook.
-
-## Publishing the repository
-
-Copy the contents of the code folder to the team's official `epfl-ada` Classroom repository.
-Keep `results.ipynb`, its figures, code, tests and documentation together. The `.gitignore`
-excludes raw data, features, caches and virtual environments. The private companion is for
-data transfer and local reproduction; do not add it to the repository.
