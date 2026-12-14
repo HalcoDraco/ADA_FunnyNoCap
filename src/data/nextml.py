@@ -16,7 +16,7 @@ import re
 import numpy as np
 import pandas as pd
 
-from src.utils.stats import allocation_stats, zscore_within
+from src.utils.stats import zscore_within
 from src.utils.text import has_text, n_words
 
 RAW = os.path.join("data", "raw")
@@ -90,16 +90,6 @@ def read_summary(path):
     denominator = ((n - 1) * n).where(valid & n.gt(1))
     df["se"] = np.sqrt(np.maximum(1, s2 - s1**2 / n.where(n > 0)) / denominator)
     return df
-
-
-def allocation_table(raw=RAW):
-    """Vote-allocation statistics of every summary file (see ``allocation_stats``)."""
-    files = list_summaries(raw)
-    stats = []
-    for path in files.path:
-        df = read_summary(path)
-        stats.append(allocation_stats(df["votes"], df["score"]))
-    return pd.concat([files.drop(columns="path"), pd.DataFrame(stats)], axis=1)
 
 
 def load_even_exposure(raw=RAW, extra=False):

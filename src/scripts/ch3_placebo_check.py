@@ -46,7 +46,7 @@ from scipy.stats import binomtest, wilcoxon
 
 sys.path.insert(0, os.getcwd())
 
-from src.data.nextml import load_descriptions, load_uniform
+from src.data.nextml import load_descriptions, load_even_exposure
 from src.models import placebo as pl
 from src.models import polarization_checks as pc
 from src.models import polarization_null as pn
@@ -94,7 +94,7 @@ def load_script_helpers():
 
 
 def load_tables():
-    df = load_uniform()
+    df = load_even_exposure()
     df["description"] = df.cartoon.map(load_descriptions().description)
     data, world = pc.world_groups(df)
     descriptions = data.groupby("official").description.first()

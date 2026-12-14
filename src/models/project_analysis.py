@@ -562,13 +562,6 @@ def topic_attention(world, start="2018-10-01", end="2019-04-30"):
     return pd.DataFrame(views).reindex(world["windows"].index) / 1e3
 
 
-def attention_table(world, attention):
-    """Spearman rho between a topic's caption share and its Wikipedia views over the 22 windows."""
-    from src.models.world import rho_table
-    table = rho_table(world["share"], attention, world["image_pairs"], world["kinds"])
-    return table.assign(kind=table.kind.map(KIND_LABELS))
-
-
 def _matched_polarization(d, group, min_n, bins=20):
     """Topical minus plain polarization within score bins of the same drawing (no model)."""
     rows = {}
@@ -624,13 +617,3 @@ def world_summary(scores, outcomes=("z",)):
     return pd.DataFrame(rows).set_index(["Outcome", "Group"])
 
 
-def summary_tables(df, audit):
-    """Compact inventory, audit and selected-sample descriptions."""
-    inventory = pd.DataFrame([
-        ["Course archive", len(audit), int(audit.captions.sum()), int(audit.raw_votes.sum())],
-        ["Main sample", df.cartoon.nunique(), len(df), int(df.votes.sum())]],
-        columns=["Scope", "CSV sets / cartoons", "Caption rows", "Recorded ratings"])
-    issues = audit[["null_captions", "blank_captions", "repeated_text", "repeated_rows", "votes_off", "large_mean_difference"]].sum()
-    issues.index = ["Missing text", "Blank text", "Repeated text within a file", "Repeated rows (excluding rank)",
-                    "Stored vote totals disagree with counts", "Stored mean differs by >0.05"]
-    return inventory.set_index("Scope"), issues.to_frame("Rows (overlapping categories)")

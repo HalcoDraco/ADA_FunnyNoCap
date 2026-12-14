@@ -21,7 +21,6 @@ from src.utils.text import normalize_caption
 GROUPS = ("topical", "image", "free", "control", "control_image", "control_free",
           "news_event", "persistent_politics", "persistent_issue", "v1_topics", "new_topics", "topical_all")
 RANK_COLS = ["official", "cartoon", "score", "se", "plain", *GROUPS]
-FINALIST_RANGE = (615, 831)
 
 
 def ranked(d):

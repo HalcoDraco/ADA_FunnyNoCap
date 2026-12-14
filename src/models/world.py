@@ -1,5 +1,7 @@
 """Chapter 3: references to the outside world in captions.
 
+"Section" numbers in comments refer to ``notebooks/topic_lexicon.ipynb``, which built the lexicon.
+
 Part 1 (discovery) finds the terms captions talk about from the text alone: capitalized
 names, words distinctive of one cartoon (log-odds with an informative Dirichlet prior,
 Monroe et al. 2008) and the share of captions using a term in each cartoon. Scores are

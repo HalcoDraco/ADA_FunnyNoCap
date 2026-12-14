@@ -29,7 +29,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from src.data.nextml import COUNTS, RAW, UNIFORM, list_summaries, load_descriptions, read_summary
+from src.data.nextml import COUNTS, RAW, EVEN_EXPOSURE_CONTESTS, load_descriptions, read_summary
 from src.utils.stats import gini, zscore_within
 from src.utils.text import has_text, n_words
 
@@ -40,7 +40,7 @@ CONTESTS = os.path.join(OUT, "contests.csv")
 EXTERNAL_DATES = os.path.join("data", "lexicon", "contest_dates_ext.csv")
 
 BROKEN = {591: "corrupted counts", 592: "corrupted counts", 599: "corrupted counts", 600: "corrupted counts"}
-# Earlier cumulative snapshots of the same caption pool (the later file is used, as in UNIFORM).
+# Earlier cumulative snapshots of the same caption pool (the later file is used, as in EVEN_EXPOSURE_CONTESTS).
 SNAPSHOTS = {"643_lil-KLUCB", "646_lil-KLUCB", "655_lil-KLUCB"}
 # Contests with two or three files for one caption pool: the file used for each.
 PREFERRED = {**{n: f"{n}_RoundRobin" for n in range(510, 520)}, 559: "559_lil-KLUCB"}
@@ -97,12 +97,28 @@ def regime_rule(s):
     return "strong"
 
 
+def nextml_summaries(raw=RAW):
+    """One row per pinned NextML summary CSV (file stem, contest number, algorithm label, path).
+
+    The extension always reads these files, even where the course export is present: the course
+    copies of 510-519 are the LilUCB runs, while the extension uses the RoundRobin runs.
+    """
+    folder = os.path.join(raw, "nextml", "summaries")
+    rows = []
+    for name in sorted(os.listdir(folder)):
+        if name.endswith(".csv"):
+            number, _, label = name[:-4].partition("_")
+            rows.append(dict(file=name[:-4], contest=int(number), label=label or None,
+                             path=os.path.join(folder, name)))
+    return pd.DataFrame(rows)
+
+
 def chosen_files(raw=RAW):
     """One summary file per cartoon: (cartoon, official, file, label, path, excluded reason)."""
-    files = list_summaries(raw)
+    files = nextml_summaries(raw)
     files = files[~files.file.isin(SNAPSHOTS)]
-    by_file = {stem: cartoon for cartoon, (stem, _) in UNIFORM.items()}
-    official = {cartoon: off for cartoon, (_, off) in UNIFORM.items()}
+    by_file = {stem: cartoon for cartoon, (stem, _) in EVEN_EXPOSURE_CONTESTS.items()}
+    official = {cartoon: off for cartoon, (_, off) in EVEN_EXPOSURE_CONTESTS.items()}
     rows = []
     for contest, group in files.groupby("contest"):
         stem = PREFERRED.get(contest, group.file.iloc[0])
@@ -235,7 +251,7 @@ def load_contests(path=CONTESTS):
 
 
 def load_all(contests=None, raw=RAW, include_excluded=False):
-    """Caption-level table of every usable contest, like ``load_uniform`` for the whole archive.
+    """Caption-level table of every usable contest, like ``load_even_exposure`` for the whole archive.
 
     Votes, score and SE are recomputed from the counts (``read_summary``); captions without
     any letter or digit are dropped. ``caption_id`` = "<file>:<row>" is the join key. ``z``

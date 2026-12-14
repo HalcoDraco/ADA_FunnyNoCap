@@ -33,7 +33,7 @@ from statsmodels.stats.multitest import multipletests
 
 sys.path.insert(0, os.getcwd())
 
-from src.data.nextml import load_descriptions, load_uniform
+from src.data.nextml import load_descriptions, load_even_exposure
 from src.models import polarization_checks as pc
 from src.models import polarization_null as pn
 from src.models.project_analysis import mean_interval
@@ -193,7 +193,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     t0 = monotonic()
-    df = load_uniform()
+    df = load_even_exposure()
     df["description"] = df.cartoon.map(load_descriptions().description)
     tables = variants(df)
     sizes = pd.DataFrame({name: d[["plain", *GROUPS]].sum() for name, d in tables.items()}).T

@@ -26,8 +26,6 @@ REGIME_ORDER = ("U", "A1", "A2", "A3")
 EPOCH_ORDER = ("P0", "P1", "P2", "P3", "P4", "P5", "P6")
 REGIME_COLORS = {"U": "#257DE0", "A1": "#00B894", "A2": "#F2A600", "A3": "#EE7FAC"}  # validated CVD-safe
 REGIME_MARKERS = {"U": "o", "A1": "s", "A2": "D", "A3": "^"}  # secondary encoding
-GROUP_COLORS = {"topical": "#E07A5F", "plain": "#8D99AE", "image": "#3D405B", "free": "#F2CC8F",
-                "control": "#81B29A"}
 KIND_COLORS = {"news_event": "#E07A5F", "persistent_politics": "#3D405B", "persistent_issue": "#81B29A"}
 
 

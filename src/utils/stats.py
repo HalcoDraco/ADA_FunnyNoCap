@@ -26,11 +26,6 @@ def allocation_stats(votes, score):
                 rho=spearmanr(votes, score).statistic)
 
 
-def is_uniform(gini_value, rho, gini_max=0.1, rho_max=0.1):
-    """Classify a contest file as uniformly allocated from its allocation statistics."""
-    return (gini_value < gini_max) & (np.abs(rho) < rho_max)
-
-
 def reliability(score, se):
     """Share of the between-caption variance of ``score`` that is not sampling noise.
 
@@ -92,11 +87,3 @@ def binned_means(x, y, groups, bins=10):
     return df.groupby(["g", "bin"])["y"].mean().unstack().reindex(columns=range(bins))
 
 
-def binned_curve(x, y, groups, bins=10):
-    """``binned_means`` averaged over groups.
-
-    Each group (cartoon) contributes one mean per bin, so ``se`` is the standard error
-    across groups: the honest uncertainty when captions are nested in cartoons.
-    """
-    per_group = binned_means(x, y, groups, bins)
-    return pd.DataFrame(dict(mean=per_group.mean(), se=per_group.sem(), n_groups=per_group.count()))

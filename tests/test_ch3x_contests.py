@@ -57,9 +57,9 @@ def test_contest_table_on_the_real_archive():
     assert len(table) == 382 and len(usable) == 378
     assert int(usable.n_captions.sum()) == 2_255_867
     assert set(table.loc[table.excluded.notna(), "cartoon"]) == {591, 592, 599, 600}
-    uniform = table.set_index("cartoon").loc[list(cx.UNIFORM)]
-    assert list(uniform.file) == [stem for stem, _ in cx.UNIFORM.values()]
-    assert list(uniform.official) == [off for _, off in cx.UNIFORM.values()]
+    uniform = table.set_index("cartoon").loc[list(cx.EVEN_EXPOSURE_CONTESTS)]
+    assert list(uniform.file) == [stem for stem, _ in cx.EVEN_EXPOSURE_CONTESTS.values()]
+    assert list(uniform.official) == [off for _, off in cx.EVEN_EXPOSURE_CONTESTS.values()]
     assert (uniform.regime == "U").all()
     exact = table[table.date_quality.isin(["exact", "derived", "corrected"])]
     assert (exact.submission_end.dt.weekday == 6).all()  # every deadline is a Sunday

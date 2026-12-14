@@ -30,7 +30,7 @@ import pandas as pd
 sys.path.insert(0, os.getcwd())
 
 from src.data import wikipedia
-from src.data.nextml import load_descriptions, load_uniform
+from src.data.nextml import load_descriptions, load_even_exposure
 from src.models import attention_test as at
 from src.models import project_analysis as analysis
 from src.utils.project_plots import GRAY, INK, SOFT_DIVERGING, TEAL
@@ -154,7 +154,7 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    df = load_uniform()
+    df = load_even_exposure()
     df["description"] = df.cartoon.map(load_descriptions().description)
     _, world = analysis.world_tags(df)
     windows, share, pairs, kinds = world["windows"], world["share"], world["image_pairs"], world["kinds"]

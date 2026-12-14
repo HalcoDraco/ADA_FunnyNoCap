@@ -3,9 +3,12 @@
 Open `results.ipynb` for the data audit and Chapters 1–3. Section 0 prepares **2,275,470
 usable course captions in 381 retained pools**, plus the separate 4,475-caption random
 check from contest 540. Chapters 1–2 analyse all 382 pools, separating rating results by
-source group. Chapter 3 retains the original 22-cartoon news window (137,879 captions).
-The visual family audit is in [notebooks/family_review.ipynb](../notebooks/family_review.ipynb).
-Remaining integration tasks are in [TODO.md](../TODO.md).
+source group. Chapter 3 first studies the 22-drawing news window of 2018–19 (137,879 captions),
+then reads the saved results of its 2016–2024 extension (378 contests; see
+[Chapter 3 checks and extension](#chapter-3-checks-and-extension)).
+Two appendices support the notebook: the visual family audit in
+[notebooks/family_review.ipynb](../notebooks/family_review.ipynb) and the construction of the
+2018–19 topic list in [notebooks/topic_lexicon.ipynb](../notebooks/topic_lexicon.ipynb).
 Main figures are exported under `reports/figures/project/`.
 
 Use the project root as the editor or Jupyter working directory. If you already have
@@ -133,7 +136,7 @@ An exact page version is available at
 revisions date from 2018–2019; most are later clean-ups, so the pages are a retrospective record of
 each day rather than the text readers saw that week.
 
-### Chapter 3 polarization checks
+### Chapter 3 checks and extension
 
 The split-vote and simulated-null checks run outside the notebook. From the repository root:
 
@@ -156,6 +159,14 @@ python -m src.scripts.ch3_placebo_check    # placebo proper nouns vs topical cap
 They write `reports/ch3_checks/attention/` and `reports/ch3_checks/placebo/`. The attention test needs the
 cached Wikipedia pageviews in `data/raw/wikipedia/`; the placebo check uses the frozen rules in
 `data/lexicon/placebo_names_v1.json` (`--freeze` refuses to overwrite them).
+
+The 2016–2024 extension is also computed by scripts (`src/scripts/ch3x_*.py`), which write
+`reports/ch3_extension/`; the notebook only reads these saved results. Its design, fixed before
+any outcome was read, is in [ch3_extension_design.md](ch3_extension_design.md). The commands, in
+order and with run times, are in the "Reproduce" section of the
+[extension report](../reports/ch3_extension_report.md#reproduce). The extension reads NextML's
+own summary files (`data/raw/nextml/summaries/`), because the course copies of contests 510–519
+hold their adaptive rather than their round-robin runs.
 
 ## Rebuild model features only when required
 
@@ -256,8 +267,8 @@ Pools 605 and 890 have no description, and 591 has no eligible non-tied family p
 All remain in the text-only neighbour analysis. Caption IDs keep every join explicit.
 
 The original figures are retained for continuity, with source-group replication in
-compact tables and a side-by-side wording plot. The dated Chapter 3 results are not
-silently extended to years outside its lexicon's scope.
+compact tables and a side-by-side wording plot. The 2018–19 topic list is not applied
+to other years; the 2016–2024 extension uses its own list, with dates for each topic.
 
 The notebook's repeated-text check uses the saved wording inputs. To repeat it from
 the project root after a full run, keep the first row of each exact text within a drawing
@@ -318,48 +329,36 @@ or GPU. Keep `BUILD_MISSING_FEATURES = False` after restoration.
 - `src/models/corpus_features.py`: the single optional frozen-model feature builder.
 - `src/models/gpu_preparation.py`: shared pinned model specifications and token scoring.
 - `src/utils/project_plots.py`: the main figures.
-<!-- [Roger P3 (HEAD)] -->
-- `data/lexicon/`: topic rules and provisional validation labels, with their provenance.
-- The [Chapter 3 source notebook](https://github.com/HalcoDraco/ADA_FunnyNoCap/blob/686211c/notebooks/zhiqian_ch3_world_eda.ipynb)
-  records how the lexicon and validation sample were built. Its section numbers are the
-  ones cited in `data/lexicon/` and `src/models/world.py`. The main results are in
-  `results.ipynb`.
-
-<!-- [Zhiqian Ch3-Extension] -->
-- `src/models/world.py`, `src/models/polarization_checks.py`, `src/models/polarization_null.py`: Chapter 3
-  lexicon, validation and polarization checks; `src/scripts/ch3_polarization_checks.py` and
-  `src/scripts/wikipedia_revisions.py`: their command-line runs; `src/models/attention_test.py`, `src/models/placebo.py`
-  and their scripts: the RQ6 attention test and the placebo check; `src/models/ch3_results.py`: tables of the saved
-  check results for notebooks.
-- `data/lexicon/`: topic rules, blind human validation labels (with the LLM drafts they replaced) and the pinned
-  Wikipedia *Current events* revisions.
+- `src/models/world.py`, `src/models/polarization_checks.py`, `src/models/polarization_null.py`,
+  `src/models/attention_test.py`, `src/models/placebo.py`: the 2018–19 topic list, its validation and the
+  Chapter 3 checks; `src/models/ch3_results.py` builds the notebook tables from their saved results.
+- `src/models/ch3x_*.py` and `src/scripts/ch3x_*.py`: the 2016–2024 extension;
+  `src/models/ch3x_results.py` reads its saved results for the notebook.
+- `data/lexicon/`: topic rules, blind human validation labels (with the LLM drafts they replaced) and the
+  pinned Wikipedia *Current events* revisions, with their provenance.
+- `notebooks/topic_lexicon.ipynb`: how the 2018–19 topic list and its validation sample were built. Its
+  section numbers are the ones cited in `data/lexicon/` and `src/models/world.py`.
 - `reports/review/`: the outcome-blind family sample and review protocol.
 - `notebooks/family_review.ipynb`: self-contained English audit sheets with all sampled
   captions and drawings. No cells need execution; the confirmed labels and stable source IDs are in the CSV.
-- `reports/execution_summary.json`: current preparation status and notebook checksum.
+- `reports/execution_summary.json`: last full execution of the notebook and its checksum.
 
 Run `python -m pytest tests -q` for the tests. The token-scoring check uses a tiny
 mocked model and is skipped if Torch is absent; no test downloads model weights.
 Neighbour calculations use blocks; average-linkage trees still have quadratic memory costs.
 The 22 cartoons contain 137,879 usable captions and 26,690,143 ratings.
 
-<!-- [Roger P3 (HEAD)] -->
-The topic-review labels are preserved as supplied by the contributors. The
-[Chapter 3 report](https://github.com/HalcoDraco/ADA_FunnyNoCap/blob/686211c/reports/ch3_world_report.md)
-documents the blind annotation procedure, agreement and limitations.
+The topic lexicon was checked against blind human labels on a stratified sample of 877 captions
+(precision 0.94, recall 0.86 over all 20 topics). Both are optimistic, because the rules were fixed
+on the same sample; the [Chapter 3 report](../reports/ch3_world_report.md) documents the annotation
+procedure, agreement and limitations.
 The fixed family pilot contains 24 size-weighted families and 78 caption rows. Its
 assessments have been confirmed by a project author; the protocol records assisted review.
 Repeated text is displayed once with its multiplicity, without deleting any source rows. Its script renders the saved assessments without
 classifying captions or reading ratings:
 
-<!-- [Zhiqian Ch3-Extension] -->
-The topic lexicon was checked against blind human labels on a stratified sample (precision 0.94,
-recall 0.86 over all 20 topics; measured on the sample used to fix the rules, so optimistic, and recall
-could be much lower; see the README). Family boundaries are still provisional; their human validation is planned for P3, as
-described at the end of the notebook.
-
 ```bash
 python -m src.scripts.build_family_review
 ```
 
-The main notebook remains the single results report. See [TODO.md](../TODO.md) for final integration.
+The main notebook remains the single results report.

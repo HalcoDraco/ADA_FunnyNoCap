@@ -50,6 +50,10 @@ def finish(fig, name, title):
         "09_wording": "Dots: estimated coefficients. Lines: 95% intervals before the Holm adjustment.",
         "10_prediction": "Grey dots: single test drawings. Coloured points: mean of the 22 drawings with approximate 95% intervals. Dashed line: guessing (50%).",
         "11_world_topics": "Bars: share of a drawing's captions. Lines: mean daily Wikipedia views during its submission week.",
+        "13_archive": "Each dot is a contest. Exposure Gini is 0 when every caption gets the same number of votes. Shaded bands: news periods. Rings: the uniform anchor.",
+        "14_news_lag": "Lines: mean over topics with ±1.96 standard errors. Black bar: the 95th percentile of the shift test at k = 0.",
+        "16_divisive": "Grey dots: single contests with at least five topical captions. Teal points: equal-contest means with 95% intervals.",
+        "17_covid": "Points: equal-contest means with 95% intervals. Below each period: its voting regimes.",
         "12_world_scores": "Grey dots: drawings with at least five captions in the group. Teal points: equal-drawing means with approximate 95% intervals.",
     }
     if name in captions:
@@ -337,9 +341,9 @@ def world_scores(scores):
     fig, axes = plt.subplots(1, 2, figsize=(12, 3.6), sharey=True, layout="constrained")
     for ax, outcome, label in zip(axes, ["z", "polar_matched"],
             ["Difference in mean rating (z) from plain captions",
-             "Difference in extreme-vote share from plain captions"]):
+             "Difference in extreme-vote share from plain captions (pp)"]):
         for i, group in enumerate(groups):
-            values = scores.query("outcome == @outcome and group == @group")["diff"]
+            values = scores.query("outcome == @outcome and group == @group")["diff"] * (1 if outcome == "z" else 100)
             ax.scatter(values, i+np.random.default_rng(42).uniform(-.12, .12, len(values)), color=GRAY, s=19, alpha=.7)
             mean, low, high = mean_interval(values)
             ax.errorbar(mean, i, xerr=[[mean-low], [high-mean]], fmt="o", color=TEAL, capsize=4, markersize=8)
@@ -350,6 +354,112 @@ def world_scores(scores):
     axes[1].set_title("Divided votes at the same rating", fontsize=11)
     return finish(fig, "12_world_scores", "Do topical captions land differently?")
 
+
+REGIME_COLORS = {"U": TEAL, "A1": LILAC, "A2": AMBER, "A3": "#5B6B7A"}
+
+
+def archive_timeline(contests, regimes, periods, anchor):
+    """Each contest of 2016–2024 by number: exposure Gini coloured by voting regime, news periods as bands."""
+    fig, ax = plt.subplots(figsize=(12, 4.4), layout="constrained")
+    kept = contests[contests.excluded.isna()]
+    for i, (period, rows) in enumerate(contests.groupby("epoch")):
+        first, last = rows.cartoon.min() - .5, rows.cartoon.max() + .5
+        ax.axvspan(first, last, color="#F1F4F6" if i % 2 == 0 else "white", zorder=0)
+        years = pd.to_datetime(rows.submission_end).dt.year
+        span = f"{years.min()}" if years.min() == years.max() else f"{years.min()}–{str(years.max())[2:]}"
+        name = periods[period].split("· ")[-1]
+        ax.text((first + last) / 2, .97, f"{period}\n{name}\n{span}", transform=ax.get_xaxis_transform(),
+                ha="center", va="top", fontsize=8, color="#596B78")
+    for regime, color in REGIME_COLORS.items():
+        rows = kept[kept.regime == regime]
+        ax.scatter(rows.cartoon, rows.gini, s=16, color=color, label=regimes[regime], zorder=3)
+    ring = kept[kept.cartoon.isin(anchor)]
+    ax.scatter(ring.cartoon, ring.gini, s=70, facecolors="none", edgecolors=INK, lw=1, zorder=4,
+               label="Uniform anchor")
+    dropped = contests[contests.excluded.notna()]
+    ax.scatter(dropped.cartoon, dropped.gini, marker="x", s=30, color=GRAY, zorder=3, label="Excluded (corrupted counts)")
+    ax.set(xlabel="Contest number", ylabel="Exposure Gini",
+           xlim=(contests.cartoon.min() - 3, contests.cartoon.max() + 3), ylim=(0, 1.08))
+    ax.grid(axis="x", visible=False)
+    ax.legend(loc="center right", bbox_to_anchor=(1, .64), ncol=2, frameon=True, framealpha=.95,
+              edgecolor="#DCE1E5", fontsize=8.5)
+    return finish(fig, "13_archive", "Nine years of contests: how the votes were collected")
+
+
+def news_lag(profile, shifted_q95):
+    """Mean caption–attention correlation when the attention series is moved by k weeks."""
+    fig, ax = plt.subplots(figsize=(9, 4.2), layout="constrained")
+    for family, color, label in [("topical confirmatory", TEAL, "Topical (48 confirmatory topics)"),
+                                 ("control", GRAY, "Controls: films, brands, stars (28 topics)")]:
+        rows = profile[profile.family == family].sort_values("lag_weeks")
+        ax.fill_between(rows.lag_weeks, rows["mean"] - 1.96 * rows.se, rows["mean"] + 1.96 * rows.se,
+                        color=color, alpha=.18, lw=0)
+        ax.plot(rows.lag_weeks, rows["mean"], color=color, marker="o", lw=2, label=label)
+    ax.plot([-.35, .35], [shifted_q95] * 2, color=INK, lw=2)
+    ax.annotate("95% of shifted series\nstay below this line", (.35, shifted_q95), xytext=(12, -4),
+                textcoords="offset points", fontsize=8, color=INK, va="top")
+    ax.axhline(0, color=INK, lw=.8)
+    ax.set(xlabel="Attention moved by k weeks (negative: weeks before the submission window)",
+           ylabel="Mean Spearman ρ over topics", xticks=range(-4, 5))
+    ax.legend(frameon=False, loc="upper left")
+    return finish(fig, "14_news_lag", "Captions follow the news of the same week")
+
+
+def finalists(counts):
+    """Topical finalists chosen by the editors, against the number expected from random draws."""
+    fig, ax = plt.subplots(figsize=(8, 3.6), layout="constrained")
+    y = np.arange(len(counts))
+    ax.barh(y + .19, counts.expected, height=.36, color=GRAY, label="Expected if finalists were drawn at random")
+    ax.barh(y - .19, counts.observed, height=.36, color=TEAL, label="Chosen by the editors")
+    for i, (_, row) in enumerate(counts.iterrows()):
+        ax.text(row.observed + .3, i - .19, f"{row.observed:.0f}", va="center", fontsize=10, color=TEAL, weight="bold")
+        ax.text(row.expected + .3, i + .19, f"{row.expected:.1f}   (p = {row.p:.4f})", va="center", fontsize=10, color=INK)
+    ax.set(yticks=y, yticklabels=counts.index, xlabel="Topical finalists, contests 615–831", ylim=(len(counts) - .4, -1.1),
+           xlim=(0, counts.expected.max() * 1.35))
+    ax.grid(axis="y", visible=False)
+    ax.legend(frameon=False, loc="upper right", ncol=2, fontsize=9)
+    return finish(fig, "15_finalists", "Editors rarely pick topical captions")
+
+
+def divisive_forest(summary, dots):
+    """Extreme-vote gap per contest (grey) and per group of contests (teal), from 2016 to 2024."""
+    fig, ax = plt.subplots(figsize=(10, 6.4), layout="constrained")
+    rng = np.random.default_rng(42)
+    for i, row in summary.iterrows():
+        values = dots.loc[dots.label == row.label, "diff"]
+        ax.scatter(values, i + rng.uniform(-.18, .18, len(values)), color=GRAY, s=7, alpha=.35, lw=0)
+        ax.errorbar(row["mean"], i, xerr=[[row["mean"] - row.low], [row.high - row["mean"]]], fmt="o",
+                    color=TEAL, capsize=3, markersize=7, zorder=3)
+        ax.text(1.005, i, f"{row.contests}", transform=ax.get_yaxis_transform(), va="center", fontsize=8, color="#596B78")
+    breaks = summary.index[summary.section.ne(summary.section.shift())][1:]
+    for b in breaks:
+        ax.axhline(b - .5, color="#DCE1E5", lw=1)
+    ax.axvline(0, color=INK, lw=1, linestyle="--")
+    ax.set(yticks=summary.index, yticklabels=summary.label, ylim=(len(summary) - .4, -.6), xlim=(-1.5, 4.5),
+           xlabel="Extreme-vote share, topical minus plain captions at the same rating (pp)")
+    ax.text(1.005, 1.0, "Contests", transform=ax.transAxes, va="bottom", fontsize=8, color="#596B78")
+    ax.grid(axis="y", visible=False)
+    return finish(fig, "16_divisive", "Topical captions divide the crowd in every regime and period")
+
+
+def covid_periods(gaps, periods, regimes_by_period, reference):
+    """Extreme-vote gap per news period, for all topical captions and without COVID captions."""
+    fig, ax = plt.subplots(figsize=(10, 4), layout="constrained")
+    order = list(periods)
+    for group, color, shift, label in [("topical", TEAL, -.12, "All topical captions"),
+                                       ("topical_no_covid", AMBER, .12, "Without COVID captions (added after the results)")]:
+        rows = gaps[gaps.group == group].set_index("level").loc[order]
+        x = np.arange(len(order)) + shift
+        ax.errorbar(x, rows["mean"], yerr=[rows["mean"] - rows.low, rows.high - rows["mean"]], fmt="o",
+                    color=color, capsize=3, markersize=7, label=label)
+    ax.axhline(reference, color=INK, lw=1, linestyle="--")
+    ax.text(3.55, reference, "22 drawings of the first part", ha="left", va="bottom", fontsize=8, color=INK)
+    ax.axhline(0, color=INK, lw=.8)
+    ax.set(xticks=range(len(order)), ylabel="Extreme-vote gap (pp)", ylim=(0, 1.9))
+    ax.set_xticklabels([f"{periods[p].replace(' · ', chr(10))}\n{regimes_by_period[p]}" for p in order], fontsize=8.5)
+    ax.grid(axis="x", visible=False)
+    ax.legend(frameon=False, loc="lower left", fontsize=9)
+    return finish(fig, "17_covid", "In 2020 the gap shrinks because COVID jokes divide less")
 
 def prediction(scores):
     """Summarise held-out pair accuracy and drawing-level uncertainty."""

@@ -132,11 +132,6 @@ def _fetch_pages(titles):
     return out
 
 
-def _fetch_wikitext(titles):
-    """Wikitext of up to 50 pages in one API call: {title: text or None}."""
-    return {t: text for t, (text, _) in _fetch_pages(titles).items()}
-
-
 def _save_revision(day, meta, fetched_at):
     """Store the revision metadata of a freshly downloaded day (nothing for a missing page)."""
     if meta is None:

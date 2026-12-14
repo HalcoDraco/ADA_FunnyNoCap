@@ -3,7 +3,6 @@
 import os
 
 import matplotlib as mpl
-import matplotlib.pyplot as plt
 
 BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"
 GRAY = "#898781"

@@ -1,6 +1,6 @@
 """Chapter 3 extension, Q5: the core reproduction on 635-659 and the effects over time.
 
-1. Core reproduction (code check): the core data and groups (``load_uniform``, lexicon v1,
+1. Core reproduction (code check): the core data and groups (``load_even_exposure``, lexicon v1,
    ``polarization_checks.world_groups``) through the EXTENSION estimator ``ch3x_effects.matched_diffs``
    must give the core +1.39 pp; then the same window with the extension lexicon and groups (all
    captions and >= 20 votes), with a step-by-step path from the core groups to the extension groups.
@@ -27,7 +27,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from src.data.nextml import load_descriptions, load_uniform
+from src.data.nextml import load_descriptions, load_even_exposure
 from src.models import ch3x_effects as fx
 from src.models import ch3x_groups as gr
 from src.models import ch3x_q5_time as q5
@@ -78,7 +78,7 @@ def row(label, per_cartoon, **extra):
 # ---------------------------------------------------------------- 1. core reproduction
 def core_reproduction(d, tags, inside, lexicon, t0):
     """Core value, extension estimator on core data, path to the extension groups on 635-659."""
-    core = load_uniform()
+    core = load_even_exposure()
     core["description"] = core.cartoon.map(load_descriptions().description)
     data, _ = pc.world_groups(core)
     _, s, p = pc.score_polar(data[pc.COUNTS].to_numpy())

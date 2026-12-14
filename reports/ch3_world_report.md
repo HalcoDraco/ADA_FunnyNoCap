@@ -1,6 +1,6 @@
 # Chapter 3: are captions about the outside world rated differently?
 
-code and evidence: [`notebooks/zhiqian_ch3_world_eda.ipynb`](../notebooks/zhiqian_ch3_world_eda.ipynb) (§0–§9), logic in `src/models/world.py`, lexicon in `data/lexicon/`
+code and evidence: [`notebooks/topic_lexicon.ipynb`](../notebooks/topic_lexicon.ipynb) (§0–§9), logic in `src/models/world.py`, lexicon in `data/lexicon/`
 
 > **Status, 12 Dec 2026.** This report started as the P2 EDA; numbers below are updated with the blind
 > human validation (7 Dec), the polarization checks (8 Dec, `reports/ch3_checks/summary.md`),
@@ -149,10 +149,8 @@ explains little of it: the extra divisiveness is concentrated in political and d
 9. **Associations, not causes.** Topical and plain captions differ in many ways besides the reference;
    every gap above is an association.
 
-![Topics over time](figures/ch3_c_topics_over_time.png)
-![z by cartoon](figures/ch3_c_z_by_cartoon.png)
+![Topics over time](figures/project/11_world_topics.png)
+![Rating and divided votes](figures/project/12_world_scores.png)
 
-*Gray dots: all controls (free and image-triggered); the text quotes free controls only.*
-
-![Polarization](figures/ch3_c_polarization.png)
+*Gray dots: single drawings; controls include free and image-triggered mentions, while the text quotes free controls only.*
 ![Polarization checks](ch3_checks/ch3_polarization_checks.png)

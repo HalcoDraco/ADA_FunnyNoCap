@@ -249,9 +249,6 @@ def article_list():
 
 # --- Downloads -----------------------------------------------------------------------------
 
-def _top_path(day):
-    return os.path.join(wiki.CACHE, "top", f"{pd.Timestamp(day).date()}.json")
-
 
 def download_top(start=START, end=END, log=print, every=100):
     """Fetch (or read from cache) the top-1000 list of every day; returns failed and empty days."""

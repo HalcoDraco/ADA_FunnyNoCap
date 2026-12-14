@@ -3,7 +3,7 @@
 The core Chapter 3 (`reports/ch3_world_report.md`) used only the 22 contests with uniform vote allocation (635–659, Oct 2018–Apr 2019). This extension repeats its three questions on the **whole archive** (378 usable contests, 2,255,721 captions, submission deadlines Feb 2016–May 2024; Wikipedia views to Jun 2024), across four ways of collecting votes and seven news epochs. Nothing in the core chapter was changed: the extension imports core functions and writes only to its own files. The uniform anchor (23 cartoons, 22 of them the core's contests) reproduces a known result; the new evidence is the other 355 contests, 345 of them with adaptive vote allocation.
 
 - Design (pre-specified before any outcome was read, with a dated change log; not registered externally, so "pre-specified" means "fixed in the repository's design file first"; some CSV note columns say "pre-registered" in this sense): `docs/ch3_extension_design.md`
-- Notebook (reads the saved results, runs in seconds): `notebooks/zhiqian_ch3_extension.ipynb`
+- Notebook (reads the saved results, runs in seconds): `results.ipynb`, Chapter 3, part "Nine years: 378 contests, 2016–2024"
 - Per-question results and summaries: `reports/ch3_extension/{q1_news,q2_rating,q3_divisive,q4_checks,q5_time}/summary.md`
 - Reproduction: section "Reproduce" below.
 

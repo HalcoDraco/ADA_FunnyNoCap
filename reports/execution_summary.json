@@ -1,14 +1,15 @@
 {
   "notebook": "results.ipynb",
-  "status": "Executed CH1\u2013CH2 analysis with author-confirmed semantic audit",
-  "prepared_on": "2026-12-12",
-  "notebook_sha256": "4b545e6c07196c0f17b2bd93541057776b113a38e575ba1a089c87ff369657e8",
-  "cells": 66,
-  "code_cells": 33,
-  "code_cells_executed_for_this_revision": 33,
+  "status": "Executed CH0-CH3 analysis (382-pool CH1-2 + 22-pool & 378-contest CH3)",
+  "prepared_on": "2026-12-14",
+  "notebook_sha256": "6601d9fa90592e15adfc35141f9fcf1bb68a283d8aa1e31eb3ec214af644bd9b",
+  "cells": 92,
+  "code_cells": 42,
+  "code_cells_executed_for_this_revision": 42,
   "unexecuted_code_cells": [],
   "saved_errors": 0,
   "build_missing_features_default": false,
+  "download_features_default": false,
   "analysis_scope": {
     "eda_course_caption_pools": 381,
     "eda_course_captions": 2275470,
@@ -17,61 +18,26 @@
     "ch1_captions": 2279945,
     "ch2_original_captions": 13236,
     "ch2_extension_captions": 209546,
-    "ch3_cartoons": 22,
-    "ch3_captions": 137879,
+    "ch3_core_cartoons": 22,
+    "ch3_core_captions": 137879,
+    "ch3_extension_contests": 378,
+    "ch3_extension_captions": 2255721,
+    "ch3_uniform_anchor_contests": 23,
     "all_features_prepared": true
   },
-  "tests": "83 passed",
-  "source_revisions": {
-    "official": "ecd6983b3459715689acdd11184be44088cf2c79",
-    "ch3_review": "32a49c881ca755a7975cd7b512d2b684ce6f95aa"
-  },
-  "verification": {
-    "elapsed_seconds": 87.37419549992774,
-    "code_cells": 33,
-    "http_requests_permitted": false,
-    "neural_model_imports_permitted": false,
-    "all_382_assignment_id_sequences_match_inputs": true,
-    "common_pair_counts_across_models": true,
-    "fp16_storage_comparison_reproduced": true,
-    "reference_figures_preserved": true,
-    "clean_restore_all_382_input_tables_exact": true,
-    "clean_restore_all_image_hashes_exact": true,
-    "all_numerical_result_tables_unchanged": true,
-    "all_numerical_result_markdown_unchanged": true,
-    "prior_output_cells_compared": 23,
-    "family_appendix_self_contained": true,
-    "table_cells_compared": 16,
-    "markdown_output_cells_compared": 10,
-    "last_notebook_revision_code_and_outputs_match_executed_notebook": true,
-    "raw_data_rebuild_matches_cached_captions_and_source_register": true,
-    "clean_cpu_smoke_test": {
-      "pools": 7,
-      "captions": 34554,
-      "scope": "neighbours, hierarchies, surface features, regressions and held-out prediction"
-    },
-    "hf_release_live_anonymous_archive_range_verified": true,
-    "restoration_validates_drawing_hashes": true,
-    "all_382_saved_tree_shapes_verified": true,
-    "weighted_family_sample_reproduced": true
-  },
   "replication_report": "reports/ch12_replication.json",
+  "ch3_reports": [
+    "reports/ch3_world_report.md",
+    "reports/ch3_extension_report.md",
+    "reports/ch3_checks/summary.md"
+  ],
   "pending": [
-    "Chapter 3 integration and data story; see TODO.md"
+    "Final data story deployment and URL insertion in README.md"
   ],
   "feature_publication": {
     "url": "https://huggingface.co/datasets/thatsfunnynocap/newyorker-caption-features",
     "revision": "e32047dfeece097a5b53bcb8905dfab9ce60eada",
     "tag": "v1.0"
-  },
-  "documentation_update": "Exposure terminology aligned across notebook, code, docs and Hub inventory; immutable v1.0 feature payload preserved.",
-  "download_features_default": false,
-  "code_feedback": {
-    "full_frame_copies_reduced": true,
-    "unused_gpt2_removed": true,
-    "old_encoders_removed": true,
-    "old_structure_stage_removed": true,
-    "plot_docstrings_complete": true
   },
   "family_review_status": {
     "families": 24,

@@ -158,11 +158,6 @@ def course_metadata(raw=RAW):
     ]).set_index("cartoon")
 
 
-def audit_course(raw=RAW):
-    """Register of course exports; raw counts include superseded snapshots."""
-    return prepare_corpus(raw)[1].query("origin == 'course'")
-
-
 def sample_flow(sources):
     """Non-overlapping steps from course exports to usable caption submissions."""
     course = sources.query("origin == 'course'")
@@ -196,23 +191,3 @@ def rating_curves(df, column):
     return group.groupby(["file", "bin"], observed=True).z.mean().unstack().reindex(columns=range(10))
 
 
-def cluster_examples(df, number=8, seed=7):
-    """Random groups and captions, without using ratings to choose examples."""
-    sizes = df.groupby("cluster").size()
-    chosen = sizes[sizes > 1].sample(min(number, (sizes > 1).sum()), random_state=seed).index
-    rows = []
-    for label in chosen:
-        group = df[df.cluster == label]
-        sample = group.sample(min(4, len(group)), random_state=seed)
-        rows.append(dict(cartoon=int(group.cartoon.iloc[0]), cluster=int(label), size=len(group),
-                         captions="\n".join(sample.caption), same_joke="", reviewer=""))
-    return pd.DataFrame(rows)
-
-
-def cartoon_correlations(df, columns):
-    rows = []
-    for cartoon, group in df.groupby("cartoon"):
-        for column in columns:
-            rows.append(dict(cartoon=cartoon, feature=column,
-                             rho=group[column].corr(group.z, method="spearman")))
-    return pd.DataFrame(rows)

@@ -7,7 +7,7 @@ outcomes.
 The core Chapter 3 (22 uniform-exposure contests 635–659, frozen lexicon v1) is **not
 modified**. The extension reuses its functions by import, writes only new files
 (`src/models/ch3x_*.py`, `src/scripts/ch3x_*.py`, `tests/test_ch3x_*.py`,
-`data/lexicon/*_ext*`, `reports/ch3_extension/`, `notebooks/zhiqian_ch3_extension.ipynb`)
+`data/lexicon/*_ext*`, `reports/ch3_extension/`; its results are shown in `results.ipynb`)
 and never runs a core script with its default output path.
 
 ## Questions
@@ -24,7 +24,7 @@ and never runs a core script with its default output path.
 
 ## Contests (`src/models/ch3x_contests.py`, `reports/ch3_extension/contests.csv`)
 
-- One summary file per cartoon: the `UNIFORM` map for 635–659 (later snapshots, file 657 →
+- One summary file per cartoon: the `EVEN_EXPOSURE_CONTESTS` map for 635–659 (later snapshots, file 657 →
   cartoon 656); RoundRobin for 510–519 and lil-KLUCB for 559 (same caption pools were also run
   with other algorithms); the only file otherwise. 382 cartoons.
 - **Excluded:** 591, 592, 599, 600 (corrupted counts: mean rating < 1.05). 378 usable,

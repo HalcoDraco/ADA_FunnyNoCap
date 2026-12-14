@@ -11,7 +11,6 @@ from functools import lru_cache
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
-from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 
 from src.utils.text import normalize_caption
@@ -155,16 +154,6 @@ def per_cartoon_betas(df, y, features, cluster, cartoon):
         used = sd[sd > 0].index  # a rare flag can be constant within all clusters of a cartoon
         rows[name] = sm.OLS(within[y], within[used] / sd[used]).fit().params
     return pd.DataFrame(rows).T.reindex(columns=features)
-
-
-def tfidf_design(texts):
-    """``design`` for ``loco_pair_accuracy``: word uni+bigram TF-IDF fitted on the training rows."""
-    texts = pd.Series(texts).reset_index(drop=True)
-
-    def design(train_rows):
-        vectorizer = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, min_df=3)
-        return vectorizer.fit(texts[train_rows]).transform(texts)
-    return design
 
 
 def feature_design(df, features):

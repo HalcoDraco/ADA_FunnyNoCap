@@ -44,7 +44,7 @@ We took the topics from the news itself (Wikipedia's *Current events* portal and
 
 Within each cartoon we compared the average rating of topical and plain captions, in standard deviations (SD) of that cartoon's ratings. **The topical − plain gap is +0.06 SD (95% confidence interval −0.08 to +0.20), and topical captions come out ahead in only 11 of 22 cartoons: no detectable difference.**
 
-Figure: `reports/figures/ch3_c_z_by_cartoon.png`
+Figure: `reports/figures/project/12_world_scores.png` (left panel)
 
 → **Next step because…** an average can hide a split crowd. If some voters love a joke and others hate it, the mean stays the same while the votes spread out.
 
@@ -52,7 +52,7 @@ Figure: `reports/figures/ch3_c_z_by_cartoon.png`
 
 The extreme-vote share is almost a function of the rating (rank correlation −0.85), hence the comparison at equal rating. **At the same rating, topical captions get +1.4 pp more extreme votes, in 22 of 22 cartoons.** With the average held fixed, the extra extreme votes must split about equally between "funny" and "not funny", so "somewhat funny" shrinks by the full 1.4 pp.
 
-Figure: `reports/figures/ch3_c_polarization.png`
+Figure: `reports/figures/project/12_world_scores.png` (right panel)
 
 We then tested the obvious alternatives:
 - *Same votes used twice?* Rating from one random half of each caption's votes, extreme share from the other half: still +1.4 pp.
@@ -177,8 +177,7 @@ One figure per story step; all paths verified.
 
 | Step | Path | Caption |
 |---|---|---|
-| 2.2 | `reports/figures/ch3_c_z_by_cartoon.png` | Topical (blue) minus plain average rating in each 2018–19 cartoon: about half above zero, half below (mean +0.06 SD). Gray: non-news control topics. |
-| 2.3 | `reports/figures/ch3_c_polarization.png` | Left: the share of extreme votes falls as the rating rises, so captions must be compared at equal rating. Right: after removing that curve, topical captions (blue) sit to the right of plain ones: more extreme votes. |
+| 2.2–2.3 | `reports/figures/project/12_world_scores.png` | Left: topical minus plain average rating in each 2018–19 drawing, about half above zero and half below (mean +0.06 SD). Right: at equal rating, topical captions get more extreme votes than plain ones (+1.39 pp, 22/22 drawings). Teal: means with 95% intervals; grey: single drawings. |
 | 2.3 | `reports/ch3_checks/ch3_polarization_checks.png` | Left: simulated contests with no topical effect give about 0 (gray); the observed gap (diamonds) is far outside them. Right: rating and extreme share taken from separate halves of the votes give the same gap. |
 | 2.3 | `reports/ch3_checks/placebo/ch3_placebo_check.png` | Captions naming evergreen things (myths, fairy tales, classics) are only slightly more divisive (+0.24 pp) than plain ones; topical captions +1.42 pp. (Here "plain" excludes all captions with names, so topical reads +1.42 rather than +1.39.) |
 | 3 | `reports/ch3_extension/q5_time/q5_topical_share.png` | Share of each contest's captions that name a current topic, 2016–2024, by kind; labels give each epoch's leading topics. COVID made news-event jokes jump in 2020. |
@@ -192,6 +191,6 @@ One figure per story step; all paths verified.
 ## Where to find more
 
 - Reports: `reports/ch3_world_report.md` (core; checks in `reports/ch3_checks/`) and `reports/ch3_extension_report.md` (extension; per question `reports/ch3_extension/*/summary.md`; design and change log `docs/ch3_extension_design.md`).
-- Notebooks: `notebooks/zhiqian_ch3_world_eda.ipynb` (core) and `notebooks/zhiqian_ch3_extension.ipynb` (extension). Reproduction: "Reproduce" in the extension report; for the core, the scripts named in the core report.
+- Notebooks: `results.ipynb` (Chapter 3, both parts) and `notebooks/topic_lexicon.ipynb` (how the 2018–19 topic list was built). Reproduction: "Reproduce" in the extension report; for the core, the scripts named in the core report.
 
 *LLMs assisted with debugging, presentation, and code refinement. The authors take responsibility for the final work.*

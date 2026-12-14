@@ -29,7 +29,6 @@ from src.models.project_analysis import TOPICAL_KINDS
 
 LEXICON_EXT = os.path.join("data", "lexicon", "world_topics_ext_v1.json")
 IMAGE_TOPICS = os.path.join("data", "lexicon", "image_topics_ext_v1.csv")
-IMAGE_SUGGESTED = os.path.join("data", "lexicon", "image_suggested_ext_v1.csv")
 CACHE = os.path.join("data", "interim", "ch3_extension")
 # kinds whose matches count at any date in the share rule (news topics count only in window)
 RULE_KINDS = ("persistent_politics", "persistent_issue", "control")
