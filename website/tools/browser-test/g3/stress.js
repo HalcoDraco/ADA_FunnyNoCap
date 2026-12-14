@@ -1,0 +1,10 @@
+(async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const H=document.documentElement.scrollHeight;const errs=[];const oe=window.onerror;window.addEventListener('error',e=>errs.push(String(e.message)));
+const hiddenInView=()=>{const out=[];for(const el of document.querySelectorAll('main h1,main h2,main h3,main p,main li,main figcaption,main .cq,main button')){const r=el.getBoundingClientRect();if(r.bottom<60||r.top>innerHeight-10||!r.width||!el.textContent.trim())continue;if(el.closest('[hidden],details:not([open]),.sr-only,[aria-hidden=true]'))continue;let e=el,why='';while(e&&e!==document.body){const c=getComputedStyle(e);if(+c.opacity<0.35){why='opacity '+(+c.opacity).toFixed(2);break}if(c.visibility==='hidden'){why='visibility';break}e=e.parentElement}
+ if(!why){const cx=Math.min(innerWidth-2,Math.max(2,r.left+Math.min(r.width/2,40))),cy=Math.min(innerHeight-2,Math.max(2,r.top+Math.min(r.height/2,12)));const top=document.elementFromPoint(cx,cy);if(top&&top!==el&&!el.contains(top)&&!top.contains(el)&&!top.closest('nav')&&top.closest('[data-s01-sheet],.s01-sheet'))why='covered by '+(top.className||top.tagName).toString().slice(0,20)}
+ if(why)out.push((el.closest('section')?.id||'?')+' '+el.tagName.toLowerCase()+' "'+el.textContent.trim().slice(0,24)+'" '+why)}return out.slice(0,8)};
+for(let i=0;i<60;i++){scrollTo(0,Math.random()*H);await sl(25)}
+scrollTo(0,H);await sl(60);scrollTo(0,0);await sl(60);
+const stops={};
+for(const id of ['s01','s04','s06','s09','s10']){const s=document.getElementById(id);if(!s)continue;const y=s.getBoundingClientRect().top+scrollY;for(const f of [0.15,0.35,0.5]){scrollTo(0,y+s.offsetHeight*f);await sl(900);const h=hiddenInView();if(h.length)stops[id+'@'+f]=h}}
+const anchors={};for(const id of ['s01','s05','s07','s09','s11','s12']){const a=document.querySelector('a[href="#'+id+'"]');if(a){a.click();await sl(1600);const t=document.getElementById(id).getBoundingClientRect().top;const h=hiddenInView();anchors[id]={top:Math.round(t),hidden:h}}}
+return {errs:errs.slice(0,5),hiddenAtStops:stops,anchors}})()

@@ -1,0 +1,11 @@
+---
+// Inline fact: display string verbatim, provenance on click (v1 base.js). NOT a tab stop in prose:
+// tabindex=-1 (v1 design.md §7). Keyboard path = "Sources for this section" + the s12 index buttons.
+import { fact, type FactId } from '../utils/facts';
+interface Props { id: FactId; as?: 'span' | 'button' }
+const { id, as = 'span' } = Astro.props;
+const f = fact(id);
+---
+{as === 'button'
+  ? <button type="button" class="fact" data-fact={id} aria-expanded="false">{f.display}</button>
+  : <span class="fact" data-fact={id} tabindex="-1">{f.display}</span>}

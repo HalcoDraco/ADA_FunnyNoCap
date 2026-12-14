@@ -1,0 +1,99 @@
+---
+// s01 · The Reaper (636). Owner B2. Spec: X2 card s01; D17 (page hero = zoom-and-frame), D21 (light section,
+// dark zoom stage), D22 (636 card = main figure, Display headline). v1: site/src/scenes/s01.{html,js}.
+//  - Stage (Section `stage` slot, cinema): 636 on a paper card + h2 + Lead. At >=1024 px with motion allowed
+//    the stage is sticky inside a tall block and a white sheet folds from full-bleed into the card
+//    (sections/s01/zoom.ts). Final frame = the no-JS / reduced-motion / compact layout.
+//  - Body (light): the rest of story.md S1(b), the draw column + histogram island, caveat, bridge, sources.
+import Section from '../components/Section.astro';
+import SplitHeadline from '../components/SplitHeadline.astro';
+import CartoonCard from '../components/CartoonCard.astro';
+import Lead from '../components/Lead.astro';
+import Prose from '../components/Prose.astro';
+import Caveat from '../components/Caveat.astro';
+import Bridge from '../components/Bridge.astro';
+import Sources from '../components/Sources.astro';
+import Fact from '../components/Fact.astro';
+import HeroCaptions from '../charts/s01/HeroCaptions.svelte';
+import c636 from '../data/cartoon_636.json';
+import { readExport } from '../utils/exports';
+import { factPairs } from '../utils/facts';
+
+type Pt = { mean_rating: number | null; allowlisted?: boolean; text?: string; votes: number };
+const sim = readExport<{ points: Pt[] }>('similarity_636');
+const pts = sim.points.filter((p) => p.mean_rating != null) as (Pt & { mean_rating: number })[];
+// v1 s01.js: only allowlisted entries whose text survived the trim (design §5b)
+const allow = pts.filter((p) => p.allowlisted === true && typeof p.text === 'string' && p.text.length);
+// v1 counts "higher than k of the 600" in JS on the shipped 3-dp means; same comparison here (I1 M5)
+const bag = allow.map((p) => [p.text!, p.mean_rating, p.votes, pts.filter((q) => q.mean_rating < p.mean_rating).length] as [string, number, number, number]);
+if (allow.length !== 60 || pts.length !== 600) throw new Error(`[s01] expected 60 allowlisted of 600 sampled captions, got ${allow.length}/${pts.length}`);
+const best = { text: c636.top5[0].caption, mean: c636.top5[0].mean };
+if (best.text !== c636.examples[0].caption) throw new Error('[s01] top caption mismatch');
+---
+
+<Section id="s01" chapter="contest">
+  <div slot="stage" class="s01-scene" data-s01-scene>
+    <div class="s01-stage" data-s01-stage>
+      <div class="s01-sheet" data-s01-sheet aria-hidden="true"></div>
+      <div class="wrap s01-grid">
+        <div class="s01-card" data-s01-card>
+          <CartoonCard id={636} size="lg">
+            <span slot="label" class="cartoon__label"><span class="s01-ring" aria-hidden="true"></span>The Reaper, drawing <Fact id="a10_hero_drawing" /></span>
+          </CartoonCard>
+        </div>
+        <div class="s01-text" data-s01-text>
+          <SplitHeadline id="s01-title" text="One drawing, {{a2_c636_captions}} punchlines, || and a very tough crowd." rest="soft" />
+          <Lead class="s01-lead" text="Meet the Reaper, drawing {{a10_hero_drawing}}: workers eat lunch on a steel beam high above the city, and Death has quietly sat down among them. Contestants sent {{a2_c636_captions}} captions and voters cast {{a2_c636_total_ratings}} ratings." />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <Prose paras={["The crowd is harsh: {{a2_c636_share_not_funny}} of ratings were 'not funny', only {{a2_c636_share_funny}} 'funny'. On the {{a10_scale}} scale the typical caption averages {{a2_c636_median_mean}}. The very best, \"Yes, we all had the potato salad. Why?\", reaches {{a2_c636_best_mean}}: still closer to 'not funny' than to 'funny'. Draw a random caption below and see where it lands."]} />
+
+  <div data-reveal>
+    <HeroCaptions client:near
+      edges={c636.rating_hist.edges} counts={c636.rating_hist.counts} median={c636.rating.median}
+      best={best} maxMean={c636.rating.max} bag={bag} nSample={pts.length} nCaptions={c636.n_captions}
+      facts={factPairs(['a2_c636_captions', 'a2_c636_median_mean', 'a2_c636_best_mean'])} />
+  </div>
+
+  <Caveat text="Ratings come from anonymous online voters and are stored as totals, so we never see who voted." />
+  <Bridge text="So before testing any advice, we wrote down what contestants are usually told." />
+  <Sources slot="sources" ids={['a10_hero_drawing', 'a2_c636_captions', 'a2_c636_total_ratings', 'a2_c636_share_not_funny', 'a2_c636_share_funny', 'a10_scale', 'a2_c636_median_mean', 'a2_c636_best_mean']} />
+</Section>
+
+<script>
+  import { initZoom } from './s01/zoom';
+  initZoom();
+</script>
+
+<style>
+  /* the head block stays empty: the h2 lives on the stage, beside the card (X2 s01) */
+  :global(#s01 > .scene__head) { display: none; }
+  :global(#s01 > .scene__stage) { padding: 0; }
+  :global(#s01 > .scene__stage + .scene__body) { padding-top: var(--space-block); }
+
+  .s01-stage { position: relative; padding-block: clamp(4rem, 9vw, 7rem); overflow: clip; }
+  .s01-sheet { position: absolute; inset: 0; background: var(--paper); visibility: hidden; pointer-events: none; }
+  .s01-grid { position: relative; display: grid; gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+  .s01-card { position: relative; z-index: 1; max-width: 720px; width: 100%; }
+  .s01-text { position: relative; z-index: 2; display: grid; gap: 2rem; }
+  .s01-ring { display: inline-block; width: 12px; height: 12px; margin-right: 0.45rem; vertical-align: -1px;
+    border-radius: 50%; box-shadow: inset 0 0 0 2px var(--c-mark); }
+  @media (min-width: 900px) {
+    .s01-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
+  }
+  /* full variant (>=1024 + motion allowed, not autosized): tall block + sticky stage (T3 sticky contract) */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    :global(html.js:not([data-frame=autosized])) .s01-scene { height: 240svh; }
+    :global(html.js:not([data-frame=autosized])) .s01-stage {
+      position: sticky; top: var(--nav-offset); height: calc(100svh - var(--nav-offset));
+      display: flex; flex-direction: column; justify-content: center; padding-block: 2rem;
+    }
+    /* the card never grows past what fits the stage height (636 is 720 x 617 + paper padding + credit) */
+    :global(html.js:not([data-frame=autosized])) .s01-card {
+      max-width: min(720px, calc((100svh - var(--nav-offset) - 9rem) * 1.12));
+    }
+  }
+</style>

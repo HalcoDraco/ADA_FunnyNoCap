@@ -1,0 +1,35 @@
+---
+// s06 image-fit aside (B3), SSR only (no island; T2 #7b). v1 s06.html:49-58 + s06.js:98-112.
+// Drawing 635 on a flat paper card (v1's tilt dropped), the v1 h3, the last sentence of story.md S6(b), and the
+// three v1 examples sorted by image fit, highest first. Numbers are export data at v1's decimals.
+import CartoonCard from '../../components/CartoonCard.astro';
+import CaptionQuote from '../../components/CaptionQuote.astro';
+import StoryText from '../../components/StoryText.astro';
+import fx from '../../data/families_examples.json';
+import { num } from '../../utils/format';
+const ex = [...fx.extras.drawing_635_image_fit_examples].sort((a, b) => b.image_fit - a.image_fit);
+---
+<aside class="s06-fit" aria-labelledby="s06-fit-h">
+  <CartoonCard id={635} size="lg" class="s06-fit__card" />
+  <div class="s06-fit__text">
+    <h3 id="s06-fit-h" class="s06-fit__h">And fitting the picture?</h3>
+    <p><StoryText text="Fitting the picture closely barely goes with rating: typical correlation {{a4_clip_median_rho}}, positive in only {{a4_clip_positive_drawings}} drawings." /></p>
+    <ol class="s06-fit__list" aria-label="Three captions for this drawing, from closest to loosest image fit">
+      {ex.map((c) => (
+        <li>
+          <CaptionQuote text={c.caption} size="md" />
+          <span class="s06-fit__meta"><span>Image fit: {c.fit_level} (<span data-datum>{num(c.image_fit, 3)}</span>)</span><span>Crowd rating: <span data-datum>{num(c.mean_rating, 2)}</span> from <span data-datum>{num(c.votes)}</span> votes</span></span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</aside>
+<style>
+  .s06-fit { display: grid; gap: var(--gap); align-items: start; }
+  @media (min-width: 900px) { .s06-fit { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 4vw, 4rem); } }
+  .s06-fit__text { display: grid; gap: 1rem; max-width: var(--measure); }
+  .s06-fit__h { font-size: var(--fs-title); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; }
+  .s06-fit__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .s06-fit__list li { display: grid; gap: 0.4rem; padding: 1rem 1.25rem; border-radius: 20px; background: var(--surface-2); }
+  .s06-fit__meta { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; font-size: var(--fs-small); color: var(--ink-2); }
+</style>

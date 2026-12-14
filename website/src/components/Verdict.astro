@@ -1,0 +1,24 @@
+---
+// s11 verdict card (v1 s11.html). No-JS: BACK visible, front hidden (v1). JS: front first, "See your guess"
+// reveals the back with a clip-path wipe (D17: no 3D flip). The text props are v1/story strings verbatim.
+// data-dir keeps v1's multi-answer grading (W1_G3 B1/I1), e.g. "none helps".
+import StoryText from './StoryText.astro';
+interface Props { key: string; dir: string; no: string; noBack: string; title: string; prompt: string; verdict: string; keyLine: string; caveat: string }
+const p = Astro.props;
+---
+<li class="verdict" data-key={p.key} data-dir={p.dir}>
+  <div class="verdict__face verdict__front js-only" id={`s11-f-${p.key}`} hidden>
+    <p class="verdict__no" data-nolint>{p.no}</p>
+    <h3 class="verdict__title">{p.title}</h3>
+    <p class="verdict__prompt">{p.prompt}</p>
+    <p class="verdict__you">You said: <b data-you={p.key}>no guess yet</b></p>
+  </div>
+  <div class="verdict__face verdict__back" id={`s11-b-${p.key}`}>
+    <p class="verdict__no" data-nolint>{p.noBack}</p>
+    <p class="verdict__text"><StoryText text={p.verdict} /></p>
+    <div class="verdict__key"><p><StoryText text={p.keyLine} /></p></div>
+    <p class="verdict__cav"><i>Caveat:</i> <StoryText text={p.caveat} /></p>
+    <p class="verdict__match"></p>
+  </div>
+  <button class="btn btn--ghost verdict__flip js-only" type="button" aria-expanded="true" aria-controls={`s11-b-${p.key}`} hidden>See your guess</button>
+</li>

@@ -1,0 +1,75 @@
+---
+// s08 · Rematch: you vs the Model and the Coin (owner B4). Spec: V1/v2/plan/X3_scenes_s07_s12.md §2; v1 s08.*.
+// Cinema game room (D21). Headline: two lines of equal size and weight, both ink (D1b, I1 I6): the coin clause
+// is never demoted. Arena: game tile (7 cols) + scoreboard tile (5 cols), stacked below 1024px.
+import Section from '../components/Section.astro';
+import SplitHeadline from '../components/SplitHeadline.astro';
+import Lead from '../components/Lead.astro';
+import Prose from '../components/Prose.astro';
+import Caveat from '../components/Caveat.astro';
+import Bridge from '../components/Bridge.astro';
+import Sources from '../components/Sources.astro';
+import Figure from '../components/Figure.astro';
+import GameVsModel from '../charts/s08/GameVsModel.svelte';
+import ScoreRace from '../charts/s08/ScoreRace.svelte';
+import GameNoJs from './s08/GameNoJs.astro';
+import { cartoonProps } from '../utils/cartoons';
+import { factPairs, display } from '../utils/facts';
+import gp from '../data/game_pairs.json';
+
+type RawSide = { text: string; mean: number; votes: number; z: number; se_z: number; votes_1_not_funny: number; votes_2_somewhat: number; votes_3_funny: number };
+const side = (s: RawSide) => ({ text: s.text, mean: s.mean, votes: s.votes, v1: s.votes_1_not_funny, v2: s.votes_2_somewhat, v3: s.votes_3_funny });
+const pairs = gp.vs_model_pairs.slice().sort((a, b) => a.id - b.id).map((p) => ({
+  id: p.id, drawing: p.cartoon, order: p.display_order as ('winner' | 'loser')[],
+  photo: !p.clearer_pair_notebook_rule, gap: p.mean_gap,
+  // v1 s08.js:226: the crowd's gap in SE units (W1_G3: agrees with clearer_pair_notebook_rule for all 7 pairs)
+  gapSE: (p.winner.z - p.loser.z) / Math.sqrt(p.winner.se_z ** 2 + p.loser.se_z ** 2),
+  winner: side(p.winner as RawSide), loser: side(p.loser as RawSide),
+}));
+const images = Object.fromEntries(await Promise.all([...new Set(pairs.map((p) => p.drawing))].map(async (d) => [String(d), await cartoonProps(d, 'md')])));
+const mb = gp.model_benchmarks;
+const bench = { model: mb.style_lm_original.value, ci: [mb.style_lm_original_ci95.value[0] / 100, mb.style_lm_original_ci95.value[1] / 100] as [number, number], chance: mb.chance.value };
+const f = factPairs(['a6_acc_stylelm_orig', 'a6_acc_stylelm_orig_ci', 'a6_pairs_orig', 'a6_chance']);
+---
+
+<Section id="s08" chapter="wording" tone="cinema" kicker="Rematch: you against the Model and the Coin">
+  <Fragment slot="head">
+    <SplitHeadline id="s08-title" text="A model picks the better-rated wording {{a6_acc_stylelm_orig}} of the time. || A coin gets {{a6_chance}}." rest="full" />
+  </Fragment>
+
+  <div class="s08-text">
+    <Lead text="Your turn again, on the hard version. Each round shows two similar captions from one provisional joke family on the same drawing; pick the one the crowd liked more." />
+    <Prose paras={["Your opponents are a model trained on other drawings, which reads length, punctuation, word choice and how predictable the phrasing is, and a coin. Over {{a6_pairs_orig}} pairs on drawings it had never seen, the model was right {{a6_acc_stylelm_orig}} of the time (likely range {{a6_acc_stylelm_orig_ci}}), against {{a6_chance}} for the coin; models that read only the words or only the style were barely above the coin ({{a6_acc_tfidf_orig}}, {{a6_acc_style_orig}}). In these rounds the crowd's own gaps are only {{a6_game_vs_gap_range}} (post hoc), so do not be surprised if you feel like a coin."]} />
+  </div>
+
+  <div class="s08-arena">
+    <div class="tile s08-game" id="s08-game">
+      <div class="js-only"><GameVsModel client:near={{ margin: 1 }} pairs={pairs} images={images} modelDisplay={display('a6_acc_stylelm_orig')} /></div>
+      <GameNoJs pairs={pairs} />
+    </div>
+    <div class="tile s08-board">
+      <Figure id="s08-board" title="Scoreboard" caption="Share of rounds won, with a likely range." main>
+        <ScoreRace client:near={{ margin: 1 }} bench={bench} total={pairs.length} showCoins context="s08"
+          facts={{ model: f.a6_acc_stylelm_orig, ci: f.a6_acc_stylelm_orig_ci, pairs: f.a6_pairs_orig, chance: f.a6_chance }} />
+      </Figure>
+    </div>
+  </div>
+
+  <Caveat text="With only {{a6_game_vs_pairs}} rounds nobody can be told apart from a coin; {{a10_game_pairs_unchecked}} of the pairs come from an earlier family review we could not re-check, and the model's per-pair answers were not saved, so you face its overall score." />
+  <Bridge text="The words inside a caption explain little. So we turned to the world outside it: the news." />
+
+  <Sources slot="sources" ids={['a6_acc_stylelm_orig', 'a6_chance', 'a6_pairs_orig', 'a6_acc_stylelm_orig_ci', 'a6_acc_tfidf_orig', 'a6_acc_style_orig', 'a6_game_vs_gap_range', 'a6_game_vs_pairs', 'a10_game_pairs_unchecked']} />
+</Section>
+
+<style>
+  /* D1b / X3 §2.1: both headline sentences at the same Display size and weight, both ink. */
+  :global(#s08-title .h-lead), :global(#s08-title .h-rest) {
+    font-size: var(--fs-display); line-height: 1.05; letter-spacing: -0.03em; font-weight: 650; color: var(--ink); max-width: 22ch;
+  }
+  :global(#s08-title .h-rest) { margin-top: 0.15em; }
+  .s08-text { display: grid; gap: 1.25rem; }
+  .s08-arena { display: grid; gap: var(--gap); align-items: start; }
+  @media (min-width: 1024px) { .s08-arena { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: 55svh; } }
+  .s08-game, .s08-board { min-width: 0; }
+  .s08-board :global(.fig__plot) { display: grid; }
+</style>

@@ -1,0 +1,46 @@
+---
+// s08 without JavaScript (owner B4; R5 s08, replaces v1's "The rounds need JavaScript"): the seven rounds as a
+// list, each answer behind "Show the crowd's pick" (DetailsReveal, .nojs-only). Same numbers and v1 decimals
+// as the live game: means 2 dp, votes 0 dp, gap 2 dp, gap in SE 1 dp.
+import CartoonCard from '../../components/CartoonCard.astro';
+import CaptionQuote from '../../components/CaptionQuote.astro';
+import DetailsReveal from '../../components/DetailsReveal.astro';
+import { num } from '../../utils/format';
+interface Side { text: string; mean: number; votes: number }
+interface Pair { id: number; drawing: number; order: ('winner' | 'loser')[]; photo: boolean; gap: number; gapSE: number; winner: Side; loser: Side }
+const { pairs } = Astro.props as { pairs: Pair[] };
+---
+<div class="nojs-only s08-nojs">
+  <p class="fig__title">Rematch: one joke, two wordings</p>
+  <ol class="s08-nojs__list">
+    {pairs.map((p) => (
+      <li class="s08-nojs__round">
+        <CartoonCard id={p.drawing} size="thumb" />
+        <div class="s08-nojs__q">
+          <p class="s08-nojs__ask">Which wording did the crowd rate higher?</p>
+          <ul class="s08-nojs__opts">{p.order.map((s) => <li><CaptionQuote text={p[s].text} size="md" /></li>)}</ul>
+          <DetailsReveal>
+            <ul class="s08-nojs__ans">
+              {p.order.map((s) => (
+                <li><CaptionQuote text={p[s].text} size="sm" /> <span data-datum>{`${num(p[s].mean, 2)} mean of ${num(p[s].votes, 0)} votes`}</span>{s === 'winner' && <b> crowd’s pick</b>}</li>
+              ))}
+            </ul>
+            <p><b>{p.photo ? 'Photo finish' : 'Clearer gap'}</b> <span data-datum>{`gap ${num(p.gap, 2)} points = ${num(p.gapSE, 1)} SE${p.photo ? ', under 2 SE' : ''}`}</span></p>
+          </DetailsReveal>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .s08-nojs { display: grid; gap: 1rem; }
+  .s08-nojs__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+  .s08-nojs__round { display: grid; gap: 0.75rem 1rem; align-items: start; }
+  .s08-nojs__round :global(.cartoon) { max-width: 9rem; }
+  @media (min-width: 560px) { .s08-nojs__round { grid-template-columns: 8rem minmax(0, 1fr); } }
+  .s08-nojs__q { display: grid; gap: 0.5rem; min-width: 0; }
+  .s08-nojs__ask { font-weight: 600; }
+  .s08-nojs__opts, .s08-nojs__ans { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  .s08-nojs__ans { font-size: var(--fs-small); margin-bottom: 0.4rem; }
+</style>

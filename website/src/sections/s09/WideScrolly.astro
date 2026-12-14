@@ -1,0 +1,42 @@
+---
+// s09 / s10 wide scrollytelling shell (owner B5). D22: the main figure fills the wide measure on desktop, so the
+// stage is NOT a 7/12 column (StickyScene) but the full .wrap width. At `full` (>= 1024 px, motion allowed, JS):
+// the stage is sticky and the step cards become invisible scroll triggers that sit under it (negative margin);
+// the active step's text and its "Show ..." button are cloned into the stage's step caption ([data-stepcap]),
+// so every step text and button stays on screen (v1 parity, D24). Everywhere else (phones, reduced motion, no JS)
+// the stage stacks above the readable steps, exactly like StickyScene. Islands call scrollySteps() on the root.
+interface Props { id: string; sceneH?: string }
+const { id, sceneH = '300svh' } = Astro.props;
+---
+<div id={id} class="wscrolly scene--tall" data-sticky-scene data-wscrolly style={`--scene-h:${sceneH}`}>
+  <div class="wscrolly__stage stage--sticky"><slot name="stage" /></div>
+  <div class="wscrolly__steps" data-wsteps><slot /></div>
+</div>
+
+<script>
+  // At `full` the step cards are triggers only: hide them from assistive tech (the stage caption carries the
+  // text). Below 1024, under reduced motion or without JS they are the readable steps.
+  const full = matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 1024px)');
+  const sync = () =>
+    document.querySelectorAll<HTMLElement>('[data-wsteps]').forEach((s) => {
+      if (full.matches && document.documentElement.dataset.frame !== 'autosized') s.setAttribute('aria-hidden', 'true');
+      else s.removeAttribute('aria-hidden');
+    });
+  sync();
+  full.addEventListener('change', sync);
+</script>
+
+<style is:global>
+  .wscrolly { display: grid; gap: var(--space-block); }
+  .wscrolly__stage { min-width: 0; }
+  .wscrolly__steps { display: grid; gap: 1.5rem; }
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    html.js:not([data-frame='autosized']) .wscrolly { display: block; }
+    html.js:not([data-frame='autosized']) .wscrolly__stage { position: sticky; z-index: 1; justify-content: center; }
+    html.js:not([data-frame='autosized']) .wscrolly__steps {
+      display: block; position: relative; z-index: 0; margin-top: calc(var(--nav-offset) - 100svh);
+      visibility: hidden; pointer-events: none; padding-bottom: 20svh;
+    }
+    html.js:not([data-frame='autosized']) .wscrolly__steps .step { min-height: 75svh; }
+  }
+</style>

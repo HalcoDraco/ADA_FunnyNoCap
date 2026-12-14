@@ -1,0 +1,5 @@
+---
+// One scrolly step. Verbatim v1 step text. Inactive steps go ink-2 (colour only, AA) when sticky is on.
+interface Props { index: number }
+---
+<div class="step" data-step={Astro.props.index}><div class="step__card"><slot /></div></div>

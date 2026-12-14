@@ -1,0 +1,161 @@
+---
+// s10 timeline, server-rendered (owner B5; X3 §4.2 A, v1 s10.js drawTimeline). The 378 contests are drawn at build
+// time from public/data/ext_timeline.json (readExport); the file is never an island prop, and the client loads it
+// lazily (loadData) only for the per-contest readout. Geometry: x in % (no viewBox), y in px on a fixed-height
+// plot, every label in HTML (X1 §5.1). States are classes on .s10-tl, set by timeline.ts:
+//   data-step 0 timeline · 1 split lane emphasised · 2 COVID era emphasised · 3 COVID removed (is-nocovid).
+// SSR = step 1 with COVID captions in (the state the h2 claims: "holds almost everywhere but shrinks").
+import { readExport } from '../../utils/exports';
+import { num } from '../../utils/format';
+import { display } from '../../utils/facts';
+import regime from '../../data/ext_split_by_regime.json';
+
+type C = { contest: number; deadline: string; epoch: string; regime: string; topical_pct: number; covid_pct: number; q3_gap_pp: number | null };
+type E = { epoch: string; name: string; start: string; end: string };
+const T = readExport<{ contests: C[]; epochs: E[]; regimes: { regime: string; name: string }[] }>('ext_timeline');
+const dt = (s: string) => { const p = s.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); };
+const C = [...T.contests].sort((a, b) => dt(a.deadline) - dt(b.deadline));
+const E = T.epochs;
+const REAPER = 636;
+if (String(C.length) !== display('a8_n_contests')) throw new Error(`[s10] ${C.length} contests in ext_timeline, fact a8_n_contests says ${display('a8_n_contests')}`);
+
+// fixed px rows (plot height is constant at every width; the phone view scrolls sideways)
+const S0 = 56, SH = 150, G0 = 246, GH = 100, REG = 358, H = 432;
+const t0 = dt(E[0].start) - 6 * 864e5, t1 = dt(E[E.length - 1].end) + 6 * 864e5;
+const r2 = (v: number) => Math.round(v * 100) / 100;
+const X = (s: string) => r2((100 * (dt(s) - t0)) / (t1 - t0));
+const maxS = Math.ceil(Math.max(...C.map((c) => c.topical_pct)) / 5) * 5;
+const YS = (v: number) => r2(S0 + SH - (SH * v) / maxS);
+const gmax = 1.8;
+const YG = (v: number) => r2(G0 + GH - (GH * Math.max(0, v)) / gmax);
+const bw = r2((100 / C.length) * 0.95);
+
+const bands = E.map((e, i) => {
+  const xa = i === 0 ? 0 : r2((X(E[i - 1].end) + X(e.start)) / 2);
+  const xb = i === E.length - 1 ? 100 : r2((X(e.end) + X(E[i + 1].start)) / 2);
+  // v1 label rule (s10.js:189): the name in at most two lines that fit, else the code; judged at the 720 px phone width
+  const maxw = ((xb - xa) / 100) * 720 - 6, cw = 7.3;
+  const lines: string[] = [''];
+  for (const wd of e.name.split(' ')) {
+    const cur = lines[lines.length - 1];
+    if (!cur) lines[lines.length - 1] = wd;
+    else if ((cur.length + 1 + wd.length) * cw <= maxw) lines[lines.length - 1] = cur + ' ' + wd;
+    else lines.push(wd);
+  }
+  const fits = lines.length <= 2 && lines.every((l) => l.length * cw <= maxw);
+  return { ...e, i, xa, xb, label: fits ? e.name : e.epoch };
+});
+const P3 = bands.find((b) => b.epoch === 'P3')!;
+
+// era marks: with and without COVID captions (v1 epochRows)
+type Row = (typeof regime.rows)[number];
+const rows: Record<string, { with?: Row; without?: Row }> = {};
+for (const r of regime.rows) {
+  const code = r.label.split(' ')[0];
+  if (r.section === 'epoch') (rows[code] ??= {}).with = r;
+  if (r.section === 'epoch_no_covid') (rows[code] ??= {}).without = r;
+}
+const marks = bands.filter((b) => rows[b.epoch]?.with).map((b) => ({ b, w: rows[b.epoch].with!, wo: rows[b.epoch].without }));
+const core = regime.core_reference_pp;
+
+const dots = C.map((c, i) => {
+  const y = YS(c.topical_pct);
+  return { c, i, x: X(c.deadline), y, dy: r2(YS(Math.max(0, c.topical_pct - (c.covid_pct || 0))) - y), hollow: c.q3_gap_pp == null };
+});
+const reaper = dots.find((d) => d.c.contest === REAPER);
+
+// regime underline + brackets (v1 s10.js:193)
+const names: Record<string, string> = {};
+for (const g of T.regimes) names[g.regime] = g.name.replace(/\s*\(.*\)$/, '');
+const span: Record<string, { a: number; b: number }> = {};
+for (const c of C) {
+  if (c.regime === 'U') continue;
+  const s = (span[c.regime] ??= { a: Infinity, b: -Infinity });
+  s.a = Math.min(s.a, X(c.deadline)); s.b = Math.max(s.b, X(c.deadline));
+}
+const brackets = Object.entries(span).map(([k, s]) => {
+  const full = k + ' ' + names[k];
+  return { k, ...s, label: full.length * 7 <= ((s.b - s.a) / 100) * 720 ? full : k };
+});
+const y0 = +E[0].start.slice(0, 4) + 1, y1 = +E[E.length - 1].end.slice(0, 4);
+const years: { y: number; x: number }[] = [];
+for (let y = y0; y <= y1; y++) years.push({ y, x: X(`${y}-01-01`) });
+const shareTicks: number[] = [];
+for (let v = 0; v <= maxS; v += 5) shareTicks.push(v);
+---
+<div class="s10-tl" id="s10-tl" data-state="1" style={`--h:${H}px`}>
+  <div class="s10-tl__plot" tabindex="0" role="group" aria-describedby="s10-readout" data-facts="a8_n_contests"
+    aria-label={`Timeline of ${display('a8_n_contests')} contests. Use the left and right arrow keys to read each contest.`}>
+    <svg class="s10-svg" aria-hidden="true" focusable="false">
+      <g class="s10-bands">
+        {bands.map((b) => (
+          <rect class:list={['s10-band', { 's10-band--odd': b.i % 2 === 1, 's10-band--covid': b.epoch === 'P3' }]} x={`${b.xa}%`} y="0" width={`${r2(b.xb - b.xa)}%`} height={REG + 10} />
+        ))}
+      </g>
+      <g class="s10-share">
+        {shareTicks.map((v) => <line class={v === 0 ? 'baseline' : 'gridline'} x1="0%" x2="100%" y1={YS(v)} y2={YS(v)} />)}
+        <g class="s10-covlayer">
+          {C.filter((c) => c.covid_pct > 0).map((c) => (
+            <rect x={`${r2(X(c.deadline) - bw / 2)}%`} y={YS(c.covid_pct)} width={`${bw}%`} height={r2(YS(0) - YS(c.covid_pct))} />
+          ))}
+        </g>
+        <g class="s10-dots">
+          {dots.map((d) => (
+            <circle class:list={['s10-dot', { 's10-dot--hollow': d.hollow }]} cx={`${d.x}%`} cy={d.y} r={d.hollow ? 3.2 : 2.8} style={`--dy:${d.dy}px`} data-i={d.i} />
+          ))}
+        </g>
+        {reaper && <circle class="reaper-ring s10-reaper" cx={`${reaper.x}%`} cy={reaper.y} r="7" style={`--dy:${reaper.dy}px`} />}
+      </g>
+      <g class="s10-gap">
+        {[0, 0.5, 1, 1.5].map((t) => <line class={t === 0 ? 'baseline' : 'gridline'} x1="0%" x2="100%" y1={YG(t)} y2={YG(t)} />)}
+        <line class="s10-core" x1="0%" x2="100%" y1={YG(core)} y2={YG(core)} />
+        {marks.map(({ b, w, wo }) => (
+          <g class="s10-era" data-era={b.epoch}>
+            <g class="s10-era__with">
+              <rect class="s10-era__ci" x={`${r2(b.xa + 0.3)}%`} width={`${r2(b.xb - b.xa - 0.6)}%`} y={YG(w.high_pp)} height={Math.max(1, r2(YG(w.low_pp) - YG(w.high_pp)))} />
+              <line class="s10-era__m" x1={`${r2(b.xa + 0.3)}%`} x2={`${r2(b.xb - 0.3)}%`} y1={YG(w.mean_pp)} y2={YG(w.mean_pp)} />
+            </g>
+            {wo && (
+              <g class:list={['s10-era__without', { 'is-ph': wo.post_hoc }]} style={`--shift:${r2(YG(w.mean_pp) - YG(wo.mean_pp))}px`}>
+                <rect class="s10-era__ci" x={`${r2(b.xa + 0.3)}%`} width={`${r2(b.xb - b.xa - 0.6)}%`} y={YG(wo.high_pp)} height={Math.max(1, r2(YG(wo.low_pp) - YG(wo.high_pp)))} />
+                <line class="s10-era__m" x1={`${r2(b.xa + 0.3)}%`} x2={`${r2(b.xb - 0.3)}%`} y1={YG(wo.mean_pp)} y2={YG(wo.mean_pp)} />
+              </g>
+            )}
+          </g>
+        ))}
+      </g>
+      <g class="s10-reg">
+        {C.map((c) => <rect class={c.regime === 'U' ? 's10-reg--u' : 's10-reg--a'} x={`${r2(X(c.deadline) - bw / 2)}%`} y={REG} width={`${bw}%`} height="8" />)}
+        {brackets.map((s) => (
+          <>
+            <line class="s10-reg__br" x1={`${s.a}%`} x2={`${s.b}%`} y1={REG + 14} y2={REG + 14} />
+            <line class="s10-reg__br" x1={`${s.a}%`} x2={`${s.a}%`} y1={REG + 14} y2={REG + 18} />
+            <line class="s10-reg__br" x1={`${s.b}%`} x2={`${s.b}%`} y1={REG + 14} y2={REG + 18} />
+          </>
+        ))}
+        {years.map((y) => <line class="s10-tick" x1={`${y.x}%`} x2={`${y.x}%`} y1={REG + 38} y2={REG + 44} />)}
+      </g>
+      <circle class="focus-ring s10-focus" r="6" cx="0" cy="0" visibility="hidden" />
+    </svg>
+    <!-- HTML labels (>= 13 px at every width) -->
+    <div class="s10-labels" aria-hidden="true">
+      {bands.map((b) => <span class:list={['s10-band__lab', { 's10-band__lab--covid': b.epoch === 'P3' }]} style={`left:${b.xa}%;max-width:${r2(b.xb - b.xa)}%`} data-datum>{b.label}</span>)}
+      <span class="s10-lane__title" style={`top:${S0 - 22}px`}>Captions naming the news, % of each contest</span>
+      {shareTicks.map((v) => <span class="s10-ytick" style={`top:${YS(v)}px`} data-datum>{v + (v === maxS ? '%' : '')}</span>)}
+      <span class="s10-covlab" style={`left:calc(${P3.xb}% + 4px);top:${YS(maxS * 0.8) - 8}px`}>← pale: COVID captions</span>
+      {reaper && <span class="s10-reaper__lab" style={`left:${reaper.x}%;top:${reaper.y - 30}px;--dy:${reaper.dy}px`}>Reaper</span>}
+      <span class="s10-lane__title" style={`top:${G0 - 26}px`}>The split: extra extreme votes (pp), by era</span>
+      {[0, 0.5, 1, 1.5].map((t) => <span class="s10-ytick" style={`top:${YG(t)}px`} data-datum>{t === 0 ? '0' : num(t, 1)}</span>)}
+      <span class="s10-core__lab" style={`top:${YG(core) - 20}px`} data-datum>core season {num(core, 1, { sign: true, unit: ' pp' })}</span>
+      {marks.map(({ b, w }) => (
+        <span class="s10-era__v s10-era__v--with" style={`left:${r2((b.xa + b.xb) / 2)}%;top:${YG(w.high_pp) - 19}px`} data-datum>{num(w.mean_pp, 2, { sign: true })}</span>
+      ))}
+      {marks.filter((m) => m.wo).map(({ b, wo }) => (
+        <span class:list={['s10-era__v s10-era__v--without', { 'is-ph': wo!.post_hoc }]} style={`left:${r2((b.xa + b.xb) / 2)}%;top:${YG(wo!.high_pp) - 19}px`} data-datum>{num(wo!.mean_pp, 2, { sign: true })}</span>
+      ))}
+      {brackets.map((s) => <span class="s10-reg__lab" style={`left:${r2((s.a + s.b) / 2)}%;top:${REG + 20}px`} data-datum>{s.label}</span>)}
+      <span class="s10-year s10-year--first" style={`top:${REG + 48}px;left:0`} data-datum>{E[0].start.slice(0, 4)}</span>
+      {years.map((y) => <span class="s10-year" style={`left:${y.x}%;top:${REG + 48}px`} data-datum>{y.y}</span>)}
+    </div>
+  </div>
+</div>

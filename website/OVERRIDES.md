@@ -1,0 +1,110 @@
+# OVERRIDES: v2 departures from `AGENTS.md`
+
+`AGENTS.md` sets the stack and design. The team brief for v2 (rebuild the v1 prototype "What makes a caption
+win?" in this stack, delivered as a claude.ai artifact) wins where the two conflict, and every such
+departure is recorded here (AGENTS preamble, D16).
+
+Started from I2's draft (`V1/v2/plan/OVERRIDES_draft.md`, gate G1, OV-01 to OV-35) and the coordinator's
+decisions D1–D20 (`V1/v2/DECISIONS.md`, including the G1 amendments). B1 resolved the three pending
+items (section E) and added OV-36 to OV-51 (OV-39 to OV-45 from X1_system.md §10, OV-46 to OV-51 from I2 G3). Owner: B1. Builders propose new entries through `NOTES.md`.
+
+Every entry cites its AGENTS rule (`A§section:line`) and its authority:
+- the user/BRIEF, which wins over AGENTS;
+- a coordinator decision (D#);
+- a hard artifact constraint.
+
+**Status:**
+- **adopt:** a real override.
+- **tighten:** stricter than AGENTS, so not a conflict; listed so nobody "fixes" it back.
+- **clarify:** compatible with AGENTS, but the reading needs recording.
+
+## A. Scope and content (the user's rules win)
+
+| ID | AGENTS rule | v2 decision | Authority | From | Status |
+|---|---|---|---|---|---|
+| OV-01 | A§2.5:33, A§5:142, A§6:188: only the 22 study drawings; results for the 22-drawing window | Chapters 0–2 on all 381 pools; Chapter 3 core on the 22 uniform contests; extension on 378 contests, 2016–2024. 24 distinct drawings ship: 22 uniform, 774 and 783. 636 and 635 also ship at 720 px. | BRIEF scope | R1 O-1, T1, T5 A6.5 | adopt |
+| OV-02 | A§2.5:33 "no raw caption tables" | The 60 allowlisted captions of `similarity_636_safe.json` and the captions already in v1's data files ship as in v1. Nothing else: the full similarity pool is never read (T5 A1). | BRIEF | R1 O-17 | adopt |
+| OV-03 | A§9:495–504 default outline (highlights, sample, "What travels") | v1's 13 scenes s00–s12, in v1 order. No highlights block: s02 takes the highlight *form*, s11 the highlight *content*. | BRIEF, D1 | R1 O-2 | adopt |
+| OV-04 | A§7:243–244: headlines of 2–7 words ending in a period; leads of at most 2 sentences | `story.md` copy is verbatim. Two-tone `<h2>`: a lead part in `ink`, the rest in `ink-2`, Title scale when long. The first ≤2 sentences use the Lead style, the rest Body. The h1 and s00 keep their "?". | BRIEF, D1 | R1 O-3, O-4 | adopt |
+| OV-05 | A§7:246–247: follow 636; other drawings only where the notebook uses them | v1's drawings stay: 635/654/659 (s00), 649/774/783 (s07), the s08 pairs and the 22 week tiles (s09). The 613 family is labelled "illustration · uneven-exposure contest". | BRIEF | R1 O-5 | adopt |
+| OV-06 | A§6:194–219: claims stay inside `results.ipynb` (Ch3 ≈2.6 %, 1.4 pp, 22 drawings) | The extension and the website recomputations come from v1's `facts.json` sources (Chapter 3 extension notebook, `reports/`). They are labelled "extension" or "website recomputation" everywhere, and post-hoc items carry the badge. | BRIEF rule 4 | R1 O-12 | adopt |
+| OV-07 | A§9:477–493: default figure treatments 04 (deciles), 07 (635 drag histogram) and 08 (cut switch) | v1 interaction parity: s05 keeps the 381-dot strip, s06 the three-caption image-fit list, s07 the family tabs. There is no grouping-cut switch and no 635 histogram, because those would need data and caption texts v1 does not ship. | BRIEF "every v1 interaction", "no new captions" | R1 O-13 | adopt |
+| OV-08 | A§7:268: five nav chapters | Six: The contest (s00–s04), The idea (s05–s06), The wording (s07–s08), The world (s09–s10), Verdicts (s11), Methods (s12). The v1 reader badge sits in the nav. | D3 | R1 O-11 | adopt |
+| OV-09 | A§6:233–234: credit by official contest number plus artist | "Contest {official}" from `descriptions.json`: files 644–659 are offset; 774 and 783 keep their numbers (`reports/ch3_extension/contests.csv`). Source line: "drawing from the NextML caption-contest dataset". No artist names: no metadata exists after contest 575. | D4 | R1 O-15, T5 A6, R5 §2 | adopt |
+| OV-10 | A§6:235–236 team from the root README; A§9:503 notebook and repo links | Team names exactly as in v1's credits. "results.ipynb in the project repository" with no URL. | v1 decision of 14 Dec, BRIEF rule 6 | R1 O-16 | adopt |
+| OV-11 | A§6:227–229: jargon goes to footnotes | v1 copy is kept, including the s03 glossary's "pp, ρ, likely range and post hoc". The body text already says "correlation". | BRIEF, D1 | I2 | clarify |
+| OV-12 | A§7:251: no modals or banners | The provenance popover is a non-modal `role="dialog"` (Esc closes it, focus returns). The extension ribbon is a label badge, not a banner. | v1 function kept | R1 O-10 | clarify |
+| OV-13 | A§7:251: no decorative illustrations | Not a conflict. v1's doodles, face stamps and girders are dropped. Listed so nobody restores them as "v1 parity". | AGENTS | R1 O-18 | clarify |
+| OV-14 | A§8:409–411, A§8:406: never rotate text; no overshoot | v1 motions replaced: the `rotate(-6deg)` stamps (s00, s07, s08) become scale 0.92→1 plus opacity. The s11 3D `rotateY` flip becomes a `clip-path` wipe. The `scale(1.18)` dots in s10 become an opacity fade. Same interactions, new motion. | AGENTS plus D9 | T3 O-4 | tighten |
+
+## B. Delivery: claude.ai artifact (hard constraints)
+
+| ID | AGENTS rule | v2 decision | Authority | From | Status |
+|---|---|---|---|---|---|
+| OV-15 | A§2.4:30–31, A§3:59: static files for GitHub Pages | The deliverable is a claude.ai artifact (`publish_files`, by the coordinator only). No Pages, deploy or commits. `npm run build:pages` stays available for later. | BRIEF | R1 O-7, T1 | adopt |
+| OV-16 | A§4:118–121: `base` from `BASE_PATH`; `url()` on `BASE_URL`; implicit `_astro/` | `build.assets: 'assets'` (claude.ai refuses paths starting with `_`). `base: '/'` plus the post-build `scripts/relativize.mjs`. `vite.experimental.renderBuiltUrl` gives relative chunk preloads. `url()` resolves against `document.baseURI` when the base is `/`. | artifact constraint, D5 | R1 O-6, T1 §0, §8 | adopt |
+| OV-17 | A§10:520–521: `<Picture>` with AVIF/WebP | `<Image format="webp">` or `getImage()` only. Never `<Picture>`, never AVIF (AVIF blocks sharing outside the organisation). | artifact constraint, D6 | R1 O-8, T1, T5 A6.6, R5 | adopt |
+| OV-18 | A§7:257–260: dark sections via `data-theme="dark"` | The viewer owns `<html data-theme>` (light, dark or absent). Sections use `data-tone="cinema"` (forces dark) or `data-tone="alt"`. `.paper` stays white. | artifact constraint, D11 | R1 O-14, T4 §2 | adopt |
+| OV-19 | A§9:454: `client:visible={{ rootMargin: "200px" }}` | Custom `client:near` (an IntersectionObserver with `root: document`, plus a scroll fallback). `rootMargin` is ignored in a cross-origin iframe (tested by T1 and T2). `client:load` only for the nav badge and, if above the fold, the s00 duel. | D8 | T1 §8, T2 §0 | adopt |
+| OV-20 | A§8:390–393: Lenis always on, with `anchors` and the nav-height offset | Lenis runs only for `(pointer: fine) and (prefers-reduced-motion: no-preference)`, and can be switched off with `setupMotion({smooth:'off'})`. Lenis gets `anchors: false` and our own handler, which opens `<details>` and moves focus. The offset comes from CSS `scroll-padding-top` (a Lenis offset doubled it in T3's test). | D9 | R1 O-19, T3 O-1, O-2 | adopt |
+| OV-21 | (none) | Auto-sized frame guard: if `innerHeight > 2.5 × screen.availHeight`, set `html[data-frame=autosized]`, with no Lenis and no tall scenes. | artifact-only addition | T3 O-5 | adopt |
+| OV-22 | A§8:377–380: `matchMedia (min-width:1024px)` for choreography | CSS `position: sticky` stages are also limited to ≥1024 px with motion allowed. v1 used 900 px. The nav stays sticky from 900 px (OV-33). | D9 | T3 O-3, R5 G4 | tighten |
+
+## C. Data pipeline
+
+| ID | AGENTS rule | v2 decision | Authority | From | Status |
+|---|---|---|---|---|---|
+| OV-23 | A§5:130–133: the export mirrors the notebook through `src.models.*`, in the analysis venv | `scripts/export_data.py` (= `T5_export_data.py`) converts v1's validated data through v1's own `trim_data.py`. It recomputes nothing, needs no venv (stdlib), and reads the analysis repo only for the `execution_summary.json` cross-check. | BRIEF "same numbers as v1", D13 | T5 A6.1 | adopt |
+| OV-24 | A§1:19–20, A§11:555–557: nothing may depend on one machine | **I2:** the export needs `--v1 <ch3_website_artifact>`, a folder outside any git repository. Builds and `npm run check` do not need it, because the exports are committed. Regenerating the exports is possible only on a machine that has V1. `website/README.md` must say so. | consequence of OV-23 | I2 | adopt (record) |
+| OV-25 | A§5:135–137, A§5:149: `facts.json` as `{value, of, source}`; formatting in `format.ts`; 4 significant digits | 134 facts with v1's `display` strings copied verbatim, `value` not rounded, `source` = `source_file · locator`, plus `branch`, `post_hoc` and `caveat`. Prose renders `display` only. `format.ts` is used only for chart ticks and tooltips. | BRIEF rule 3 ("same text"), D13 | R1 O-9, T1, T5 A4, A6.2 | adopt |
+| OV-26 | A§5:155–156: new numbers are marked `"new": true` | The labels "website recomputation", "extension" and "post hoc" replace `"new": true`, as in v1. | v1 provenance | R1 O-9 | adopt |
+| OV-27 | A§5:140–141: `public/data/cartoon-<id>.json` | v1's snake_case names. Lazy files: `similarity_636.json`, `ext_timeline.json`, `length_by_pool.json`. | D13 | T5 A6.3 | adopt |
+| OV-28 | A§5:144–145: the manifest has the git commit | V1 is not a git repository, so the manifest has the SHA-256 of every input plus `notebook_sha256`. No timestamps. | T5 | T5 A6.4 | adopt |
+
+## D. Fonts, accessibility and testing
+
+| ID | AGENTS rule | v2 decision | Authority | From | Status |
+|---|---|---|---|---|---|
+| OV-29 | A§7:316–319: import `opsz.css` / `opsz-italic.css`; A§10:519: two families, Latin subset | Three files, declared by hand with `@font-face` pointing into Fontsource's `files/`: Inter latin opsz, **Inter greek opsz** (so ρ in v1 copy renders in Inter) and Newsreader latin opsz italic. Inter is preloaded. Still two families. | D7 (v1 text exact; 256-file cap) | T1 §0.5, T4 §3 | adopt |
+| OV-30 | A§9:470, A§10:513: targets ≥24 px | Buttons and pills ≥44×44 px (v1 rule). Chart hit areas ≥24 px. | D12 | R5 G5 | tighten |
+| OV-31 | A§11:538–542: Playwright screenshots | v1's CDP runner (`design/test/check.sh` + `run_chrome.mjs`, with T5's patch): `WxH` runs, `:rm`, the four theme states, `:nojs`, and the hidden-text probe, served under a sub-path. No Playwright and no browser download. **Look at the PNGs.** | D14 | T5 B1 | adopt |
+| OV-32 | A§10:522: Lighthouse targets | No Lighthouse install (D14). The binding automated proxies are R5 items 20 and 23 (CDP LCP/CLS/INP proxy). Lighthouse runs only by hand in Chrome DevTools, if at all. | D14 | R5 item 24 | adopt |
+
+## E. Resolved at the start of Phase 3 (were pending at G1)
+
+| ID | AGENTS rule | v2 decision | Authority | From | Status |
+|---|---|---|---|---|---|
+| OV-33 | A§7:266: sticky local nav | The nav is sticky only from 900 px, as in v1 (W3_G2 I15). Below 900 px it sits in normal flow. `--nav-h` is the bar height (56 px); `--nav-offset` is the sticky offset (0 below 900 px, `--nav-h` above) and feeds `scroll-padding-top` and the sticky stage tops. | D9a | I2 I-2, I3 I-1 | adopt |
+| OV-34 | A§3:69–73, A§11:563: approved D3 modules, `@types/d3-*`, Prettier | Installed locally in `website/` (approved packages, not an override): `d3-array`, `d3-shape`, `d3-format`, `@types/d3-{scale,array,shape,format}`, `prettier` + `prettier-plugin-astro` + `prettier-plugin-svelte` (`.prettierrc.json`). `d3-delaunay` is **not** installed: hit tests use R5 G5's linear nearest-point search within 24 px (≤600 points). | D19 | I2 I-3 | clarify |
+| OV-35 | A§4:91, A§11:558–559: `website/README.md` | Written: Node from `.nvmrc`, `npm ci`, the export note from OV-24, build, artifact packaging, tests. | D13a | I2 | clarify |
+
+## G. Added in Phase 3 (B1)
+
+| ID | AGENTS rule | v2 decision | Authority | From | Status |
+|---|---|---|---|---|---|
+| OV-36 | A§7:330 chart text ≥12 px | Chart and label text ≥13 px (v1 rule), `--text-chart: 0.8125rem`. Meaningful SVG labels live in HTML, because SVG text shrinks with `viewBox`; `svgtext_probe.js` checks the rendered size at 390 px. | D9a, I3 I-5 | I3 | tighten |
+| OV-37 | A§2.1, A§5:135: every number from `facts.json` | Only the 102 fact ids v1 renders (`src/data/fact_index.json`) may be rendered. `src/data/fact_ids.ts` (generated by the export) types them; `fact()` and `lint-digits.mjs` fail on any other id. The other exported facts need I1 sign-off via `COPY_ADDITIONS.md`. | D2a | I1 I1 | tighten |
+| OV-38 | A§8:420–421 lit paragraph "scrubbed colour/opacity"; A§8 count-up | The lit paragraph toggles `[data-on]` per phrase and CSS owns the colour (theme-safe: GSAP cannot tween `var()` colours). The count-up animates an `aria-hidden` ghost; the fact span is never rewritten (R5 G7). Used only in s05 (D17). | D9, D17 | I3 M-8, T4 flag 3 | clarify |
+| OV-39 | A§9:448–451 (D3 computes, Svelte renders; examples assume a `viewBox`) | Plot SVGs carry no `viewBox`: marks use % coordinates in a fixed-height area, paths sit in an inner `0 0 100 100` box with non-scaling strokes, all text (ticks, labels, tooltips) is HTML, bars and columns are HTML. Fixes SVG text shrinking by construction. | X1 §5.1, I3 I-5 | X1 | clarify |
+| OV-40 | A§7:273–274 footnotes: superscript numbers to chapter notes | No superscripts. Each scene ends with v1's "Sources for this section (n)" (`Sources.astro`); caveats and method text never move there (D1b, I1 I5). | X1 §3.10 | X1 | adopt |
+| OV-41 | A§7:271–272 emphasis paragraphs (body `ink-2`, key phrases `ink`) | Opt-in only (`<Prose lit>`), at most one per chapter, never on a caveat or on s11. Default body is `ink`. | I1 I6, X1 §0.3.7 | X1 | adopt |
+| OV-42 | A§7 secondary text for labels | Badges ("post hoc", "website recomputation", "extension" …) use `ink` text: labels that flag a caveat are not demoted. | D1b | X1 | tighten |
+| OV-43 | A§9:469–473 "everything works with keyboard" | Prose facts are not tab stops (`tabindex=-1`, v1 rule W3_G2 I8). The keyboard path to provenance is each scene's Sources list plus the s12 index `<button>`s. | v1, X1 §4.1 | X1 | adopt |
+| OV-44 | A§8 count-up "tween on enter" | One count-up only (s05 tally), played after "Lock in my guess" / "Skip", not on scroll (`scripts/countup.ts playCountUp`). | D17 | X1 §0.3.8 | tighten |
+| OV-45 | A§2.1 digit rule | Besides `<Fact>`, two lint exemptions: `data-datum` (numbers from export JSON or computed from it at v1's decimals: ticks, vote counts, credits, tooltip values) and `data-nolint` (structural UI digits only). Typed digits elsewhere fail `lint-digits.mjs`. Story strings must be verbatim v1 copy (`lint-story.mjs`). | X1 §0.3.1, §8 | X1, B1 | clarify |
+| OV-46 | A§9:477–493 default figure treatments 02 (exposure dots), 06 (decile curve + "22/22"), 11 (22-week timeline with news events), 12 (two steps) | v1's own figures replace them: s04 spotlight states, s06 four-state similarity chart, s09 vote mix / Magnify / per-contest strips with v1 data only, s10 extension timeline. No hand-written news-event labels. | BRIEF (same story, every v1 interaction), D18 | I2 G3 I-5 | adopt |
+| OV-47 | A§9:482 figure 01 (hero: 636 on a paper card with three captions); A§8 zoom-and-frame from the hero | The page header is type only; 636 is shown large once, in s01, with the zoom-and-frame moment on a dark stage inside a light section. | D17, D21 | I2 G3 I-5 | adopt |
+| OV-48 | A§7:255 a credit line beneath each cartoon | Thumbnails (`CartoonCard size="thumb"`, s09 tiles, s00 summary) carry only "Contest N" in their label; the full credit line ("Contest N · drawing from the NextML caption-contest dataset") appears where the drawing is shown at card size. | D4, X1 §3.8 | I2 G3 I-5 | adopt |
+| OV-49 | A§7:257–260 light/dark rhythm per section (`data-theme="dark"` sections) | Tone is set per block: a scene's head, stage, body and tail each carry `data-tone` (cinema/alt/default), e.g. cinema opener bands over light bodies (s05/s07/s09) and s11's cinema board with a light tail. | D11, D21, X1 §0.3.4 | I2 G3 I-5 | adopt |
+| OV-50 | A§8:371–372 scrollytelling: text steps scroll over a sticky graphic | s09 and s10 (WideScrolly): the figure needs the full wide measure, so the step triggers are hidden markers and each step's verbatim v1 text is cloned into the stage caption; the steps stay in the DOM for no-JS, reduced motion and screen readers, and every state stays reachable by a button. | D22, X3 | I2 G3 I-5 | adopt |
+| OV-51 | A§8:428 horizontal track: sticky `translateX` on desktop, scroll-snap on mobile | The s09 tile row is a native horizontal scroller at every width, with Previous/Next buttons and arrow keys. | D9b | R4 A9, I2 G3 I-5 | adopt |
+
+## F. Considered and NOT overrides (do not record)
+
+- **R4 A9, native horizontal scroll on all widths.** Rejected by D9 at G1, then adopted for the s09 tile row by D9b: now OV-51.
+- **T4/R5, Newsreader wght-only file (64.5 KB).** Not adopted (D7 keeps opsz). It would need an override if adopted later.
+- **T4, preloading Newsreader.** Optional. AGENTS names only Inter. Record it only if it is done.
+- **T4, vote ramp starting at ramp-5.** Within AGENTS ("no lighter than").
+- **D9/T3, the lit paragraph animates colour, not opacity.** Within AGENTS (A§8:421 allows either).
+- **R5 G1, the `no-js`/`js` class swap set by an inline head script.** Compatible with A§8:386–387: answers are hidden only once JS has run.
+- **R1, footnote superscript digits.** Handled by the digit-lint whitelist, not an override.

@@ -1,0 +1,5 @@
+<!DOCTYPE html><html><head><link rel="icon" href="data:,"><meta charset="utf-8"><title>parent</title>
+<style>html,body{margin:0;height:100%;overflow:hidden}header{height:80px;background:#222;color:#fff}iframe{display:block;border:0;width:100%;height:calc(100vh - 80px)}</style></head>
+<body><header>viewer chrome (parent, other origin)</header>
+<script>const q=new URLSearchParams(location.search);const f=document.createElement('iframe');f.setAttribute('sandbox',q.get('sandbox'));f.src=q.get('src');document.body.appendChild(f);</script>
+</body></html>

@@ -1,0 +1,60 @@
+---
+// The story page (owner: B1). One import per scene, in v1 order (D1). Builders edit only their own
+// src/sections/SNN*.astro file (NOTES.md "File ownership"). The nav, footer and popover live in Base.astro.
+import Base from '../layouts/Base.astro';
+import { processAllDrawings } from '../utils/cartoons';
+import S00HookGame from '../sections/S00HookGame.astro';
+import S01Hero636 from '../sections/S01Hero636.astro';
+import S02FourQuestions from '../sections/S02FourQuestions.astro';
+import S03HowContestWorks from '../sections/S03HowContestWorks.astro';
+import S04TrustData from '../sections/S04TrustData.astro';
+import S05KeepShort from '../sections/S05KeepShort.astro';
+import S06BeOriginal from '../sections/S06BeOriginal.astro';
+import S07PolishWording from '../sections/S07PolishWording.astro';
+import S08GameVsModel from '../sections/S08GameVsModel.astro';
+import S09News from '../sections/S09News.astro';
+import S10Extension from '../sections/S10Extension.astro';
+import S11Verdicts from '../sections/S11Verdicts.astro';
+import S12Methods from '../sections/S12Methods.astro';
+
+// Every drawing goes through getImage, so no original JPEG is copied to dist/ (X1 §3.8, D1a).
+await processAllDrawings();
+---
+
+<Base>
+  <!-- page header: cinema, type only (D17, X1 §7.1). The h1 is never split or hidden (LCP). -->
+  <header id="top" class="page-hero" data-tone="cinema">
+    <div class="wrap">
+      <h1 class="hero-title">What makes a caption win?</h1>
+      <p class="page-hero__dek">Four pieces of advice every caption contestant hears, tested on the crowd's own votes.</p>
+      <p class="page-hero__cta">
+        <a class="btn" href="#s00"
+          >Play: which caption did the crowd prefer?
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"
+            ><path
+              d="M8 2v11M3.5 8.5 8 13l4.5-4.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path></svg
+          ></a
+        >
+      </p>
+    </div>
+  </header>
+
+  <S00HookGame />
+  <S01Hero636 />
+  <S02FourQuestions />
+  <S03HowContestWorks />
+  <S04TrustData />
+  <S05KeepShort />
+  <S06BeOriginal />
+  <S07PolishWording />
+  <S08GameVsModel />
+  <S09News />
+  <S10Extension />
+  <S11Verdicts />
+  <S12Methods />
+</Base>

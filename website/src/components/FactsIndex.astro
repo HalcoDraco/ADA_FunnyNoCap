@@ -1,0 +1,27 @@
+---
+// s12 "Every number on this page" (v1 build.py facts_table). The ONE provenance source: the popover reads
+// label/caveat/source/locator/branch from row #f-<id> (v1 prov()). Facts are <button>s here (tab stops).
+import facts from '../data/facts.json';
+import index from '../data/fact_index.json';
+import { SCENE_LABELS } from '../utils/chapters';
+const F = facts as Record<string, any>;
+const rows = (index as { id: string; scenes: string[] }[]).filter((r) => F[r.id]);
+---
+<details id="s12-index" class="disclosure" data-nolint>
+  <summary>Every number on this page</summary>
+  <div class="scroll" data-lenis-prevent tabindex="0" role="region" aria-label="Every number on this page">
+    <table class="data-table">
+      <caption class="sr-only">Every number on this page with its source</caption>
+      <thead><tr><th scope="col">Number</th><th scope="col">What it is</th><th scope="col">Source and location</th><th scope="col">Branch</th><th scope="col">Status</th><th scope="col">Used in</th></tr></thead>
+      <tbody>{rows.map(({ id, scenes }) => { const f = F[id]; return (
+        <tr id={`f-${id}`}>
+          <td><button type="button" class="fact" data-fact={id} aria-expanded="false">{f.display}</button></td>
+          <td><span class="fl">{f.label}</span>{f.caveat && <><br /><small class="fc">Caveat: {f.caveat}</small></>}</td>
+          <td><span class="fs">{f.source_file}</span><br /><small class="fw">{f.locator}</small></td>
+          <td><small class="fb">{f.branch}</small></td>
+          <td>{f.post_hoc && <span class="badge badge--ph">post hoc</span>}</td>
+          <td>{scenes.filter((s) => s !== 'base').map((s) => SCENE_LABELS[s] ?? s).join(', ') || 'page header'}</td>
+        </tr>); })}</tbody>
+    </table>
+  </div>
+</details>

@@ -1,0 +1,132 @@
+---
+// s04 · Can you trust this data? (B3). Spec: V1/v2/plan/X2_scenes_s00_s06.md card s04; D21 light; D22 main figure.
+// Copy verbatim from V1 story.md Scene 4 (guess, three v1 steps, caveat, bridge). No reader state (v1: the guess is local).
+import Section from '../components/Section.astro';
+import SplitHeadline from '../components/SplitHeadline.astro';
+import StoryText from '../components/StoryText.astro';
+import Figure from '../components/Figure.astro';
+import StickyScene from '../components/StickyScene.astro';
+import Step from '../components/Step.astro';
+import Caveat from '../components/Caveat.astro';
+import Bridge from '../components/Bridge.astro';
+import Sources from '../components/Sources.astro';
+import ExposureChart from '../charts/s04/ExposureChart.svelte';
+import exposure from '../data/exposure_two_contests.json';
+import { readExport } from '../utils/exports';
+import { factPairs } from '../utils/facts';
+import { num } from '../utils/format';
+
+type P = { image_id: number; cohort: string; exposure_rho: number };
+const pools = readExport<{ pools: P[] }>('length_by_pool').pools;
+const pU = pools.filter((p) => p.cohort === 'approx_uniform');
+const pA = pools.filter((p) => p.cohort === 'uneven');
+const others = pools.filter((p) => p.cohort !== 'approx_uniform' && p.cohort !== 'uneven');
+const p540 = others[0];
+const p636 = pools.find((p) => p.image_id === 636);
+const p855 = pools.find((p) => String(p.image_id) === String(exposure.adaptive.file));
+if (!p540 || !p636 || !p855) throw new Error('[s04] missing contest 540, 636 or the uneven example in length_by_pool');
+
+// v1 histogram: 20 bins of 0.05, even and uneven counted separately
+const NB = 20;
+const bin = (v: number) => Math.max(0, Math.min(NB - 1, Math.floor(v / 0.05 + 1e-9)));
+const cu = Array(NB).fill(0), ca = Array(NB).fill(0);
+pU.forEach((p) => cu[bin(p.exposure_rho)]++);
+pA.forEach((p) => ca[bin(p.exposure_rho)]++);
+
+// island props: points sorted by mean rating (v1 pairs the two samples by rating rank so dots glide)
+const r3 = (x: number) => Math.round(x * 1000) / 1000;
+const side = (s: typeof exposure.uniform) => ({
+  pts: s.points.map((q) => [q[0], r3(q[1])] as [number, number]).sort((a, b) => a[1] - b[1]),
+  sampled: s.sampled, n: s.n_captions, min: s.min_votes, max: s.max_votes, median: s.median_votes, rho: s.rho,
+  file: String(s.file).split('_')[0],
+});
+const hist = { cu, ca, nU: pU.length, nA: pA.length, r636: p636.exposure_rho, r855: p855.exposure_rho, r540: p540.exposure_rho, c540: p540.image_id };
+
+// table view: v1's screen-reader twin sentence is the caption (I1 G2 M6); every state is in it
+const med = (a: number[]) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const rU = pU.map((p) => p.exposure_rho), rA = pA.map((p) => p.exposure_rho);
+const grp = [
+  { name: 'Even exposure', n: pU.length, lo: num(Math.min(...rU), 2), md: num(med(rU), 2), hi: num(Math.max(...rU), 2) },
+  { name: 'Uneven exposure', n: pA.length, lo: num(Math.min(...rA), 2), md: num(med(rA), 2), hi: num(Math.max(...rA), 2) },
+];
+const ex = [
+  { c: '636', s: exposure.uniform, k: 'even' }, { c: String(exposure.adaptive.file), s: exposure.adaptive, k: 'uneven' },
+];
+const ids = ['a2_uniform_pools', 'a1_window', 'a2_rho_uniform', 'a2_uneven_pools', 'a2_rho_uneven', 'a2_uniform_captions', 'a2_uniform_ratings'] as const;
+---
+
+<Section id="s04" chapter="contest">
+  <Fragment slot="head">
+    <SplitHeadline id="s04-title" text="In most contests the voting software plays favourites, || so the main tests use the {{a2_uniform_pools}} contests where exposure was about even." size="title" rest="full" />
+  </Fragment>
+
+  <div class="s04-guess js-only" role="group" aria-labelledby="s04-guess-q">
+    <p class="lead" id="s04-guess-q"><StoryText text="Guess first: do captions shown more often get higher ratings?" /></p>
+    <div class="s04-guess__row">
+      <button class="pill" type="button" data-guess="No link" aria-pressed="false">No link</button>
+      <button class="pill" type="button" data-guess="A little" aria-pressed="false">A little</button>
+      <button class="pill" type="button" data-guess="Strongly" aria-pressed="false">Strongly</button>
+      <a class="linkish" href="#s04-fig">Skip the guess</a>
+    </div>
+    <p class="s04-guess__out" id="s04-guess-out" aria-live="polite"></p>
+  </div>
+
+  <StickyScene id="s04-scrolly" sceneH="260svh">
+    <Figure id="s04-fig" main slot="stage">
+      <ExposureChart client:near even={side(exposure.uniform)} uneven={side(exposure.adaptive)} hist={hist} f={factPairs(['a2_rho_uniform', 'a2_rho_uneven'])} />
+      <Fragment slot="table">
+        <table class="data-table">
+          <caption>Data behind the chart. Even contests (<span data-datum>{pU.length}</span>): exposure–rating correlation from <span data-datum>{grp[0].lo}</span> to <span data-datum>{grp[0].hi}</span>, median <span data-datum>{grp[0].md}</span>. Uneven contests (<span data-datum>{pA.length}</span>): from <span data-datum>{grp[1].lo}</span> to <span data-datum>{grp[1].hi}</span>, median <span data-datum>{grp[1].md}</span>. Contest <span data-datum>{p540.image_id}</span>, random allocation, sanity check only: <span data-datum>{num(p540.exposure_rho, 3)}</span>. Per-pool values: website recomputation from the raw files with the project code; it reproduces the medians <span data-datum>{grp[0].md}</span> and <span data-datum>{grp[1].md}</span>.</caption>
+          <thead><tr><th scope="col">Group</th><th scope="col" class="num">Contests</th><th scope="col" class="num">Lowest</th><th scope="col" class="num">Median</th><th scope="col" class="num">Highest correlation</th></tr></thead>
+          <tbody>
+            {grp.map((g) => <tr><th scope="row">{g.name}</th><td class="num"><span data-datum>{g.n}</span></td><td class="num"><span data-datum>{g.lo}</span></td><td class="num"><span data-datum>{g.md}</span></td><td class="num"><span data-datum>{g.hi}</span></td></tr>)}
+            <tr><th scope="row">contest <span data-datum>{p540.image_id}</span> (random allocation): sanity check only</th><td class="num"><span data-datum>{others.length}</span></td><td class="num">–</td><td class="num"><span data-datum>{num(p540.exposure_rho, 3)}</span></td><td class="num">–</td></tr>
+          </tbody>
+        </table>
+        <table class="data-table">
+          <thead><tr><th scope="col">Contest</th><th scope="col" class="num">Captions sampled</th><th scope="col" class="num">Correlation</th></tr></thead>
+          <tbody>
+            {ex.map((e) => <tr><th scope="row">Contest <span data-datum>{e.c}</span>, {e.k} exposure</th><td class="num"><span data-datum>{e.s.sampled}</span> of <span data-datum>{num(e.s.n_captions)}</span></td><td class="num"><span data-datum>{num(e.s.rho, 2)}</span></td></tr>)}
+          </tbody>
+        </table>
+      </Fragment>
+    </Figure>
+    <Step index={0}><p><StoryText text="In {{a2_uniform_pools}} contests from {{a1_window}}, every caption was shown about equally often, and exposure says almost nothing about rating: the typical correlation is {{a2_rho_uniform}}." /></p></Step>
+    <Step index={1}><p><StoryText text="In the other {{a2_uneven_pools}}, the software showed promising captions more often, and the correlation jumps to {{a2_rho_uneven}}: vote counts there partly reflect early luck." /></p></Step>
+    <Step index={2}><p><StoryText text="So the {{a2_uniform_pools}} even contests ({{a2_uniform_captions}} captions, {{a2_uniform_ratings}} ratings) carry the main results; the uneven ones are a separate replication, never pooled with them in rating comparisons. One random-allocation contest serves only as a sanity check." /></p></Step>
+  </StickyScene>
+
+  <Caveat text="Even in these contests the source files do not document random assignment, so we call them 'approximately uniform', and every result on this page is an association." />
+  <Bridge text="So, with a fair test in hand, we began with the simplest advice: keep it short." />
+  <Sources slot="sources" ids={[...ids]} />
+</Section>
+
+<script>
+  // v1 s04 guess: no reader state; the answer depends on the contest (v1 strings).
+  const root = document.getElementById('s04');
+  const out = root?.querySelector<HTMLElement>('#s04-guess-out');
+  const btns = Array.from(root?.querySelectorAll<HTMLButtonElement>('[data-guess]') ?? []);
+  for (const b of btns)
+    b.addEventListener('click', () => {
+      btns.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      if (!out) return;
+      const you = document.createElement('b');
+      you.textContent = `You said: ${b.dataset.guess}. `;
+      out.replaceChildren(you, 'It depends on the contest: almost no link where every caption was shown equally, a strong one where the software picked favourites. Compare the two below.');
+    });
+</script>
+
+<style>
+  .s04-guess { display: grid; gap: 0.9rem; max-width: var(--measure); }
+  .s04-guess__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.75rem; }
+  .s04-guess__out { min-height: 1.55em; font-weight: 500; }
+  .s04-guess__out :global(b) { font-weight: 650; }
+  .data-table + .data-table { margin-top: 1.25rem; }
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-frame=autosized]) #s04-scrolly) { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  }
+  /* the island sets [data-cap] on the scene: outside the full scrolly variant its caption replaces the steps (v1) */
+  @media (max-width: 1023.98px), (prefers-reduced-motion: reduce) {
+    :global(#s04-scrolly[data-cap] .scrolly__steps) { display: none; }
+  }
+</style>

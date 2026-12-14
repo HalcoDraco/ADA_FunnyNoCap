@@ -1,0 +1,8 @@
+---
+// Stand-alone table view (outside a Figure). Same markup as Figure's table slot (R5 G8).
+interface Props { label?: string; region: string }
+const { label = 'Show the numbers as a table', region } = Astro.props;
+---
+<details class="table-view"><summary>{label}</summary>
+  <div class="scroll" data-lenis-prevent tabindex="0" role="region" aria-label={region}><slot /></div>
+</details>

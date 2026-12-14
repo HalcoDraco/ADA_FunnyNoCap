@@ -1,0 +1,18 @@
+---
+// D1 / D1b headline. `text` = the story.md headline VERBATIM, with ONE split marker " || " where the
+// large part ends. Removing the marker must give the story.md line exactly (story lint).
+//   size  : 'display' (lead Display, rest Title) | 'title' (lead Title, rest Lead-size, for > 14 words)
+//   rest  : 'soft' (ink-2, pure elaboration) | 'full' (ink; REQUIRED when the rest holds a qualifier,
+//           baseline, hedge, "(post hoc)", "(extension)" or scope: D1b)
+// No marker = whole headline at `size` (h-lead only).
+import StoryText from './StoryText.astro';
+interface Props { id: string; text: string; size?: 'display' | 'title'; rest?: 'soft' | 'full'; level?: 'h1' | 'h2' }
+const { id, text, size = 'display', rest = 'soft', level = 'h2' } = Astro.props;
+const [lead, tail] = text.split(' || ');
+if (text.split(' || ').length > 2) throw new Error(`[SplitHeadline] ${id}: more than one split marker`);
+const Tag = level;
+const hasFact = text.includes('{{');   // D9: SplitText never on .fact; those headlines get the rise-in
+---
+<Tag id={id} class:list={['headline', `headline--${size}`, { 'headline--whole': !tail }]} data-split-headline data-split={hasFact ? undefined : ''} data-reveal={hasFact ? '' : undefined}>
+  <span class="h-lead"><StoryText text={lead} /></span>{tail && ' '}{tail && <span class="h-rest" data-rest={rest}><StoryText text={tail} /></span>}
+</Tag>

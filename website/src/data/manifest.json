@@ -1,0 +1,63 @@
+{
+  "build_time": [
+    "cartoon_636.json",
+    "ch3_checks.json",
+    "ch3_split.json",
+    "ch3_weekly.json",
+    "drawings.json",
+    "exposure_two_contests.json",
+    "ext_finalists.json",
+    "ext_split_by_regime.json",
+    "fact_ids.ts",
+    "fact_index.json",
+    "facts.json",
+    "families_examples.json",
+    "game_pairs.json",
+    "rho_by_pool.json",
+    "wording_coefs.json",
+    "wording_pairs.json"
+  ],
+  "excluded": {
+    "assets/data/similarity_636.json": "raw captions, unsafe; never read",
+    "ext_lag_profile": "trimmed by v1 but not shipped by any scene"
+  },
+  "execution_summary_sha256": "bc74b5a68c7c87a50226d3f0e89b0afc750783e76b3eb91441e76417d020c224",
+  "generator": "scripts/export_data.py (v1 conversion, no recomputation)",
+  "inputs_sha256": {
+    "assets/data/cartoon_636.json": "e58a7ba82b814e9fe5888c62ea040ed39f416b2bff7436f4273584d907dbcba7",
+    "assets/data/ch3_checks.json": "e2495d2d49b2ec8af6335b332d0f8fdaedb17112827389d7351d4a9ce6e7d557",
+    "assets/data/ch3_split.json": "5a2bc94b2c6c2b83e260ad90a4cefcc674fbc13358e9ed70073e1e79bd95a5af",
+    "assets/data/ch3_weekly.json": "c3a7ccf3e6d0cb3fb0c882516696ae769f837c69040eeff0a05bc6b1828e0997",
+    "assets/data/exposure_two_contests.json": "92d9feb0889ec2e5b4f2d05f4dd0da54ca782a9d996b2d391e0368341e53ba1e",
+    "assets/data/ext_finalists.json": "233e52257f9c7ebe57a50c740df91f81e47c55b3d757661c417fa2a8d3854405",
+    "assets/data/ext_lag_profile.json": "44398132e5e7864011cff09c779f69fd4cd0f61435ae1f555b1c80e7b6097d86",
+    "assets/data/ext_split_by_regime.json": "270acd8a0efbbd375633d75a849a30b156707e0ecb22e76ae899e338568caf92",
+    "assets/data/ext_timeline.json": "ab86c902479d71b3dbf90a57111b888a6ea5f3e386b85d2894fc95db07490d2c",
+    "assets/data/families_examples.json": "16ff112483b9df120f5913cdf2d2348bf304e86a1e039008093d2d49b27a7b69",
+    "assets/data/game_pairs.json": "cc62dbb50a6eb71a49d3c241abba7c33b74595aa21325c25e5714429a6ef5021",
+    "assets/data/length_by_pool.json": "589e874d934f6205d852e637082534b23a0beb0d559eef6929ddececd33e4486",
+    "assets/data/rho_by_pool.json": "d8245e84b61952281d6a56bc6f2525c6cc2aea8d68cef0ed8b66ad7f6dfbd09c",
+    "assets/data/similarity_636_safe.json": "0be6cd9820422f628e4be762e0aa29fbbdbc951f1f05db55c244be4f067691b1",
+    "assets/data/wording_coefs.json": "252b0c422164c847fa4da6fa3e74294a107977dd9800500e50c9598b7e79a7ce",
+    "assets/data/wording_pairs.json": "3032b161c449234b919467a9044d7f4567f252408707815c8a384d110addc073",
+    "assets/img/descriptions.json": "e8563e1af4211dcd7f9e073a4e1e9e03ae01ea590ff5e9d7c0049b62dbe7111a",
+    "facts.json": "a40dd559d17f8a792fc6f4fc4c23f6bf03184fc4638af09369d59b36d189b708",
+    "site/tools/trim_data.py": "96287106246bfd561631409c312cb6165bfdab9c752404b921b6550d9565fda1",
+    "story.md": "c161374a83275df0d5cf8286b2416ca15663da1874fab8018ed8dfdec6aa1a71"
+  },
+  "lazy": [
+    "ext_timeline.json",
+    "length_by_pool.json",
+    "similarity_636.json"
+  ],
+  "notebook_sha256": "9af16c022dbd134815b0ebcae7923d99f17e06c69951322b6434aa5a0e0d1f9b",
+  "rows": {
+    "drawings": 24,
+    "ext_timeline.contests": 378,
+    "facts": 134,
+    "length_by_pool.pools": 382,
+    "rho_by_pool.pools": 382,
+    "similarity_636.allowlisted": 60,
+    "similarity_636.points": 600
+  }
+}

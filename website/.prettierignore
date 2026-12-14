@@ -1,0 +1,6 @@
+dist
+node_modules
+.astro
+src/data
+public/data
+package-lock.json

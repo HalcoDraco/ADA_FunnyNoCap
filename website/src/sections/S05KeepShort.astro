@@ -1,0 +1,85 @@
+---
+// s05 · Advice one: keep it short (B3). Spec: V1/v2/plan/X2_scenes_s00_s06.md card s05; D17 hero moment
+// "381 pools fall into place"; D21 tone (cinema opener band, light body); D22 main figure; D23 readout numbers.
+// Copy verbatim from V1 story.md Scene 5 (v1 order: guess, panel, then body, caveat, bridge).
+import Section from '../components/Section.astro';
+import SplitHeadline from '../components/SplitHeadline.astro';
+import StoryText from '../components/StoryText.astro';
+import Figure from '../components/Figure.astro';
+import Prose from '../components/Prose.astro';
+import Caveat from '../components/Caveat.astro';
+import Bridge from '../components/Bridge.astro';
+import Sources from '../components/Sources.astro';
+import LengthStrip from '../charts/s05/LengthStrip.svelte';
+import { readExport } from '../utils/exports';
+import { fact, factPairs } from '../utils/facts';
+import { cartoonProps, drawing } from '../utils/cartoons';
+import drawings from '../data/drawings.json';
+import { num } from '../utils/format';
+
+type P = { image_id: number; cohort: string; in_381_count: boolean; longest_z: number; shortest_z: number; n_captions: number };
+const lbp = readExport<{ pools: P[]; summary: any }>('length_by_pool');
+const all = lbp.pools;
+const pools = all.filter((p) => p.in_381_count).sort((a, b) => a.image_id - b.image_id);
+const excluded = all.filter((p) => !p.in_381_count);
+const N = pools.length;
+const below = (k: 'longest_z' | 'shortest_z', ps = pools) => ps.filter((p) => p[k] < 0).length;
+
+// I1 G2 M5: the computed counter must equal the facts (and the summary v1 printed)
+if (N !== fact('a2_course_pools').value) throw new Error(`[s05] ${N} pools, fact a2_course_pools says ${fact('a2_course_pools').value}`);
+if (below('longest_z') !== fact('a2_longest_below_avg').value || below('longest_z') !== lbp.summary.longest_below_zero)
+  throw new Error(`[s05] counter ${below('longest_z')} != fact a2_longest_below_avg ${fact('a2_longest_below_avg').value}`);
+if (excluded.length !== 1) throw new Error('[s05] expected exactly one pool outside the count (contest 540)');
+
+// thumbnails + official contest numbers for the uniform pools (the only pools with a drawing; D4, I1 G2-I4)
+const D = drawings as Record<string, { official_contest: number; uniform: boolean }>;
+const thumbs: Record<string, { src: string; srcset?: string; width: number; height: number; alt: string; official: number }> = {};
+for (const p of pools) {
+  if (p.cohort !== 'approx_uniform') continue;
+  const c = await cartoonProps(p.image_id, 'md');
+  thumbs[p.image_id] = { src: c.src, width: c.width, height: c.height, alt: c.alt, official: drawing(p.image_id).official };
+}
+// G2-I4 build assertion: every offset file (official != file id) is a uniform pool, so the island prints its official number
+for (const [id, d] of Object.entries(D))
+  if (d.official_contest !== Number(id) && pools.some((p) => p.image_id === Number(id)) && !thumbs[id])
+    throw new Error(`[s05] file ${id} (contest ${d.official_contest}) would print its file id`);
+
+const r3 = (x: number) => Math.round(x * 1000) / 1000;
+const props = pools.map((p) => [p.image_id, p.cohort === 'approx_uniform' ? 1 : 0, r3(p.longest_z), r3(p.shortest_z), p.n_captions]) as [number, 0 | 1, number, number, number][];
+
+// table (v1 buildTable): both toggle states in one table
+const sm = lbp.summary;
+const rows = (['approx_uniform', 'uneven'] as const).map((k) => {
+  const ps = pools.filter((p) => p.cohort === k);
+  return { name: k === 'approx_uniform' ? 'Even exposure' : 'Uneven exposure', pools: sm.by_cohort[k].pools, lb: sm.by_cohort[k].longest_below_zero, mz: num(sm.by_cohort[k].mean_longest_z, 2), sb: below('shortest_z', ps) };
+});
+const ids = ['a2_longest_below_avg', 'a2_course_pools', 'a2_c636_longest_z', 'a10_longest_below_uniform', 'a10_longest_below_uneven', 'a2_longest_z_uniform'] as const;
+---
+
+<Section id="s05" chapter="idea" opener kicker="Advice one: keep it short">
+  <Fragment slot="head">
+    <SplitHeadline id="s05-title" text="Long captions rate lower: || the longest tenth sits below its drawing's average in {{a2_longest_below_avg}} of {{a2_course_pools}} pools." rest="full" />
+  </Fragment>
+
+  <Figure id="s05-fig" main>
+    <LengthStrip client:near={{ margin: 1 }} pools={props} thumbs={thumbs} excluded={excluded[0].image_id} f={factPairs(['a2_longest_below_avg', 'a2_course_pools'])}>
+      <label class="s05-q" for="s05-range"><StoryText text="Guess first: in how many of the {{a2_course_pools}} pools do the longest captions score below average? Drag the slider." /></label>
+    </LengthStrip>
+    <table slot="table" class="data-table">
+      <caption>Pools where the longest and the shortest tenth of captions score below the pool average (per-pool values: website recomputation from the raw files with the project code; it reproduces <span data-datum>{sm.longest_below_zero}</span> of <span data-datum>{sm.pools_in_count}</span>)</caption>
+      <thead><tr><th scope="col">Group</th><th scope="col" class="num">Pools</th><th scope="col" class="num">Longest tenth below average</th><th scope="col" class="num">Mean z of longest tenth</th><th scope="col" class="num">Shortest tenth below average</th></tr></thead>
+      <tbody>
+        {rows.map((r) => <tr><th scope="row">{r.name}</th><td class="num"><span data-datum>{r.pools}</span></td><td class="num"><span data-datum>{r.lb}</span></td><td class="num"><span data-datum>{r.mz}</span></td><td class="num"><span data-datum>{r.sb}</span></td></tr>)}
+      </tbody>
+    </table>
+  </Figure>
+
+  <Prose paras={["On the Reaper drawing, the longest tenth of captions scores {{a2_c636_longest_z}} relative to the drawing's average. Zoom out, and the same happens almost everywhere: the longest tenth falls below its pool's average in {{a2_longest_below_avg}} of {{a2_course_pools}} pools, including {{a10_longest_below_uniform}} even contests and {{a10_longest_below_uneven}} uneven ones. In the even contests the longest group averages {{a2_longest_z_uniform}}. The shortest captions, though, are only about average: rambling tends to go with doing worse, but brevity alone is no guarantee."]} />
+  <Caveat text="We compared different captions, not one caption before and after trimming, so this does not show that cutting words would help." />
+  <Bridge text="Length goes with rating at the long end. Next we looked at the idea itself: does it pay to stand out?" />
+  <Sources slot="sources" ids={[...ids]} />
+</Section>
+
+<style>
+  .s05-q { display: block; font-size: var(--fs-lead); line-height: 1.35; font-weight: 500; max-width: var(--measure); }
+</style>

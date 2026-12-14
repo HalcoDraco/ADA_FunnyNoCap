@@ -1,0 +1,122 @@
+---
+// s12 · Methods, data, team (owner B5). Spec: X3 §6; v1 s12.html. Light, quiet: accordion "How each chapter was
+// tested" (5 native <details>, tags verbatim), credits with exactly v1's two links, team line and AI disclosure
+// verbatim (BRIEF rule 7), caveat, glossary, the provenance index of the 102 facts (FactsIndex, kept from the stub),
+// bridge + "Play the first game again". No repo or notebook links (D18).
+import Section from '../components/Section.astro';
+import SplitHeadline from '../components/SplitHeadline.astro';
+import StoryText from '../components/StoryText.astro';
+import Lead from '../components/Lead.astro';
+import Prose from '../components/Prose.astro';
+import Caveat from '../components/Caveat.astro';
+import Bridge from '../components/Bridge.astro';
+import Sources from '../components/Sources.astro';
+import FactsIndex from '../components/FactsIndex.astro';
+
+const methods = [
+  { name: 'Meet the data', tag: 'results.ipynb §0 Meet the data', text: "Each caption's votes are averaged and compared only with captions for the same drawing. Of {{a2_course_pools}} pools, the {{a2_uniform_pools}} even contests carry the main results, the {{a2_uneven_pools}} uneven ones are a separate replication, and one random-allocation contest is a sanity check." },
+  { name: 'The idea', tag: 'results.ipynb §1 The idea', text: 'For each caption, how close are its nearest neighbours in the same pool, by meaning (MiniLM) and by shared words (TF-IDF)? We correlated that with rating pool by pool, controlling for length and predictability. Image fit is CLIP similarity between drawing and caption.' },
+  { name: 'The wording', tag: 'results.ipynb §2 The wording', text: 'Similar captions form provisional joke families ({{a4_review_same_punchline}} of {{a4_review_families}} audited share a punchline). Inside families, {{a5_n_features}} wording features were fitted together, checked at stricter and looser cuts. A model trained on other drawings then picked the better caption of a pair on unseen drawings.' },
+  { name: 'The news', tag: 'results.ipynb §3 The outside world', text: 'A frozen list of {{a7_lexicon_topics}} Wikipedia topics tags news captions, which are compared with plain captions of the same drawing on rating and, at equal rating, on extreme votes, then checked with vote halves, simulated null contests, leave-outs, a stricter list and a placebo.' },
+  { name: 'The extension', tag: 'Extension notebook (zhiqian_ch3_extension.ipynb)', text: 'The same comparison over {{a8_n_contests}} contests, with {{a8_lex_topics}} dated topics and voting regimes tracked separately. Its {{a8_q4_checks_passed}} checks were fixed in advance; later additions, such as removing COVID jokes, are labelled post hoc.' },
+];
+const glossary = [
+  { dt: 'z within drawing', dd: "How far a caption's average rating sits above or below the other captions for the same drawing, in units of that drawing's usual spread (shown as SD). Zero means exactly average; negative means below it." },
+  { dt: 'pp (percentage points)', dd: "The plain difference between two percentages. When news captions get {{a7_matched_topical_somewhat_funny}} 'somewhat funny' votes and plain ones {{a7_matched_plain_somewhat_funny}}, the difference is {{a7_extreme_gap_pp}}." },
+  { dt: 'ρ (rho)', dd: 'A rank correlation: zero means no link, one a perfect match in rank order, negative values opposite directions. We report the typical ρ across drawings.' },
+  { dt: 'Likely range', dd: 'A conventional confidence interval: the range of values compatible with the data, given how much results vary across drawings or contests.' },
+  { dt: 'Post hoc', dd: 'An analysis added after we had seen the results. Treat it as a lead, not a finding.' },
+];
+---
+
+<Section id="s12" chapter="methods" kicker="Methods, data and team">
+  <Fragment slot="head">
+    <SplitHeadline id="s12-title" text="How we did it, who did it, || and where to check every number." rest="soft" />
+    <Lead class="s12-lede" text="Tap any number on this page to see its source file and location. Here is how each chapter was tested." />
+  </Fragment>
+
+  <div class="s12-acc">
+    <h3 class="s12-h3">How each chapter was tested</h3>
+    {methods.map((m) => (
+      <details class="s12-det">
+        <summary><span class="s12-det__name">{m.name}</span> <span class="s12-tag" data-nolint>{m.tag}</span></summary>
+        <Prose paras={[m.text]} />
+      </details>
+    ))}
+  </div>
+
+  <div class="s12-credits">
+    <section class="tile s12-block" aria-labelledby="s12-data">
+      <h3 id="s12-data" class="s12-h4">Data credits</h3>
+      <p>Crowd ratings: NEXT/NextML data from The New Yorker Cartoon Caption Contest. Scene descriptions: Hessel et al. (2023). News topics and attention: Wikipedia Current events and pageviews. Drawings shown are contest drawings from the NextML dataset.</p>
+      <ul class="s12-links">
+        <li><a href="https://arxiv.org/abs/2406.10522">The NextML caption-contest dataset paper (arXiv)</a></li>
+        <li><a href="https://aclanthology.org/2023.acl-long.41/">Hessel et al., caption-contest annotations (ACL Anthology)</a></li>
+      </ul>
+    </section>
+    <section class="tile s12-block" aria-labelledby="s12-team">
+      <h3 id="s12-team" class="s12-h4">Team</h3>
+      <p class="s12-team">Roger Baiges, Pablo, Nathan, Zhihao Chen, Zhiqian Zhou.</p>
+      <h3 id="s12-code" class="s12-h4">Code</h3>
+      <p>Code and full analysis: results.ipynb in the project repository.</p>
+    </section>
+    <section class="tile s12-block" aria-labelledby="s12-ai">
+      <h3 id="s12-ai" class="s12-h4">AI disclosure</h3>
+      <p>LLMs assisted with debugging, presentation, and code refinement. The authors take responsibility for the final work.</p>
+    </section>
+  </div>
+
+  <Caveat text="Frozen pretrained models may have seen public captions, and all results are associations in past contests." />
+
+  <div class="s12-acc">
+    <details class="s12-det">
+      <summary><span class="s12-det__name">How to read the numbers</span></summary>
+      <dl class="s12-gloss">
+        {glossary.map((g) => <><dt>{g.dt}</dt><dd><StoryText text={g.dd} /></dd></>)}
+      </dl>
+    </details>
+  </div>
+
+  <div class="s12-index">
+    <p class="s12-hint">Each row gives the file and the exact place (notebook cell, table row or JSON key) the number was read from, and the git branch of the project repository. Select a number to open the same card you get from the text.</p>
+    <!-- s12-index: the one provenance source (popover rows, lint cross-check). -->
+    <FactsIndex />
+  </div>
+
+  <Bridge text="Want a rematch? Play the first game again." />
+  <p><a class="btn" href="#s00">Play the first game again <span aria-hidden="true">&#8593;</span></a></p>
+  <Sources slot="sources" ids={['a7_matched_topical_somewhat_funny', 'a7_matched_plain_somewhat_funny', 'a7_extreme_gap_pp', 'a2_uniform_pools', 'a2_uneven_pools', 'a2_course_pools', 'a5_n_features', 'a4_review_same_punchline', 'a4_review_families', 'a7_lexicon_topics', 'a8_n_contests', 'a8_q4_checks_passed', 'a8_lex_topics']} />
+</Section>
+
+<style is:global>
+  #s12 .s12-lede { margin-top: 2rem; }
+  #s12 .s12-acc { max-width: var(--measure); border-top: var(--hairline) solid var(--grid); }
+  #s12 .s12-h3 { font-size: var(--fs-title); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; padding: 1.25rem 0 0.75rem; }
+  #s12 .s12-h4 { font-size: 1.0625rem; font-weight: 600; }
+  #s12 .s12-det { border-bottom: var(--hairline) solid var(--grid); }
+  #s12 .s12-det > summary {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; min-height: var(--target); padding: 0.6rem 0;
+    cursor: pointer; list-style: none; font-weight: 600;
+  }
+  #s12 .s12-det > summary::-webkit-details-marker { display: none; }
+  #s12 .s12-det > summary::before {
+    content: ''; width: 0.5em; height: 0.5em; flex: none; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg); transition: transform var(--dur-hover);
+  }
+  #s12 .s12-det[open] > summary::before { transform: rotate(45deg); }
+  #s12 .s12-det > .prose, #s12 .s12-det > .s12-gloss { padding: 0 0 1.25rem 1.2rem; }
+  #s12 .s12-tag {
+    display: inline-flex; align-items: center; min-height: 24px; padding: 0 0.6em; border-radius: 9999px; border: var(--hairline) solid var(--axis);
+    font: 500 var(--fs-chart)/1.2 var(--ff-sans); color: var(--ink);
+  }
+  #s12 .s12-credits { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (min-width: 768px) { #s12 .s12-credits { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  #s12 .s12-block { display: grid; gap: 0.75rem; font-size: var(--fs-small); line-height: 1.5; }
+  #s12 .s12-block p { color: var(--ink); }
+  #s12 .s12-links { margin: 0; padding-left: 1.1em; display: grid; gap: 0.4rem; }
+  #s12 .s12-gloss { margin: 0; display: grid; gap: 0.35rem; }
+  #s12 .s12-gloss dt { font-weight: 600; margin-top: 0.6rem; }
+  #s12 .s12-gloss dd { margin: 0; }
+  #s12 .s12-index { display: grid; gap: 0.75rem; }
+  #s12 .s12-hint { font-size: var(--fs-small); color: var(--ink); max-width: var(--measure); }
+</style>

@@ -1,0 +1,660 @@
+[
+  {
+    "id": "a6_game_hook_pairs",
+    "scenes": [
+      "s00",
+      "base"
+    ]
+  },
+  {
+    "id": "a10_hero_drawing",
+    "scenes": [
+      "s01"
+    ]
+  },
+  {
+    "id": "a2_c636_captions",
+    "scenes": [
+      "s01",
+      "s03"
+    ]
+  },
+  {
+    "id": "a2_c636_total_ratings",
+    "scenes": [
+      "s01"
+    ]
+  },
+  {
+    "id": "a2_c636_share_not_funny",
+    "scenes": [
+      "s01"
+    ]
+  },
+  {
+    "id": "a2_c636_share_funny",
+    "scenes": [
+      "s01"
+    ]
+  },
+  {
+    "id": "a10_scale",
+    "scenes": [
+      "s01"
+    ]
+  },
+  {
+    "id": "a2_c636_median_mean",
+    "scenes": [
+      "s01"
+    ]
+  },
+  {
+    "id": "a2_c636_best_mean",
+    "scenes": [
+      "s01"
+    ]
+  },
+  {
+    "id": "a2_c636_median_votes",
+    "scenes": [
+      "s03"
+    ]
+  },
+  {
+    "id": "a7_matched_topical_somewhat_funny",
+    "scenes": [
+      "s03",
+      "s09",
+      "s12"
+    ]
+  },
+  {
+    "id": "a7_matched_plain_somewhat_funny",
+    "scenes": [
+      "s03",
+      "s09",
+      "s12"
+    ]
+  },
+  {
+    "id": "a7_extreme_gap_pp",
+    "scenes": [
+      "s03",
+      "s09",
+      "s10",
+      "s12"
+    ]
+  },
+  {
+    "id": "a2_uniform_pools",
+    "scenes": [
+      "s04",
+      "s06",
+      "s09",
+      "s11",
+      "s12"
+    ]
+  },
+  {
+    "id": "a2_rho_uniform",
+    "scenes": [
+      "s04"
+    ]
+  },
+  {
+    "id": "a2_rho_uneven",
+    "scenes": [
+      "s04"
+    ]
+  },
+  {
+    "id": "a1_window",
+    "scenes": [
+      "s04"
+    ]
+  },
+  {
+    "id": "a2_uneven_pools",
+    "scenes": [
+      "s04",
+      "s12"
+    ]
+  },
+  {
+    "id": "a2_uniform_captions",
+    "scenes": [
+      "s04",
+      "s09"
+    ]
+  },
+  {
+    "id": "a2_uniform_ratings",
+    "scenes": [
+      "s04"
+    ]
+  },
+  {
+    "id": "a2_longest_below_avg",
+    "scenes": [
+      "s05",
+      "s11"
+    ]
+  },
+  {
+    "id": "a2_course_pools",
+    "scenes": [
+      "s05",
+      "s11",
+      "s12"
+    ]
+  },
+  {
+    "id": "a2_c636_longest_z",
+    "scenes": [
+      "s05"
+    ]
+  },
+  {
+    "id": "a10_longest_below_uniform",
+    "scenes": [
+      "s05"
+    ]
+  },
+  {
+    "id": "a10_longest_below_uneven",
+    "scenes": [
+      "s05"
+    ]
+  },
+  {
+    "id": "a2_longest_z_uniform",
+    "scenes": [
+      "s05"
+    ]
+  },
+  {
+    "id": "a3_positive_minilm_uniform22",
+    "scenes": [
+      "s06",
+      "s11"
+    ]
+  },
+  {
+    "id": "a3_rho_minilm_uniform22",
+    "scenes": [
+      "s06",
+      "s11"
+    ]
+  },
+  {
+    "id": "a3_rho_minilm_uniform22_fluency_adj",
+    "scenes": [
+      "s06"
+    ]
+  },
+  {
+    "id": "a3_decile_gap_minilm_uniform22",
+    "scenes": [
+      "s06"
+    ]
+  },
+  {
+    "id": "a3_decile_gap_minilm_uniform22_ci_low",
+    "scenes": [
+      "s06"
+    ]
+  },
+  {
+    "id": "a3_decile_gap_minilm_uniform22_ci_high",
+    "scenes": [
+      "s06"
+    ]
+  },
+  {
+    "id": "a3_ph_tfidf_decile_bottom_z_uniform22",
+    "scenes": [
+      "s06"
+    ]
+  },
+  {
+    "id": "a3_ph_tfidf_decile_top_z_uniform22",
+    "scenes": [
+      "s06"
+    ]
+  },
+  {
+    "id": "a10_636_top10_in_bottom_decile",
+    "scenes": [
+      "s06"
+    ]
+  },
+  {
+    "id": "a10_636_top10_n",
+    "scenes": [
+      "s06"
+    ]
+  },
+  {
+    "id": "a10_636_top10_in_top_decile",
+    "scenes": [
+      "s06"
+    ]
+  },
+  {
+    "id": "a4_clip_median_rho",
+    "scenes": [
+      "s06"
+    ]
+  },
+  {
+    "id": "a4_clip_positive_drawings",
+    "scenes": [
+      "s06"
+    ]
+  },
+  {
+    "id": "a4_fam_uniform_main_coverage",
+    "scenes": [
+      "s07"
+    ]
+  },
+  {
+    "id": "a3_icc_main_uniform22",
+    "scenes": [
+      "s07"
+    ]
+  },
+  {
+    "id": "a3_icc_main_uniform22_shuffled",
+    "scenes": [
+      "s07"
+    ]
+  },
+  {
+    "id": "a3_icc_main_uneven359",
+    "scenes": [
+      "s07"
+    ]
+  },
+  {
+    "id": "a5_n_features",
+    "scenes": [
+      "s07",
+      "s12"
+    ]
+  },
+  {
+    "id": "a5_orig_r2",
+    "scenes": [
+      "s07",
+      "s11"
+    ]
+  },
+  {
+    "id": "a5_ext_r2",
+    "scenes": [
+      "s07"
+    ]
+  },
+  {
+    "id": "a5_beta_surprisal_orig",
+    "scenes": [
+      "s07"
+    ]
+  },
+  {
+    "id": "a5_beta_exclamation_orig",
+    "scenes": [
+      "s07"
+    ]
+  },
+  {
+    "id": "a10_badcop_high",
+    "scenes": [
+      "s07"
+    ]
+  },
+  {
+    "id": "a10_badcop_low",
+    "scenes": [
+      "s07"
+    ]
+  },
+  {
+    "id": "a5_excl_pairs_n",
+    "scenes": [
+      "s07"
+    ]
+  },
+  {
+    "id": "a5_excl_pairs_without_higher",
+    "scenes": [
+      "s07"
+    ]
+  },
+  {
+    "id": "a4_review_same_punchline",
+    "scenes": [
+      "s07",
+      "s12"
+    ]
+  },
+  {
+    "id": "a4_review_families",
+    "scenes": [
+      "s07",
+      "s12"
+    ]
+  },
+  {
+    "id": "a6_acc_stylelm_orig",
+    "scenes": [
+      "s08",
+      "s11"
+    ]
+  },
+  {
+    "id": "a6_chance",
+    "scenes": [
+      "s08",
+      "s11"
+    ]
+  },
+  {
+    "id": "a6_pairs_orig",
+    "scenes": [
+      "s08"
+    ]
+  },
+  {
+    "id": "a6_acc_stylelm_orig_ci",
+    "scenes": [
+      "s08"
+    ]
+  },
+  {
+    "id": "a6_acc_tfidf_orig",
+    "scenes": [
+      "s08"
+    ]
+  },
+  {
+    "id": "a6_acc_style_orig",
+    "scenes": [
+      "s08"
+    ]
+  },
+  {
+    "id": "a6_game_vs_gap_range",
+    "scenes": [
+      "s08"
+    ]
+  },
+  {
+    "id": "a6_game_vs_pairs",
+    "scenes": [
+      "s08",
+      "s11",
+      "base"
+    ]
+  },
+  {
+    "id": "a10_game_pairs_unchecked",
+    "scenes": [
+      "s08"
+    ]
+  },
+  {
+    "id": "a7_topical_share",
+    "scenes": [
+      "s09"
+    ]
+  },
+  {
+    "id": "a10_core_years",
+    "scenes": [
+      "s09",
+      "s10"
+    ]
+  },
+  {
+    "id": "a7_rating_gap_sd",
+    "scenes": [
+      "s09"
+    ]
+  },
+  {
+    "id": "a7_rating_gap_ci",
+    "scenes": [
+      "s09"
+    ]
+  },
+  {
+    "id": "a7_rating_above",
+    "scenes": [
+      "s09",
+      "s11"
+    ]
+  },
+  {
+    "id": "a7_extreme_gap_above",
+    "scenes": [
+      "s09",
+      "s11"
+    ]
+  },
+  {
+    "id": "a7_kind_persistent_politics_pp",
+    "scenes": [
+      "s09"
+    ]
+  },
+  {
+    "id": "a7_no_trump_pp",
+    "scenes": [
+      "s09"
+    ]
+  },
+  {
+    "id": "a7_placebo_canon_pp",
+    "scenes": [
+      "s09"
+    ]
+  },
+  {
+    "id": "a10_636_extreme_gap_pp",
+    "scenes": [
+      "s09"
+    ]
+  },
+  {
+    "id": "a10_636_topical_captions",
+    "scenes": [
+      "s09"
+    ]
+  },
+  {
+    "id": "a7_lexicon_topics",
+    "scenes": [
+      "s09",
+      "s12"
+    ]
+  },
+  {
+    "id": "a7_precision",
+    "scenes": [
+      "s09"
+    ]
+  },
+  {
+    "id": "a7_recall",
+    "scenes": [
+      "s09"
+    ]
+  },
+  {
+    "id": "a10_core_recall_floor",
+    "scenes": [
+      "s09",
+      "s11"
+    ]
+  },
+  {
+    "id": "a10_ext_years",
+    "scenes": [
+      "s09",
+      "s10",
+      "s11"
+    ]
+  },
+  {
+    "id": "a8_n_contests",
+    "scenes": [
+      "s10",
+      "s12"
+    ]
+  },
+  {
+    "id": "a8_n_captions",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_q1_mean_rho",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_q1_null_q95",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_q3_all_above",
+    "scenes": [
+      "s10",
+      "s11"
+    ]
+  },
+  {
+    "id": "a8_q3_all",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_q3_anchor",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a1_ch3x_anchor",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_q3_epoch_P3",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_q5_P3_nocovid",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_q4_canon",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_fin_contests",
+    "scenes": [
+      "s10",
+      "s11"
+    ]
+  },
+  {
+    "id": "a10_fin_range",
+    "scenes": [
+      "s10",
+      "s11"
+    ]
+  },
+  {
+    "id": "a8_fin_observed",
+    "scenes": [
+      "s10",
+      "s11"
+    ]
+  },
+  {
+    "id": "a8_fin_expected",
+    "scenes": [
+      "s10",
+      "s11"
+    ]
+  },
+  {
+    "id": "a8_q2_top10_share_topical",
+    "scenes": [
+      "s10",
+      "s11"
+    ]
+  },
+  {
+    "id": "a8_q2_top10_share_plain",
+    "scenes": [
+      "s10",
+      "s11"
+    ]
+  },
+  {
+    "id": "a8_q4_checks_passed",
+    "scenes": [
+      "s10",
+      "s11",
+      "s12"
+    ]
+  },
+  {
+    "id": "a8_fin_nocovid_observed",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_fin_nocovid_expected",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_llm_recall",
+    "scenes": [
+      "s10",
+      "s11"
+    ]
+  },
+  {
+    "id": "a10_shortest_below_uniform",
+    "scenes": [
+      "s11"
+    ]
+  },
+  {
+    "id": "a8_lex_topics",
+    "scenes": [
+      "s12"
+    ]
+  }
+]
