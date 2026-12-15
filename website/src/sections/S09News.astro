@@ -89,7 +89,7 @@ const ICON: Record<string, string> = {
     <!-- I1 I5 / M13: the method text with the recall caveat stays in the scene, closed, directly under the body -->
     <details class="s09-how tile">
       <summary>How we measured this</summary>
-      <Prose paras={["A frozen list of {{a7_lexicon_topics}} topics from Wikipedia's news pages finds the news captions; when it tags one it is right {{a7_precision}} of the time (two people labelling blind). Recall is harder to pin down: no missed reference turned up among the sampled untagged captions, which puts it at {{a7_recall}}, but a small hidden miss rate would allow as low as {{a10_core_recall_floor}}, and the list's rules were fixed on the same sample. Missed allusions count as plain, which blurs the comparison in a direction that depends on which ones are missed."]} />
+      <Prose paras={["A frozen list of {{a7_lexicon_topics}} topics from Wikipedia's news pages finds the news captions; when it tags one it is right {{a7_precision}} of the time (two people labelling blind). Recall is harder to pin down: none of a hundred sampled captions without political, weather or brand words hid a missed reference; if that holds for all such captions, recall is about {{a7_recall}}, but a small hidden miss rate would allow as low as {{a10_core_recall_floor}}. Both figures are somewhat optimistic, because the list's rule fixes were chosen on this same sample. Missed allusions count as plain, which blurs the comparison in a direction that depends on which ones are missed."]} />
     </details>
   </div>
 
@@ -157,7 +157,7 @@ const ICON: Record<string, string> = {
 
     <div class="s09-attn tile">
       <p class="s09-attn__head"><Badge kind="fragile" /> <span>The attention test</span></p>
-      <Prose paras={["Weekly Wikipedia reading tracks caption choice only weakly in this season: the news events pass as a set, fragilely, and no single topic can be shown on its own, with too few contests per topic to tell."]} />
+      <Prose paras={["Weekly Wikipedia reading tracks caption choice only weakly in this season: the news events pass as a set, fragilely, and no single topic can be shown on its own, with too few contests per topic to tell. A non-news control (Amazon) passes too, so the link is only suggestive."]} />
       <details class="s09-attn__more disclosure">
         <summary>The attention checks, one by one</summary>
         <ul>

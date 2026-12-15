@@ -56,7 +56,7 @@ export function initTimeline(root: HTMLElement): void {
     if (say) {
       const w = covidBtn.dataset.with || '', wo = covidBtn.dataset.without || '';
       announce(live, on
-        ? 'COVID captions counted as plain (post hoc for most eras). The COVID era split moves from ' + w + ' to ' + wo + '.'
+        ? 'COVID captions left out (planned for the two COVID eras, post hoc for the others). The COVID era split moves from ' + w + ' to ' + wo + '.'
         : 'COVID captions back in. The COVID era split is ' + w + '.');
     }
   }

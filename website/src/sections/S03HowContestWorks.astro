@@ -34,7 +34,7 @@ const examples = [1, 2, 0].map((i, k) => ({
     <Lead class="s03-lead" text="Voters press 'not funny', 'somewhat funny' or 'funny'; a caption's score is the average. On the Reaper drawing the typical caption collected {{a2_c636_median_votes}} votes, so one extra vote barely moves it." />
   </Fragment>
 
-  <Prose paras={["Try it: vote on three captions, then compare with the crowd. Some drawings are simply funnier, so we only compare a caption with its own drawing's average. \"Yes, we all had the potato salad. Why?\" sits far above; \"The Grim Reaper is not allowed!!!\" far below."]} />
+  <Prose paras={["Try it: vote on three captions, then compare with the crowd. Some drawings are simply funnier, so we only compare a caption with its own drawing's average. \"Yes, we all had the potato salad. Why?\" sits far above; \"The Grim Reaper is not allowed!!!\" far below. The three follow a fixed rule: a higher-, a middle- and a lower-rated caption of four to eighteen words."]} />
 
   <div data-reveal>
     <MiniContest client:near examples={examples} spread={ex[0].mean - ex[2].mean} sd={c636.rating.sd} mean={c636.rating.mean}
@@ -51,11 +51,11 @@ const examples = [1, 2, 0].map((i, k) => ({
       <summary>pp, ρ, likely range and post hoc</summary>
       <dl>
         <dt>pp (percentage points)</dt>
-        <dd><StoryText text="The plain difference between two percentages. When news captions get {{a7_matched_topical_somewhat_funny}} 'somewhat funny' votes and plain ones {{a7_matched_plain_somewhat_funny}}, the difference is {{a7_extreme_gap_pp}}." /></dd>
+        <dd><StoryText text="The plain difference between two percentages. At the same rating, news captions get {{a7_matched_topical_somewhat_funny}} 'somewhat funny' votes and plain ones {{a7_matched_plain_somewhat_funny}}: a difference of {{a7_extreme_gap_pp}}." /></dd>
         <dt>ρ (rho)</dt>
         <dd><StoryText text="A rank correlation: zero means no link, one a perfect match in rank order, negative values opposite directions. We report the typical ρ across drawings." /></dd>
         <dt>Likely range</dt>
-        <dd><StoryText text="A conventional confidence interval: the range of values compatible with the data, given how much results vary across drawings or contests." /></dd>
+        <dd><StoryText text="A conventional confidence interval, sometimes from resampling or simulation: the range of values compatible with the data. It is not widened for the many comparisons on this page." /></dd>
         <dt>Post hoc</dt>
         <dd><StoryText text="An analysis added after we had seen the results. Treat it as a lead, not a finding." /></dd>
       </dl>

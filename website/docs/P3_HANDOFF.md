@@ -27,12 +27,38 @@
   (Zhiqian's `q5_time/summary.md`: "The P3–P4 with/without COVID rows were planned"; `p3_update.py` checks them
   against `covid.csv`). P0–P2, P5–P6, the trend, the overall top-10% and the finalist variants stay post hoc. s10:
   no post hoc badge on the COVID toggle, note and step 3 reworded, era table cells marked "(planned)"/"(post hoc)".
-  The notebook's cell 84 comment (Zhihao's merge) calls the whole column post hoc; Nathan asked Zhiqian and Zhihao to
-  confirm. If they say it was all post hoc, set `PLANNED_NO_COVID = ()` in `p3_update.py` and revert the s10 text.
+  The notebook's cell 84 comment (Zhihao's merge) calls the whole column post hoc. **Resolved 15 Dec: Zhihao confirmed
+  P3/P4 were planned and the other periods post hoc; the notebook comment was a mistake.** The site already matches.
+  Fixed by Nathan on 15 Dec: `results.ipynb` cell 83 ("planned for P3–P4; … other periods … after seeing the results")
+  and the cell 84 comment; cells 75–76 (overall and finalist variants) are post hoc and unchanged. Text-only edit, outputs
+  unchanged, so `reports/execution_summary.json` `notebook_sha256` was updated to the edited file.
   After this change: p3_update, `npm run check` and `npm run build` pass; the `check.sh` browser matrix was not re-run.
-- **Open:** step 6 (re-run the V1/V3 audits), the website AI sentence for the team to confirm, B5 (19/24 interval),
-  the provenance of the `length` stamp (cites the renamed notebook), the D1 answer from the team, the browser matrix
-  re-run, and the team items below.
+- **Step 6 done (15 Dec).** V1 (s00–s06) and V3 (s09–s11) re-run; every finding checked against the notebook
+  before fixing. Fixed:
+  - s00: no head count ("readers send in thousands of captions, and online voting rates them").
+  - s03: rule for the three Reaper examples (cell 4); pp glossary says "at the same rating" (also s12). The matched
+    shares 15.3%/16.7% differ by exactly the extreme gap 1.39 pp; V1's "16.6%" is the notebook's unmatched share, so
+    the numbers stay. The "Likely range" glossary uses the s12 (B10) text.
+  - s04: "plays favourites" → exposure described, not an algorithm (cell 10); uneven files labelled "Pool", not
+    "Contest" (cell 12), also in the s04 chart and the s05 strip.
+  - s06: why the uneven link is smaller (noisier, adaptive ratings, cell 28); "the single random-allocation contest";
+    the TF-IDF claim limited to the course contests (TF-IDF is lower on 540); image fit defined as CLIP scene
+    alignment plus the drawing-635 selection rule (cell 29); "no further gain above the middle" (C2); `p3_fit_*` facts
+    now `post_hoc: true`, matching the badge (C2).
+  - s09: the recall sentence follows cell 58 (none of the 100 "other" captions; rule fixes chosen on the same sample);
+    the attention test adds the Amazon control (cell 60); core gaps at 2 dp from the cell 65 robustness table (1.39,
+    1.77, 1.01, 0.24 pp; cross-checked with `reports/ch3_checks`); `length` stamp re-sourced to
+    `reports/ch3_world_report.md` (+0.014, 22/22; not in the merged notebook).
+  - s10: COVID toggle announcement "left out (planned for the two COVID eras, post hoc for the others)"; the COVID note
+    says "other eras" (P0–P2 are post hoc too).
+  - s11: no "often typos"; the news verdict follows cell 76 ("not higher", not "lower"; the top-10% shortfall comes from
+    COVID captions, post hoc); "What travels" says the language scores' extra edge over style (52.4% vs 52.1%) does not
+    hold up.
+  New strings are in `STORY_P3.md` (42). Checks after the fixes: p3_update `--check`, `npm run check` (0 errors),
+  build (lint-story, lint-digits clean), dist_check PASS, js_budget PASS (157.0 KB gz), `check.sh` matrix PASS (8 runs,
+  0 console errors).
+- **Open:** the website AI sentence for the team to confirm, B5 (19/24 interval),
+  `docs/DECISIONS.md`, and the team items below.
 
 
 The task, from the user:

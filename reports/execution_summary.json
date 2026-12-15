@@ -2,7 +2,7 @@
   "notebook": "results.ipynb",
   "status": "Executed CH0-CH3 analysis (382-pool CH1-2 + 22-pool & 378-contest CH3)",
   "prepared_on": "2026-12-14",
-  "notebook_sha256": "6601d9fa90592e15adfc35141f9fcf1bb68a283d8aa1e31eb3ec214af644bd9b",
+  "notebook_sha256": "310311092f6bd9c385c7d011d85cb0ef1cf94286c1a17cf07fa8a6f58b7ebafb",
   "cells": 92,
   "code_cells": 42,
   "code_cells_executed_for_this_revision": 42,

@@ -507,6 +507,17 @@ new('p3_q3_covid_P3', checked(csv_val(COVID, 'mean', 100, label='COVID vs plain'
     fmt_num(2, ' pp', True), 'Acute COVID period (P3): extra extreme-vote share at equal rating, COVID captions minus plain captions', 'pp',
     caveat='Part of the post hoc COVID check')
 
+# V3 audit #16: the core Chapter 3 gaps showed 1 dp beside 2-dp extension values; the notebook prints 2 dp
+# (cell 65 robustness table), each cross-checked with reports/ch3_checks.
+ROBUST = 'robustness = ch3_results.robustness_table()'
+CH3_SUMMARY, CH3_PLACEBO = 'reports/ch3_checks/summary.csv', 'reports/ch3_checks/placebo/summary.csv'
+for fid, rel, sel, row, was in (
+        ('a7_extreme_gap_pp', CH3_SUMMARY, dict(variant='main', group='topical'), ('Same votes, other checks', 'All 22 drawings'), '1.4 pp'),
+        ('a7_kind_persistent_politics_pp', CH3_SUMMARY, dict(variant='main_by_kind', group='persistent_politics'), ('By kind of topic', 'Persistent politics'), '1.8 pp'),
+        ('a7_no_trump_pp', CH3_SUMMARY, dict(variant='no_trump', group='topical'), ('Other samples', 'Without Trump captions'), '1.0 pp'),
+        ('a7_placebo_canon_pp', CH3_PLACEBO, dict(family='placebo', group='canon'), ('Placebo', 'Evergreen names (myths, fairy tales, classics)'), '0.2 pp')):
+    spec(fid, checked(nb_table(ROBUST, row, 'Gap (pp)'), csv_val(rel, 'mean', 100, check='full', outcome='polar_matched', **sel)), fmt_num(2, ' pp'), was=was)
+
 # Attention: control topics track their views a little too (rigor review B13; notebook cells 72-73)
 Q1 = 'reports/ch3_extension/q1_news/pooled.csv'
 Q1_TABLE = 'q1_rows = {'
@@ -546,6 +557,10 @@ def meta(fid: str, **fields) -> None:
 
 # D1 (Nathan, 15 Dec): P3/P4 without COVID were planned (design doc Q5, covid.csv, q5_time/summary.md); later eras are post hoc.
 meta('a8_q5_P3_nocovid', label='P3 gap without COVID captions (planned check; the same series for later eras is post hoc)', post_hoc=False)
+
+# Rigor review C2: which image-fit groups form "the middle" was chosen after seeing the curve.
+for fid in ('p3_fit_mid_vs_low', 'p3_fit_mid_vs_low_ci', 'p3_fit_high_vs_mid', 'p3_fit_high_vs_mid_ci'):
+    meta(fid, post_hoc=True)
 
 # V2 #2: the P2 review CSV (f532ff1) has `same_joke` and `reviewer` empty in all 24 rows: never judged.
 meta('a10_game_pairs_unchecked', label='Vs-model game pairs from families drawn for the P2 review, which recorded no verdicts (punchlines never checked)')
@@ -682,6 +697,7 @@ def ext_split_by_regime(A: Analysis) -> dict:
     return d
 
 
+WORLD_REPORT = 'reports/ch3_world_report.md'
 POLAR = 'polar = analysis.world_summary(world_scores, ["polar_matched", "polar_adjusted"])'
 
 
@@ -700,6 +716,11 @@ def ch3_checks(A: Analysis) -> dict:
     c.update(label='not clearly above zero', verdict='mixed',
              result=f'{signed(mean, 2, True)} pp (95% CI {signed(low, 2)} to {signed(high, 2)}); above plain in {above}/{n}',
              source=f'{NOTEBOOK} cell {g.cell} table, row "Extreme-vote share · same rating bin / Controls"')
+    # V3 #9: the length stamp cited the renamed Chapter 3 EDA notebook; the merged results.ipynb does not repeat it.
+    ln = by_id['length']
+    if '+0.014, 22/22' not in A.file(WORLD_REPORT).read_text(encoding='utf-8'):
+        raise ValueError(f'{WORLD_REPORT}: length check "+0.014, 22/22" not found')
+    ln['source'] = f'{WORLD_REPORT} · "Length" (+0.014, 22/22)'
     a = by_id['attention_single']
     a.update(label='none shown', verdict='neutral')
     if 'too few contests' not in a.get('caveat', ''):

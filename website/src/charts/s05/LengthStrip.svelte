@@ -55,7 +55,7 @@
   const gv = $derived(guess != null ? guess : !revealed ? draft : null); // the "you" mark
   const p = $derived(pools[sel]);
   const valuetext = $derived(
-    `Contest ${contest(p[0])}, ${p[1] ? 'even' : 'uneven'} exposure${p[0] === 636 ? ' (the Reaper)' : ''}: longest tenth ${num(p[2], 2, { sign: true })} SD, shortest tenth ${num(p[3], 2, { sign: true })} SD, ${num(p[4])} captions.`,
+    `${p[1] ? 'Contest' : 'Pool'} ${contest(p[0])}, ${p[1] ? 'even' : 'uneven'} exposure${p[0] === 636 ? ' (the Reaper)' : ''}: longest tenth ${num(p[2], 2, { sign: true })} SD, shortest tenth ${num(p[3], 2, { sign: true })} SD, ${num(p[4])} captions.`,
   );
 
   onMount(() => {
@@ -157,7 +157,7 @@
 
   function showPool(i: number, say: boolean) {
     sel = Math.max(0, Math.min(N - 1, i));
-    if (say) announce(live, revealed ? valuetext : `Contest ${contest(pools[sel][0])}.`);
+    if (say) announce(live, revealed ? valuetext : `${pools[sel][1] ? 'Contest' : 'Pool'} ${contest(pools[sel][0])}.`);
   }
   function nearest(e: PointerEvent | MouseEvent) {
     const b = area.getBoundingClientRect(), px = e.clientX - b.left, py = e.clientY - b.top;
@@ -280,7 +280,7 @@
       <div class="paper s05-thumb"><img src={t.src} srcset={t.srcset} sizes="96px" width={t.width} height={t.height} alt={t.alt} loading="lazy" decoding="async" /></div>
     {/if}
     <div class="s05-readout__txt">
-      <p><b>Contest <span data-datum>{contest(p[0])}</span>{p[0] === 636 ? ', the Reaper' : ''}</b>, {p[1] ? 'even exposure' : 'uneven exposure'}, <span data-datum>{num(p[4])}</span> captions</p>
+      <p><b>{p[1] ? 'Contest' : 'Pool'} <span data-datum>{contest(p[0])}</span>{p[0] === 636 ? ', the Reaper' : ''}</b>, {p[1] ? 'even exposure' : 'uneven exposure'}, <span data-datum>{num(p[4])}</span> captions</p>
       {#if revealed}
         <p>Longest tenth: <span data-datum>{num(p[2], 2, { sign: true })}</span> SD. Shortest tenth: <span data-datum>{num(p[3], 2, { sign: true })}</span> SD.</p>
       {:else}
