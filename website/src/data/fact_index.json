@@ -91,7 +91,9 @@
     "scenes": [
       "s04",
       "s06",
+      "s08",
       "s09",
+      "s10",
       "s11",
       "s12"
     ]
@@ -118,6 +120,7 @@
     "id": "a2_uneven_pools",
     "scenes": [
       "s04",
+      "s06",
       "s12"
     ]
   },
@@ -262,7 +265,8 @@
   {
     "id": "a3_icc_main_uniform22",
     "scenes": [
-      "s07"
+      "s07",
+      "s11"
     ]
   },
   {
@@ -274,7 +278,8 @@
   {
     "id": "a3_icc_main_uneven359",
     "scenes": [
-      "s07"
+      "s07",
+      "s11"
     ]
   },
   {
@@ -364,13 +369,15 @@
   {
     "id": "a6_pairs_orig",
     "scenes": [
-      "s08"
+      "s08",
+      "s11"
     ]
   },
   {
     "id": "a6_acc_stylelm_orig_ci",
     "scenes": [
-      "s08"
+      "s08",
+      "s11"
     ]
   },
   {
@@ -543,7 +550,8 @@
   {
     "id": "a8_q3_all",
     "scenes": [
-      "s10"
+      "s10",
+      "s11"
     ]
   },
   {
@@ -655,6 +663,189 @@
     "id": "a8_lex_topics",
     "scenes": [
       "s12"
+    ]
+  },
+  {
+    "id": "p3_captions_total",
+    "scenes": [
+      "s12"
+    ]
+  },
+  {
+    "id": "p3_pools_total",
+    "scenes": [
+      "s12"
+    ]
+  },
+  {
+    "id": "a3_rho_minilm_uneven359",
+    "scenes": [
+      "s06",
+      "s11"
+    ]
+  },
+  {
+    "id": "p3_fit_high_vs_mid",
+    "scenes": [
+      "s06"
+    ]
+  },
+  {
+    "id": "p3_fit_high_vs_mid_ci",
+    "scenes": [
+      "s06"
+    ]
+  },
+  {
+    "id": "p3_fit_mid_vs_low",
+    "scenes": [
+      "s06"
+    ]
+  },
+  {
+    "id": "p3_fit_mid_vs_low_ci",
+    "scenes": [
+      "s06"
+    ]
+  },
+  {
+    "id": "p3_positive_minilm_uneven",
+    "scenes": [
+      "s06",
+      "s11"
+    ]
+  },
+  {
+    "id": "p3_rho_minilm_540",
+    "scenes": [
+      "s06"
+    ]
+  },
+  {
+    "id": "p3_rho_tfidf_uneven",
+    "scenes": [
+      "s06"
+    ]
+  },
+  {
+    "id": "p3_rho_tfidf_uniform",
+    "scenes": [
+      "s06"
+    ]
+  },
+  {
+    "id": "p3_review_contrastive",
+    "scenes": [
+      "s07"
+    ]
+  },
+  {
+    "id": "p3_review_strict_fragments",
+    "scenes": [
+      "s07"
+    ]
+  },
+  {
+    "id": "p3_review_uncertain",
+    "scenes": [
+      "s07"
+    ]
+  },
+  {
+    "id": "a6_acc_stylelm_ext",
+    "scenes": [
+      "s08",
+      "s11"
+    ]
+  },
+  {
+    "id": "p3_acc_style_540",
+    "scenes": [
+      "s08"
+    ]
+  },
+  {
+    "id": "p3_acc_style_ext",
+    "scenes": [
+      "s08"
+    ]
+  },
+  {
+    "id": "p3_acc_stylelm_540",
+    "scenes": [
+      "s08"
+    ]
+  },
+  {
+    "id": "p3_lm_gain_orig",
+    "scenes": [
+      "s08"
+    ]
+  },
+  {
+    "id": "p3_lm_gain_orig_ci",
+    "scenes": [
+      "s08"
+    ]
+  },
+  {
+    "id": "p3_pools_pred_ext",
+    "scenes": [
+      "s08"
+    ]
+  },
+  {
+    "id": "a8_q1_positive",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "p3_covid_share_topical_P3",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "p3_fin_p_pct",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "p3_q1_controls_rho",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "p3_q3_covid_P3",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "p3_q3_issues",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "p3_q3_news",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "p3_q3_no_trump",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "p3_q3_politics",
+    "scenes": [
+      "s10"
     ]
   }
 ]

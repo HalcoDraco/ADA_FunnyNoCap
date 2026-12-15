@@ -12,6 +12,7 @@ import Step from '../components/Step.astro';
 import Caveat from '../components/Caveat.astro';
 import Bridge from '../components/Bridge.astro';
 import Sources from '../components/Sources.astro';
+import Prose from '../components/Prose.astro';
 import ImageFitAside from './s06/ImageFitAside.astro';
 import SimilarityExplorer from '../charts/s06/SimilarityExplorer.svelte';
 import rho from '../data/rho_by_pool.json';
@@ -29,8 +30,8 @@ const lanes = KEYS.map((key) => ({ key, pools: rho.pools.filter((p) => p.cohort 
 const kMed = rho.official_k_sizes_fluency_adjusted_median;
 const KS = Object.keys(kMed.uniform22).sort((a, b) => +a - +b) as ('5' | '10' | '20')[];
 const med = (a: number[]) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-const groupName = { uniform22: 'Even contests', uneven359: 'Uneven contests', random540: 'contest 540 (random allocation, sanity check only)' } as const;
-const ids = ['a2_uniform_pools', 'a3_positive_minilm_uniform22', 'a3_rho_minilm_uniform22', 'a3_rho_minilm_uniform22_fluency_adj', 'a3_decile_gap_minilm_uniform22', 'a3_decile_gap_minilm_uniform22_ci_low', 'a3_decile_gap_minilm_uniform22_ci_high', 'a3_ph_tfidf_decile_bottom_z_uniform22', 'a3_ph_tfidf_decile_top_z_uniform22', 'a10_636_top10_in_bottom_decile', 'a10_636_top10_n', 'a10_636_top10_in_top_decile', 'a4_clip_median_rho', 'a4_clip_positive_drawings'] as const;
+const groupName = { uniform22: 'Even contests', uneven359: 'Uneven contests', random540: 'contest 540 (random allocation, a separate replication case)' } as const;
+const ids = ['a2_uniform_pools', 'a3_positive_minilm_uniform22', 'a3_rho_minilm_uniform22', 'a3_rho_minilm_uniform22_fluency_adj', 'a3_decile_gap_minilm_uniform22', 'a3_decile_gap_minilm_uniform22_ci_low', 'a3_decile_gap_minilm_uniform22_ci_high', 'a3_ph_tfidf_decile_bottom_z_uniform22', 'a3_ph_tfidf_decile_top_z_uniform22', 'a10_636_top10_in_bottom_decile', 'a10_636_top10_n', 'a10_636_top10_in_top_decile', 'a4_clip_median_rho', 'a4_clip_positive_drawings', 'a2_uneven_pools', 'a3_rho_minilm_uneven359', 'p3_positive_minilm_uneven', 'p3_rho_minilm_540', 'p3_rho_tfidf_uniform', 'p3_rho_tfidf_uneven', 'p3_fit_mid_vs_low', 'p3_fit_mid_vs_low_ci', 'p3_fit_high_vs_mid', 'p3_fit_high_vs_mid_ci'] as const;
 ---
 
 <Section id="s06" chapter="idea" kicker="Advice two: be original?">
@@ -65,6 +66,8 @@ const ids = ['a2_uniform_pools', 'a3_positive_minilm_uniform22', 'a3_rho_minilm_
     <Step index={2}><p><StoryText text="The most crowded tenth beats the most isolated by {{a3_decile_gap_minilm_uniform22}} (likely range {{a3_decile_gap_minilm_uniform22_ci_low}} to {{a3_decile_gap_minilm_uniform22_ci_high}}); on a word-overlap measure the curve is symmetric, from {{a3_ph_tfidf_decile_bottom_z_uniform22}} to {{a3_ph_tfidf_decile_top_z_uniform22}} (post hoc)." /></p></Step>
     <Step index={3}><p><StoryText text="On the Reaper alone, {{a10_636_top10_in_bottom_decile}} of the {{a10_636_top10_n}} best captions sits in the loneliest tenth and {{a10_636_top10_in_top_decile}} in the most crowded (post hoc, one drawing)." /></p></Step>
   </StickyScene>
+
+  <Prose paras={["The link travels, but it is smaller: in the {{a2_uneven_pools}} uneven contests the typical correlation is {{a3_rho_minilm_uneven359}}, positive in {{p3_positive_minilm_uneven}}, and in the random-allocation contest it is {{p3_rho_minilm_540}}. Shared words alone do at least as well ({{p3_rho_tfidf_uniform}} in the even contests, {{p3_rho_tfidf_uneven}} in the uneven ones), so the pattern does not hinge on the meaning model."]} />
 
   <ImageFitAside />
 

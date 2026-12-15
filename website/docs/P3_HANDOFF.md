@@ -1,5 +1,40 @@
 # P3 integration: handoff (state on 2026-12-14)
 
+## Status on 2026-12-15 (Nathan's session took over; nothing committed or pushed)
+- **Step 1 done.** `scripts/p3_update.py` now also writes `p3_eras.json` (cell 84, cross-checked with
+  `q5_time/effects_by_time.csv` and `composition_by_epoch.csv`), refreshes the era rows of `ext_split_by_regime.json`
+  at full precision with "without COVID" planned for P3/P4 and post hoc elsewhere (D1, revised), patches two s09 stamps in `ch3_checks.json` (A6:
+  controls = cell 63 row, +0.36 pp; B3), and adds `p3_covid_share_topical_P3`, `p3_q3_covid_P3`, `p3_fin_p_pct`,
+  `p3_q1_controls_rho`/`_p` (B13). It re-reads `a7_precision`/`a7_recall`/`a7_topical_share`/`a7_lexicon_topics` and
+  `a10_core_recall_floor` ("52%", D5) from the merged notebook; a `meta()` helper relabels facts (V2 #2, D1). Facts
+  whose source is a v1 working file are re-pointed to the `website/src/data/` or `public/data/` file and flagged `new`.
+- **Step 2 done.** `STORY_P3.md` holds every new story string (33), grouped by scene, plus the new table labels.
+- **Step 3 done.** s04/s06/s12 contest-540 labels (D4); s06 "travels, but smaller" + image-fit figure (D9, C2,
+  C10); s07 V2 #1, #3–#7 and B11; s08 extension paragraph + accuracy figure, caveat and model wording (D8, V2 #2,
+  #8); s09 recall (A3, D5), "votes at both ends of the scale" (B1), single-topic wording (B3); s10 COVID note and
+  steps (D1, D2), era table from the notebook (D3), "Which news splits the crowd?" figure (D7, C6), finalists p,
+  limits of the checks (B9), headline (B12), control topics (B13), human-check caveat; s11 B6, B7, "What travels"
+  and the limits line; s12 extension tag, precision weights, glossary (B10), contributions table (README),
+  research links, Hugging Face link, AI disclosure = notebook cell 90 verbatim (D6). New shared component:
+  `src/components/IntervalChart.astro` (SSR dot-and-interval rows, used by the three new figures).
+- **Step 4 done** for `OVERRIDES.md` (OV-52) and `COPY_ADDITIONS.md` (P1–P8). Not edited: `docs/DECISIONS.md`,
+  AGENTS.md §6 (still says the LM gain is uncertain; ask the team).
+- **Step 5 done.** `npm run check`, `npm run build` (lint-story, lint-digits clean), `dist_check` PASS, `js_budget`
+  PASS (156.9 KB gz), full `check.sh` matrix PASS (8 runs, 0 console errors). Chrome on this machine: the Playwright
+  build, `CHROME=$HOME/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome`. Node: `nvm use 22.24.0`
+  (22.23.4 is not installed; `engines` accepts it).
+- **D1 revised (later on 15 Dec).** P3/P4 "without COVID" (+1.19, +0.84 pp) are now labelled **planned**
+  (Zhiqian's `q5_time/summary.md`: "The P3–P4 with/without COVID rows were planned"; `p3_update.py` checks them
+  against `covid.csv`). P0–P2, P5–P6, the trend, the overall top-10% and the finalist variants stay post hoc. s10:
+  no post hoc badge on the COVID toggle, note and step 3 reworded, era table cells marked "(planned)"/"(post hoc)".
+  The notebook's cell 84 comment (Zhihao's merge) calls the whole column post hoc; Nathan asked Zhiqian and Zhihao to
+  confirm. If they say it was all post hoc, set `PLANNED_NO_COVID = ()` in `p3_update.py` and revert the s10 text.
+  After this change: p3_update, `npm run check` and `npm run build` pass; the `check.sh` browser matrix was not re-run.
+- **Open:** step 6 (re-run the V1/V3 audits), the website AI sentence for the team to confirm, B5 (19/24 interval),
+  the provenance of the `length` stamp (cites the renamed notebook), the D1 answer from the team, the browser matrix
+  re-run, and the team items below.
+
+
 The task, from the user:
 0. check the site runs;
 1. merge `origin/zhihao/p3-integration` into `website`;
@@ -62,6 +97,7 @@ The work stopped partway (usage limit). This file is the complete state.
   - The notebook (cells 74, 83, and the cell 84 code comment) says all "without COVID" values were added after seeing the results. `effects_by_time.csv` marks `topical_no_covid` as `post_hoc=True` for every era.
   - `docs/ch3_extension_design.md` Q5 ("COVID as a super-event", `q5_time/covid.csv`) and `ch3x_results.py` call the P3/P4 rows planned.
   - Decision: follow the notebook and label everything post hoc (conservative). Report the conflict to the team.
+  - **Revised 15 Dec (Nathan):** P3 and P4 are labelled planned (`q5_time/summary.md`: "The P3–P4 with/without COVID rows were planned"; values cross-checked against `covid.csv`). P5–P6, the trend, the overall top-10% and the finalist variants stay post hoc. The notebook's cell 84 comment is too broad; asked the team.
 - **D2 Mechanism.** The s10 step 3 text "Count them as plain" is wrong for the era values and the overall +0.95. In `ch3x_q5_time.py:391` (`topical & ~covid`) and `ch3x_q4_checks.py:392` ("captions dropped"), COVID captions are **dropped**: the plain group is unchanged. For the finalists, the `remove` method does make COVID captions plain (design doc, post hoc log), so that label is right.
 - **D3 Era table.**
   - Site: contests per era from the timeline (42/87/53/41/55/36/64 = 378).

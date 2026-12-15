@@ -1,111 +1,127 @@
 {
   "a10_636_extreme_gap_pp": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "website@58267a2",
     "caveat": "Only a few topical captions in this contest; per-contest values are noisy.",
+    "derived_from": "W/assets/data/ch3_split.json (A7 derivation with the repo estimator)",
     "display": "+2.88 pp",
     "label": "Drawing 636: topical minus plain extreme-vote share at equal rating",
     "locator": "per_contest[contest=636].extreme_gap_pp",
+    "new": true,
     "post_hoc": false,
-    "source": "W/assets/data/ch3_split.json (A7 derivation with the repo estimator) · per_contest[contest=636].extreme_gap_pp",
-    "source_file": "W/assets/data/ch3_split.json (A7 derivation with the repo estimator)",
+    "source": "website/src/data/ch3_split.json · per_contest[contest=636].extreme_gap_pp",
+    "source_file": "website/src/data/ch3_split.json",
     "story": true,
     "unit": "pp",
     "value": 2.883
   },
   "a10_636_top10_in_bottom_decile": {
-    "branch": "local raw",
+    "branch": "website@58267a2",
     "caveat": "One drawing, TF-IDF density only; illustration.",
+    "derived_from": "W/assets/data/similarity_636.json (A3)",
     "display": "none",
     "label": "Top-10-rated 636 captions that sit in the most isolated TF-IDF density decile",
     "locator": "count(meta.density_decile_of_10_top_rated_captions == 1)",
+    "new": true,
     "post_hoc": true,
-    "source": "W/assets/data/similarity_636.json (A3) · count(meta.density_decile_of_10_top_rated_captions == 1)",
-    "source_file": "W/assets/data/similarity_636.json (A3)",
+    "source": "website/public/data/similarity_636.json · count(meta.density_decile_of_10_top_rated_captions == 1)",
+    "source_file": "website/public/data/similarity_636.json",
     "story": true,
     "unit": "captions",
     "value": 0
   },
   "a10_636_top10_in_top_decile": {
-    "branch": "local raw",
+    "branch": "website@58267a2",
     "caveat": "One drawing, TF-IDF density only; a single-drawing illustration, not a tested result.",
+    "derived_from": "W/assets/data/similarity_636.json (A3)",
     "display": "none",
     "label": "Top-10-rated 636 captions that sit in the most crowded TF-IDF density decile",
     "locator": "count(meta.density_decile_of_10_top_rated_captions == 10)",
+    "new": true,
     "post_hoc": true,
-    "source": "W/assets/data/similarity_636.json (A3) · count(meta.density_decile_of_10_top_rated_captions == 10)",
-    "source_file": "W/assets/data/similarity_636.json (A3)",
+    "source": "website/public/data/similarity_636.json · count(meta.density_decile_of_10_top_rated_captions == 10)",
+    "source_file": "website/public/data/similarity_636.json",
     "story": true,
     "unit": "captions",
     "value": 0
   },
   "a10_636_top10_n": {
-    "branch": "local raw",
+    "branch": "website@58267a2",
+    "derived_from": "W/assets/data/similarity_636.json (A3)",
     "display": "10",
     "label": "Number of top-rated 636 captions whose density decile is reported",
     "locator": "len(meta.density_decile_of_10_top_rated_captions)",
+    "new": true,
     "post_hoc": true,
-    "source": "W/assets/data/similarity_636.json (A3) · len(meta.density_decile_of_10_top_rated_captions)",
-    "source_file": "W/assets/data/similarity_636.json (A3)",
+    "source": "website/public/data/similarity_636.json · len(meta.density_decile_of_10_top_rated_captions)",
+    "source_file": "website/public/data/similarity_636.json",
     "story": true,
     "unit": "captions",
     "value": 10
   },
   "a10_636_topical_captions": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "website@58267a2",
+    "derived_from": "W/assets/data/ch3_split.json (A7)",
     "display": "24",
     "label": "Drawing 636: topical captions",
     "locator": "per_contest[contest=636].topical_captions",
+    "new": true,
     "post_hoc": false,
-    "source": "W/assets/data/ch3_split.json (A7) · per_contest[contest=636].topical_captions",
-    "source_file": "W/assets/data/ch3_split.json (A7)",
+    "source": "website/src/data/ch3_split.json · per_contest[contest=636].topical_captions",
+    "source_file": "website/src/data/ch3_split.json",
     "story": true,
     "unit": "captions",
     "value": 24
   },
   "a10_badcop_high": {
-    "branch": "local raw",
+    "branch": "website@58267a2",
     "caveat": "Uneven-exposure drawing: the two copies got different vote counts (209 vs 43).",
+    "derived_from": "W/assets/data/families_examples.json (A4)",
     "display": "1.40",
     "label": "Identical caption 'Oh? You think I'm the bad cop?' (drawing 613, uneven exposure): higher of two copies",
     "locator": "extras.identical_text_noise.family.members[caption_id 613:413]",
+    "new": true,
     "post_hoc": false,
-    "source": "W/assets/data/families_examples.json (A4) · extras.identical_text_noise.family.members[caption_id 613:413]",
-    "source_file": "W/assets/data/families_examples.json (A4)",
+    "source": "website/src/data/families_examples.json · extras.identical_text_noise.family.members[caption_id 613:413]",
+    "source_file": "website/src/data/families_examples.json",
     "story": true,
     "unit": "mean rating (1-3)",
     "value": 1.397
   },
   "a10_badcop_low": {
-    "branch": "local raw",
+    "branch": "website@58267a2",
+    "derived_from": "W/assets/data/families_examples.json (A4)",
     "display": "1.09",
     "label": "Identical caption 'Oh? You think I'm the bad cop?' (drawing 613, uneven exposure): lower of two copies",
     "locator": "extras.identical_text_noise.family.members[caption_id 613:6362]",
+    "new": true,
     "post_hoc": false,
-    "source": "W/assets/data/families_examples.json (A4) · extras.identical_text_noise.family.members[caption_id 613:6362]",
-    "source_file": "W/assets/data/families_examples.json (A4)",
+    "source": "website/src/data/families_examples.json · extras.identical_text_noise.family.members[caption_id 613:6362]",
+    "source_file": "website/src/data/families_examples.json",
     "story": true,
     "unit": "mean rating (1-3)",
     "value": 1.093
   },
   "a10_core_recall_floor": {
-    "branch": "zhiqian/ch3-extension",
-    "caveat": "Worst case allowed by the thin 'rest' sample; not an estimate.",
-    "display": "about 50%",
-    "label": "Ch3 core lexicon: recall compatible with 0 misses in the 100 sampled 'rest' captions (one-sided 95%)",
-    "locator": "Caveats 1 (In-sample validation); Pipeline table row 'Validation (§6)'",
+    "branch": "zhihao/p3-integration@ff4cd32",
+    "caveat": "A worst case allowed by the thin sample of untagged captions, not an estimate",
+    "display": "52%",
+    "label": "Ch3 core lexicon: lowest recall compatible with 0 misses among the 100 sampled \"other\" captions (95%)",
+    "locator": "cell 58 Markdown cell: \"could be as low as 0.52\"",
     "post_hoc": false,
-    "source": "reports/ch3_world_report.md · Caveats 1 (In-sample validation); Pipeline table row 'Validation (§6)'",
-    "source_file": "reports/ch3_world_report.md",
+    "source": "results.ipynb · cell 58 Markdown cell: \"could be as low as 0.52\"",
+    "source_file": "results.ipynb",
     "story": true,
     "unit": "recall",
-    "value": 0.5
+    "value": 0.52
   },
   "a10_core_years": {
     "branch": "zhiqian/ch3-extension",
     "display": "2018–19",
     "label": "Years of the Ch3 core window (22 uniform contests)",
     "locator": "a7_window_span",
+    "new": true,
     "post_hoc": false,
+    "provenance_note": "Built for the v1 prototype from raw data; its working file is not in the repository.",
     "source": "W/facts/A7.json · a7_window_span",
     "source_file": "W/facts/A7.json",
     "story": true,
@@ -116,13 +132,15 @@
     ]
   },
   "a10_ext_years": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "website@58267a2",
+    "derived_from": "W/assets/data/ext_timeline.json (A8)",
     "display": "2016–2024",
     "label": "Years of the Ch3 extension (first and last submission deadline)",
     "locator": "epochs[0].start, epochs[-1].end",
+    "new": true,
     "post_hoc": false,
-    "source": "W/assets/data/ext_timeline.json (A8) · epochs[0].start, epochs[-1].end",
-    "source_file": "W/assets/data/ext_timeline.json (A8)",
+    "source": "website/public/data/ext_timeline.json · epochs[0].start, epochs[-1].end",
+    "source_file": "website/public/data/ext_timeline.json",
     "story": true,
     "unit": "years",
     "value": [
@@ -131,13 +149,15 @@
     ]
   },
   "a10_fin_range": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "website@58267a2",
+    "derived_from": "W/assets/data/ext_finalists.json (A8; from reports/ch3_extension/q2_rating/finalists_test.csv)",
     "display": "615 to 831",
     "label": "Contest range with editors' official finalist data (extension Q2)",
     "locator": "note",
+    "new": true,
     "post_hoc": false,
-    "source": "W/assets/data/ext_finalists.json (A8; from reports/ch3_extension/q2_rating/finalists_test.csv) · note",
-    "source_file": "W/assets/data/ext_finalists.json (A8; from reports/ch3_extension/q2_rating/finalists_test.csv)",
+    "source": "website/src/data/ext_finalists.json · note",
+    "source_file": "website/src/data/ext_finalists.json",
     "story": true,
     "unit": "contest numbers",
     "value": [
@@ -146,38 +166,44 @@
     ]
   },
   "a10_game_pairs_unchecked": {
-    "branch": "local raw",
+    "branch": "website@58267a2",
+    "derived_from": "W/assets/data/game_pairs.json (A6)",
     "display": "5",
-    "label": "Vs-model game pairs whose family comes from the P2 review file (labels empty; P3 membership not re-checked)",
+    "label": "Vs-model game pairs from families drawn for the P2 review, which recorded no verdicts (punchlines never checked)",
     "locator": "vs_model_pairs[].family_source",
+    "new": true,
     "post_hoc": false,
-    "source": "W/assets/data/game_pairs.json (A6) · vs_model_pairs[].family_source",
-    "source_file": "W/assets/data/game_pairs.json (A6)",
+    "source": "website/src/data/game_pairs.json · vs_model_pairs[].family_source",
+    "source_file": "website/src/data/game_pairs.json",
     "story": true,
     "unit": "pairs of 7",
     "value": 5
   },
   "a10_hero_drawing": {
-    "branch": "local raw",
+    "branch": "website@58267a2",
+    "derived_from": "W/assets/data/cartoon_636.json (A2; from data/raw/nextml/summaries/636_lil-KLUCB.csv)",
     "display": "636",
     "label": "Hero drawing (Grim Reaper on the construction beam)",
     "locator": "cartoon",
+    "new": true,
     "post_hoc": false,
-    "source": "W/assets/data/cartoon_636.json (A2; from data/raw/nextml/summaries/636_lil-KLUCB.csv) · cartoon",
-    "source_file": "W/assets/data/cartoon_636.json (A2; from data/raw/nextml/summaries/636_lil-KLUCB.csv)",
+    "source": "website/src/data/cartoon_636.json · cartoon",
+    "source_file": "website/src/data/cartoon_636.json",
     "story": true,
     "unit": "drawing id",
     "value": 636
   },
   "a10_hook_gap_range": {
-    "branch": "local raw",
+    "branch": "website@58267a2",
     "caveat": "Hand-picked for readability; not a random sample.",
+    "derived_from": "W/assets/data/game_pairs.json (A6)",
     "display": "0.31 to 0.47 points",
     "label": "Mean-rating gaps of the hook-game pairs (hand-picked to be clear)",
     "locator": "hook_pairs[].mean_gap (min, max)",
+    "new": true,
     "post_hoc": true,
-    "source": "W/assets/data/game_pairs.json (A6) · hook_pairs[].mean_gap (min, max)",
-    "source_file": "W/assets/data/game_pairs.json (A6)",
+    "source": "website/src/data/game_pairs.json · hook_pairs[].mean_gap (min, max)",
+    "source_file": "website/src/data/game_pairs.json",
     "story": true,
     "unit": "rating points (1-3)",
     "value": [
@@ -186,39 +212,45 @@
     ]
   },
   "a10_longest_below_uneven": {
-    "branch": "origin/roger/p3-preparation code on local raw",
+    "branch": "website@58267a2",
+    "derived_from": "W/assets/data/length_by_pool.json (A2)",
     "display": "350 of 359",
     "label": "Uneven pools where the longest length group has mean z < 0 (A2 recomputation of cell 18 claim)",
     "locator": "summary.by_cohort.uneven.longest_below_zero",
+    "new": true,
     "of": 359,
     "post_hoc": false,
-    "source": "W/assets/data/length_by_pool.json (A2) · summary.by_cohort.uneven.longest_below_zero",
-    "source_file": "W/assets/data/length_by_pool.json (A2)",
+    "source": "website/public/data/length_by_pool.json · summary.by_cohort.uneven.longest_below_zero",
+    "source_file": "website/public/data/length_by_pool.json",
     "story": true,
     "unit": "pools of 359",
     "value": 350
   },
   "a10_longest_below_uniform": {
-    "branch": "origin/roger/p3-preparation code on local raw",
+    "branch": "website@58267a2",
+    "derived_from": "W/assets/data/length_by_pool.json (A2)",
     "display": "21 of 22",
     "label": "Uniform pools where the longest length group has mean z < 0 (A2 recomputation of cell 18 claim)",
     "locator": "summary.by_cohort.approx_uniform.longest_below_zero",
+    "new": true,
     "of": 22,
     "post_hoc": false,
-    "source": "W/assets/data/length_by_pool.json (A2) · summary.by_cohort.approx_uniform.longest_below_zero",
-    "source_file": "W/assets/data/length_by_pool.json (A2)",
+    "source": "website/public/data/length_by_pool.json · summary.by_cohort.approx_uniform.longest_below_zero",
+    "source_file": "website/public/data/length_by_pool.json",
     "story": true,
     "unit": "pools of 22",
     "value": 21
   },
   "a10_scale": {
-    "branch": "local raw",
+    "branch": "website@58267a2",
+    "derived_from": "W/assets/data/cartoon_636.json",
     "display": "1–3",
     "label": "Vote scale: 1 = not funny, 2 = somewhat funny, 3 = funny",
     "locator": "meta.method",
+    "new": true,
     "post_hoc": false,
-    "source": "W/assets/data/cartoon_636.json · meta.method",
-    "source_file": "W/assets/data/cartoon_636.json",
+    "source": "website/src/data/cartoon_636.json · meta.method",
+    "source_file": "website/src/data/cartoon_636.json",
     "story": true,
     "unit": "vote values",
     "value": [
@@ -227,21 +259,23 @@
     ]
   },
   "a10_shortest_below_uniform": {
-    "branch": "origin/roger/p3-preparation code on local raw",
+    "branch": "website@58267a2",
     "caveat": "Mean shortest-group z in the uniform pools is about -0.08 (summary.by_cohort.approx_uniform.mean_curve_z[0]).",
+    "derived_from": "W/assets/data/length_by_pool.json (A2)",
     "display": "17 of 22",
     "label": "Uniform pools where the SHORTEST length group has mean z < 0 (short captions are not above average)",
     "locator": "count(pools[cohort=approx_uniform].shortest_z < 0)",
+    "new": true,
     "of": 22,
     "post_hoc": false,
-    "source": "W/assets/data/length_by_pool.json (A2) · count(pools[cohort=approx_uniform].shortest_z < 0)",
-    "source_file": "W/assets/data/length_by_pool.json (A2)",
+    "source": "website/public/data/length_by_pool.json · count(pools[cohort=approx_uniform].shortest_z < 0)",
+    "source_file": "website/public/data/length_by_pool.json",
     "story": true,
     "unit": "pools of 22",
     "value": 17
   },
   "a1_ch3x_anchor": {
-    "branch": "zhiqian/ch3-extension (working tree, HEAD 432accd)",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "23",
     "label": "Ch3 EXTENSION: uniform anchor = 22 core contests + 540",
     "locator": "line 3; reports/ch3_story.md line 23",
@@ -253,7 +287,7 @@
     "value": 23
   },
   "a1_window": {
-    "branch": "zhiqian/ch3-extension (working tree, HEAD 432accd)",
+    "branch": "zhihao/p3-integration@83d0a10",
     "display": "October 2018 to April 2019",
     "label": "Time window of the 22 uniform contests (files 635-659)",
     "locator": "line 44 (Methods, Data and sample)",
@@ -265,7 +299,7 @@
     "value": "Oct 2018 - Apr 2019"
   },
   "a2_c636_best_mean": {
-    "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+    "branch": "website (merged zhihao/p3-integration)",
     "display": "1.66",
     "label": "Best 636 caption mean: \"Yes, we all had the potato salad. Why?\" (219/94/84 → 659/397 = 1.6599)",
     "locator": "row 0; also results.ipynb cell 6 markdown \"1.66\"",
@@ -277,7 +311,7 @@
     "value": 1.66
   },
   "a2_c636_captions": {
-    "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+    "branch": "website (merged zhihao/p3-integration)",
     "display": "2,930",
     "label": "Captions for drawing 636 (all usable)",
     "locator": "row count; read_summary + has_text, votes>0",
@@ -293,7 +327,9 @@
     "display": "−0.29 SD",
     "label": "Drawing 636: longest length group mean z",
     "locator": "length_by_pool.json pools[file=636_lil-KLUCB].longest_z",
+    "new": true,
     "post_hoc": false,
+    "provenance_note": "Built for the v1 prototype from raw data; its working file is not in the repository.",
     "source": "W/cards/A2_code/analyze.py on data/raw/nextml/summaries/*.csv (course selection reproduces cell 9 totals exactly) · length_by_pool.json pools[file=636_lil-KLUCB].longest_z",
     "source_file": "W/cards/A2_code/analyze.py on data/raw/nextml/summaries/*.csv (course selection reproduces cell 9 totals exactly)",
     "story": true,
@@ -301,7 +337,7 @@
     "value": -0.2892
   },
   "a2_c636_median_mean": {
-    "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+    "branch": "website (merged zhihao/p3-integration)",
     "display": "1.29",
     "label": "Median caption mean rating, drawing 636",
     "locator": "score median",
@@ -313,7 +349,7 @@
     "value": 1.2872
   },
   "a2_c636_median_votes": {
-    "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+    "branch": "website (merged zhihao/p3-integration)",
     "display": "375",
     "label": "Median ratings per 636 caption (range 314–441)",
     "locator": "votes recomputed from counts",
@@ -325,7 +361,7 @@
     "value": 375
   },
   "a2_c636_share_funny": {
-    "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+    "branch": "website (merged zhihao/p3-integration)",
     "display": "6%",
     "label": "Share of all 636 ratings that were \"funny\"",
     "locator": "sum(funny)/sum(votes)",
@@ -337,7 +373,7 @@
     "value": 0.0585
   },
   "a2_c636_share_not_funny": {
-    "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+    "branch": "website (merged zhihao/p3-integration)",
     "display": "76%",
     "label": "Share of all 636 ratings that were \"not funny\"",
     "locator": "sum(not_funny)/sum(votes)",
@@ -349,7 +385,7 @@
     "value": 0.7626
   },
   "a2_c636_total_ratings": {
-    "branch": "local raw data (untracked) + code from origin/roger/p3-preparation@f11858d",
+    "branch": "website (merged zhihao/p3-integration)",
     "display": "1,098,739",
     "label": "Total ratings across 636 captions",
     "locator": "sum of not_funny+somewhat_funny+funny",
@@ -361,7 +397,7 @@
     "value": 1098739
   },
   "a2_course_pools": {
-    "branch": "origin/roger/p3-preparation@f11858d",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "381",
     "label": "Usable course caption pools",
     "locator": "analysis_scope.eda_course_caption_pools",
@@ -373,7 +409,7 @@
     "value": 381
   },
   "a2_longest_below_avg": {
-    "branch": "origin/roger/p3-preparation@f11858d",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "371",
     "label": "Pools where the longest length group averages below the pool mean (z<0)",
     "locator": "cell 18 markdown",
@@ -385,7 +421,7 @@
     "value": 371
   },
   "a2_longest_z_uniform": {
-    "branch": "origin/roger/p3-preparation@f11858d",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "−0.22 SD",
     "label": "Longest length group (top decile by words) mean z, approx-uniform pools",
     "locator": "cell 18 markdown",
@@ -397,7 +433,7 @@
     "value": -0.22
   },
   "a2_rho_uneven": {
-    "branch": "origin/roger/p3-preparation@f11858d",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "0.96",
     "label": "Median within-pool exposure–rating rank correlation, 359 uneven pools",
     "locator": "cell 18 markdown",
@@ -409,7 +445,7 @@
     "value": 0.96
   },
   "a2_rho_uniform": {
-    "branch": "origin/roger/p3-preparation@f11858d",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "0.03",
     "label": "Median within-pool exposure–rating rank correlation, 22 approx-uniform pools",
     "locator": "cell 18 markdown",
@@ -421,7 +457,7 @@
     "value": 0.03
   },
   "a2_uneven_pools": {
-    "branch": "origin/roger/p3-preparation@f11858d",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "359",
     "label": "Predominantly uneven exposure: caption pools",
     "locator": "cell 9 output, scope table",
@@ -433,7 +469,7 @@
     "value": 359
   },
   "a2_uniform_captions": {
-    "branch": "origin/roger/p3-preparation@f11858d",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "137,879",
     "label": "Approximately uniform exposure: captions",
     "locator": "cell 9 output, scope table",
@@ -445,7 +481,7 @@
     "value": 137879
   },
   "a2_uniform_pools": {
-    "branch": "origin/roger/p3-preparation@f11858d",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "22",
     "label": "Approximately uniform exposure: caption pools",
     "locator": "cell 9 output, scope table",
@@ -457,7 +493,7 @@
     "value": 22
   },
   "a2_uniform_ratings": {
-    "branch": "origin/roger/p3-preparation@f11858d",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "26.7 million",
     "label": "Approximately uniform exposure: total ratings",
     "locator": "cell 9 output, scope table",
@@ -469,7 +505,7 @@
     "value": 26690143
   },
   "a3_decile_gap_minilm_uniform22": {
-    "branch": "origin/roger/p3-preparation",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "caveat": "Association; t-interval across 22 pools",
     "display": "0.77 SD",
     "label": "Top minus bottom MiniLM neighbour-score decile, mean z gap, 22 uniform pools",
@@ -482,7 +518,7 @@
     "value": 0.77
   },
   "a3_decile_gap_minilm_uniform22_ci_high": {
-    "branch": "origin/roger/p3-preparation",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "0.88 SD",
     "label": "Upper bound approx. 95% interval of decile gap",
     "locator": "cell 27 (0-based) markdown output",
@@ -494,7 +530,7 @@
     "value": 0.88
   },
   "a3_decile_gap_minilm_uniform22_ci_low": {
-    "branch": "origin/roger/p3-preparation",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "0.65 SD",
     "label": "Lower bound approx. 95% interval of decile gap",
     "locator": "cell 27 (0-based) markdown output",
@@ -506,7 +542,7 @@
     "value": 0.65
   },
   "a3_icc_main_uneven359": {
-    "branch": "origin/roger/p3-preparation",
+    "branch": "zhihao/p3-integration@f11858d",
     "caveat": "ICC is not the causal fraction of humour explained by ideas; covers ~10% of captions in families; exposure/precision differ by group (cell 36).",
     "display": "0.15",
     "label": "Mean within-family rating ICC, Main cut, Predominantly uneven exposure",
@@ -519,7 +555,7 @@
     "value": 0.1482062611
   },
   "a3_icc_main_uniform22": {
-    "branch": "origin/roger/p3-preparation",
+    "branch": "zhihao/p3-integration@f11858d",
     "caveat": "ICC is not the causal fraction of humour explained by ideas; covers ~10% of captions in families; exposure/precision differ by group (cell 36).",
     "display": "0.66",
     "label": "Mean within-family rating ICC, Main cut, Approximately uniform exposure",
@@ -532,7 +568,7 @@
     "value": 0.661980032
   },
   "a3_icc_main_uniform22_shuffled": {
-    "branch": "origin/roger/p3-preparation",
+    "branch": "zhihao/p3-integration@f11858d",
     "caveat": "Diagnostic, not a significance test.",
     "display": "0.04",
     "label": "Shuffled-rating ICC baseline, Main cut, Approximately uniform exposure",
@@ -545,55 +581,63 @@
     "value": 0.0384690054
   },
   "a3_ph_636_rating_crowded_decile": {
-    "branch": "local raw + P3 code",
+    "branch": "website@58267a2",
+    "derived_from": "W/assets/data/similarity_636.json",
     "display": "1.33",
     "label": "Drawing 636: mean rating, most crowded TF-IDF decile",
     "locator": "meta.mean_rating_by_density_decile_full_pool[9]",
+    "new": true,
     "post_hoc": true,
-    "source": "W/assets/data/similarity_636.json · meta.mean_rating_by_density_decile_full_pool[9]",
-    "source_file": "W/assets/data/similarity_636.json",
+    "source": "website/public/data/similarity_636.json · meta.mean_rating_by_density_decile_full_pool[9]",
+    "source_file": "website/public/data/similarity_636.json",
     "story": false,
     "unit": "mean rating (1-3)",
     "value": 1.3309
   },
   "a3_ph_636_rating_isolated_decile": {
-    "branch": "local raw + P3 code",
+    "branch": "website@58267a2",
+    "derived_from": "W/assets/data/similarity_636.json",
     "display": "1.26",
     "label": "Drawing 636: mean rating, most isolated TF-IDF decile",
     "locator": "meta.mean_rating_by_density_decile_full_pool[0]",
+    "new": true,
     "post_hoc": true,
-    "source": "W/assets/data/similarity_636.json · meta.mean_rating_by_density_decile_full_pool[0]",
-    "source_file": "W/assets/data/similarity_636.json",
+    "source": "website/public/data/similarity_636.json · meta.mean_rating_by_density_decile_full_pool[0]",
+    "source_file": "website/public/data/similarity_636.json",
     "story": false,
     "unit": "mean rating (1-3)",
     "value": 1.2599
   },
   "a3_ph_tfidf_decile_bottom_z_uniform22": {
-    "branch": "origin/roger/p3-preparation (code) + local raw CSVs",
+    "branch": "website@58267a2",
+    "derived_from": "W/assets/data/rho_by_pool.json",
     "display": "−0.42 SD",
     "label": "Mean z, most isolated TF-IDF decile, 22 uniform pools",
     "locator": "tfidf_decile_curve_uniform22.mean_z_by_decile[0]",
+    "new": true,
     "post_hoc": true,
-    "source": "W/assets/data/rho_by_pool.json · tfidf_decile_curve_uniform22.mean_z_by_decile[0]",
-    "source_file": "W/assets/data/rho_by_pool.json",
+    "source": "website/src/data/rho_by_pool.json · tfidf_decile_curve_uniform22.mean_z_by_decile[0]",
+    "source_file": "website/src/data/rho_by_pool.json",
     "story": true,
     "unit": "rating z",
     "value": -0.424
   },
   "a3_ph_tfidf_decile_top_z_uniform22": {
-    "branch": "origin/roger/p3-preparation (code) + local raw CSVs",
+    "branch": "website@58267a2",
+    "derived_from": "W/assets/data/rho_by_pool.json",
     "display": "+0.42 SD",
     "label": "Mean z, most crowded TF-IDF decile, 22 uniform pools",
     "locator": "tfidf_decile_curve_uniform22.mean_z_by_decile[9]",
+    "new": true,
     "post_hoc": true,
-    "source": "W/assets/data/rho_by_pool.json · tfidf_decile_curve_uniform22.mean_z_by_decile[9]",
-    "source_file": "W/assets/data/rho_by_pool.json",
+    "source": "website/src/data/rho_by_pool.json · tfidf_decile_curve_uniform22.mean_z_by_decile[9]",
+    "source_file": "website/src/data/rho_by_pool.json",
     "story": true,
     "unit": "rating z",
     "value": 0.4159
   },
   "a3_positive_minilm_uniform22": {
-    "branch": "origin/roger/p3-preparation",
+    "branch": "zhihao/p3-integration@f11858d",
     "caveat": "Association, not causal.",
     "display": "22 of 22",
     "label": "Pools with rho>0 out of 22, MiniLM, Approximately uniform exposure",
@@ -607,20 +651,20 @@
     "value": 22
   },
   "a3_rho_minilm_uneven359": {
-    "branch": "origin/roger/p3-preparation",
+    "branch": "zhihao/p3-integration@f11858d",
     "caveat": "Adaptive exposure; separate descriptive replication, not pooled.",
     "display": "0.13",
     "label": "Median per-pool Spearman rho, MiniLM neighbour score (k=10) vs rating, Predominantly uneven exposure",
-    "locator": "neighbours[2].rho",
+    "locator": "neighbours[cohort=\"Predominantly uneven exposure\", representation=\"MiniLM\"].rho; = results.ipynb cell 24 table, row \"Predominantly uneven exposure / MiniLM\", column \"Raw ρ\"",
     "post_hoc": false,
-    "source": "reports/ch12_replication.json · neighbours[2].rho",
+    "source": "reports/ch12_replication.json · neighbours[cohort=\"Predominantly uneven exposure\", representation=\"MiniLM\"].rho; = results.ipynb cell 24 table, row \"Predominantly uneven exposure / MiniLM\", column \"Raw ρ\"",
     "source_file": "reports/ch12_replication.json",
-    "story": false,
+    "story": true,
     "unit": "Spearman rho (median across pools)",
     "value": 0.133396424
   },
   "a3_rho_minilm_uniform22": {
-    "branch": "origin/roger/p3-preparation",
+    "branch": "zhihao/p3-integration@f11858d",
     "caveat": "Association, not causal.",
     "display": "0.20",
     "label": "Median per-pool Spearman rho, MiniLM neighbour score (k=10) vs rating, Approximately uniform exposure",
@@ -633,7 +677,7 @@
     "value": 0.2032689055
   },
   "a3_rho_minilm_uniform22_fluency_adj": {
-    "branch": "origin/roger/p3-preparation",
+    "branch": "zhihao/p3-integration@f11858d",
     "caveat": "Association, not causal.",
     "display": "0.20",
     "label": "Same, controlling for word count and mean LM surprise (predictability proxy), MiniLM, Approximately uniform exposure",
@@ -646,7 +690,7 @@
     "value": 0.2035979958
   },
   "a4_clip_median_rho": {
-    "branch": "origin/roger/p3-preparation (f11858d)",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "0.020",
     "label": "Median per-drawing correlation between CLIP image fit and within-drawing rating z",
     "locator": "cell 30 (0-based) markdown output",
@@ -658,7 +702,7 @@
     "value": 0.02
   },
   "a4_clip_positive_drawings": {
-    "branch": "origin/roger/p3-preparation (f11858d)",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "14 of 22",
     "label": "Drawings where image fit and rating correlate positively",
     "locator": "cell 30 markdown output \"positive in 14/22\"",
@@ -671,7 +715,7 @@
     "value": 14
   },
   "a4_fam_uniform_main_coverage": {
-    "branch": "origin/roger/p3-preparation (f11858d)",
+    "branch": "zhihao/p3-integration@f11858d",
     "display": "9.6%",
     "label": "Main cut, Approximately uniform exposure: coverage",
     "locator": "families[1].coverage",
@@ -683,31 +727,32 @@
     "value": 0.096
   },
   "a4_review_families": {
-    "branch": "origin/roger/p3-preparation (f11858d)",
+    "branch": "zhihao/p3-integration@ff4cd32",
+    "caveat": "Drawn with probability proportional to size, with quotas for the two small groups; author-confirmed",
     "display": "24",
     "label": "Main-cut families drawn for semantic review (size-weighted, seed 42, no replacement)",
-    "locator": "row count; sampling.json sampled_families",
+    "locator": "cell 38 table, column \"Families\", summed over the three samples; = cell 37 Markdown cell: \"We draw 24 main-cut families\"",
     "post_hoc": false,
-    "source": "reports/review/family_review.csv · row count; sampling.json sampled_families",
-    "source_file": "reports/review/family_review.csv",
+    "source": "results.ipynb · cell 38 table, column \"Families\", summed over the three samples; = cell 37 Markdown cell: \"We draw 24 main-cut families\"",
+    "source_file": "results.ipynb",
     "story": true,
     "unit": "families",
     "value": 24
   },
   "a4_review_same_punchline": {
-    "branch": "origin/roger/p3-preparation (f11858d)",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "19",
     "label": "Families judged to share one punchline",
-    "locator": "count of human_label == same_punchline",
+    "locator": "cell 38 table, column \"Shared punchline\", summed over the three samples",
     "post_hoc": false,
-    "source": "reports/review/family_review.csv · count of human_label == same_punchline",
-    "source_file": "reports/review/family_review.csv",
+    "source": "results.ipynb · cell 38 table, column \"Shared punchline\", summed over the three samples",
+    "source_file": "results.ipynb",
     "story": true,
     "unit": "families",
     "value": 19
   },
   "a5_beta_exclamation_orig": {
-    "branch": "origin/roger/p3-preparation@f11858d",
+    "branch": "zhihao/p3-integration@f11858d",
     "display": "−0.037 SD",
     "label": "Exclamation mark, main cut, original; 95% CI [-0.04721, -0.02646] (unadjusted); Holm-significant: True",
     "locator": "panel 'Approximately uniform exposure', row 'Exclamation mark' (digitised; = results.ipynb cell 42 figure; rounded value matches cell 44 where tabulated)",
@@ -719,7 +764,7 @@
     "value": -0.03684
   },
   "a5_beta_surprisal_orig": {
-    "branch": "origin/roger/p3-preparation@f11858d",
+    "branch": "zhihao/p3-integration@f11858d",
     "display": "−0.039 SD",
     "label": "Caption surprise, main cut, original; 95% CI [-0.05531, -0.02268] (unadjusted); Holm-significant: True",
     "locator": "panel 'Approximately uniform exposure', row 'Caption surprise' (digitised; = results.ipynb cell 42 figure; rounded value matches cell 44 where tabulated)",
@@ -735,7 +780,9 @@
     "display": "0.039 points",
     "label": "Median standard error of one caption's mean rating, 22 pools (vote noise)",
     "locator": "se column recomputed",
+    "new": true,
     "post_hoc": true,
+    "provenance_note": "Built for the v1 prototype from raw data; its working file is not in the repository.",
     "source": "data/raw/nextml/summaries/<22 lil-KLUCB files> · se column recomputed",
     "source_file": "data/raw/nextml/summaries/<22 lil-KLUCB files>",
     "story": true,
@@ -743,31 +790,35 @@
     "value": 0.0388
   },
   "a5_excl_pairs_n": {
-    "branch": "local raw data (untracked); loader mirrors origin/roger/p3-preparation@f11858d",
+    "branch": "website@58267a2",
+    "derived_from": "W/assets/data/wording_pairs.json",
     "display": "7",
     "label": "Exact-wording pairs (same words, one with '!') in the 22 pools",
     "locator": "summary.pairs",
+    "new": true,
     "post_hoc": true,
-    "source": "W/assets/data/wording_pairs.json · summary.pairs",
-    "source_file": "W/assets/data/wording_pairs.json",
+    "source": "website/src/data/wording_pairs.json · summary.pairs",
+    "source_file": "website/src/data/wording_pairs.json",
     "story": true,
     "unit": "pairs",
     "value": 7
   },
   "a5_excl_pairs_without_higher": {
-    "branch": "local raw data (untracked); loader mirrors origin/roger/p3-preparation@f11858d",
+    "branch": "website@58267a2",
+    "derived_from": "W/assets/data/wording_pairs.json",
     "display": "4",
     "label": "Pairs where the no-'!' version has the higher mean; none differ by 2 SE",
     "locator": "summary.without_rated_higher; max_abs_gap_in_se=1.75",
+    "new": true,
     "post_hoc": true,
-    "source": "W/assets/data/wording_pairs.json · summary.without_rated_higher; max_abs_gap_in_se=1.75",
-    "source_file": "W/assets/data/wording_pairs.json",
+    "source": "website/src/data/wording_pairs.json · summary.without_rated_higher; max_abs_gap_in_se=1.75",
+    "source_file": "website/src/data/wording_pairs.json",
     "story": true,
     "unit": "of 7",
     "value": 4
   },
   "a5_ext_r2": {
-    "branch": "origin/roger/p3-preparation@f11858d",
+    "branch": "zhihao/p3-integration@f11858d",
     "display": "0.44%",
     "label": "Within-family R^2, all 17 features, extension",
     "locator": "wording_fits[1].r2",
@@ -779,7 +830,7 @@
     "value": 0.004445595
   },
   "a5_n_features": {
-    "branch": "origin/roger/p3-preparation@f11858d",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "17",
     "label": "Wording features fitted jointly",
     "locator": "FEATURES = CONTENT (12) + POLISH (5); results.ipynb cell 41 'fit all 17 features jointly'",
@@ -791,7 +842,7 @@
     "value": 17
   },
   "a5_orig_r2": {
-    "branch": "origin/roger/p3-preparation@f11858d",
+    "branch": "zhihao/p3-integration@f11858d",
     "display": "1.7%",
     "label": "Within-family R^2, all 17 features, original",
     "locator": "wording_fits[0].r2",
@@ -807,7 +858,9 @@
     "display": "0.090 points",
     "label": "Median across the 22 pools of the SD of caption mean ratings (the unit behind z)",
     "locator": "recomputed with read_summary logic; 137,879 captions (matches execution_summary ch3_captions)",
+    "new": true,
     "post_hoc": true,
+    "provenance_note": "Built for the v1 prototype from raw data; its working file is not in the repository.",
     "source": "data/raw/nextml/summaries/<22 lil-KLUCB files> · recomputed with read_summary logic; 137,879 captions (matches execution_summary ch3_captions)",
     "source_file": "data/raw/nextml/summaries/<22 lil-KLUCB files>",
     "story": true,
@@ -815,7 +868,7 @@
     "value": 0.0895
   },
   "a6_acc_style_orig": {
-    "branch": "origin/roger/p3-preparation (f11858d)",
+    "branch": "zhihao/p3-integration@f11858d",
     "display": "51.2%",
     "label": "Style (14 surface features) held-out pair accuracy, 22 uniform drawings",
     "locator": "prediction[1].accuracy = 0.5118150773",
@@ -827,19 +880,19 @@
     "value": 51.18150773
   },
   "a6_acc_stylelm_ext": {
-    "branch": "origin/roger/p3-preparation (f11858d)",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "52.4%",
     "label": "Style + LM accuracy, extension pools (notebook: 52.4%)",
-    "locator": "prediction[5].accuracy; results.ipynb cell 48 markdown, cell 63 output",
+    "locator": "cell 47 table, row \"Predominantly uneven exposure / Style + LM\", column \"Accuracy\"",
     "post_hoc": false,
-    "source": "reports/ch12_replication.json · prediction[5].accuracy; results.ipynb cell 48 markdown, cell 63 output",
-    "source_file": "reports/ch12_replication.json",
-    "story": false,
+    "source": "results.ipynb · cell 47 table, row \"Predominantly uneven exposure / Style + LM\", column \"Accuracy\"",
+    "source_file": "results.ipynb",
+    "story": true,
     "unit": "%",
-    "value": 52.39211958
+    "value": 52.4
   },
   "a6_acc_stylelm_orig": {
-    "branch": "origin/roger/p3-preparation (f11858d)",
+    "branch": "zhihao/p3-integration@f11858d",
     "display": "53.8%",
     "label": "Style + LM held-out pair accuracy, 22 uniform drawings (notebook rounds to 53.8%)",
     "locator": "prediction[2].accuracy = 0.5375380009; also results.ipynb cell 49 and 63 outputs",
@@ -851,7 +904,7 @@
     "value": 53.75380009
   },
   "a6_acc_stylelm_orig_ci": {
-    "branch": "origin/roger/p3-preparation (f11858d)",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "52.2% to 55.3%",
     "label": "Approximate 95% interval across the 22 drawings, Style + LM (t interval on per-drawing accuracies)",
     "locator": "cell 49 output (analysis.mean_interval)",
@@ -866,7 +919,7 @@
     ]
   },
   "a6_acc_tfidf_orig": {
-    "branch": "origin/roger/p3-preparation (f11858d)",
+    "branch": "zhihao/p3-integration@f11858d",
     "display": "50.6%",
     "label": "TF-IDF held-out pair accuracy, 22 approximately uniform drawings (mean of per-drawing accuracies)",
     "locator": "prediction[0].accuracy = 0.5064087989",
@@ -878,7 +931,7 @@
     "value": 50.64087989
   },
   "a6_chance": {
-    "branch": "origin/roger/p3-preparation (f11858d)",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "50%",
     "label": "Accuracy of guessing (dashed line)",
     "locator": "cell 48 markdown",
@@ -890,7 +943,7 @@
     "value": 50
   },
   "a6_clear_stylelm": {
-    "branch": "origin/roger/p3-preparation (f11858d)",
+    "branch": "zhihao/p3-integration@f11858d",
     "display": "57.4%",
     "label": "Style + LM accuracy on clearer pairs, uniform group",
     "locator": "'57.4%' annotation (text_22), right panel",
@@ -902,25 +955,29 @@
     "value": 57.4
   },
   "a6_game_hook_pairs": {
-    "branch": "local raw data; built by A6",
+    "branch": "website@58267a2",
+    "derived_from": "ch3_website_artifact/assets/data/game_pairs.json",
     "display": "4",
     "label": "Hook-game rounds (same drawing, mean gap >= 0.25, both >= 100 votes)",
     "locator": "hook_pairs",
+    "new": true,
     "post_hoc": true,
-    "source": "ch3_website_artifact/assets/data/game_pairs.json · hook_pairs",
-    "source_file": "ch3_website_artifact/assets/data/game_pairs.json",
+    "source": "website/src/data/game_pairs.json · hook_pairs",
+    "source_file": "website/src/data/game_pairs.json",
     "story": true,
     "unit": "pairs",
     "value": 4
   },
   "a6_game_vs_gap_range": {
-    "branch": "local raw data; built by A6",
+    "branch": "website@58267a2",
+    "derived_from": "ch3_website_artifact/assets/data/game_pairs.json",
     "display": "0.06 to 0.22 points",
     "label": "Mean-rating gaps of the 7 vs-model pairs: none reaches 0.25",
     "locator": "vs_model_pairs[].mean_gap",
+    "new": true,
     "post_hoc": true,
-    "source": "ch3_website_artifact/assets/data/game_pairs.json · vs_model_pairs[].mean_gap",
-    "source_file": "ch3_website_artifact/assets/data/game_pairs.json",
+    "source": "website/src/data/game_pairs.json · vs_model_pairs[].mean_gap",
+    "source_file": "website/src/data/game_pairs.json",
     "story": true,
     "unit": "rating points (1-3 scale)",
     "value": [
@@ -929,19 +986,21 @@
     ]
   },
   "a6_game_vs_pairs": {
-    "branch": "local raw data; built by A6",
+    "branch": "website@58267a2",
+    "derived_from": "ch3_website_artifact/assets/data/game_pairs.json",
     "display": "7",
-    "label": "Vs-model rounds (within reviewed families, uniform drawings)",
+    "label": "Vs-model rounds: within-family pairs on even-exposure drawings (2 of the 7 come from audited P3 families)",
     "locator": "vs_model_pairs",
+    "new": true,
     "post_hoc": true,
-    "source": "ch3_website_artifact/assets/data/game_pairs.json · vs_model_pairs",
-    "source_file": "ch3_website_artifact/assets/data/game_pairs.json",
+    "source": "website/src/data/game_pairs.json · vs_model_pairs",
+    "source_file": "website/src/data/game_pairs.json",
     "story": true,
     "unit": "pairs",
     "value": 7
   },
   "a6_pairs_orig": {
-    "branch": "origin/roger/p3-preparation (f11858d)",
+    "branch": "zhihao/p3-integration@f11858d",
     "display": "11,137",
     "label": "Held-out within-family pairs, uniform group (all 22 test folds summed)",
     "locator": "prediction[0..2].pairs",
@@ -953,7 +1012,7 @@
     "value": 11137
   },
   "a7_extreme_gap_above": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@7f091cf",
     "display": "22 of 22",
     "label": "Contests where topical captions get more extreme votes at equal rating",
     "locator": "main,full,polar_matched,topical,above",
@@ -966,7 +1025,7 @@
     "value": 22
   },
   "a7_extreme_gap_pp": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@7f091cf",
     "display": "1.4 pp",
     "label": "Extra extreme-vote share of topical captions at equal rating (20 score bins)",
     "locator": "main,full,polar_matched,topical,mean x100",
@@ -978,7 +1037,7 @@
     "value": 1.394
   },
   "a7_kind_persistent_politics_pp": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@7f091cf",
     "display": "1.8 pp",
     "label": "Gap for persistent_politics (22/22 contests)",
     "locator": "main_by_kind,full,polar_matched,persistent_politics",
@@ -990,13 +1049,13 @@
     "value": 1.77
   },
   "a7_lexicon_topics": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "20",
     "label": "Topics in the frozen lexicon",
-    "locator": "cell 36 output (TOPICS table; kind counts)",
+    "locator": "cell 55 table: number of topic rows",
     "post_hoc": false,
-    "source": "notebooks/zhiqian_ch3_world_eda.ipynb · cell 36 output (TOPICS table; kind counts)",
-    "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+    "source": "results.ipynb · cell 55 table: number of topic rows",
+    "source_file": "results.ipynb",
     "story": true,
     "unit": "topics",
     "value": 20
@@ -1006,7 +1065,9 @@
     "display": "16.7%",
     "label": "Share of 'somewhat funny' (2) votes, plain captions, at matched rating (A7 derivation)",
     "locator": "column mean of sh_somewhat_funny_plain",
+    "new": true,
     "post_hoc": false,
+    "provenance_note": "Built for the v1 prototype from raw data; its working file is not in the repository.",
     "source": "W/facts/A7_derived/A7_matched_vote_shares_by_contest.csv · column mean of sh_somewhat_funny_plain",
     "source_file": "W/facts/A7_derived/A7_matched_vote_shares_by_contest.csv",
     "story": true,
@@ -1018,7 +1079,9 @@
     "display": "15.3%",
     "label": "Share of 'somewhat funny' (2) votes, topical captions, at matched rating (A7 derivation)",
     "locator": "column mean of sh_somewhat_funny_topical",
+    "new": true,
     "post_hoc": false,
+    "provenance_note": "Built for the v1 prototype from raw data; its working file is not in the repository.",
     "source": "W/facts/A7_derived/A7_matched_vote_shares_by_contest.csv · column mean of sh_somewhat_funny_topical",
     "source_file": "W/facts/A7_derived/A7_matched_vote_shares_by_contest.csv",
     "story": true,
@@ -1026,7 +1089,7 @@
     "value": 15.31
   },
   "a7_no_trump_pp": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@7f091cf",
     "display": "1.0 pp",
     "label": "Gap without Trump captions (21/22 above)",
     "locator": "no_trump,full,polar_matched,topical",
@@ -1038,7 +1101,7 @@
     "value": 1.015
   },
   "a7_placebo_canon_pp": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@686211c",
     "display": "0.2 pp",
     "label": "Gap for evergreen names (myths, fairy tales, classics) vs plain'",
     "locator": "plain',placebo,full,polar_matched,canon",
@@ -1050,18 +1113,18 @@
     "value": 0.238
   },
   "a7_precision": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "94%",
     "label": "Lexicon precision vs blind human labels (pooled, all 20 topics)",
-    "locator": "cell 87 output: Human labels / Frozen / Precision",
+    "locator": "cell 57 table, row \"Frozen lexicon / All topics\", column \"Precision\"",
     "post_hoc": false,
-    "source": "notebooks/zhiqian_ch3_world_eda.ipynb · cell 87 output: Human labels / Frozen / Precision",
-    "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+    "source": "results.ipynb · cell 57 table, row \"Frozen lexicon / All topics\", column \"Precision\"",
+    "source_file": "results.ipynb",
     "story": true,
-    "value": 0.938
+    "value": 0.94
   },
   "a7_rating_above": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@7f091cf",
     "display": "11 of 22",
     "label": "Contests where topical captions are rated above plain",
     "locator": "main,full,z,topical,above",
@@ -1074,7 +1137,7 @@
     "value": 11
   },
   "a7_rating_gap_ci": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@7f091cf",
     "display": "−0.08 to +0.20 SD",
     "label": "95% CI of the rating gap",
     "locator": "main,full,z,topical,low/high",
@@ -1089,7 +1152,7 @@
     ]
   },
   "a7_rating_gap_sd": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@7f091cf",
     "display": "+0.06 SD",
     "label": "Topical minus plain mean rating z, per contest averaged",
     "locator": "main,full,z,topical,mean",
@@ -1101,30 +1164,30 @@
     "value": 0.0608084
   },
   "a7_recall": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "86%",
     "label": "Lexicon recall vs human labels (in-sample, optimistic)",
-    "locator": "cell 87 output: Human labels / Frozen / Recall",
+    "locator": "cell 57 table, row \"Frozen lexicon / All topics\", column \"Recall\"",
     "post_hoc": false,
-    "source": "notebooks/zhiqian_ch3_world_eda.ipynb · cell 87 output: Human labels / Frozen / Recall",
-    "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+    "source": "results.ipynb · cell 57 table, row \"Frozen lexicon / All topics\", column \"Recall\"",
+    "source_file": "results.ipynb",
     "story": true,
-    "value": 0.857
+    "value": 0.86
   },
   "a7_topical_share": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@ff4cd32",
     "display": "2.6%",
     "label": "Share of captions that are topical",
-    "locator": "cell 68 output: 3597 (2.6%)",
+    "locator": "cell 59 Markdown output: \"Topical captions are 2.6%\"",
     "post_hoc": false,
-    "source": "notebooks/zhiqian_ch3_world_eda.ipynb · cell 68 output: 3597 (2.6%)",
-    "source_file": "notebooks/zhiqian_ch3_world_eda.ipynb",
+    "source": "results.ipynb · cell 59 Markdown output: \"Topical captions are 2.6%\"",
+    "source_file": "results.ipynb",
     "story": true,
     "unit": "%",
-    "value": 2.61
+    "value": 2.6
   },
   "a8_fin_contests": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "213",
     "label": "Contests with finalist data",
     "locator": "contests",
@@ -1136,7 +1199,7 @@
     "value": 213
   },
   "a8_fin_expected": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "19.7",
     "label": "Expected topical finalists if drawn at random from each contest",
     "locator": "expected_topical",
@@ -1148,7 +1211,7 @@
     "value": 19.743346
   },
   "a8_fin_nocovid_expected": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@432accd",
     "display": "11.7",
     "label": "Expected, covid removed",
     "locator": "same row, expected",
@@ -1160,7 +1223,7 @@
     "value": 11.7274
   },
   "a8_fin_nocovid_observed": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@432accd",
     "display": "3",
     "label": "Topical finalists, covid removed from lexicon",
     "locator": "variant=\"without covid\", mechanism=remove, split=all",
@@ -1172,7 +1235,7 @@
     "value": 3
   },
   "a8_fin_observed": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "5",
     "label": "Topical finalists (editors, contests 615–831)",
     "locator": "topical_finalists",
@@ -1184,7 +1247,7 @@
     "value": 5
   },
   "a8_lex_topics": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "100",
     "label": "Topics in the frozen extension lexicon world_topics_ext_v1",
     "locator": "len(topics)",
@@ -1196,7 +1259,7 @@
     "value": 100
   },
   "a8_llm_recall": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "58%",
     "label": "LLM-label recall, confirmatory topical (bootstrap 95% CI in low/high)",
     "locator": "index=\"bootstrap\", scope=\"confirmatory topical\", col recall",
@@ -1208,7 +1271,7 @@
     "value": 0.577327
   },
   "a8_n_captions": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "2,255,721",
     "label": "Caption rows in the extension",
     "locator": "n_rows",
@@ -1220,7 +1283,7 @@
     "value": 2255721
   },
   "a8_n_contests": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "378",
     "label": "Usable contests in the extension (Feb 2016–May 2024)",
     "locator": "n_contests",
@@ -1232,7 +1295,7 @@
     "value": 378
   },
   "a8_q1_mean_rho": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "0.31",
     "label": "Mean correlation, caption share vs own Wikipedia views, 48 confirmatory topics",
     "locator": "set=\"HEADLINE: confirmatory topical\", mean_rho",
@@ -1244,7 +1307,7 @@
     "value": 0.313849
   },
   "a8_q1_null_q95": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "0.06",
     "label": "95% point of the circular-shift (no-link) null",
     "locator": "HEADLINE row, null_q95",
@@ -1256,7 +1319,7 @@
     "value": 0.062337
   },
   "a8_q1_positive": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "45 of 48",
     "label": "Topics with positive rho",
     "locator": "HEADLINE row, n_positive",
@@ -1269,7 +1332,7 @@
     "value": 45
   },
   "a8_q2_anchor_z": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "+0.02 SD",
     "label": "Uniform anchor: topical minus plain rating (z), 23 cartoons",
     "locator": "group=topical, mean",
@@ -1281,7 +1344,7 @@
     "value": 0.016063
   },
   "a8_q2_anchor_z_ci": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "−0.13 to +0.16 SD",
     "label": "Anchor z 95% interval",
     "locator": "group=topical, low/high",
@@ -1296,7 +1359,7 @@
     ]
   },
   "a8_q2_cartoons": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "367",
     "label": "Cartoons in Q2",
     "locator": "same row, cartoons",
@@ -1308,7 +1371,7 @@
     "value": 367
   },
   "a8_q2_top10_ci": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "−1.44 to −0.20 pp",
     "label": "95% interval of the top-10% gap",
     "locator": "same row, low/high x100",
@@ -1323,7 +1386,7 @@
     ]
   },
   "a8_q2_top10_diff": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "−0.82 pp",
     "label": "Topical minus plain share in a cartoon's top 10% (367 cartoons)",
     "locator": "group=topical, split=all, mean x100",
@@ -1335,7 +1398,7 @@
     "value": -0.8231
   },
   "a8_q2_top10_nocovid": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@432accd",
     "display": "−0.17 pp",
     "label": "Top-10% gap with covid removed from the lexicon",
     "locator": "variant=\"(c) part: covid only (decomposition)\", mechanism=remove, question=\"Q2 top 10%\"",
@@ -1347,7 +1410,7 @@
     "value": -0.169
   },
   "a8_q2_top10_nocovid_ci": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@432accd",
     "display": "−0.88 to +0.55 pp",
     "label": "95% interval, without covid",
     "locator": "same row, low/high",
@@ -1362,7 +1425,7 @@
     ]
   },
   "a8_q2_top10_nocovid_p": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@432accd",
     "display": "0.64",
     "label": "p, without covid",
     "locator": "same row, p",
@@ -1374,7 +1437,7 @@
     "value": 0.642445
   },
   "a8_q2_top10_share_plain": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "10.0%",
     "label": "Share of plain captions in the top 10%",
     "locator": "same row, share_plain x100",
@@ -1386,7 +1449,7 @@
     "value": 10.038
   },
   "a8_q2_top10_share_topical": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "9.2%",
     "label": "Share of topical captions in the top 10%",
     "locator": "same row, share_group x100",
@@ -1398,7 +1461,7 @@
     "value": 9.2149
   },
   "a8_q3_all": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "0.79 pp",
     "label": "Extra extreme-vote share of topical captions at equal rating, all cartoons",
     "locator": "sample=vote20, estimator=matched, group=topical, split=all",
@@ -1410,7 +1473,7 @@
     "value": 0.7921
   },
   "a8_q3_all_above": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "332 of 366",
     "label": "Cartoons with a positive gap",
     "locator": "same row, above",
@@ -1423,7 +1486,7 @@
     "value": 332
   },
   "a8_q3_anchor": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "1.36 pp",
     "label": "Uniform anchor (23 cartoons: 635–659 + 540)",
     "locator": "group=topical, split=subset, level=anchor",
@@ -1435,7 +1498,7 @@
     "value": 1.3586
   },
   "a8_q3_epoch_P3": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "0.47 pp",
     "label": "Q3 gap in epoch P3 (40 cartoons)",
     "locator": "group=topical, split=epoch, level=P3",
@@ -1447,7 +1510,7 @@
     "value": 0.4728
   },
   "a8_q4_canon": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "0.34 pp",
     "label": "Placebo: evergreen names (myths, classics) vs plain, all cartoons",
     "locator": "variant=\"placebo: evergreen names (canon)\", sample=all",
@@ -1459,7 +1522,7 @@
     "value": 0.3385
   },
   "a8_q4_canon_anchor": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "0.24 pp",
     "label": "Canon placebo on the uniform anchor",
     "locator": "same variant, sample=anchor",
@@ -1471,7 +1534,7 @@
     "value": 0.2374
   },
   "a8_q4_canon_ci": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "0.29 to 0.39 pp",
     "label": "Canon placebo 95% interval",
     "locator": "same row",
@@ -1486,7 +1549,7 @@
     ]
   },
   "a8_q4_checks_passed": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "5",
     "label": "Pre-specified checks passed (of 5)",
     "locator": "sum(met)",
@@ -1498,7 +1561,7 @@
     "value": 5
   },
   "a8_q4_controls": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "0.25 pp",
     "label": "Control topics (films, brands) vs plain",
     "locator": "variant=\"control topics\", sample=all",
@@ -1510,7 +1573,7 @@
     "value": 0.2528
   },
   "a8_q4_null_all": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "−0.04 to +0.03 pp",
     "label": "Group-prior null (no extra divisiveness, vote counts kept) 95% band, all cartoons",
     "locator": "outcome=polar_matched, run=no_effect, regime=all, null_low/high",
@@ -1525,7 +1588,7 @@
     ]
   },
   "a8_q4_null_p": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "0.005",
     "label": "Null p (simulation floor, 200 sims)",
     "locator": "same row, p_mean",
@@ -1537,7 +1600,7 @@
     "value": 0.004975
   },
   "a8_q4_planted_recovery": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "91% to 101%",
     "label": "Planted +0.8 pp effect recovered (min–max over regimes)",
     "locator": "recovered_share min/max",
@@ -1552,7 +1615,7 @@
     ]
   },
   "a8_q4_ratio_topical_canon": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "2.4×",
     "label": "Topical gap / canon gap (all cartoons)",
     "locator": "ratio of the two rows above (computed by A8)",
@@ -1564,7 +1627,7 @@
     "value": 2.39
   },
   "a8_q4_replay_a3_bias": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "−0.05 pp",
     "label": "Real-label replay bias vs anchor (floor + boosted top (A3))",
     "locator": "allocator=a3, bias",
@@ -1576,7 +1639,7 @@
     "value": -0.0465
   },
   "a8_q4_replay_a3_fp": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "4.7%",
     "label": "False-positive rate, label-shuffled replay (floor + boosted top (A3))",
     "locator": "allocator=a3, fp_rate",
@@ -1588,7 +1651,7 @@
     "value": 4.6667
   },
   "a8_q4_replay_klucb_bias": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "+0.04 pp",
     "label": "Real-label replay bias vs anchor (lil-KLUCB-like (A2))",
     "locator": "allocator=klucb, bias",
@@ -1600,7 +1663,7 @@
     "value": 0.0433
   },
   "a8_q4_replay_klucb_fp": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "5.3%",
     "label": "False-positive rate, label-shuffled replay (lil-KLUCB-like (A2))",
     "locator": "allocator=klucb, fp_rate",
@@ -1612,7 +1675,7 @@
     "value": 5.3333
   },
   "a8_q4_split": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "+1.00 pp",
     "label": "Split-vote estimate (sign only)",
     "locator": "mode=split, sample=all",
@@ -1624,7 +1687,7 @@
     "value": 1.0017
   },
   "a8_q4_split_positive": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "100%",
     "label": "Share of split-vote replicates > 0",
     "locator": "mode=split, sample=all, positive_share",
@@ -1636,7 +1699,7 @@
     "value": 1.0
   },
   "a8_q4_topical_minus_canon": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "0.47 pp",
     "label": "Paired topical minus canon contrast",
     "locator": "variant=\"topical minus placebo (paired per cartoon; post hoc)\", sample=all",
@@ -1648,7 +1711,7 @@
     "value": 0.4677
   },
   "a8_q4_topical_vs_plainprime": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "0.81 pp",
     "label": "Topical vs plain' (plain without any named thing), placebo baseline",
     "locator": "variant=\"topical vs plain' (placebo baseline)\", sample=all",
@@ -1660,9 +1723,9 @@
     "value": 0.8103
   },
   "a8_q5_P3_nocovid": {
-    "branch": "zhiqian/ch3-extension",
+    "branch": "zhihao/p3-integration@cc86386",
     "display": "1.19 pp",
-    "label": "P3 gap without COVID captions (planned COVID row)",
+    "label": "P3 gap without COVID captions (planned check; the same series for later eras is post hoc)",
     "locator": "label=\"other topical (no COVID) vs plain\", Q3, P3",
     "post_hoc": false,
     "source": "reports/ch3_extension/q5_time/covid.csv · label=\"other topical (no COVID) vs plain\", Q3, P3",
@@ -1670,5 +1733,379 @@
     "story": true,
     "unit": "pp",
     "value": 1.191
+  },
+  "p3_acc_style_540": {
+    "branch": "zhihao/p3-integration@ff4cd32",
+    "display": "54.5%",
+    "label": "Style pair accuracy on random-allocation contest 540",
+    "locator": "cell 47 table, row \"Random sampling · Contest 540 / Style\", column \"Accuracy\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 47 table, row \"Random sampling · Contest 540 / Style\", column \"Accuracy\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "%",
+    "value": 54.5
+  },
+  "p3_acc_style_ext": {
+    "branch": "zhihao/p3-integration@ff4cd32",
+    "display": "52.1%",
+    "label": "Style held-out pair accuracy, uneven-exposure pools (five grouped folds)",
+    "locator": "cell 47 table, row \"Predominantly uneven exposure / Style\", column \"Accuracy\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 47 table, row \"Predominantly uneven exposure / Style\", column \"Accuracy\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "%",
+    "value": 52.1
+  },
+  "p3_acc_stylelm_540": {
+    "branch": "zhihao/p3-integration@ff4cd32",
+    "caveat": "One drawing and 387 pairs, already inspected during development",
+    "display": "47.5%",
+    "label": "Style + LM pair accuracy on random-allocation contest 540, with models trained on the 22 even contests only",
+    "locator": "cell 47 table, row \"Random sampling · Contest 540 / Style + LM\", column \"Accuracy\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 47 table, row \"Random sampling · Contest 540 / Style + LM\", column \"Accuracy\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "%",
+    "value": 47.5
+  },
+  "p3_captions_total": {
+    "branch": "zhihao/p3-integration@ff4cd32",
+    "display": "2.28 million",
+    "label": "Captions in Chapters 1–2 (all 382 pools)",
+    "locator": "analysis_scope.ch1_captions",
+    "post_hoc": false,
+    "source": "reports/execution_summary.json · analysis_scope.ch1_captions",
+    "source_file": "reports/execution_summary.json",
+    "story": true,
+    "unit": "captions",
+    "value": 2279945
+  },
+  "p3_covid_share_topical_P3": {
+    "branch": "zhihao/p3-integration@ff4cd32",
+    "display": "73%",
+    "label": "COVID captions as a share of topical captions in the acute COVID period (P3)",
+    "locator": "cell 84 table, row \"P3 · acute COVID\", column \"COVID share of topical (%)\"; = reports/ch3_extension/q5_time/composition_by_epoch.csv P3 covid/topical; = cell 85 Markdown cell: \"about 73% of topical captions were about COVID\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 84 table, row \"P3 · acute COVID\", column \"COVID share of topical (%)\"; = reports/ch3_extension/q5_time/composition_by_epoch.csv P3 covid/topical; = cell 85 Markdown cell: \"about 73% of topical captions were about COVID\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "%",
+    "value": 72.92
+  },
+  "p3_fin_p": {
+    "branch": "zhihao/p3-integration@cc86386",
+    "display": "0.0013",
+    "label": "Extension finalists: share of 10,000 random draws of finalists at least as far from the expected count (two-sided)",
+    "locator": "row \"p\", column value",
+    "post_hoc": false,
+    "source": "reports/ch3_extension/q2_rating/finalists_test.csv · row \"p\", column value",
+    "source_file": "reports/ch3_extension/q2_rating/finalists_test.csv",
+    "story": true,
+    "unit": "p",
+    "value": 0.0012998700129987
+  },
+  "p3_fin_p_pct": {
+    "branch": "zhihao/p3-integration@cc86386",
+    "display": "0.13%",
+    "label": "Extension finalists: share of 10,000 random draws at least as far from the expected count, in percent",
+    "locator": "row \"p\", column value ×100; = results.ipynb cell 76 Markdown cell: \"(p = 0.0013)\" ×100",
+    "post_hoc": false,
+    "source": "reports/ch3_extension/q2_rating/finalists_test.csv · row \"p\", column value ×100; = results.ipynb cell 76 Markdown cell: \"(p = 0.0013)\" ×100",
+    "source_file": "reports/ch3_extension/q2_rating/finalists_test.csv",
+    "story": true,
+    "unit": "%",
+    "value": 0.12998700129987
+  },
+  "p3_fit_high_vs_mid": {
+    "branch": "zhihao/p3-integration@ff4cd32",
+    "caveat": "Approximate 95% interval across the 22 drawings",
+    "display": "−0.04 SD",
+    "label": "Image fit, ten groups per drawing: the highest-fit group minus the middle two groups (mean z over 22 drawings)",
+    "locator": "cell 30 Markdown output: \"highest-fit group rates -0.04 SDs\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 30 Markdown output: \"highest-fit group rates -0.04 SDs\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "SD",
+    "value": -0.04
+  },
+  "p3_fit_high_vs_mid_ci": {
+    "branch": "zhihao/p3-integration@ff4cd32",
+    "display": "−0.12 to +0.04 SD",
+    "label": "Likely range of the highest-minus-middle image-fit gap",
+    "locator": "cell 30 Markdown output: \"relative to the middle ([-0.12, +0.04])\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 30 Markdown output: \"relative to the middle ([-0.12, +0.04])\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "SD",
+    "value": [
+      -0.12,
+      0.04
+    ]
+  },
+  "p3_fit_mid_vs_low": {
+    "branch": "zhihao/p3-integration@ff4cd32",
+    "caveat": "Approximate 95% interval across the 22 drawings",
+    "display": "+0.14 SD",
+    "label": "Image fit, ten groups per drawing: the middle two groups minus the lowest-fit group (mean z over 22 drawings)",
+    "locator": "cell 30 Markdown output: \"middle groups rate +0.14 SDs\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 30 Markdown output: \"middle groups rate +0.14 SDs\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "SD",
+    "value": 0.14
+  },
+  "p3_fit_mid_vs_low_ci": {
+    "branch": "zhihao/p3-integration@ff4cd32",
+    "display": "+0.08 to +0.20 SD",
+    "label": "Likely range of the middle-minus-lowest image-fit gap",
+    "locator": "cell 30 Markdown output: \"lowest-fit group (approximate 95% interval [+0.08, +0.20]\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 30 Markdown output: \"lowest-fit group (approximate 95% interval [+0.08, +0.20]\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "SD",
+    "value": [
+      0.08,
+      0.2
+    ]
+  },
+  "p3_lm_gain_orig": {
+    "branch": "zhihao/p3-integration@ff4cd32",
+    "caveat": "Tests the three language scores together, not a mechanism",
+    "display": "+2.6 pp",
+    "label": "Style + LM minus Style pair accuracy, mean over the 22 even contests (leave one drawing out)",
+    "locator": "cell 49 Markdown output: \"changes accuracy by +2.57 percentage points\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 49 Markdown output: \"changes accuracy by +2.57 percentage points\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "pp",
+    "value": 2.57
+  },
+  "p3_lm_gain_orig_ci": {
+    "branch": "zhihao/p3-integration@ff4cd32",
+    "display": "+0.8 to +4.3 pp",
+    "label": "Paired likely range of the language-score gain, 22 even contests",
+    "locator": "cell 49 Markdown output: \"paired interval [+0.83, +4.31]\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 49 Markdown output: \"paired interval [+0.83, +4.31]\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "pp",
+    "value": [
+      0.83,
+      4.31
+    ]
+  },
+  "p3_pools_pred_ext": {
+    "branch": "zhihao/p3-integration@ff4cd32",
+    "display": "356",
+    "label": "Uneven-exposure pools evaluated in pair prediction",
+    "locator": "cell 47 table, row \"Predominantly uneven exposure / Style + LM\", column \"Pools\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 47 table, row \"Predominantly uneven exposure / Style + LM\", column \"Pools\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "pools",
+    "value": 356
+  },
+  "p3_pools_total": {
+    "branch": "zhihao/p3-integration@ff4cd32",
+    "display": "382",
+    "label": "Caption pools in Chapters 1–2: the 381 course pools plus random-allocation contest 540",
+    "locator": "analysis_scope.ch1_caption_pools",
+    "post_hoc": false,
+    "source": "reports/execution_summary.json · analysis_scope.ch1_caption_pools",
+    "source_file": "reports/execution_summary.json",
+    "story": true,
+    "unit": "pools",
+    "value": 382
+  },
+  "p3_positive_minilm_uneven": {
+    "branch": "zhihao/p3-integration@f11858d",
+    "caveat": "Adaptive exposure: a separate replication, never pooled with the even contests",
+    "display": "352 of 359",
+    "label": "Uneven-exposure pools where the MiniLM neighbour score (10 neighbours) correlates positively with rating",
+    "locator": "neighbours[cohort=\"Predominantly uneven exposure\", representation=\"MiniLM\"].positive; = results.ipynb cell 24 table, row \"Predominantly uneven exposure / MiniLM\", column \"Positive pools\" and neighbours[cohort=\"Predominantly uneven exposure\", representation=\"MiniLM\"].pools; = results.ipynb cell 24 table, row \"Predominantly uneven exposure / MiniLM\", column \"Pools\"",
+    "of": 359,
+    "post_hoc": false,
+    "source": "reports/ch12_replication.json · neighbours[cohort=\"Predominantly uneven exposure\", representation=\"MiniLM\"].positive; = results.ipynb cell 24 table, row \"Predominantly uneven exposure / MiniLM\", column \"Positive pools\" and neighbours[cohort=\"Predominantly uneven exposure\", representation=\"MiniLM\"].pools; = results.ipynb cell 24 table, row \"Predominantly uneven exposure / MiniLM\", column \"Pools\"",
+    "source_file": "reports/ch12_replication.json",
+    "story": true,
+    "unit": "pools",
+    "value": [
+      352,
+      359
+    ]
+  },
+  "p3_q1_controls_p": {
+    "branch": "zhihao/p3-integration@cc86386",
+    "display": "0.0055",
+    "label": "Extension: shift-test p-value of the control topics' link with their own Wikipedia views",
+    "locator": "row set=controls (reference), scope=all; column p_shift; = results.ipynb cell 72 table, row \"Controls (not news)\", column \"p (shift test)\"",
+    "post_hoc": false,
+    "source": "reports/ch3_extension/q1_news/pooled.csv · row set=controls (reference), scope=all; column p_shift; = results.ipynb cell 72 table, row \"Controls (not news)\", column \"p (shift test)\"",
+    "source_file": "reports/ch3_extension/q1_news/pooled.csv",
+    "story": true,
+    "unit": "p",
+    "value": 0.00547680412371134
+  },
+  "p3_q1_controls_rho": {
+    "branch": "zhihao/p3-integration@cc86386",
+    "caveat": "Controls are not news; their link is a reference for the topical one",
+    "display": "0.08",
+    "label": "Extension: mean correlation of control topics (films, brands, stars) with their own Wikipedia views, 28 topics",
+    "locator": "row set=controls (reference), scope=all; column mean_rho; = results.ipynb cell 72 table, row \"Controls (not news)\", column \"Mean ρ\"",
+    "post_hoc": false,
+    "source": "reports/ch3_extension/q1_news/pooled.csv · row set=controls (reference), scope=all; column mean_rho; = results.ipynb cell 72 table, row \"Controls (not news)\", column \"Mean ρ\"",
+    "source_file": "reports/ch3_extension/q1_news/pooled.csv",
+    "story": true,
+    "unit": "rho",
+    "value": 0.08167244087783092
+  },
+  "p3_q3_covid_P3": {
+    "branch": "zhihao/p3-integration@cc86386",
+    "caveat": "Part of the post hoc COVID check",
+    "display": "+0.23 pp",
+    "label": "Acute COVID period (P3): extra extreme-vote share at equal rating, COVID captions minus plain captions",
+    "locator": "row label=COVID vs plain, question=Q3, epochs=P3; column mean ×100; = results.ipynb cell 85 Markdown cell: \"(+0.23 pp against plain captions)\"",
+    "post_hoc": false,
+    "source": "reports/ch3_extension/q5_time/covid.csv · row label=COVID vs plain, question=Q3, epochs=P3; column mean ×100; = results.ipynb cell 85 Markdown cell: \"(+0.23 pp against plain captions)\"",
+    "source_file": "reports/ch3_extension/q5_time/covid.csv",
+    "story": true,
+    "unit": "pp",
+    "value": 0.22684327577884464
+  },
+  "p3_q3_issues": {
+    "branch": "zhihao/p3-integration@cc86386",
+    "display": "0.35 pp",
+    "label": "Extension: extra extreme-vote share at equal rating, persistent issues (climate change, #MeToo…) minus plain captions",
+    "locator": "row sample=vote20, estimator=matched, group=persistent_issue, split=all, level=all; column mean ×100; = results.ipynb cell 78 table, row \"Kind of topic / Persistent issues\", column \"Gap (pp)\"",
+    "post_hoc": false,
+    "source": "reports/ch3_extension/q3_divisive/summary.csv · row sample=vote20, estimator=matched, group=persistent_issue, split=all, level=all; column mean ×100; = results.ipynb cell 78 table, row \"Kind of topic / Persistent issues\", column \"Gap (pp)\"",
+    "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+    "story": true,
+    "unit": "pp",
+    "value": 0.34565196701265555
+  },
+  "p3_q3_news": {
+    "branch": "zhihao/p3-integration@cc86386",
+    "display": "0.51 pp",
+    "label": "Extension: extra extreme-vote share at equal rating, dated news events minus plain captions",
+    "locator": "row sample=vote20, estimator=matched, group=news_event, split=all, level=all; column mean ×100; = results.ipynb cell 78 table, row \"Kind of topic / Dated news events\", column \"Gap (pp)\"",
+    "post_hoc": false,
+    "source": "reports/ch3_extension/q3_divisive/summary.csv · row sample=vote20, estimator=matched, group=news_event, split=all, level=all; column mean ×100; = results.ipynb cell 78 table, row \"Kind of topic / Dated news events\", column \"Gap (pp)\"",
+    "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+    "story": true,
+    "unit": "pp",
+    "value": 0.5090095112202504
+  },
+  "p3_q3_no_trump": {
+    "branch": "zhihao/p3-integration@cc86386",
+    "display": "0.53 pp",
+    "label": "Extension: extra extreme-vote share at equal rating, topical minus plain captions, Trump captions left out",
+    "locator": "row variant=without Trump, sample=all; column mean ×100; = results.ipynb cell 78 table, row \"Leaving out / Without Trump captions\", column \"Gap (pp)\"",
+    "post_hoc": false,
+    "source": "reports/ch3_extension/q4_checks/variants.csv · row variant=without Trump, sample=all; column mean ×100; = results.ipynb cell 78 table, row \"Leaving out / Without Trump captions\", column \"Gap (pp)\"",
+    "source_file": "reports/ch3_extension/q4_checks/variants.csv",
+    "story": true,
+    "unit": "pp",
+    "value": 0.53352118019009
+  },
+  "p3_q3_politics": {
+    "branch": "zhihao/p3-integration@cc86386",
+    "display": "1.41 pp",
+    "label": "Extension: extra extreme-vote share at equal rating, persistent politics (Trump, the Mueller inquiry…) minus plain captions",
+    "locator": "row sample=vote20, estimator=matched, group=persistent_politics, split=all, level=all; column mean ×100; = results.ipynb cell 78 table, row \"Kind of topic / Persistent politics\", column \"Gap (pp)\"",
+    "post_hoc": false,
+    "source": "reports/ch3_extension/q3_divisive/summary.csv · row sample=vote20, estimator=matched, group=persistent_politics, split=all, level=all; column mean ×100; = results.ipynb cell 78 table, row \"Kind of topic / Persistent politics\", column \"Gap (pp)\"",
+    "source_file": "reports/ch3_extension/q3_divisive/summary.csv",
+    "story": true,
+    "unit": "pp",
+    "value": 1.406780758660378
+  },
+  "p3_review_contrastive": {
+    "branch": "zhihao/p3-integration@ff4cd32",
+    "caveat": "Unequal-probability sample: not a population purity estimate",
+    "display": "3",
+    "label": "Audited families whose similar words reverse a claim or stance (contrastive)",
+    "locator": "cell 38 table, column \"Contrastive\", summed over the three samples",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 38 table, column \"Contrastive\", summed over the three samples",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "families",
+    "value": 3
+  },
+  "p3_review_strict_fragments": {
+    "branch": "zhihao/p3-integration@ff4cd32",
+    "display": "18 of 19",
+    "label": "Plausible shared-punchline families that the stricter cut breaks apart",
+    "locator": "cell 37 Markdown cell: \"fragments 18 of the 19 plausible\"",
+    "of": 19,
+    "post_hoc": false,
+    "source": "results.ipynb · cell 37 Markdown cell: \"fragments 18 of the 19 plausible\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "families",
+    "value": [
+      18.0,
+      19.0
+    ]
+  },
+  "p3_review_uncertain": {
+    "branch": "zhihao/p3-integration@ff4cd32",
+    "display": "2",
+    "label": "Audited families judged uncertain",
+    "locator": "cell 38 table, column \"Uncertain\", summed over the three samples",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 38 table, column \"Uncertain\", summed over the three samples",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "families",
+    "value": 2
+  },
+  "p3_rho_minilm_540": {
+    "branch": "zhihao/p3-integration@f11858d",
+    "caveat": "One contest, already inspected during development",
+    "display": "0.43",
+    "label": "Spearman correlation of the MiniLM neighbour score with rating, random-allocation contest 540",
+    "locator": "neighbours[cohort=\"Random sampling · Contest 540\", representation=\"MiniLM\"].rho; = results.ipynb cell 24 table, row \"Random sampling · Contest 540 / MiniLM\", column \"Raw ρ\"",
+    "post_hoc": false,
+    "source": "reports/ch12_replication.json · neighbours[cohort=\"Random sampling · Contest 540\", representation=\"MiniLM\"].rho; = results.ipynb cell 24 table, row \"Random sampling · Contest 540 / MiniLM\", column \"Raw ρ\"",
+    "source_file": "reports/ch12_replication.json",
+    "story": true,
+    "unit": "rho",
+    "value": 0.4296112043
+  },
+  "p3_rho_tfidf_uneven": {
+    "branch": "zhihao/p3-integration@f11858d",
+    "display": "0.16",
+    "label": "Median per-pool correlation of the TF-IDF (shared words) neighbour score with rating, 359 uneven pools",
+    "locator": "neighbours[cohort=\"Predominantly uneven exposure\", representation=\"TF-IDF\"].rho; = results.ipynb cell 24 table, row \"Predominantly uneven exposure / TF-IDF\", column \"Raw ρ\"",
+    "post_hoc": false,
+    "source": "reports/ch12_replication.json · neighbours[cohort=\"Predominantly uneven exposure\", representation=\"TF-IDF\"].rho; = results.ipynb cell 24 table, row \"Predominantly uneven exposure / TF-IDF\", column \"Raw ρ\"",
+    "source_file": "reports/ch12_replication.json",
+    "story": true,
+    "unit": "rho",
+    "value": 0.1583857079
+  },
+  "p3_rho_tfidf_uniform": {
+    "branch": "zhihao/p3-integration@f11858d",
+    "display": "0.24",
+    "label": "Median per-pool correlation of the TF-IDF (shared words) neighbour score with rating, 22 even contests",
+    "locator": "neighbours[cohort=\"Approximately uniform exposure\", representation=\"TF-IDF\"].rho; = results.ipynb cell 24 table, row \"Approximately uniform exposure / TF-IDF\", column \"Raw ρ\"",
+    "post_hoc": false,
+    "source": "reports/ch12_replication.json · neighbours[cohort=\"Approximately uniform exposure\", representation=\"TF-IDF\"].rho; = results.ipynb cell 24 table, row \"Approximately uniform exposure / TF-IDF\", column \"Raw ρ\"",
+    "source_file": "reports/ch12_replication.json",
+    "story": true,
+    "unit": "rho",
+    "value": 0.2448064458
   }
 }

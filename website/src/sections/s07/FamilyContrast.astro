@@ -1,8 +1,10 @@
 ---
 // s07 contrast pair (owner B4): families are not perfect. Build-time HTML, v1 s07.html:58-70 + s07.js:365-384.
 // "False friend": the reviewed family whose human label is not "same punchline" (no drawing shown, as v1).
-// "Meanwhile, on the Reaper": drawing 636's closest pair by meaning, chosen rating-blind (v1 rule).
+// "Meanwhile, on the Reaper": a drawing-636 pair from neighbour_examples() (target similarity 0.93), chosen rating-blind.
+// P3 (V2 #1): not "the closest pair": 45 captions of 636 have a neighbour at 0.93 or more.
 import CaptionQuote from '../../components/CaptionQuote.astro';
+import StoryText from '../../components/StoryText.astro';
 import { num } from '../../utils/format';
 import fe from '../../data/families_examples.json';
 
@@ -13,14 +15,14 @@ const meta = (m: { mean_rating: number; votes: number }) => `rating ${num(m.mean
 <div class="s07-album">
   <div class="tile s07-mini">
     <p class="s07-mini__k">False friend <span class="badge">uneven-exposure contest</span></p>
-    <p class="s07-mini__lead">Close in words, opposite in meaning: the machine put these two together, a human reviewer marked them 'shared topic only'.</p>
+    <p class="s07-mini__lead"><StoryText text="Close in words, opposite in meaning: the machine put these two together; our audit (an LLM's first reading, accepted by a team member) calls them contrastive." /></p>
     <ul class="s07-slips">
       {ff.members.map((m) => <li><CaptionQuote text={m.caption} size="md" /><span class="s07-slip__meta" data-datum>{meta(m)}</span></li>)}
     </ul>
   </div>
   <div class="tile s07-mini s07-mini--reaper">
-    <p class="s07-mini__k">Meanwhile, on the Reaper <span class="badge">nearest twins, family not verified</span></p>
-    <p class="s07-mini__lead">The Reaper drawing's closest pair of captions by meaning, picked without looking at ratings.</p>
+    <p class="s07-mini__k">Meanwhile, on the Reaper <span class="badge">example pair, family not verified</span></p>
+    <p class="s07-mini__lead"><StoryText text="An example pair from the Reaper drawing, picked by meaning similarity without looking at ratings." /></p>
     <ul class="s07-slips">
       {rp.captions.map((c) => <li><CaptionQuote text={c.caption} size="md" /><span class="s07-slip__meta" data-datum>{meta(c)}</span></li>)}
     </ul>

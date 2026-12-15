@@ -1,4 +1,5 @@
 ---
+import StoryText from '../../components/StoryText.astro';
 // s07 "Same words, twice" (owner B4): identical caption, same drawing (613, uneven exposure), two ratings.
 // Ratings are facts a10_badcop_high / _low; vote counts from families_examples extras (v1 s07.js:386-392).
 // Labelled as an illustration, never evidence (story.md:198).
@@ -19,7 +20,7 @@ if (!hi || !lo) throw new Error('[s07] bad-cop twins missing from families_examp
     <li><CaptionQuote text={hi.caption} size="md" /><span class="s07-twins__r"><Fact id="a10_badcop_high" /></span><span class="s07-twins__v" data-datum>{`${num(hi.votes, 0)} votes`}</span></li>
     <li><CaptionQuote text={lo.caption} size="md" /><span class="s07-twins__r"><Fact id="a10_badcop_low" /></span><span class="s07-twins__v" data-datum>{`${num(lo.votes, 0)} votes`}</span></li>
   </ul>
-  <p class="s07-twins__note">Same text, same drawing, different crowd luck: this is the noise floor any wording difference has to beat.</p>
+  <p class="s07-twins__note"><StoryText text="Same text, same drawing, two scores: in uneven contests the software shows a copy that starts badly less often, so an early low score can stick." /></p>
 </div>
 
 <style>

@@ -85,17 +85,17 @@ const ICON: Record<string, string> = {
   </div>
 
   <div id="s09-body" class="s09-body">
-    <Prose paras={["On the Reaper drawing, one contestant wrote \"Still managing Trump Tower?\". Captions that name a current topic are rare: {{a7_topical_share}} of the {{a2_uniform_captions}} captions in the even contests of {{a10_core_years}}. Do they score higher? Not detectably: against plain captions on the same drawing the gap is {{a7_rating_gap_sd}} (likely range {{a7_rating_gap_ci}}), and news captions are ahead in only {{a7_rating_above}} contests. But look at how people vote. At the same average rating, news captions get {{a7_extreme_gap_pp}} more love-it-or-hate-it votes, in {{a7_extreme_gap_above}} contests: their lukewarm 'somewhat funny' share is {{a7_matched_topical_somewhat_funny}}, against {{a7_matched_plain_somewhat_funny}} for plain captions. The split is largest for political topics ({{a7_kind_persistent_politics_pp}}) and survives without Trump ({{a7_no_trump_pp}}). Naming evergreen things, like fairy tales, goes with only {{a7_placebo_canon_pp}}."]} />
+    <Prose paras={["On the Reaper drawing, one contestant wrote \"Still managing Trump Tower?\". Captions that name a current topic are rare: {{a7_topical_share}} of the {{a2_uniform_captions}} captions in the even contests of {{a10_core_years}}. Do they score higher? Not detectably: against plain captions on the same drawing the gap is {{a7_rating_gap_sd}} (likely range {{a7_rating_gap_ci}}), and news captions are ahead in only {{a7_rating_above}} contests. But look at how people vote. At the same average rating, news captions get {{a7_extreme_gap_pp}} more votes at both ends of the scale, in {{a7_extreme_gap_above}} contests, though not two camps we can see: their lukewarm 'somewhat funny' share is {{a7_matched_topical_somewhat_funny}}, against {{a7_matched_plain_somewhat_funny}} for plain captions. The split is largest for political topics ({{a7_kind_persistent_politics_pp}}) and survives without Trump ({{a7_no_trump_pp}}). Naming evergreen things, like fairy tales, goes with only {{a7_placebo_canon_pp}}."]} />
     <!-- I1 I5 / M13: the method text with the recall caveat stays in the scene, closed, directly under the body -->
     <details class="s09-how tile">
       <summary>How we measured this</summary>
-      <Prose paras={["A frozen list of {{a7_lexicon_topics}} topics from Wikipedia's news pages finds the news captions; when it tags one it is right {{a7_precision}} of the time (two people labelling blind). Its recall, {{a7_recall}}, was measured on the captions used to tune it, so true recall could be as low as {{a10_core_recall_floor}}; missed allusions count as plain, pulling gaps toward zero."]} />
+      <Prose paras={["A frozen list of {{a7_lexicon_topics}} topics from Wikipedia's news pages finds the news captions; when it tags one it is right {{a7_precision}} of the time (two people labelling blind). Recall is harder to pin down: no missed reference turned up among the sampled untagged captions, which puts it at {{a7_recall}}, but a small hidden miss rate would allow as low as {{a10_core_recall_floor}}, and the list's rules were fixed on the same sample. Missed allusions count as plain, which blurs the comparison in a direction that depends on which ones are missed."]} />
     </details>
   </div>
 
   <WideScrolly id="s09-scrolly" sceneH="300svh">
     <figure slot="stage" class="s09-stage" aria-label="The season, week by week">
-      <p class="sr-only"><StoryText text="At the same average rating, news captions get {{a7_extreme_gap_pp}} more love-it-or-hate-it votes than plain captions, in {{a7_extreme_gap_above}} contests; their rating is ahead in only {{a7_rating_above}}." /></p>
+      <p class="sr-only"><StoryText text="At the same average rating, news captions get {{a7_extreme_gap_pp}} more votes at both ends of the scale than plain captions, in {{a7_extreme_gap_above}} contests; their rating is ahead in only {{a7_rating_above}}." /></p>
       <NewsSeason client:near weeks={weeks} pooled={pooled} facts={{ above: fp.a7_rating_above, gapAbove: fp.a7_extreme_gap_above }} years={years} />
     </figure>
     <Step index={0}>
@@ -157,11 +157,11 @@ const ICON: Record<string, string> = {
 
     <div class="s09-attn tile">
       <p class="s09-attn__head"><Badge kind="fragile" /> <span>The attention test</span></p>
-      <Prose paras={["Weekly Wikipedia reading tracks caption choice only weakly in this season: the news events pass as a set, fragilely, and no single topic passes."]} />
+      <Prose paras={["Weekly Wikipedia reading tracks caption choice only weakly in this season: the news events pass as a set, fragilely, and no single topic can be shown on its own, with too few contests per topic to tell."]} />
       <details class="s09-attn__more disclosure">
         <summary>The attention checks, one by one</summary>
         <ul>
-          {attn.map((c) => <li><b data-datum>{c.question} </b><span class="s09-attn__lab" data-datum>({c.label}) </span><span data-datum>{c.result}</span></li>)}
+          {attn.map((c) => <li><b data-datum>{c.question} </b><span class="s09-attn__lab" data-datum>({c.label}) </span><span data-datum>{c.result}</span>{'caveat' in c && c.caveat && <span class="s09-check__cav" data-datum>{` Caveat: ${c.caveat}`}</span>}</li>)}
         </ul>
       </details>
     </div>

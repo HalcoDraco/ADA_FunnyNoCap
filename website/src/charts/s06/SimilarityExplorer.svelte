@@ -25,7 +25,7 @@
                  nearest_caption: string | null; votes: number; x: number; y: number; z: number };
   const ORDER = [0, 3, 2, 1] as const; // v1 pill and step order
   const LABEL: Record<number, string> = { 0: "The Reaper's map", 3: 'All pools', 2: 'Even contests, by tenth', 1: 'The Reaper, by tenth' };
-  const N540 = 'contest 540 (random allocation, sanity check only)';
+  const N540 = 'contest 540 (random allocation, a separate replication case)';
   const KS = Object.keys(kMed.uniform22).sort((a, b) => +a - +b);
   const med = (a: number[]) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   const q = (d: number) => Math.min(5, Math.max(1, Math.ceil(d / 2))); // 10 tenths -> 5 amber classes (X2 §0.4)
@@ -273,7 +273,7 @@
         {:else if st === 3}
           <span class="dl dl--muted" style:left="{sx(0)}%" style:top="100%" style:transform="translate(4px, calc(-100% - 4px))">no link</span>
           {#each swarm as ln (ln.key)}
-            <span class="dl s06-lane" style:top="calc({LANE_Y[ln.key]}% - {Math.min(LANE_MAX[ln.key], H * 0.14) + 10}px)"><span class="s06-wide">{#if ln.key === 'random540'}contest <span data-datum>{ln.dots[0]?.pool}</span> (random allocation, sanity check only){:else}<span data-datum>{ln.n}</span> {ln.key === 'uniform22' ? 'even' : 'uneven'} contests{/if}</span><span class="s06-narrow">{#if ln.key === 'random540'}contest <span data-datum>{ln.dots[0]?.pool}</span> (sanity check only){:else}<span data-datum>{ln.n}</span> {ln.key === 'uniform22' ? 'even' : 'uneven'} contests{/if}</span></span>
+            <span class="dl s06-lane" style:top="calc({LANE_Y[ln.key]}% - {Math.min(LANE_MAX[ln.key], H * 0.14) + 10}px)"><span class="s06-wide">{#if ln.key === 'random540'}contest <span data-datum>{ln.dots[0]?.pool}</span> (random allocation, a separate replication case){:else}<span data-datum>{ln.n}</span> {ln.key === 'uniform22' ? 'even' : 'uneven'} contests{/if}</span><span class="s06-narrow">{#if ln.key === 'random540'}contest <span data-datum>{ln.dots[0]?.pool}</span> (separate case){:else}<span data-datum>{ln.n}</span> {ln.key === 'uniform22' ? 'even' : 'uneven'} contests{/if}</span></span>
             {#if measure === 'TF-IDF'}
               {#if ln.n > 1}<span class="dl s06-medlab" style:left="{sx(ln.median)}%" style:top="calc({LANE_Y[ln.key]}% - {Math.min(LANE_MAX[ln.key], H * 0.14) + 2}px)">median <span data-datum>{num(ln.median, 2)}</span></span>{/if}
               {#each ln.dots as d (d.pool)}{#if d.pool === 636}<span class="dl s06-reaper" style:left="{d.x}%" style:top="calc({LANE_Y[ln.key]}% + {d.dy}px)">Reaper</span>{/if}{/each}

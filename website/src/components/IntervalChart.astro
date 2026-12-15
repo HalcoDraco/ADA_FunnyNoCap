@@ -1,0 +1,55 @@
+---
+// Server-rendered dot-and-interval rows (P3 figures: s06 image fit, s08 accuracy, s10 kinds of topic). No JS:
+// complete without hydration (AGENTS §2.6, §9). Pair it with a TableView (the context grey is below 3:1).
+// Each row: a label, an optional sub-label (e.g. "356 pools"), a point with an optional approximate 95% interval
+// and its display value. `accent` rows use series-1; the others use the context grey. `refs` draws vertical
+// reference lines (zero, chance, the core season) with a short label under the axis.
+interface Row { label: string; sub?: string; mean: number; low?: number; high?: number; value: string; accent?: boolean }
+interface Ref { at: number; label?: string; strong?: boolean }
+interface Props { rows: Row[]; domain: [number, number]; ticks: number[]; tick: (t: number) => string; refs?: Ref[]; ariaLabel: string; facts?: string; id?: string }
+const { rows, domain, ticks, tick, refs = [], ariaLabel, facts, id } = Astro.props;
+const [lo, hi] = domain;
+const X = (v: number) => Math.round((1000 * (Math.min(hi, Math.max(lo, v)) - lo)) / (hi - lo)) / 10;
+---
+<div class="ivc" id={id} role="img" aria-label={ariaLabel} data-facts={facts}>
+  {rows.map((r) => (
+    <div class:list={['ivc__row', { 'ivc__row--accent': r.accent }]}>
+      <p class="ivc__lab"><span class="ivc__name" data-datum>{r.label}</span>{r.sub && <span class="ivc__sub" data-datum>{r.sub}</span>}</p>
+      <div class="ivc__track" aria-hidden="true">
+        {ticks.map((t) => <i class="ivc__grid" style={`left:${X(t)}%`}></i>)}
+        {refs.map((f) => <i class:list={['ivc__ref', { 'ivc__ref--strong': f.strong }]} style={`left:${X(f.at)}%`}></i>)}
+        {r.low != null && r.high != null && <span class="ivc__ci" style={`left:${X(r.low)}%;width:${X(r.high) - X(r.low)}%`}></span>}
+        <span class="ivc__dot" style={`left:${X(r.mean)}%`}></span>
+      </div>
+      <p class="ivc__v"><span data-datum>{r.value}</span></p>
+    </div>
+  ))}
+  <div class="ivc__axis" aria-hidden="true">
+    {ticks.map((t) => <span style={`left:${X(t)}%`} data-datum>{tick(t)}</span>)}
+    {refs.filter((f) => f.label).map((f) => <span class="ivc__reflab" style={`left:${X(f.at)}%`}>{f.label}</span>)}
+  </div>
+</div>
+<style>
+  .ivc { display: grid; gap: 0.55rem; }
+  .ivc__row { display: grid; grid-template-columns: minmax(7.5rem, 38%) minmax(0, 1fr) 4rem; gap: 0.6rem; align-items: center; }
+  .ivc__lab { display: grid; gap: 0.1rem; font-size: var(--fs-chart); line-height: 1.25; }
+  .ivc__name { color: var(--ink); font-weight: 600; }
+  .ivc__sub { color: var(--ink-2); }
+  .ivc__track { position: relative; height: 26px; }
+  .ivc__grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--grid); }
+  .ivc__ref { position: absolute; top: -3px; bottom: -3px; width: 1.5px; background: var(--axis); }
+  .ivc__ref--strong { background: var(--ink-2); }
+  .ivc__ci { position: absolute; top: 12px; height: 2px; background: var(--context); border-radius: 1px; }
+  .ivc__dot { position: absolute; top: 13px; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--context); box-shadow: 0 0 0 2px var(--surface); }
+  .ivc__row--accent .ivc__ci, .ivc__row--accent .ivc__dot { background: var(--series-1); }
+  .ivc__v { font-size: var(--fs-chart); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .ivc__axis { position: relative; height: 2.6rem; margin-left: calc(max(7.5rem, 38%) + 0.6rem); margin-right: 4.6rem; font-size: var(--fs-chart); color: var(--ink-2); }
+  .ivc__axis span { position: absolute; top: 0; transform: translateX(-50%); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ivc__axis .ivc__reflab { top: 1.25rem; color: var(--ink); }
+  @media (max-width: 599.98px) {
+    .ivc__row { grid-template-columns: minmax(0, 1fr) 4.6rem; row-gap: 0.15rem; }
+    .ivc__lab { grid-column: 1 / -1; display: block; }
+    .ivc__lab .ivc__sub::before { content: ' · '; }
+    .ivc__axis { margin-left: 0; margin-right: 5.2rem; }
+  }
+</style>

@@ -61,7 +61,7 @@
   const scene = () => host?.closest<HTMLElement>('[data-sticky-scene]') ?? null;
 
   function svgLabel(s: number) {
-    if (s === 2) return `Histogram of the exposure–rating correlation in every contest. The ${hist.nU} even contests all sit near zero; most of the ${hist.nA} uneven contests sit near one. Contest ${hist.c540} is drawn apart as a sanity check.`;
+    if (s === 2) return `Histogram of the exposure–rating correlation in every contest. The ${hist.nU} even contests all sit near zero; most of the ${hist.nA} uneven contests sit near one. Contest ${hist.c540} is drawn apart as a separate replication case.`;
     const src = s ? uneven : even;
     return `${s ? `Contest ${uneven.file}, uneven exposure` : 'Contest 636, even exposure'}: ${src.sampled} captions placed by mean rating, dot area by votes. Correlation between votes and rating in this contest: ${num(src.rho, 2)}${s ? '. The most-shown captions are the best-rated ones.' : '. All captions got about the same number of votes.'}`;
   }
@@ -167,7 +167,7 @@
     <Axis orient="x" ticks={st === 2 ? xTicksH : xTicksS} />
   </div>
   <p class="s04-xtitle" aria-hidden="true">{st === 2 ? 'exposure–rating correlation per contest →' : 'mean rating of each caption (1 = not funny) →'}</p>
-  <p class="s04-540" aria-hidden="true">{#if st === 2}<span class="s04-540__mark" style:left="calc(44px + (100% - 44px) * {hist.r540})"></span><span class="s04-540__lab" style:left="calc(44px + (100% - 44px) * {hist.r540})">contest <span data-datum>{hist.c540}</span> (random allocation): sanity check only</span>{/if}</p>
+  <p class="s04-540" aria-hidden="true">{#if st === 2}<span class="s04-540__mark" style:left="calc(44px + (100% - 44px) * {hist.r540})"></span><span class="s04-540__lab" style:left="calc(44px + (100% - 44px) * {hist.r540})">contest <span data-datum>{hist.c540}</span> (random allocation): a separate replication case</span>{/if}</p>
   <p class="s04-key">
     {#if st === 2}
       Each bar counts contests. Solid: even exposure. Hatched: uneven exposure, analysed separately. Correlation <span data-nolint>0</span> means exposure tells you nothing about the rating.

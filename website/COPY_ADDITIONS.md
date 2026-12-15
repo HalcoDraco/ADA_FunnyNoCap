@@ -77,3 +77,20 @@ Not new (v1 strings kept verbatim, listed so I1 need not search): s04 guess pill
 | 3 | Table: the split under each voting regime | `S10Extension.astro`, forest `TableView` summary + region label | table label | X3 §8 #9 (approved at G2) | B5 | approved (I1 G3) |
 | 4 | Regime · Contests · Positive · Split (pp) · Likely range · Null band | `S10Extension.astro`, forest table headers | table labels | X3 §4.2 B (table of the v1 forest values; "Likely range" = glossary term) | B5 | approved (I1 G3) |
 | 5 | {verdict title}. {match line} | `sections/s11/board.ts`, the one board-level live region on reveal | announced | R5 / X1 §3.13: one board region instead of v1's per-card `aria-live` match lines; text = v1 title + v1 match line | B5 | approved (I1 G3) |
+
+
+## P3 integration (OV-52; Nathan, 15 Dec)
+
+Story copy written after the merge is listed verbatim in `STORY_P3.md`; the rows below are the UI micro-copy and data
+labels that come with it. Each change traces to `docs/P3_HANDOFF.md` (D1–D9, V2, rigor review A/B/C).
+
+| # | String (exact) | Where (file, element) | Kind | Why | Builder |
+|---|---|---|---|---|---|
+| P1 | separate replication case · (separate case) · (random allocation, a separate replication case) · is drawn apart as a separate replication case. | S04 table, ExposureChart, LengthStrip, S06 `groupName`, SimilarityExplorer lanes | labels | D4: the notebook (cells 10, 46) treats contest 540 as its own replication case, not a sanity check | Nathan |
+| P2 | Image fit in ten groups per drawing · Middle groups against the lowest-fit group · Highest-fit group against the middle groups · figure caption · Table: image-fit groups | `s06/ImageFitAside.astro` | figure labels | D9 / C2: notebook cell 30 image-fit groups, marked post hoc | Nathan |
+| P3 | Pair accuracy on unseen drawings, by group and model · Random-allocation contest · coin · figure caption · Table: pair accuracy | `S08GameVsModel.astro` | figure labels | D8: notebook cells 47–49 | Nathan |
+| P4 | Which news splits the crowd? · Table: the split by kind of topic · group/section labels from `p3_divisive.json` | `S10Extension.astro` | figure labels | D7 / C6: notebook cells 78–79 | Nathan |
+| P5 | Voting · Contests in the split · COVID share of news · Without COVID (cells marked planned / post hoc) | `S10Extension.astro` era table headers | table labels | D3: rebuilt from notebook cell 84 (`p3_eras.json`) | Nathan |
+| P6 | example pair, family not verified | `s07/FamilyContrast.astro` badge | label | V2 #1: the pair is picked at a target similarity, not "the closest pair" | Nathan |
+| P7 | not clearly above zero · none shown · Caveat: … | `ch3_checks.json` (s09 stamps, via p3_update.py) | data labels | A6 (controls = notebook cell 63 row, +0.36 pp), B3 (single topics: low power) | Nathan |
+| P8 | Team contributions table · Research context · Code and data · AI disclosure (notebook cell 90 verbatim) | `S12Methods.astro` | credits | D6; contributions verbatim from the root README | Nathan |

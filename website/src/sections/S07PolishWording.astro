@@ -29,7 +29,7 @@ import wc from '../data/wording_coefs.json';
 import wp from '../data/wording_pairs.json';
 import type { Family } from '../charts/s07/wording';
 
-// ---- families lab (v1 s07.js:362: the families a human reviewer marked "same punchline": 649, 774). Never pass meta (I2 M-15).
+// ---- families lab (v1 s07.js:362: the families the audit marked "same punchline" (LLM-proposed, author-accepted): 649, 774). Never pass meta (I2 M-15).
 type RawMember = { caption: string; mean_rating: number; votes: number; counts: Record<string, number> };
 const toFamily = (f: { title: string; drawing: number; cohort: string; members: RawMember[] }): Family => ({
   title: f.title,
@@ -80,7 +80,7 @@ const bangFacts = factPairs(['a5_excl_pairs_n', 'a5_excl_pairs_without_higher'])
 
   <div class="s07-text">
     <Lead text="Many contestants send the same joke in different words." />
-    <Prose paras={["We grouped very similar captions into provisional joke families; {{a4_fam_uniform_main_coverage}} of captions in the even contests belong to one. Ratings agree strongly within a family ({{a3_icc_main_uniform22}} on a zero-to-one scale, against {{a3_icc_main_uniform22_shuffled}} for shuffled ratings), so captions with the same idea get similar ratings; in the uneven contests the agreement is weaker ({{a3_icc_main_uneven359}})."]} />
+    <Prose paras={["We grouped very similar captions into provisional joke families; {{a4_fam_uniform_main_coverage}} of captions in the even contests belong to one. Ratings agree strongly within a family ({{a3_icc_main_uniform22}} on a zero-to-one scale, against {{a3_icc_main_uniform22_shuffled}} for shuffled ratings), so captions in the same family (often near-identical wordings) get similar ratings; in the uneven contests the agreement is weaker ({{a3_icc_main_uneven359}})."]} />
   </div>
 
   </div>
@@ -113,8 +113,10 @@ const bangFacts = factPairs(['a5_excl_pairs_n', 'a5_excl_pairs_without_higher'])
     </table>
   </Figure>
 
+  <Prose paras={["All capitals is very rare in the even-contest families, so its coefficient cannot support a writing rule. Less predictable phrasing and exclamation marks keep their sign at looser and stricter cuts and with precision weights; in the even contests neither clears the multiple-testing bar at the strictest cut, a cut that also splits {{p3_review_strict_fragments}} audited families that shared a punchline."]} />
+
   <!-- 7. Body 3 -->
-  <Prose paras={[`One illustration, not evidence, from an uneven-exposure contest: the identical caption "Oh? You think I'm the bad cop?" scored {{a10_badcop_high}} and {{a10_badcop_low}}, the lower copy with far fewer votes. Among {{a5_excl_pairs_n}} pairs differing only by an exclamation mark, the plainer one wins {{a5_excl_pairs_without_higher}} times, never clearly (post hoc).`]} />
+  <Prose paras={[`One illustration, not evidence, from an uneven-exposure contest: the identical caption "Oh? You think I'm the bad cop?" scored {{a10_badcop_high}} and {{a10_badcop_low}}, the lower copy with far fewer votes. Among {{a5_excl_pairs_n}} pairs with the same words, one with an exclamation mark, the one without it wins {{a5_excl_pairs_without_higher}} times, never clearly (post hoc).`]} />
 
   <!-- 8. Bad-cop twins + "!" mini-duel -->
   <div class="s07-pair-row">
@@ -142,10 +144,10 @@ const bangFacts = factPairs(['a5_excl_pairs_n', 'a5_excl_pairs_without_higher'])
     </div>
   </div>
 
-  <Caveat text="Families are machine-made ({{a4_review_same_punchline}} of {{a4_review_families}} audited shared one punchline), and family agreement is not the share of humour an idea causes." />
+  <Caveat text="Families are machine-made: in an audit of {{a4_review_families}} of them (an LLM's first reading, accepted by a team member; bigger families were likelier to be drawn, so not a purity rate), {{a4_review_same_punchline}} shared one punchline, {{p3_review_contrastive}} reversed a claim and {{p3_review_uncertain}} were unclear. Family agreement is not the share of humour an idea causes." />
   <Bridge text="So if wording barely goes with the rating, can anyone, human or machine, tell the better version apart?" />
 
-  <Sources slot="sources" ids={['a4_fam_uniform_main_coverage', 'a3_icc_main_uniform22', 'a3_icc_main_uniform22_shuffled', 'a3_icc_main_uneven359', 'a5_n_features', 'a5_orig_r2', 'a5_ext_r2', 'a5_beta_surprisal_orig', 'a5_beta_exclamation_orig', 'a10_badcop_high', 'a10_badcop_low', 'a5_excl_pairs_n', 'a5_excl_pairs_without_higher', 'a4_review_same_punchline', 'a4_review_families']} />
+  <Sources slot="sources" ids={['p3_review_strict_fragments', 'p3_review_contrastive', 'p3_review_uncertain', 'a4_fam_uniform_main_coverage', 'a3_icc_main_uniform22', 'a3_icc_main_uniform22_shuffled', 'a3_icc_main_uneven359', 'a5_n_features', 'a5_orig_r2', 'a5_ext_r2', 'a5_beta_surprisal_orig', 'a5_beta_exclamation_orig', 'a10_badcop_high', 'a10_badcop_low', 'a5_excl_pairs_n', 'a5_excl_pairs_without_higher', 'a4_review_same_punchline', 'a4_review_families']} />
 </Section>
 
 <style>

@@ -473,6 +473,83 @@ divisive('p3_q3_no_trump', 'variants', dict(variant='without Trump', sample='all
          'Extension: extra extreme-vote share at equal rating, topical minus plain captions, Trump captions left out')
 new('p3_fin_p', kv_val(FINALISTS, 'p'), fmt_num(4),
     'Extension finalists: share of 10,000 random draws of finalists at least as far from the expected count (two-sided)', 'p')
+def scaled(read, k):
+    """`read`'s value times k (e.g. a proportion as a percentage)."""
+    def r(A: Analysis):
+        v, f, loc = read(A)
+        return v * k, f, f'{loc} ×{k:g}'
+    return r
+
+
+new('p3_fin_p_pct', checked(scaled(kv_val(FINALISTS, 'p'), 100),
+                            scaled(nb_md('only about 1 in 1,000 random draws', r'\(p = ' + NUM + r'\)', cell_md=True), 100)),
+    fmt_num(2, '%'), 'Extension finalists: share of 10,000 random draws at least as far from the expected count, in percent', '%')
+
+# The COVID era (s10; notebook cells 83-85). "Without COVID" is planned for P3 and P4 only (covid.csv rows
+# "other topical (no COVID) vs plain"; reports/ch3_extension/q5_time/summary.md: "The P3-P4 with/without COVID rows
+# were planned"); every other era, the trend and the overall/finalist variants are post hoc. The notebook (cells 74, 83,
+# 84) labels the whole era column post hoc; the team is asked to fix that comment (Nathan, 15 Dec).
+PLANNED_NO_COVID = ('P3', 'P4')
+EPOCHS = 'periods = extension.epoch_table()'
+EFFECTS = 'reports/ch3_extension/q5_time/effects_by_time.csv'
+COVID = 'reports/ch3_extension/q5_time/covid.csv'
+COMPOSITION = 'reports/ch3_extension/q5_time/composition_by_epoch.csv'
+COVID_MD = 'In 2020 the drop is a change of topic'
+EPOCH_ROWS = {'P0': 'P0 · 2016 campaign', 'P1': 'P1 · early Trump', 'P2': 'P2 · late Trump', 'P3': 'P3 · acute COVID',
+              'P4': 'P4 · vaccines, reopening', 'P5': 'P5 · inflation, Ukraine', 'P6': 'P6 · AI and pop era'}
+new('p3_covid_share_topical_P3',
+    checked(nb_table(EPOCHS, (EPOCH_ROWS['P3'],), 'COVID share of topical (%)'),
+            lambda A: (100 * float(A.row(COMPOSITION, epoch='P3')['covid']) / float(A.row(COMPOSITION, epoch='P3')['topical']), COMPOSITION, 'P3 covid/topical'),
+            nb_md(COVID_MD, r'about ' + NUM + r'% of topical captions were about COVID', cell_md=True), tol=0.51),
+    fmt_num(0, '%'), 'COVID captions as a share of topical captions in the acute COVID period (P3)', '%')
+new('p3_q3_covid_P3', checked(csv_val(COVID, 'mean', 100, label='COVID vs plain', question='Q3', epochs='P3'),
+                              nb_md(COVID_MD, r'\(' + NUM + r' pp against plain captions\)', cell_md=True)),
+    fmt_num(2, ' pp', True), 'Acute COVID period (P3): extra extreme-vote share at equal rating, COVID captions minus plain captions', 'pp',
+    caveat='Part of the post hoc COVID check')
+
+# Attention: control topics track their views a little too (rigor review B13; notebook cells 72-73)
+Q1 = 'reports/ch3_extension/q1_news/pooled.csv'
+Q1_TABLE = 'q1_rows = {'
+new('p3_q1_controls_rho', checked(csv_val(Q1, 'mean_rho', set='controls (reference)', scope='all'), nb_table(Q1_TABLE, ('Controls (not news)',), 'Mean ρ')),
+    fmt_num(2), 'Extension: mean correlation of control topics (films, brands, stars) with their own Wikipedia views, 28 topics', 'rho',
+    caveat='Controls are not news; their link is a reference for the topical one')
+new('p3_q1_controls_p', checked(csv_val(Q1, 'p_shift', set='controls (reference)', scope='all'), nb_table(Q1_TABLE, ('Controls (not news)',), 'p (shift test)')),
+    fmt_num(4), 'Extension: shift-test p-value of the control topics\' link with their own Wikipedia views', 'p')
+
+# Re-read from the merged notebook (their v1 source, notebooks/zhiqian_ch3_world_eda.ipynb, was renamed and re-run)
+RELIABILITY = 'display(ch3_results.reliability_table(validation)'
+spec('a7_precision', nb_table(RELIABILITY, ('Frozen lexicon', 'All topics'), 'Precision'), lambda v: f'{v * 100:.0f}%')
+spec('a7_recall', nb_table(RELIABILITY, ('Frozen lexicon', 'All topics'), 'Recall'), lambda v: f'{v * 100:.0f}%')
+spec('a7_topical_share', nb_md('Topical captions are **', r'Topical captions are \*\*' + NUM + r'%\*\*'), fmt_num(1, '%'))
+
+
+def table_rows(needle):
+    def read(A: Analysis):
+        g = A.table(needle)
+        return len(g.rows), NOTEBOOK, f'cell {g.cell} table: number of topic rows'
+    return read
+
+
+spec('a7_lexicon_topics', table_rows('display(analysis.topic_table(world)'), fmt_int)
+spec('a10_core_recall_floor', nb_md('could be as low as', r'could be as low as ' + NUM, cell_md=True), lambda v: f'{v * 100:.0f}%',
+     was='about 50%', label='Ch3 core lexicon: lowest recall compatible with 0 misses among the 100 sampled "other" captions (95%)',
+     caveat='A worst case allowed by the thin sample of untagged captions, not an estimate')
+
+
+# Label- and provenance-only patches (no value change): META[fid] = fields to overwrite.
+META: dict[str, dict] = {}
+
+
+def meta(fid: str, **fields) -> None:
+    META.setdefault(fid, {}).update(fields)
+
+
+# D1 (Nathan, 15 Dec): P3/P4 without COVID were planned (design doc Q5, covid.csv, q5_time/summary.md); later eras are post hoc.
+meta('a8_q5_P3_nocovid', label='P3 gap without COVID captions (planned check; the same series for later eras is post hoc)', post_hoc=False)
+
+# V2 #2: the P2 review CSV (f532ff1) has `same_joke` and `reviewer` empty in all 24 rows: never judged.
+meta('a10_game_pairs_unchecked', label='Vs-model game pairs from families drawn for the P2 review, which recorded no verdicts (punchlines never checked)')
+meta('a6_game_vs_pairs', label='Vs-model rounds: within-family pairs on even-exposure drawings (2 of the 7 come from audited P3 families)')
 
 
 # ----------------------------------------------------------------------------- figure data
@@ -535,7 +612,104 @@ def p3_divisive(A: Analysis) -> dict:
             'rows': rows}
 
 
-FIGURES = {'p3_prediction.json': p3_prediction, 'p3_image_fit.json': p3_image_fit, 'p3_divisive.json': p3_divisive}
+def p3_eras(A: Analysis) -> dict:
+    """s10 era table: notebook cell 84 (extension.epoch_table), each value cross-checked with the q5_time CSVs."""
+    g = A.table(EPOCHS)
+    rows = []
+    for code, label in EPOCH_ROWS.items():
+        r = (label,)
+        comp = A.row(COMPOSITION, epoch=code)
+        with_ = A.row(EFFECTS, question='Q3', group='topical', by='epoch', level=code)
+        without = A.row(EFFECTS, question='Q3', group='topical_no_covid', by='epoch', level=code)
+        row = {'epoch': code, 'label': label, 'regimes': g.get(r, 'Regimes'),
+               'contests': to_int(g.get(r, 'Contests')),
+               'topical_pct': 100 * float(comp['topical']),
+               'covid_share_of_topical_pct': 100 * float(comp['covid']) / float(comp['topical']),
+               'gap_pp': 100 * float(with_['mean']), 'gap_low_pp': 100 * float(with_['low']), 'gap_high_pp': 100 * float(with_['high']),
+               'gap_no_covid_pp': 100 * float(without['mean']), 'gap_no_covid_low_pp': 100 * float(without['low']),
+               'gap_no_covid_high_pp': 100 * float(without['high']), 'no_covid_post_hoc': code not in PLANNED_NO_COVID}
+        for col, k, tol in (('Topical share (%)', 'topical_pct', 0.0051), ('COVID share of topical (%)', 'covid_share_of_topical_pct', 0.0051),
+                            ('Gap, all topical (pp)', 'gap_pp', 0.0051), ('Gap, without COVID (pp)', 'gap_no_covid_pp', 0.0051)):
+            if abs(to_float(g.get(r, col)) - row[k]) > tol:
+                raise ValueError(f'{code}: CSV {k} = {row[k]:.4f} but {g.loc(r, col)} = {g.get(r, col)}')
+        if to_int(with_['cartoons']) != row['contests'] or to_int(without['cartoons']) != row['contests']:
+            raise ValueError(f'{code}: {EFFECTS} has {with_["cartoons"]} contests, {g.loc(r, "Contests")} = {row["contests"]}')
+        if code in PLANNED_NO_COVID:
+            check_planned_no_covid(A, code, without)
+        rows.append({k: (round(v, 6) if isinstance(v, float) else v) for k, v in row.items()})
+    return {'source_file': NOTEBOOK, 'branch': A.branch(NOTEBOOK), 'locator': f'cell {g.cell} table (extension.epoch_table)',
+            'cross_checks': [EFFECTS, COMPOSITION],
+            'note': ('Contests = contests in the split (enough news captions to measure it), not all contests of the era. '
+                     'Topical share = share of all captions; COVID share = share of topical captions. Gap = extra extreme-vote share at '
+                     'equal rating, topical minus plain captions, pp. "Without COVID" leaves COVID captions out (plain group unchanged) '
+                     'was planned for P3 and P4; for the other eras it was added after seeing the results (post hoc).'),
+            'rows': rows}
+
+
+def check_planned_no_covid(A: Analysis, code: str, without: dict) -> None:
+    """The planned P3/P4 rows of covid.csv must equal the effects_by_time.csv series value."""
+    plan = A.row(COVID, label='other topical (no COVID) vs plain', question='Q3', epochs=code)
+    for col in ('mean', 'low', 'high'):
+        if abs(float(plan[col]) - float(without[col])) > 1e-9:
+            raise ValueError(f'{code}: {COVID} planned {col} {plan[col]} != {EFFECTS} {without[col]}')
+
+
+def ext_split_by_regime(A: Analysis) -> dict:
+    """Refresh the era rows of the committed src/data/ext_split_by_regime.json from effects_by_time.csv at full precision
+    (its 4-decimal values were rounded twice on display, e.g. P5 without COVID 0.69499 showed +0.70 where the notebook
+    prints +0.69); "without COVID" is planned for P3/P4 and post hoc elsewhere. Other rows are kept."""
+    d = json.loads((WEB / 'src/data/ext_split_by_regime.json').read_text(encoding='utf-8'))
+    for r in d['rows']:
+        if r['section'] not in ('epoch', 'epoch_no_covid'):
+            continue
+        group = 'topical' if r['section'] == 'epoch' else 'topical_no_covid'
+        e = A.row(EFFECTS, question='Q3', group=group, by='epoch', level=r['key'])
+        for k, col in (('mean_pp', 'mean'), ('low_pp', 'low'), ('high_pp', 'high')):
+            new_v = round(100 * float(e[col]), 6)
+            if abs(new_v - r[k]) > 0.00006:
+                raise ValueError(f'ext_split_by_regime {r["label"]}: {k} {r[k]} vs {EFFECTS} {new_v}')
+            r[k] = new_v
+        r['source_file'], r['locator'] = EFFECTS, f'question=Q3, group={group}, by=epoch, level={r["key"]}'
+        if group == 'topical_no_covid':
+            if r['key'] in PLANNED_NO_COVID:
+                check_planned_no_covid(A, r['key'], e)
+                r['post_hoc'] = False
+                r['note'] = f'Planned check ({COVID}, other topical (no COVID) vs plain; q5_time/summary.md)'
+            else:
+                r['post_hoc'] = True
+                r['note'] = 'Added after seeing the results (q5_time/summary.md; effects_by_time.csv post_hoc=True)'
+    d['branch'] = A.branch(EFFECTS)
+    return d
+
+
+POLAR = 'polar = analysis.world_summary(world_scores, ["polar_matched", "polar_adjusted"])'
+
+
+def ch3_checks(A: Analysis) -> dict:
+    """Patch two s09 stamps of the committed src/data/ch3_checks.json (rigor review A6, B3); keep the others.
+    A6: the controls stamp quoted +0.48 pp (free controls only, summary.csv control_free); the notebook row is all
+    controls, cell 63: +0.36 pp (-0.10 to +0.82), 14/16, so it is not clearly above zero.
+    B3: "no single topic" reflects too few contests per topic (low power), not evidence of no link."""
+    d = json.loads((WEB / 'src/data/ch3_checks.json').read_text(encoding='utf-8'))
+    g = A.table(POLAR)
+    row = ('Extreme-vote share · same rating bin', 'Controls')
+    mean, low, high = (to_float(g.get(row, c)) for c in ('Mean', 'Low', 'High'))
+    above, n = to_int(g.get(row, 'Above plain')), to_int(g.get(row, 'Drawings'))
+    by_id = {c['id']: c for c in d['checks']}
+    c = by_id['controls']
+    c.update(label='not clearly above zero', verdict='mixed',
+             result=f'{signed(mean, 2, True)} pp (95% CI {signed(low, 2)} to {signed(high, 2)}); above plain in {above}/{n}',
+             source=f'{NOTEBOOK} cell {g.cell} table, row "Extreme-vote share · same rating bin / Controls"')
+    a = by_id['attention_single']
+    a.update(label='none shown', verdict='neutral')
+    if 'too few contests' not in a.get('caveat', ''):
+        a['caveat'] = 'Each topic has only a few contests, so a real link could easily be missed; this is not evidence of no link.'
+    d['meta']['branch'] = A.branch(NOTEBOOK)
+    return d
+
+
+FIGURES = {'ch3_checks.json': ch3_checks, 'p3_prediction.json': p3_prediction, 'p3_image_fit.json': p3_image_fit, 'p3_divisive.json': p3_divisive,
+           'p3_eras.json': p3_eras, 'ext_split_by_regime.json': ext_split_by_regime}
 
 
 # ----------------------------------------------------------------------------- outputs
@@ -622,6 +796,32 @@ def build(A: Analysis) -> dict[str, bytes]:
         if m:
             rec['of'] = int(m.group(2).replace(',', ''))
         facts[s['id']] = rec
+
+    # Provenance of the facts no spec re-reads: point them at files that exist after the merge.
+    read_ids = {s['id'] for s in SPECS}
+    for fid, rec in facts.items():
+        if fid in read_ids:
+            continue
+        src = rec.get('source_file', '')
+        if src and (A.root / src).is_file():
+            A.file(src)
+            rec['branch'] = A.branch(src)
+            continue
+        m = re.match(r'^(?:W|ch3_website_artifact)/assets/data/([\w.-]+\.json)', src)
+        site = next((f'website/{d}/{m.group(1)}' for d in ('src/data', 'public/data') if m and (WEB / d / m.group(1)).is_file()), None)
+        if site:
+            rec['derived_from'] = src
+            rec['source_file'], rec['branch'] = site, A.branch(site)
+            rec['source'] = f'{site} · {rec.get("locator", "")}'.rstrip(' ·')
+            rec['new'] = True  # computed for the site from raw data; the notebook does not print it (AGENTS §5)
+        elif src:
+            rec['new'] = True
+            rec.setdefault('provenance_note', 'Built for the v1 prototype from raw data; its working file is not in the repository.')
+    for fid, fields in META.items():
+        if fid not in facts:
+            fail(f'META {fid}: no such fact')
+            continue
+        facts[fid].update(fields)
 
     for name, fn in FIGURES.items():
         try:

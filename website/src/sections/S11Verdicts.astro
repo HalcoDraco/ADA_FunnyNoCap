@@ -43,7 +43,7 @@ const meters: Record<string, Meter> = {
       keyLine="**{{a2_longest_below_avg}} of {{a2_course_pools}}** pools, baseline: about half if length told nothing"
       caveat="we compared different captions; trimming one was never tested." meter={meters.short} />
     <VerdictCard k="original" dir="hurts" no="Verdict 2" noBack="Verdict 2: be original" title="Be original" prompt="Writing an idea few others had…"
-      verdict="**Isolated captions rate lowest; a familiar idea is no handicap, and on average goes with slightly higher ratings** ({{a3_positive_minilm_uniform22}} even contests)."
+      verdict="**Isolated captions rate lowest; a familiar idea is no handicap, and on average goes with slightly higher ratings** ({{a3_positive_minilm_uniform22}} even contests, {{p3_positive_minilm_uneven}} uneven ones). This does not mean that copying a common idea would help."
       keyLine="**{{a3_rho_minilm_uniform22}}** typical correlation, baseline: zero, no link"
       caveat="crowded means common, not better; copying was never tested." meter={meters.original} />
     <VerdictCard k="wording" dir="none helps" no="Verdict 3" noBack="Verdict 3: polish the wording" title="Polish the wording" prompt="Plainer, calmer phrasing (no '!')…"
@@ -51,7 +51,7 @@ const meters: Record<string, Meter> = {
       keyLine="**{{a6_acc_stylelm_orig}}** the Model, baseline: the Coin, {{a6_chance}}"
       caveat="families are provisional, and vote noise is bigger than the association." meter={meters.wording} />
     <VerdictCard k="news" dir="none" no="Verdict 4" noBack="Verdict 4: joke about the news" title="Joke about the news" prompt="Naming a current news topic…"
-      verdict="**No more points, but it splits the crowd.** News captions are ahead in only {{a7_rating_above}} contests, and across {{a10_ext_years}} they do no better with the crowd either ({{a8_q2_top10_share_topical}} vs {{a8_q2_top10_share_plain}} reach the top tenth), while the split ({{a7_extreme_gap_above}} core contests, {{a8_q3_all_above}} across the extension) passes all {{a8_q4_checks_passed}} planned checks (extension). Editors shortlisted them less often than chance: {{a8_fin_observed}} against {{a8_fin_expected}} (extension: the {{a8_fin_contests}} contests numbered {{a10_fin_range}})."
+      verdict="**No clear rating advantage, but it splits the crowd.** News captions are ahead in only {{a7_rating_above}} contests, and across {{a10_ext_years}} they do no better with the crowd either ({{a8_q2_top10_share_topical}} vs {{a8_q2_top10_share_plain}} reach the top tenth), while the split ({{a7_extreme_gap_above}} core contests, {{a8_q3_all_above}} across the extension) passes all {{a8_q4_checks_passed}} planned checks (extension, with limits). Editors shortlisted them less often than their share of entries would predict: {{a8_fin_observed}} against {{a8_fin_expected}} (extension: the {{a8_fin_contests}} contests numbered {{a10_fin_range}})."
       keyLine="**{{a8_fin_observed}}** finalists, baseline: {{a8_fin_expected}} by a random draw (extension)"
       caveat="we only catch captions that name a topic." meter={meters.news} />
   </ol>
@@ -77,12 +77,12 @@ const meters: Record<string, Meter> = {
   <Fragment slot="tail">
     <section class="s11-limits tile" aria-labelledby="s11-limits-title">
       <h3 id="s11-limits-title" class="s11-h3">What this can't tell you</h3>
-      <Prose paras={["**Limits.** These are associations in past contests, not recipes. Votes are anonymous totals, and the crowd is not the editors. The core is one season of {{a2_uniform_pools}} contests with approximately even exposure. Joke families are provisional. The news lists miss allusions (recall possibly {{a10_core_recall_floor}} in the core, about {{a8_llm_recall}} in the extension, whose voting rules changed over time)."]} />
+      <Prose paras={["**What travels.** Beyond the {{a2_uniform_pools}} even contests, a familiar idea still goes with a higher rating, but less strongly ({{a3_rho_minilm_uneven359}}, positive in {{p3_positive_minilm_uneven}}); families cover a similar share of captions, but ratings agree much less inside them ({{a3_icc_main_uneven359}} against {{a3_icc_main_uniform22}}); the model's small edge does not hold up ({{a6_acc_stylelm_ext}}); and across {{a10_ext_years}} the news split stays positive but shrinks ({{a8_q3_all}}).", "**Limits.** These are associations in past contests, not recipes. Votes are anonymous totals, and the crowd is not the editors. The main results come from {{a2_uniform_pools}} contests with approximately even exposure; the uneven contests are a separate replication, and the news chapter's core is one season. Joke families are provisional. The news lists miss allusions (recall possibly as low as {{a10_core_recall_floor}} in the core; about {{a8_llm_recall}} in the extension, whose voting rules changed over time)."]} />
     </section>
     <Caveat text="These verdicts describe past contests, not your next caption." />
     <Bridge text="How did we get these numbers? Here is the short version." />
   </Fragment>
-  <Sources slot="sources" ids={['a2_longest_below_avg', 'a2_course_pools', 'a10_shortest_below_uniform', 'a3_positive_minilm_uniform22', 'a3_rho_minilm_uniform22', 'a5_orig_r2', 'a6_acc_stylelm_orig', 'a6_chance', 'a6_game_vs_pairs', 'a7_rating_above', 'a7_extreme_gap_above', 'a10_ext_years', 'a8_q2_top10_share_topical', 'a8_q2_top10_share_plain', 'a8_q3_all_above', 'a8_q4_checks_passed', 'a8_fin_observed', 'a8_fin_expected', 'a8_fin_contests', 'a10_fin_range', 'a2_uniform_pools', 'a10_core_recall_floor', 'a8_llm_recall']} />
+  <Sources slot="sources" ids={['p3_positive_minilm_uneven', 'a3_rho_minilm_uneven359', 'a3_icc_main_uneven359', 'a3_icc_main_uniform22', 'a6_acc_stylelm_ext', 'a8_q3_all', 'a2_longest_below_avg', 'a2_course_pools', 'a10_shortest_below_uniform', 'a3_positive_minilm_uniform22', 'a3_rho_minilm_uniform22', 'a5_orig_r2', 'a6_acc_stylelm_orig', 'a6_chance', 'a6_game_vs_pairs', 'a7_rating_above', 'a7_extreme_gap_above', 'a10_ext_years', 'a8_q2_top10_share_topical', 'a8_q2_top10_share_plain', 'a8_q3_all_above', 'a8_q4_checks_passed', 'a8_fin_observed', 'a8_fin_expected', 'a8_fin_contests', 'a10_fin_range', 'a2_uniform_pools', 'a10_core_recall_floor', 'a8_llm_recall']} />
 </Section>
 
 <script>

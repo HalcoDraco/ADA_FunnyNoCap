@@ -16,6 +16,17 @@ import GameNoJs from './s08/GameNoJs.astro';
 import { cartoonProps } from '../utils/cartoons';
 import { factPairs, display } from '../utils/facts';
 import gp from '../data/game_pairs.json';
+import IntervalChart from '../components/IntervalChart.astro';
+import TableView from '../components/TableView.astro';
+import pred from '../data/p3_prediction.json';
+import { num } from '../utils/format';
+const GROUP = { uniform: 'Even contests', uneven: 'Uneven contests', random540: 'Random-allocation contest' } as const;
+const predRows = pred.rows.map((r) => ({
+  label: `${GROUP[r.sample as keyof typeof GROUP]} · ${r.model}`,
+  sub: `${num(r.pools)} ${r.pools === 1 ? 'drawing' : 'drawings'}, ${num(r.pairs)} pairs`,
+  mean: r.accuracy_pct, value: num(r.accuracy_pct, 1, { unit: '%' }), accent: r.model === 'Style + LM',
+  ...(r.sample === 'uniform' && r.model === 'Style + LM' ? { low: pred.uniform_style_lm_ci_pct[0], high: pred.uniform_style_lm_ci_pct[1] } : {}),
+}));
 
 type RawSide = { text: string; mean: number; votes: number; z: number; se_z: number; votes_1_not_funny: number; votes_2_somewhat: number; votes_3_funny: number };
 const side = (s: RawSide) => ({ text: s.text, mean: s.mean, votes: s.votes, v1: s.votes_1_not_funny, v2: s.votes_2_somewhat, v3: s.votes_3_funny });
@@ -39,7 +50,7 @@ const f = factPairs(['a6_acc_stylelm_orig', 'a6_acc_stylelm_orig_ci', 'a6_pairs_
 
   <div class="s08-text">
     <Lead text="Your turn again, on the hard version. Each round shows two similar captions from one provisional joke family on the same drawing; pick the one the crowd liked more." />
-    <Prose paras={["Your opponents are a model trained on other drawings, which reads length, punctuation, word choice and how predictable the phrasing is, and a coin. Over {{a6_pairs_orig}} pairs on drawings it had never seen, the model was right {{a6_acc_stylelm_orig}} of the time (likely range {{a6_acc_stylelm_orig_ci}}), against {{a6_chance}} for the coin; models that read only the words or only the style were barely above the coin ({{a6_acc_tfidf_orig}}, {{a6_acc_style_orig}}). In these rounds the crowd's own gaps are only {{a6_game_vs_gap_range}} (post hoc), so do not be surprised if you feel like a coin."]} />
+    <Prose paras={["Your opponents are a model trained on other drawings, which reads length, punctuation, how common the words are and how predictable the phrasing is, and a coin. On {{a2_uniform_pools}} drawings it had never seen ({{a6_pairs_orig}} pairs), the model was right {{a6_acc_stylelm_orig}} of the time on average (likely range {{a6_acc_stylelm_orig_ci}}), against {{a6_chance}} for the coin; models that read only the words or only the style were barely above the coin ({{a6_acc_tfidf_orig}}, {{a6_acc_style_orig}}). In these rounds the crowd's own gaps are only {{a6_game_vs_gap_range}} (post hoc), so do not be surprised if you feel like a coin."]} />
   </div>
 
   <div class="s08-arena">
@@ -55,10 +66,26 @@ const f = factPairs(['a6_acc_stylelm_orig', 'a6_acc_stylelm_orig_ci', 'a6_pairs_
     </div>
   </div>
 
-  <Caveat text="With only {{a6_game_vs_pairs}} rounds nobody can be told apart from a coin; {{a10_game_pairs_unchecked}} of the pairs come from an earlier family review we could not re-check, and the model's per-pair answers were not saved, so you face its overall score." />
+  <div class="s08-text">
+    <Prose paras={["The edge does not travel well. On unseen drawings in {{p3_pools_pred_ext}} uneven contests, the model is right {{a6_acc_stylelm_ext}} of the time, barely above style alone ({{p3_acc_style_ext}}); on the random-allocation contest it falls to {{p3_acc_stylelm_540}}, below style alone ({{p3_acc_style_540}}), though one drawing is an unstable test. The predictability scores add {{p3_lm_gain_orig}} in the even contests (likely range {{p3_lm_gain_orig_ci}}), but not consistently elsewhere."]} />
+  </div>
+  <figure class="s08-acc tile" aria-labelledby="s08-acc-cap">
+    <p class="s08-acc__title">Pair accuracy on unseen drawings, by group and model</p>
+    <IntervalChart rows={predRows} domain={[45, 58]} ticks={[46, 50, 54, 58]} tick={(t) => num(t, 0, { unit: '%' })} refs={[{ at: pred.chance_pct, label: 'coin', strong: true }]}
+      facts="a6_acc_stylelm_orig a6_acc_stylelm_ext p3_acc_stylelm_540 a6_chance" ariaLabel={`Pair accuracy: ${display('a6_acc_stylelm_orig')} for the full model in the even contests, ${display('a6_acc_stylelm_ext')} in the uneven contests and ${display('p3_acc_stylelm_540')} on the random-allocation contest, against ${display('a6_chance')} for a coin.`} />
+    <figcaption class="fig__caption" id="s08-acc-cap">Teal: the full model (style plus predictability scores). Even contests: mean over drawings, each held out in turn, with a likely range; uneven contests: grouped folds; random-allocation contest: models trained on the even contests.</figcaption>
+    <TableView label="Table: pair accuracy" region="Table: pair accuracy">
+      <table class="data-table">
+        <thead><tr><th scope="col">Group</th><th scope="col">Model</th><th scope="col" class="num">Accuracy</th><th scope="col" class="num">Drawings</th><th scope="col" class="num">Pairs</th></tr></thead>
+        <tbody>{pred.rows.map((r) => <tr><th scope="row">{GROUP[r.sample as keyof typeof GROUP]}</th><td>{r.model}</td><td class="num"><span data-datum>{num(r.accuracy_pct, 1, { unit: '%' })}</span></td><td class="num"><span data-datum>{num(r.pools)}</span></td><td class="num"><span data-datum>{num(r.pairs)}</span></td></tr>)}</tbody>
+      </table>
+    </TableView>
+  </figure>
+
+  <Caveat text="With only {{a6_game_vs_pairs}} rounds nobody can be told apart from a coin; {{a10_game_pairs_unchecked}} of the pairs come from families drawn for an earlier review that recorded no verdicts, so their punchlines were never checked, and the model's per-pair answers were not saved, so you face its overall score." />
   <Bridge text="The words inside a caption explain little. So we turned to the world outside it: the news." />
 
-  <Sources slot="sources" ids={['a6_acc_stylelm_orig', 'a6_chance', 'a6_pairs_orig', 'a6_acc_stylelm_orig_ci', 'a6_acc_tfidf_orig', 'a6_acc_style_orig', 'a6_game_vs_gap_range', 'a6_game_vs_pairs', 'a10_game_pairs_unchecked']} />
+  <Sources slot="sources" ids={['a6_acc_stylelm_orig', 'a6_chance', 'a6_pairs_orig', 'a6_acc_stylelm_orig_ci', 'a6_acc_tfidf_orig', 'a6_acc_style_orig', 'a6_game_vs_gap_range', 'a6_game_vs_pairs', 'a10_game_pairs_unchecked', 'a2_uniform_pools', 'p3_pools_pred_ext', 'a6_acc_stylelm_ext', 'p3_acc_style_ext', 'p3_acc_stylelm_540', 'p3_acc_style_540', 'p3_lm_gain_orig', 'p3_lm_gain_orig_ci']} />
 </Section>
 
 <style>
@@ -68,6 +95,8 @@ const f = factPairs(['a6_acc_stylelm_orig', 'a6_acc_stylelm_orig_ci', 'a6_pairs_
   }
   :global(#s08-title .h-rest) { margin-top: 0.15em; }
   .s08-text { display: grid; gap: 1.25rem; }
+  .s08-acc { margin: 0; display: grid; gap: 0.9rem; padding: clamp(1rem, 2.4vw, 1.75rem); }
+  .s08-acc__title { font-weight: 600; font-size: 1.0625rem; }
   .s08-arena { display: grid; gap: var(--gap); align-items: start; }
   @media (min-width: 1024px) { .s08-arena { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: 55svh; } }
   .s08-game, .s08-board { min-width: 0; }

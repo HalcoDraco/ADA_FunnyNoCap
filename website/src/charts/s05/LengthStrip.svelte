@@ -286,7 +286,7 @@
       {:else}
         <p>Lock in a guess (or skip) to drop the dots.</p>
       {/if}
-      <p class="s05-key">Hover, tap or use the arrow keys on the strip to visit any pool. Contest <span data-datum>{excluded}</span> is not counted (random allocation, sanity check only). Coin flip: if length told nothing, about half of the pools would fall below average.</p>
+      <p class="s05-key">Hover, tap or use the arrow keys on the strip to visit any pool. Contest <span data-datum>{excluded}</span> is not counted (random allocation, a separate replication case). Coin flip: if length told nothing, about half of the pools would fall below average.</p>
     </div>
   </div>
   <p class="sr-only" aria-live="polite" aria-atomic="true" bind:this={live}></p>
