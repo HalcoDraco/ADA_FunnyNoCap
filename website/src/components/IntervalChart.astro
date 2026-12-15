@@ -6,8 +6,8 @@
 // reference lines (zero, chance, the core season) with a short label under the axis.
 interface Row { label: string; sub?: string; mean: number; low?: number; high?: number; value: string; accent?: boolean }
 interface Ref { at: number; label?: string; strong?: boolean }
-interface Props { rows: Row[]; domain: [number, number]; ticks: number[]; tick: (t: number) => string; refs?: Ref[]; ariaLabel: string; facts?: string; id?: string }
-const { rows, domain, ticks, tick, refs = [], ariaLabel, facts, id } = Astro.props;
+interface Props { rows: Row[]; domain: [number, number]; ticks: number[]; tick: (t: number) => string; refs?: Ref[]; ariaLabel: string; facts?: string; id?: string; xTitle?: string; xSub?: string }
+const { rows, domain, ticks, tick, refs = [], ariaLabel, facts, id, xTitle, xSub } = Astro.props;
 const [lo, hi] = domain;
 const X = (v: number) => Math.round((1000 * (Math.min(hi, Math.max(lo, v)) - lo)) / (hi - lo)) / 10;
 ---
@@ -28,6 +28,7 @@ const X = (v: number) => Math.round((1000 * (Math.min(hi, Math.max(lo, v)) - lo)
     {ticks.map((t) => <span style={`left:${X(t)}%`} data-datum>{tick(t)}</span>)}
     {refs.filter((f) => f.label).map((f) => <span class="ivc__reflab" style={`left:${X(f.at)}%`}>{f.label}</span>)}
   </div>
+  {xTitle && <p class="ax-x ivc__xt" aria-hidden="true" data-nolint>{xTitle}{xSub && <small>{` (${xSub})`}</small>}</p>}
 </div>
 <style>
   .ivc { display: grid; gap: 0.55rem; }
@@ -46,10 +47,12 @@ const X = (v: number) => Math.round((1000 * (Math.min(hi, Math.max(lo, v)) - lo)
   .ivc__axis { position: relative; height: 2.6rem; margin-left: calc(max(7.5rem, 38%) + 0.6rem); margin-right: 4.6rem; font-size: var(--fs-chart); color: var(--ink-2); }
   .ivc__axis span { position: absolute; top: 0; transform: translateX(-50%); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .ivc__axis .ivc__reflab { top: 1.25rem; color: var(--ink); }
+  .ivc__xt { margin: 0 4.6rem 0 calc(max(7.5rem, 38%) + 0.6rem); }
   @media (max-width: 599.98px) {
     .ivc__row { grid-template-columns: minmax(0, 1fr) 4.6rem; row-gap: 0.15rem; }
     .ivc__lab { grid-column: 1 / -1; display: block; }
     .ivc__lab .ivc__sub::before { content: ' · '; }
     .ivc__axis { margin-left: 0; margin-right: 5.2rem; }
+    .ivc__xt { margin-left: 0; margin-right: 5.2rem; }
   }
 </style>

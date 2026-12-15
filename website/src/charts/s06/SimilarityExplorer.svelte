@@ -204,6 +204,12 @@
     {/if}
   </p>
 
+  <p class="ax-y s06-ytitle" aria-hidden="true" data-nolint>
+    {#if st === 0}Caption map <small>(no axes: captions with similar wording sit close together)</small>
+    {:else if st === 1}Average vote <small>(dots: single captions; bars: the tenth’s average; 1 = not funny)</small>
+    {:else if st === 2}Rating against the drawing’s average <small>(SD; bars above 0 = rated higher)</small>
+    {:else}One row per group of contests{/if}
+  </p>
   <div class="plot s06-plot" style:--y-gutter="44px">
     {#if st === 1}<Axis orient="y" ticks={rTicks} />{:else if st === 2}<Axis orient="y" ticks={zTicks} />{:else}<div class="plot__y"></div>{/if}
     <div class="plot__area s06-area" bind:this={area} bind:clientWidth={W} bind:clientHeight={H}
@@ -278,9 +284,9 @@
     </div>
     {#if st === 1 || st === 2}<Axis orient="x" ticks={decTicks} />{:else if st === 3}<Axis orient="x" ticks={sTicks} />{:else}<div class="plot__x"></div>{/if}
   </div>
-  <p class="s06-xcap" aria-hidden="true">
-    {#if st === 1 || st === 2}<span>← lonely</span><span>tenth</span><span>crowded →</span>
-    {:else if st === 3}<span><span class="s06-wide">'correlation between crowdedness and rating'</span><span class="s06-narrow">'correlation per pool'</span></span>{/if}
+  <p class="s06-xcap" aria-hidden="true" data-nolint>
+    {#if st === 1 || st === 2}<span>← lonely</span><span class="ax-x">Crowdedness tenth <small>(how many similar captions)</small></span><span>crowded →</span>
+    {:else if st === 3}<span class="ax-x s06-xfull">How strongly crowdedness goes with rating in each pool <small>(correlation; 0 = no link)</small></span>{/if}
   </p>
 
   <!-- sub-controls: one row, per state (v1) -->
@@ -364,7 +370,10 @@
   .s06-medlab.is-ml { transform: translate(-50%, 0); color: var(--c-minilm-ink, var(--ink)); font-weight: 600; }
   .s06-reaper { transform: translate(calc(-100% - 10px), -1.3rem); font-weight: 600; }
 
-  .s06-xcap { display: flex; justify-content: space-between; gap: 1rem; margin-left: 44px; font-size: var(--fs-chart); color: var(--ink-2); min-height: 1.3em; }
+  .s06-xcap { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-left: 44px; font-size: var(--fs-chart); color: var(--ink-2); min-height: 1.3em; }
+  .s06-xcap .ax-x { margin: 0; }
+  .s06-xfull { flex: 1; }
+  .s06-ytitle { min-height: 1.3em; }
   .s06-subrow { gap: 0.5rem 0.75rem; }
   /* I3 G3 I-1: every state has the same stage height (no layout shift while the stage is sticky) */
   @media (min-width: 1024px) {

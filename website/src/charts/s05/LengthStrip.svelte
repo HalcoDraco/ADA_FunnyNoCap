@@ -246,6 +246,11 @@
 
   <!-- the strip -->
   <div class="s05-strip" bind:this={stripEl}>
+    <p class="ax-y s05-ytitle" aria-hidden="true">{field === 'longest_z' ? 'Longest' : 'Shortest'} tenth of captions against its pool’s average <small>(SD; below the line = rated lower)</small></p>
+    <ul class="legend-row s05-legend" aria-hidden="true">
+      <li><svg width="10" height="10"><circle class="s05-dot is-u" cx="5" cy="5" r="4" /></svg>even-exposure contest</li>
+      <li><svg width="10" height="10"><circle class="s05-dot is-a" cx="5" cy="5" r="3.5" /></svg>uneven-exposure pool</li>
+    </ul>
     <div class="plot s05-plot" style:--y-gutter="var(--s05-gutter)">
       <div class="plot__y" aria-hidden="true">
         {#each yTicks as t (t)}
@@ -281,7 +286,7 @@
         </div>
       </div>
     </div>
-    <p class="s05-axisnote" aria-hidden="true"><span class="s05-wide">one dot per pool, in contest order; height = SD above or below its pool’s average</span><span class="s05-narrow">one dot per pool, in contest order</span></p>
+    <p class="ax-x s05-axisnote" aria-hidden="true">Pools, one dot each, in contest order →</p>
   </div>
 
   <!-- readout -->
@@ -343,7 +348,9 @@
   .s05-reaper { transform: translate(10px, 8px); font-weight: 600; transition: opacity 0.3s 0.15s; }
   .s05-reaper.is-off { opacity: 0; transition: none; }
   .s05-belowlab { right: 0.25rem; bottom: 0.4rem; }
-  .s05-axisnote { margin-top: 0.4rem; margin-left: var(--s05-gutter); font-size: var(--fs-chart); color: var(--ink-2); }
+  .s05-axisnote { margin-left: var(--s05-gutter); }
+  .s05-legend { margin: 0 0 0.6rem; }
+  .s05-legend svg { overflow: visible; }
 
   .s05-tally { position: relative; height: 88px; margin-top: 0.25rem; }
   .s05-track, .s05-bar { position: absolute; left: 0; top: 34px; height: 14px; }

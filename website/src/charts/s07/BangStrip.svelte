@@ -25,7 +25,7 @@
   <div class="strip__ticks" aria-hidden="true">
     {#each TICKS as t (t)}<span class="tick" style:left="{X(t)}%" data-datum>{t === 0 ? '0' : num(t, 0, { sign: true })}</span>{/each}
   </div>
-  <div class="strip__ends" aria-hidden="true"><span>← with ’!’ higher</span><span>without ’!’ higher →</span></div>
+  <div class="strip__ends" aria-hidden="true"><span>← with ’!’ higher</span><span class="ax-x strip__xt">Rating gap between the two versions <small>(in standard errors; one dot per pair)</small></span><span>without ’!’ higher →</span></div>
 </div>
 
 <style>
@@ -37,5 +37,7 @@
   :global(.tile) .strip__band { fill: var(--surface); }
   .strip__ticks { position: relative; height: 1.2rem; }
   .strip__ticks .tick { top: 0.1rem; transform: translateX(-50%); }
-  .strip__ends { display: flex; justify-content: space-between; gap: 1rem; font-size: var(--fs-chart); color: var(--ink-2); }
+  .strip__ends { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: var(--fs-chart); color: var(--ink-2); }
+  .strip__xt { margin: 0; flex: 1; }
+  @media (max-width: 599.98px) { .strip__ends { flex-wrap: wrap; } .strip__xt { order: 3; flex-basis: 100%; } }
 </style>

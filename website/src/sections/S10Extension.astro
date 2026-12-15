@@ -107,7 +107,14 @@ const sets = [
         <ExtTimeline />
       </div>
       <p class="s10-readout" id="s10-readout"></p>
-      <figcaption class="fig__caption" id="s10-stage-cap">Top: share of each contest's captions that name a news topic; the pale layer is COVID captions. Hollow dot: too few news captions to measure a split. Bottom: the split in each era, with its likely range. Underline: how votes were collected.</figcaption>
+      <ul class="legend-row s10-legend" aria-hidden="true">
+        <li><svg width="10" height="10"><circle class="s10-dot" cx="5" cy="5" r="3.5" /></svg>one contest</li>
+        <li><svg width="10" height="10"><circle class="s10-dot s10-dot--hollow" cx="5" cy="5" r="3.5" /></svg>too few news captions to measure a split</li>
+        <li><svg width="22" height="10"><rect class="s10-era__ci" x="0" y="1" width="22" height="8" /><line class="s10-era__m" x1="0" x2="22" y1="5" y2="5" /></svg>era average and likely range</li>
+        <li><svg width="16" height="8"><rect class="s10-reg--u" width="16" height="8" /></svg>bottom strip: even voting</li>
+        <li><svg width="16" height="8"><rect class="s10-reg--a" width="16" height="8" /></svg>adaptive voting</li>
+      </ul>
+      <figcaption class="fig__caption" id="s10-stage-cap">Top: share of each contest's captions that name a news topic; the pale layer is COVID captions. Bottom: the split in each era, with its likely range. Bottom strip: how votes were collected.</figcaption>
       <p class="sr-only" id="s10-live" aria-live="polite" aria-atomic="true"></p>
     </figure>
     <Step index={0}>
@@ -178,6 +185,7 @@ const sets = [
           {[0, 0.5, 1, 1.5].map((t) => <span style={`left:${FX(t)}%`} data-datum>{t === 0 ? '0' : num(t, 1, { sign: true })}</span>)}
           <span class="s10-fo__corelab" style={`left:${FX(regime.core_reference_pp)}%`}>core season</span>
         </div>
+        <p class="ax-x s10-fo__xt" aria-hidden="true" data-nolint>Extra votes at both ends of the scale <small>(percentage points; 0 = no split)</small></p>
       </div>
       <p class="note s10-fo__note">Regime and era change together, so these rows describe; they do not explain.</p>
       <TableView label={FOREST_TABLE} region={FOREST_TABLE}>
@@ -233,6 +241,7 @@ const sets = [
     <h3 id="s10-kinds-title" class="s10-h3">Which news splits the crowd?</h3>
     <p class="s10-sub"><StoryText text="Political captions show the largest split: persistent politics (Trump, the Mueller inquiry) {{p3_q3_politics}}, dated news events {{p3_q3_news}} and persistent issues {{p3_q3_issues}}; without Trump captions the overall split falls to {{p3_q3_no_trump}}." /></p>
     <IntervalChart rows={kindRows} domain={[-0.2, 1.8]} ticks={[0, 0.5, 1, 1.5]} tick={(t) => (t === 0 ? '0' : num(t, 1, { sign: true }))} refs={[{ at: 0, strong: true }]}
+      xTitle="Extra votes at both ends of the scale, at equal rating" xSub="percentage points, against plain captions; 0 = no split"
       facts="p3_q3_politics p3_q3_news p3_q3_issues p3_q3_no_trump"
       ariaLabel={`Extra extreme votes at equal rating: persistent politics ${display('p3_q3_politics')}, dated news events ${display('p3_q3_news')}, persistent issues ${display('p3_q3_issues')}, without Trump captions ${display('p3_q3_no_trump')}.`} />
     <p class="note"><StoryText text="As a group, {{a8_q1_positive}} topics move with their news, but no single topic passes once we correct for testing that many." /></p>
@@ -348,6 +357,7 @@ const sets = [
   #s10 .s10-fo__axis { position: relative; height: 2.6rem; margin-left: calc(max(7.5rem, 38%) + 0.6rem); margin-right: 3.8rem; font-size: var(--fs-chart); color: var(--ink-2); }
   #s10 .s10-fo__axis span { position: absolute; top: 0; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
   #s10 .s10-fo__axis .s10-fo__corelab { top: 1.25rem; color: var(--ink); white-space: nowrap; }
+  #s10 .s10-fo__xt { margin: 0 3.8rem 0 calc(max(7.5rem, 38%) + 0.6rem); }
   #s10 .s10-fo__note { color: var(--ink); }
   @media (max-width: 599.98px) { #s10 .s10-fo__axis span:nth-child(2), #s10 .s10-fo__axis span:nth-child(4) { visibility: hidden; } }
   #s10 .s10-ink { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.4rem; }

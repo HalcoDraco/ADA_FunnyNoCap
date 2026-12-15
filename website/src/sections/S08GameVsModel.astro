@@ -71,6 +71,7 @@ const f = factPairs(['a6_acc_stylelm_orig', 'a6_acc_stylelm_orig_ci', 'a6_pairs_
   <figure class="s08-acc tile" aria-labelledby="s08-acc-cap">
     <p class="s08-acc__title">Pair accuracy on unseen drawings, by group and model</p>
     <IntervalChart rows={predRows} domain={[45, 58]} ticks={[46, 50, 54, 58]} tick={(t) => num(t, 0, { unit: '%' })} refs={[{ at: pred.chance_pct, label: 'coin', strong: true }]}
+      xTitle="Pairs where the model picked the better-rated caption" xSub="% of pairs; the coin gets half"
       facts="a6_acc_stylelm_orig a6_acc_stylelm_ext p3_acc_stylelm_540 a6_chance" ariaLabel={`Pair accuracy: ${display('a6_acc_stylelm_orig')} for the full model in the even contests, ${display('a6_acc_stylelm_ext')} in the uneven contests and ${display('p3_acc_stylelm_540')} on the random-allocation contest, against ${display('a6_chance')} for a coin.`} />
     <figcaption class="fig__caption" id="s08-acc-cap">Teal: the full model (style plus predictability scores). Even contests: mean over drawings, each held out in turn, with a likely range; uneven contests: grouped folds; random-allocation contest: models trained on the even contests.</figcaption>
     <TableView label="Table: pair accuracy" region="Table: pair accuracy">

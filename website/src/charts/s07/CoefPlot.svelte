@@ -82,6 +82,11 @@
 
   <div class="coef__plot">
     <span class="sr-only" id="s07-coef-desc" data-datum>{aria}</span>
+    <div class="coef__axis coef__xt" aria-hidden="true">
+      <span></span>
+      <p class="ax-x"><span class="coef__dir">← rated lower</span><span>Change in rating <small>(SD)</small></span><span class="coef__dir">rated higher →</span></p>
+      <span></span>
+    </div>
     <div class="coef__axis" aria-hidden="true">
       <span></span>
       <span class="coef__ticks">
@@ -121,7 +126,7 @@
       {/each}
     </ol>
   </div>
-  <p class="fig__caption">Change in rating (in SD units of the pool) for one within-family SD more of the feature. Left of zero: lower rated.</p>
+  <p class="fig__caption">Each row is one wording feature: how a caption’s rating changes, compared with other wordings of the same joke, when it has a bit more of that feature (one within-family SD).</p>
   <p class="sr-only" aria-live="polite" aria-atomic="true" bind:this={live}></p>
 
   <div class="r2">
@@ -138,6 +143,9 @@
 </div>
 
 <style>
+  .coef__xt { margin-bottom: 0.2rem; }
+  .coef__xt .ax-x { margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+  .coef__dir { font-weight: 400; color: var(--ink-2); white-space: nowrap; }
   .coef { display: grid; gap: 1.25rem; }
   .coef__controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
   .coef__sw-sig { color: var(--c-minilm); }

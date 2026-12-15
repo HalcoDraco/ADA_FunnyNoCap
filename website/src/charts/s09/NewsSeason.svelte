@@ -281,6 +281,7 @@
     <div class="ns-chart" bind:this={chartEl}>
       {#if mode === 'mix'}
         <div class="mix">
+          <p class="ax-y" aria-hidden="true">How the votes split <small>(each bar is all the votes of that group of captions)</small></p>
           {#each [{ lab: 'News captions', v: cur.t, news: true }, { lab: 'Plain captions, same rating', v: cur.p, news: false }] as r (r.lab)}
             <div class="mix__row" class:mix__row--plain={!r.news}>
               <p class="mix__lab">{r.lab}</p>
@@ -320,7 +321,8 @@
           <div class="mag__axis" aria-hidden="true">
             {#each mag.ticks as t (t)}<span class="mag__tick" class:mag__tick--zero={t === 0} style:left="{mag.x(t)}%" data-datum>{t === 0 ? '0' : num(t, 0, { sign: true })}</span>{/each}
           </div>
-          <p class="note">Percentage points, news minus plain.{cur.ci ? ' Whisker: likely range of the extremes gap.' : ''} Fewer lukewarm votes, more of both extremes.</p>
+          <p class="ax-x mag__xt" aria-hidden="true"><span class="mag__dir">← fewer for news captions</span><span>Difference in vote share, news minus plain <small>(percentage points)</small></span><span class="mag__dir">more for news captions →</span></p>
+          <p class="note">{cur.ci ? 'Whisker on the last bar: its likely range. ' : ''}Fewer lukewarm votes, more of both extremes.</p>
         </div>
       {:else}
         <div class="strips" bind:clientWidth={stripW}>
@@ -464,6 +466,9 @@
     transition: left var(--dur-state) var(--ease-state);
   }
   .mag__row--total .mag__v { font-size: var(--fs-small); }
+  .mag__xt { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin: 0.2rem var(--gutter-v) 0 calc(var(--lab) + 0.75rem); }
+  .mag__dir { font-weight: 400; color: var(--ink-2); white-space: nowrap; }
+  @media (max-width: 599.98px) { .mag__xt { flex-wrap: wrap; justify-content: center; } .mag__dir { display: none; } }
   .mag__axis { position: relative; height: 1.4rem; margin-left: calc(var(--lab) + 0.75rem); margin-right: var(--gutter-v); font-size: var(--fs-chart); }
   .mag__tick { position: absolute; transform: translateX(-50%); font-size: var(--fs-chart); color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .mag__tick--zero { color: var(--ink); font-weight: 600; }

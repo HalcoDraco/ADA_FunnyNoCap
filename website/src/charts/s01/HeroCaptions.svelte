@@ -154,6 +154,7 @@
     <div class="fig__controls controls js-only">
       <button type="button" class="pill" aria-pressed={zoomed} onclick={toggleZoom}>{zoomed ? 'Show the full scale' : 'Zoom in'}</button>
     </div>
+    <p class="ax-y" aria-hidden="true">Number of captions</p>
     <div class="fig__plot" bind:this={area} onpointermove={onMove} onpointerleave={() => (tip = null)} role="presentation">
       <Plot height={300} label="Histogram of the average rating of every caption for this drawing. All captions sit at the 'not funny' end of the scale." {xTicks} {yTicks} grid="y" baseline="bottom">
         {#snippet marks()}
@@ -174,7 +175,7 @@
               style:left="calc({c.x0}% + 1px)" style:width="max(1px, calc({c.x1 - c.x0}% - 2px))" style:height="{c.h}%"></span>
           {/each}
           {#each yTicks as t, i (t.v)}
-            <span class="ylab" style:top="{t.pos}%"><span data-datum>{num(t.v)}</span>{i === yTicks.length - 1 ? ' captions' : ''}</span>
+            <span class="ylab" style:top="{t.pos}%"><span data-datum>{num(t.v)}</span></span>
           {/each}
           <span class="dl medlab" style:left="{x(median)}%" style:top="4%">median <span data-datum>{num(median, 2)}</span></span>
           {#key pin.key}
@@ -194,13 +195,14 @@
       </Plot>
       <div class="words" aria-hidden="true">
         {#each words as d (d.v)}
-          <span class="word" class:word--start={d.v === 1} class:word--end={Math.abs(d.v - hi.current) < 1e-6} style:left="{x(d.v)}%"><span class="sw {d.cls}"></span>{d.label}</span>
+          <span class="word" class:word--start={d.v === 1} class:word--end={Math.abs(d.v - hi.current) < 1e-6} style:left="{x(d.v)}%">{d.label}</span>
         {/each}
         {#if isZoom}
           <span class="word word--end" style:left="100%">{narrow ? 'somewhat funny' : "'somewhat funny' is at 2"} →</span>
         {/if}
       </div>
     </div>
+    <p class="ax-x" aria-hidden="true">Average vote of each caption</p>
     <figcaption class="fig__caption">
       Not one caption averages as high as 'somewhat funny'. The median caption scores <FactSpan f={facts.a2_c636_median_mean} />; the best, <FactSpan f={facts.a2_c636_best_mean} />.
     </figcaption>

@@ -79,6 +79,7 @@
 <div class="race" class:race--s11={context === 's11'} style:--coin-f={bench.chance}>
   <p class="sr-only">The Coin's level is drawn as a dashed line across every row.</p>
   <div class="race__grid">
+    <p class="ax-x race__xt" aria-hidden="true">Share of rounds where the better-rated caption was picked <small>(dot: score; line: likely range)</small></p>
     <div class="race__axis" aria-hidden="true">
       {#each TICKS as t (t)}<span class="tick" class:is-coin={t === 0.5} class:tick--minor={t === 0.25 || t === 0.75} style:left="{P(t)}%" data-datum>{num(t * 100, 0)}%</span>{/each}
     </div>
@@ -150,6 +151,7 @@
   @container (max-width: 380px) { .race__axis .tick--minor { display: none; } }
   .race__grid { position: relative; display: grid; grid-template-columns: var(--name-w) minmax(0, 1fr); column-gap: var(--col-gap); row-gap: 0.3rem; align-items: center; }
   .race__axis { grid-column: 2; position: relative; height: 1.5rem; margin-bottom: 0.4rem; }
+  .race__xt { grid-column: 2; margin: 0 0 0.3rem; text-align: left; }
   .race__axis .tick { top: 0; transform: translateX(-50%); }
   .race__axis .tick:first-child { transform: none; }
   .race__axis .tick:last-child { transform: translateX(-100%); }

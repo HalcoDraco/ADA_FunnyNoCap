@@ -128,7 +128,7 @@
   <p class="s04-cap" bind:this={cap}></p>
   <p class="s04-head">Typical correlation between exposure and rating: <span class="badge">even&nbsp;<FactSpan f={f.a2_rho_uniform} /></span> <span class="badge s04-b-a">uneven&nbsp;<FactSpan f={f.a2_rho_uneven} /></span></p>
 
-  <p class="s04-ytitle" aria-hidden="true">{st !== 2 ? '↑ times shown (votes)' : ''}</p>
+  <p class="s04-ytitle ax-y" aria-hidden="true">{#if st !== 2}Times each caption was shown <small>(votes, log scale)</small>{:else}Number of contests <small>(solid: even exposure, hatched: uneven)</small>{/if}</p>
   <div class="plot s04-plot" style:--y-gutter="44px">
     {#if st !== 2}<Axis orient="y" ticks={yTicksS} />{:else}<div class="plot__y"></div>{/if}
     <div class="plot__area">
@@ -166,7 +166,7 @@
     </div>
     <Axis orient="x" ticks={st === 2 ? xTicksH : xTicksS} />
   </div>
-  <p class="s04-xtitle" aria-hidden="true">{st === 2 ? 'exposure–rating correlation per contest →' : 'mean rating of each caption (1 = not funny) →'}</p>
+  <p class="s04-xtitle ax-x" aria-hidden="true" data-nolint>{#if st === 2}How strongly exposure goes with rating in each contest <small>(correlation; 0 = no link)</small>{:else}Average vote of each caption <small>(1 = not funny, 3 = funny)</small>{/if}</p>
   <p class="s04-540" aria-hidden="true">{#if st === 2}<span class="s04-540__mark" style:left="calc(44px + (100% - 44px) * {hist.r540})"></span><span class="s04-540__lab" style:left="calc(44px + (100% - 44px) * {hist.r540})">contest <span data-datum>{hist.c540}</span> (random allocation): a separate replication case</span>{/if}</p>
   <p class="s04-key">
     {#if st === 2}
@@ -203,8 +203,8 @@
   .s04-855 { fill: none; stroke: var(--c-mark); stroke-width: 2; }
   .s04-title { left: 0; top: 0; font-weight: 600; }
   .s04-reaper { font-weight: 600; }
-  .s04-xtitle { position: relative; margin-left: 44px; font-size: var(--fs-chart); color: var(--ink-2); }
-  .s04-ytitle { height: 1.25rem; line-height: 1.25rem; margin-bottom: -0.5rem; font-size: var(--fs-chart); color: var(--ink-2); white-space: nowrap; } /* fixed: same plot offset in every state (I3 G3 I-1) */
+  .s04-xtitle { position: relative; margin-left: 44px; }
+  .s04-ytitle { min-height: 1.25rem; line-height: 1.25rem; margin-bottom: 0.25rem; } /* fixed: same plot offset in every state (I3 G3 I-1) */
   .s04-540 { position: relative; height: 1.6rem; font-size: var(--fs-chart); }
   .s04-540__mark { position: absolute; top: 0.3rem; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink); }
   .s04-540__lab { position: absolute; top: 0; margin-left: 12px; white-space: nowrap; color: var(--ink); }
