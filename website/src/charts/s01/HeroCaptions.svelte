@@ -244,8 +244,8 @@
   .pin--drawn circle { fill: var(--c-you); }
   .pinlab { transform: translate(12px, -50%); font-weight: 600; }
   .pinlab--left { transform: translate(calc(-100% - 12px), -50%); }
-  .pin, .pinlab { animation: pin-drop 0.42s var(--ease-reveal) both; }
-  @keyframes pin-drop { from { translate: 0 -26px; opacity: 0; } 70% { translate: 0 3px; opacity: 1; } to { translate: 0 0; opacity: 1; } }
+  .pin, .pinlab { animation: pin-in 0.3s var(--ease-reveal) both; }
+  @keyframes pin-in { from { opacity: 0; } }
   .anno { position: absolute; transform: translate(-50%, -50%); text-align: center; font-size: var(--fs-small); line-height: 1.3;
     color: var(--ink); white-space: nowrap; }
   .anno-line { stroke: var(--ink-2); stroke-width: 1.5; }

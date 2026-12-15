@@ -1,18 +1,15 @@
 ---
 // s01 · The Reaper (636). Owner B2. Spec: X2 card s01; D17 (page hero = zoom-and-frame), D21 (light section,
 // dark zoom stage), D22 (636 card = main figure, Display headline). v1: site/src/scenes/s01.{html,js}.
-//  - Stage (Section `stage` slot, cinema): 636 on a paper card + h2 + Lead. At >=1024 px with motion allowed
-//    the stage is sticky inside a tall block and a white sheet folds from full-bleed into the card
-//    (sections/s01/zoom.ts). Final frame = the no-JS / reduced-motion / compact layout.
+//  - Stage (Section `stage` slot, cinema): 636 on a paper card + h2 + Lead, static (the scroll zoom was cut
+//    on 15 Dec: decoration, and mid-scroll it overflowed the left edge).
 //  - Body (light): the rest of story.md S1(b), the draw column + histogram island, caveat, bridge, sources.
 import Section from '../components/Section.astro';
 import SplitHeadline from '../components/SplitHeadline.astro';
 import CartoonCard from '../components/CartoonCard.astro';
 import Lead from '../components/Lead.astro';
 import Prose from '../components/Prose.astro';
-import Caveat from '../components/Caveat.astro';
 import Bridge from '../components/Bridge.astro';
-import Sources from '../components/Sources.astro';
 import Fact from '../components/Fact.astro';
 import HeroCaptions from '../charts/s01/HeroCaptions.svelte';
 import c636 from '../data/cartoon_636.json';
@@ -34,7 +31,6 @@ if (best.text !== c636.examples[0].caption) throw new Error('[s01] top caption m
 <Section id="s01" chapter="contest">
   <div slot="stage" class="s01-scene" data-s01-scene>
     <div class="s01-stage" data-s01-stage>
-      <div class="s01-sheet" data-s01-sheet aria-hidden="true"></div>
       <div class="wrap s01-grid">
         <div class="s01-card" data-s01-card>
           <CartoonCard id={636} size="lg">
@@ -58,15 +54,8 @@ if (best.text !== c636.examples[0].caption) throw new Error('[s01] top caption m
       facts={factPairs(['a2_c636_captions', 'a2_c636_median_mean', 'a2_c636_best_mean'])} />
   </div>
 
-  <Caveat text="Ratings come from anonymous online voters and are stored as totals, so we never see who voted." />
   <Bridge text="So before testing any advice, we wrote down what contestants are usually told." />
-  <Sources slot="sources" ids={['a10_hero_drawing', 'a2_c636_captions', 'a2_c636_total_ratings', 'a2_c636_share_not_funny', 'a2_c636_share_funny', 'a10_scale', 'a2_c636_median_mean', 'a2_c636_best_mean']} />
 </Section>
-
-<script>
-  import { initZoom } from './s01/zoom';
-  initZoom();
-</script>
 
 <style>
   /* the head block stays empty: the h2 lives on the stage, beside the card (X2 s01) */
@@ -75,7 +64,6 @@ if (best.text !== c636.examples[0].caption) throw new Error('[s01] top caption m
   :global(#s01 > .scene__stage + .scene__body) { padding-top: var(--space-block); }
 
   .s01-stage { position: relative; padding-block: clamp(4rem, 9vw, 7rem); overflow: clip; }
-  .s01-sheet { position: absolute; inset: 0; background: var(--paper); visibility: hidden; pointer-events: none; }
   .s01-grid { position: relative; display: grid; gap: clamp(2rem, 4vw, 4rem); align-items: center; }
   .s01-card { position: relative; z-index: 1; max-width: 720px; width: 100%; }
   .s01-text { position: relative; z-index: 2; display: grid; gap: 2rem; }
@@ -83,17 +71,5 @@ if (best.text !== c636.examples[0].caption) throw new Error('[s01] top caption m
     border-radius: 50%; box-shadow: inset 0 0 0 2px var(--c-mark); }
   @media (min-width: 900px) {
     .s01-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
-  }
-  /* full variant (>=1024 + motion allowed, not autosized): tall block + sticky stage (T3 sticky contract) */
-  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-    :global(html.js:not([data-frame=autosized])) .s01-scene { height: 240svh; }
-    :global(html.js:not([data-frame=autosized])) .s01-stage {
-      position: sticky; top: var(--nav-offset); height: calc(100svh - var(--nav-offset));
-      display: flex; flex-direction: column; justify-content: center; padding-block: 2rem;
-    }
-    /* the card never grows past what fits the stage height (636 is 720 x 617 + paper padding + credit) */
-    :global(html.js:not([data-frame=autosized])) .s01-card {
-      max-width: min(720px, calc((100svh - var(--nav-offset) - 9rem) * 1.12));
-    }
   }
 </style>

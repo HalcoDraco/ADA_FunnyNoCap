@@ -2,13 +2,13 @@
   // s07 coefficient plot + R² sliver (owner B4). v1 s07.js:395-495, X3 §1.2 C. One shared x axis fixed at
   // [-0.06, 0.06] (v1), 17 rows; Holm-passing dots solid teal (--c-minilm), the rest hollow context rings;
   // whiskers ink-2. No post-hoc badge (D18). Cohort pills = v1's toggle; marks tween 0.45 s (reduce: instant).
-  // Reads story.s07Guess (WordingGuess) for the "Your guess" row band. All text is HTML (X1 §5.1).
+  // All capitals carries a "very rare" note: its interval is narrow but it rests on a handful of captions.
+  // All text is HTML (X1 §5.1).
   import { onMount } from 'svelte';
   import { Tween, prefersReducedMotion } from 'svelte/motion';
   import { cubicInOut } from 'svelte/easing';
   import { num } from '../../utils/format';
   import { announce } from '../../utils/announce';
-  import { story } from '../../state/story.svelte';
   import FactSpan from '../FactSpan.svelte';
 
   type F = { id: string; display: string };
@@ -40,7 +40,7 @@
   const aria = $derived('Dot and whisker plot of ' + order.length + ' wording coefficients, ' +
     (co === 'original' ? 'even-exposure' : 'uneven-exposure') + ' contests. ' + nSig + ' are clear after the Holm correction. ' +
     'Caption surprise and exclamation marks sit below zero; every coefficient is within a few hundredths of an SD. Table below.');
-  const guess = $derived(ready ? new Set(story.s07Guess) : new Set<string>());
+  const RARE = new Set(['all_caps']);
   const valueText = (r: Row) => num(r.est, 3, { sign: true }) + ' SD';
   const tipText = (r: Row) => r.label + ': ' + valueText(r) + ', likely range ' + num(r.lo, 3, { sign: true }) + ' to ' +
     num(r.hi, 3, { sign: true }) + '; ' + (r.holm ? 'clear' : 'not clear') + ' after the Holm correction';
@@ -92,11 +92,11 @@
     <ol class="coef__rows" bind:this={list} aria-labelledby="s07-coef-desc">
       {#each cur as r, i (r.feature)}
         {@const v = tw.current}
-        <li class="row" class:is-sig={r.holm} class:is-guess={guess.has(r.feature)} class:is-active={active === i}
+        <li class="row" class:is-sig={r.holm} class:is-active={active === i}
           tabindex={ready ? (i === focusIdx ? 0 : -1) : undefined} aria-label={ready ? tipText(r) : undefined}
           onpointerenter={() => (active = i)} onpointerleave={() => (active = -1)}
           onfocus={() => { active = i; focusIdx = i; }} onblur={() => (active = -1)} onkeydown={(e) => onKey(e, i)}>
-          <span class="row__lab">{r.label}{#if guess.has(r.feature)}<span class="row__guess">Your guess</span>{/if}</span>
+          <span class="row__lab">{r.label}{#if RARE.has(r.feature)}<span class="row__rare">very rare</span>{/if}</span>
           <span class="row__track">
             <svg class="row__svg" aria-hidden="true" focusable="false">
               {#each TICKS as k (k.t)}<line class={k.t === 0 ? 'zero' : 'gridline'} x1="{k.pos}%" x2="{k.pos}%" y1="0" y2="100%" />{/each}
@@ -153,9 +153,8 @@
   .coef__rows { list-style: none; margin: 0; padding: 0; }
   .row { min-height: 44px; border-radius: 8px; outline-offset: 0; }
   .row:focus-visible { outline: var(--ring-w) solid var(--link); }
-  .row.is-guess { background: var(--surface-2); }
   .row__lab { font-size: var(--fs-chart); color: var(--ink); text-align: right; padding-left: 0.5rem; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 0.5rem; }
-  .row__guess { font-weight: 600; color: var(--ink); }
+  .row__rare { margin-left: 0.4em; font-size: var(--fs-small); font-weight: 400; color: var(--ink-2); }
   .row__track { position: relative; height: 44px; }
   .row__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .coef__wh { stroke: var(--ink-2); }

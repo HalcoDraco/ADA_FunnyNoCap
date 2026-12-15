@@ -148,6 +148,16 @@
     moveTo(field, true);
   }
   function lock() { if (revealed) return; guess = draft; reveal(false); }
+  /** back to the question: clear the guess, park the dots, keep the slider where it was */
+  async function again() {
+    tw?.kill(); tw = null;
+    guess = null; skipped = false; dropping = false; landed = 0;
+    field = 'longest_z'; revealed = false; ringOn = false;
+    cur = pools.map(() => 0);
+    await tick();
+    host.querySelector<HTMLInputElement>('#s05-range')?.focus();
+    announce(live, 'Guess again: move the slider, then lock in.');
+  }
   function setField(fl: Field) {
     if (fl === field && revealed) return;
     field = fl;
@@ -198,8 +208,10 @@
     </div>
     <div class="s05-guess__btns">
       <button class="btn" type="button" onclick={lock} aria-disabled={!mounted || revealed}>Lock in my guess</button>
-      {#if !skipped && !(revealed && guess != null)}
+      {#if !revealed}
         <button class="linkish" type="button" onclick={() => reveal(true)} aria-disabled={!mounted}>Skip, just show me</button>
+      {:else if mounted && !dropping}
+        <button class="linkish" type="button" onclick={again}>Guess again</button>
       {/if}
     </div>
   </div>
@@ -231,7 +243,6 @@
     </div>
   </div>
   </div>
-  <p class="s05-src"><span class="badge">website recomputation</span> Per-pool values recomputed from the raw files with the project code; they reproduce the notebook's counts.</p>
 
   <!-- the strip -->
   <div class="s05-strip" bind:this={stripEl}>
@@ -253,7 +264,7 @@
           <rect class="s05-below" x="0" width="100%" y="{yp(0)}%" height="{100 - yp(0)}%" />
           {#each yTicks as t (t)}{#if t !== 0}<line class="gridline" x1="0" x2="100%" y1="{yp(t)}%" y2="{yp(t)}%" />{/if}{/each}
           <line class="s05-zero" x1="0" x2="100%" y1="{yp(0)}%" y2="{yp(0)}%" />
-          <g>
+          <g class:is-pre={!revealed}>
             {#each pools as q, i (q[0])}{#if !q[1]}<circle class="s05-dot is-a" cx="{xp(i)}%" cy="{yp(cur[i])}%" r="2.6" />{/if}{/each}
             {#each pools as q, i (q[0])}{#if q[1]}<circle class="s05-dot is-u" cx="{xp(i)}%" cy="{yp(cur[i])}%" r="3.2" />{/if}{/each}
           </g>
@@ -263,9 +274,9 @@
         <div class="plot__layer" aria-hidden="true">
           <span class="dl s05-reaper" class:is-off={!ringOn} style:left="{xp(i636)}%" style:top="{yp(cur[i636])}%">Reaper</span>
           <span class="dl dl--muted s05-belowlab">below average</span>
-          <div class="s05-bracket" style:left="{uX0}%" style:width="{uX1 - uX0}%" style:top="calc({yp(uTop)}% - 1.1rem)">
+          {#if revealed}<div class="s05-bracket" style:left="{uX0}%" style:width="{uX1 - uX0}%" style:top="calc({yp(uTop)}% - 1.1rem)">
             <span class="s05-bracket__lab">filled: <span data-datum>{uIdx.length}</span> even contests</span>
-          </div>
+          </div>{/if}
           {#if !revealed}<span class="dl s05-pre">Lock in a guess (or skip) to drop the dots.</span>{/if}
         </div>
       </div>
@@ -293,6 +304,7 @@
 </div>
 
 <style>
+  .s05 g.is-pre { visibility: hidden; } /* before the guess the dots are not shown at all (no flat line) */
   .s05 { display: grid; gap: 1.25rem; --s05-gutter: 64px; }
   .s05-head { display: grid; gap: 1.25rem 2.5rem; align-items: start; }
   .s05-score { display: grid; gap: 0.75rem; min-width: 0; }
@@ -310,8 +322,6 @@
   .s05-big small { margin-left: 0.25em; font-size: 0.42em; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
   .s05-big :global(.fact) { text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
   .s05-counter__txt { font-size: var(--fs-small); color: var(--ink-2); }
-  .s05-src { font-size: var(--fs-small); color: var(--ink-2); max-width: var(--measure); }
-  .s05-src .badge { margin-right: 0.35rem; }
 
   .s05-strip { position: relative; }
   .s05-bracket { position: absolute; height: 0.55rem; border: 1.5px solid var(--ink-2); border-bottom: 0; }

@@ -1,6 +1,20 @@
 # P3 integration: handoff (state on 2026-12-14)
 
 ## Status on 2026-12-15 (Nathan's session took over; nothing committed or pushed)
+- **Final reader pass (15 Dec, Nathan's request; overrides AGENTS §1/§2 reader traceability, §7 footnotes/sources,
+  §8 reveal/masked-line/lit/count-up vocabulary and the D1b "Caveat." label).** The page is self-contained:
+  - No source popovers, per-scene source lists, facts index or reader badge. Numbers are still checked at build
+    time (`facts.ts` fails on unknown ids; lint-digits). The lint's `#s12-index` cross-check was removed with the index.
+  - No notebook/cell references, "post hoc" badges, ribbons or "Caveat:" prefixes. Caveats are folded into the prose
+    ("an extra view we added later", "a check we planned in advance"); the guess gates in s04/s07/s09 are gone.
+  - Motion: no text reveals; s09's mix→magnify Flip became a 0.3 s crossfade; stamp pops, tab-in and the bouncy pin
+    drop removed. Kept: s07 Flip regroup, scrolly state changes, s05 dot drop, s03 ladder.
+  - Bugs: s05 dots hidden before the guess + "Guess again"; s03 "Clear and vote again"; s07 "!" duel "Play again";
+    s10 COVID step highlights its tab, era P5 labelled "Ukraine", regime codes replaced by plain names; s06 fades
+    0.3 s; s07 all-capitals row marked "very rare"; s12 team list no longer clipped; s04 recomputation badge removed.
+  - New: s09 opens with six real news captions (exported examples, one per topic, spread over the season,
+    "picked for readability, not at random"). An s11 summary chart was skipped: the verdict cards already show each
+    result against its baseline.
 - **Step 1 done.** `scripts/p3_update.py` now also writes `p3_eras.json` (cell 84, cross-checked with
   `q5_time/effects_by_time.csv` and `composition_by_epoch.csv`), refreshes the era rows of `ext_split_by_regime.json`
   at full precision with "without COVID" planned for P3/P4 and post hoc elsewhere (D1, revised), patches two s09 stamps in `ch3_checks.json` (A6:

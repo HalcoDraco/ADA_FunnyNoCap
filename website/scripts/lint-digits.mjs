@@ -101,14 +101,7 @@ for (const m of body.matchAll(/(\u201c"|"\u201d)/g)) warns.push(`doubled quote m
 // empty elements (swatches, icons: `<span class=sw></span>Label`) are not glued words, so require text before the close tag
 for (const m of body.matchAll(/[^>\s]<\/(strong|em|b|i|a|span)>[A-Za-z0-9]/g))
   warns.push(`possible glued word after </${m[1]}>: "${body.slice(Math.max(0, m.index - 30), m.index + 20)}"`);
-// ---- s12 index cross-check: every data-fact on the page has a row id="f-<id>" in #s12-index
-const used = new Set([...body.matchAll(/data-fact="([\w]+)"/g)].map((m) => m[1]));
-const idxStart = body.search(/id="s12-index"/);
-if (idxStart < 0) warns.push(`no #s12-index on the page yet: index cross-check skipped (${used.size} fact ids used)`);
-else {
-  const rows = new Set([...body.slice(idxStart).matchAll(/id="f-([\w]+)"/g)].map((m) => m[1]));
-  for (const id of used) if (!rows.has(id)) hits.push(`data-fact="${id}" is used but has no row id="f-${id}" in #s12-index`);
-}
+// (The reader-facing facts index was removed in the final pass; facts.ts still fails the build on unknown ids.)
 for (const w of warns) console.warn(`lint-digits: warning: ${w}`);
 
 for (const h of hits) console[WARN ? 'warn' : 'error'](`lint-digits: hand-typed digit: ${h}`);

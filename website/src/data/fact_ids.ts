@@ -115,7 +115,6 @@ export const USED_FACT_IDS = [
   'p3_rho_tfidf_uneven',
   'p3_rho_tfidf_uniform',
   'p3_review_contrastive',
-  'p3_review_strict_fragments',
   'p3_review_uncertain',
   'a6_acc_stylelm_ext',
   'p3_acc_style_540',

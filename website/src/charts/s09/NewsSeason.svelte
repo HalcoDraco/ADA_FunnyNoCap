@@ -2,12 +2,11 @@
   // s09 NewsSeason (owner B5; X3 §3.2 A–C). Port of v1 s09.js: 22 week tiles + "All 22" -> vote mix |
   // Magnify (pp difference with CI) | Points vs split strips. Driven by the tiles, the mode pills, the step
   // buttons [data-go] and, at `full`, by scrollySteps on the sticky scene (v1 applyStep, s09.js:194).
-  // D17 chapter hero: mix -> magnify is ONE triggered GSAP sequence (never scrubbed) that ends exactly on
-  // v1's pp-difference view with its CI (D18). SSR = that end view (the state the h2 claims).
+  // View changes are a short crossfade (the earlier Flip morph showed malformed in-between bars).
+  // SSR = the pp-difference view with its CI (the state the h2 claims).
   import { onMount, tick } from 'svelte';
   import { gsap } from 'gsap';
-  import { Flip } from 'gsap/Flip';
-  import Segmented from '../Segmented.svelte';
+    import Segmented from '../Segmented.svelte';
   import FactSpan from '../FactSpan.svelte';
   import { num } from '../../utils/format';
   import { announce } from '../../utils/announce';
@@ -28,7 +27,6 @@
   let chartEl: HTMLDivElement;
   let live: HTMLParagraphElement;
   let stepcap: HTMLDivElement;
-  let refRow = $state(false); // mix: the plain bar has become the reference (transition phase 1)
   let running: gsap.core.Timeline | null = null;
 
   const reaperIdx = weeks.findIndex((w) => w.contest === REAPER);
@@ -63,7 +61,6 @@
     const w = weeks[sel];
     return `${w.contest === REAPER ? 'The Reaper, contest ' : 'Contest '}${w.contest}, week of ${weekLabel(w.start, w.end, true)}, ${w.n} news captions`;
   });
-  const recompute = $derived(sel >= 0 || mode === 'strips'); // W1_G3 I3
 
   // ---- Magnify geometry (v1 drawMagnify, s09.js:287)
   const mag = $derived.by(() => {
@@ -166,55 +163,16 @@
   function finish() {
     if (running) { running.progress(1).kill(); running = null; }
   }
-  /** mix -> magnify: the chapter hero (X3 §3.2 B table). 1.2 s, triggered. */
-  async function playMagnify() {
-    // 0-0.3 s: the plain bar collapses to a hairline at its own place and becomes the reference
-    refRow = true;
-    const plain = chartEl.querySelector('.mix__row--plain .mix__bar');
-    const tl = gsap.timeline();
-    running = tl;
-    if (plain) tl.to(plain, { scaleY: 0.15, duration: 0.3, ease: 'power2.inOut' });
-    await tl.then();
-    if (running !== tl) return;
-    // 0.3-0.8 s: the three news segments detach, move into three rows and re-anchor at zero (Flip on HTML divs)
-    const state = Flip.getState(chartEl.querySelectorAll('.mix [data-flip-id]'));
-    mode = 'magnify';
-    refRow = false;
-    await tick();
-    const t2 = gsap.timeline({ onComplete: () => { if (running === t2) running = null; } });
-    running = t2;
-    t2.add(Flip.from(state, { targets: chartEl.querySelectorAll('.mag [data-flip-id]'), scale: true, duration: 0.5, ease: 'power2.inOut' }), 0);
-    t2.from(chartEl.querySelectorAll('.mag__axis, .mag__grid'), { opacity: 0, duration: 0.5, ease: 'power2.inOut' }, 0);
-    t2.from(chartEl.querySelectorAll('.mag__row:not(.mag__row--total) .mag__v'), { autoAlpha: 0, duration: 0.2 }, 0.4);
-    // 0.8-1.0 s: "Both extremes" rises in
-    t2.from(chartEl.querySelector('.mag__row--total'), { y: 24, autoAlpha: 0, duration: 0.2, ease: 'power3.out' }, 0.5);
-    // 1.0-1.2 s: the CI whisker draws from the mean outward
-    const ci = chartEl.querySelector<HTMLElement>('.mag__ci');
-    if (ci) t2.from(ci, { scaleX: 0, transformOrigin: `${ci.dataset.origin}% 50%`, duration: 0.2, ease: 'power2.out' }, 0.7);
-  }
-  /** magnify -> mix (scroll back): the reverse Flip. */
-  async function playUnmagnify() {
-    const state = Flip.getState(chartEl.querySelectorAll('.mag [data-flip-id]'));
-    mode = 'mix';
-    await tick();
-    const t = gsap.timeline({ onComplete: () => { if (running === t) running = null; } });
-    running = t;
-    t.add(Flip.from(state, { targets: chartEl.querySelectorAll('.mix [data-flip-id]'), scale: true, duration: 0.45, ease: 'power2.inOut' }), 0);
-    const plain = chartEl.querySelector('.mix__row--plain .mix__bar');
-    if (plain) t.from(plain, { scaleY: 0.15, duration: 0.3, ease: 'power2.inOut' }, 0.3);
-  }
+  /** Every view change is the same short crossfade: the new view fades in where the old one was. */
   async function goMode(next: Mode, animate: boolean) {
     finish();
-    refRow = false;
     if (next === mode) return;
-    if (!animate || !hydrated || prefersReduced()) { mode = next; return; }
-    if (mode === 'mix' && next === 'magnify') return playMagnify();
-    if (mode === 'magnify' && next === 'mix') return playUnmagnify();
     mode = next;
+    if (!animate || !hydrated || prefersReduced()) return;
     await tick();
     const t = gsap.timeline({ onComplete: () => { if (running === t) running = null; } });
     running = t;
-    t.from(chartEl.children, { autoAlpha: 0, y: 12, duration: 0.45, ease: 'power2.out' });
+    t.from(chartEl.children, { autoAlpha: 0, duration: 0.3, ease: 'power2.out' });
   }
   function applyStep(i: number, animate: boolean) {
     if (i === 0) { select(-1, false); goMode('mix', animate); }
@@ -237,7 +195,6 @@
   });
 
   onMount(() => {
-    gsap.registerPlugin(Flip);
     hydrated = true;
     const sc = root.closest<HTMLElement>('[data-sticky-scene]');
     // below the viewport at hydration: start on step 0 (the vote mix), so the reader sees Magnify happen
@@ -320,17 +277,16 @@
   <div class="ns-panel">
     <div class="ns-panel__head">
       <p class="ns-panel__title"><span data-datum>{title}</span></p>
-      {#if recompute}<span class="badge">website recomputation</span>{/if}
     </div>
     <div class="ns-chart" bind:this={chartEl}>
       {#if mode === 'mix'}
         <div class="mix">
           {#each [{ lab: 'News captions', v: cur.t, news: true }, { lab: 'Plain captions, same rating', v: cur.p, news: false }] as r (r.lab)}
-            <div class="mix__row" class:mix__row--plain={!r.news} class:is-ref={!r.news && refRow}>
+            <div class="mix__row" class:mix__row--plain={!r.news}>
               <p class="mix__lab">{r.lab}</p>
               <div class="mix__bar" aria-hidden="true">
                 {#each VOTES as v (v.k)}
-                  <span class="seg seg--{v.cls}" style:flex-grow={r.v[v.k]} data-flip-id={r.news ? 'seg-' + v.k : undefined}></span>
+                  <span class="seg seg--{v.cls}" style:flex-grow={r.v[v.k]}></span>
                 {/each}
               </div>
               <p class="mix__vals">
@@ -352,9 +308,9 @@
               <span class="sr-only" data-datum>{r.name + ': ' + pp(r.d) + ' for news captions'}</span>
               <div class="mag__track" aria-hidden="true"><div class="mag__plot">
                 {#each mag.ticks as g (g)}<i class="mag__grid" class:mag__grid--zero={g === 0} style:left="{mag.x(g)}%"></i>{/each}
-                <span class="mag__bar mag__bar--{r.cls}" data-flip-id={r.total ? undefined : 'seg-' + r.k} style:left="{mag.x(lo)}%" style:width="{mag.x(hi) - mag.x(lo)}%"></span>
+                <span class="mag__bar mag__bar--{r.cls}" style:left="{mag.x(lo)}%" style:width="{mag.x(hi) - mag.x(lo)}%"></span>
                 {#if r.total && cur.ci}
-                  <span class="mag__ci" title="likely range" data-origin={(100 * (mag.x(r.d) - mag.x(cur.ci[0]))) / (mag.x(cur.ci[1]) - mag.x(cur.ci[0]))}
+                  <span class="mag__ci" title="likely range"
                     style:left="{mag.x(cur.ci[0])}%" style:width="{mag.x(cur.ci[1]) - mag.x(cur.ci[0])}%"></span>
                 {/if}
                 <span class="mag__v" data-datum style:left="calc({at}% + 6px)">{pp(r.d)}</span>
@@ -470,7 +426,6 @@
   .mix { display: grid; gap: 1.4rem; }
   .mix__row { display: grid; gap: 0.45rem; }
   .mix__lab { font-size: var(--fs-small); font-weight: 600; transition: color var(--dur-state); }
-  .mix__row.is-ref .mix__lab { color: var(--ink-2); }
   .mix__bar { display: flex; gap: var(--gap-mark); height: 28px; transform-origin: 50% 50%; }
   .seg { flex-basis: 0; min-width: 2px; height: 100%; }
   .seg:first-child { border-radius: 4px 0 0 4px; }

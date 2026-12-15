@@ -1,6 +1,6 @@
 <script lang="ts">
-  // s07 "!" mini-duel (owner B4). v1 s07.js:522-659, X3 §1.2 F, D24 (round counter restored). Post hoc: the badge
-  // sits on this tile (not on the coefficient plot, D18). Strings are v1's. One live region: the result message.
+  // s07 "!" mini-duel (owner B4). v1 s07.js:522-659, X3 §1.2 F, D24 (round counter restored).
+  // Strings are v1's. One live region: the result message. "Play again" clears every round.
   import { onMount } from 'svelte';
   import { num } from '../../utils/format';
   import { announce } from '../../utils/announce';
@@ -54,6 +54,11 @@
     queueMicrotask(() => opts?.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true }));
   }
   function showAll() { all = true; summary = true; }
+  function again() {
+    played = []; picks = {}; score = 0; all = false; summary = false; i = 0;
+    announce(live, 'New round: pair 1.');
+    queueMicrotask(() => opts?.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true }));
+  }
   let ready = $state(false);   // SSR buttons say aria-disabled until hydrated (I3 M-11)
   onMount(() => { ready = true; });
 </script>
@@ -82,7 +87,6 @@
 </div>
 <div class="bang__res">
   {#if done}
-    <span class="bang__stamp">within the noise</span>
     <p class="bang__msg"><span data-datum>{msg}</span></p>
   {/if}
   {#if summary}
@@ -92,7 +96,8 @@
 <p class="sr-only" aria-live="polite" aria-atomic="true" bind:this={live}></p>
 <div class="bang__btns">
   {#if done && played.length < pairs.length}<button type="button" class="btn" onclick={next}>Next pair</button>{/if}
-  {#if !summary}<button type="button" class="linkish" aria-disabled={ready ? undefined : 'true'} onclick={showAll}>Show all pairs</button>{/if}
+  {#if !summary}<button type="button" class="linkish" aria-disabled={ready ? undefined : 'true'} onclick={showAll}>Show all pairs</button>
+  {:else if ready}<button type="button" class="linkish" onclick={again}>Play again</button>{/if}
 </div>
 <BangStrip gaps={pairs.map((q) => q.gapInSe)} shown={all ? pairs.map((_, k) => k) : played} current={all ? -1 : i} />
 
@@ -112,10 +117,6 @@
   .bang__votes { color: var(--ink-2); white-space: nowrap; }
   .bang__res { display: grid; gap: 0.5rem; justify-items: start; margin-top: 0.9rem; }
   .bang__res:empty { display: none; }
-  .bang__stamp { display: inline-flex; align-items: center; min-height: 28px; padding: 0 0.8rem; border-radius: 9999px;
-                 border: 1.5px solid var(--ink); font-size: var(--fs-small); font-weight: 650; color: var(--ink);
-                 animation: stamp-in 0.2s var(--ease-reveal); }
-  @keyframes stamp-in { from { transform: scale(0.92); opacity: 0; } }
   .bang__msg { color: var(--ink); }
   .bang__btns { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-block: 0.75rem 1rem; }
 </style>

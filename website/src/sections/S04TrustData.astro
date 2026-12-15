@@ -1,15 +1,14 @@
 ---
 // s04 · Can you trust this data? (B3). Spec: V1/v2/plan/X2_scenes_s00_s06.md card s04; D21 light; D22 main figure.
-// Copy verbatim from V1 story.md Scene 4 (guess, three v1 steps, caveat, bridge). No reader state (v1: the guess is local).
+// Three steps + bridge. The guess-first prompt and the caveat were cut on 15 Dec (too many gates; the
+// association caveat is said once, in s02 and in the limits).
 import Section from '../components/Section.astro';
 import SplitHeadline from '../components/SplitHeadline.astro';
 import StoryText from '../components/StoryText.astro';
 import Figure from '../components/Figure.astro';
 import StickyScene from '../components/StickyScene.astro';
 import Step from '../components/Step.astro';
-import Caveat from '../components/Caveat.astro';
 import Bridge from '../components/Bridge.astro';
-import Sources from '../components/Sources.astro';
 import ExposureChart from '../charts/s04/ExposureChart.svelte';
 import exposure from '../data/exposure_two_contests.json';
 import { readExport } from '../utils/exports';
@@ -52,7 +51,6 @@ const grp = [
 const ex = [
   { c: '636', s: exposure.uniform, k: 'even' }, { c: String(exposure.adaptive.file), s: exposure.adaptive, k: 'uneven' },
 ];
-const ids = ['a2_uniform_pools', 'a1_window', 'a2_rho_uniform', 'a2_uneven_pools', 'a2_rho_uneven', 'a2_uniform_captions', 'a2_uniform_ratings'] as const;
 ---
 
 <Section id="s04" chapter="contest">
@@ -60,23 +58,12 @@ const ids = ['a2_uniform_pools', 'a1_window', 'a2_rho_uniform', 'a2_uneven_pools
     <SplitHeadline id="s04-title" text="In most contests some captions are shown far more than others, || so the main tests use the {{a2_uniform_pools}} contests where exposure was about even." size="title" rest="full" />
   </Fragment>
 
-  <div class="s04-guess js-only" role="group" aria-labelledby="s04-guess-q">
-    <p class="lead" id="s04-guess-q"><StoryText text="Guess first: do captions shown more often get higher ratings?" /></p>
-    <div class="s04-guess__row">
-      <button class="pill" type="button" data-guess="No link" aria-pressed="false">No link</button>
-      <button class="pill" type="button" data-guess="A little" aria-pressed="false">A little</button>
-      <button class="pill" type="button" data-guess="Strongly" aria-pressed="false">Strongly</button>
-      <a class="linkish" href="#s04-fig">Skip the guess</a>
-    </div>
-    <p class="s04-guess__out" id="s04-guess-out" aria-live="polite"></p>
-  </div>
-
   <StickyScene id="s04-scrolly" sceneH="260svh">
     <Figure id="s04-fig" main slot="stage">
       <ExposureChart client:near even={side(exposure.uniform)} uneven={side(exposure.adaptive)} hist={hist} f={factPairs(['a2_rho_uniform', 'a2_rho_uneven'])} />
       <Fragment slot="table">
         <table class="data-table">
-          <caption>Data behind the chart. Even contests (<span data-datum>{pU.length}</span>): exposure–rating correlation from <span data-datum>{grp[0].lo}</span> to <span data-datum>{grp[0].hi}</span>, median <span data-datum>{grp[0].md}</span>. Uneven contests (<span data-datum>{pA.length}</span>): from <span data-datum>{grp[1].lo}</span> to <span data-datum>{grp[1].hi}</span>, median <span data-datum>{grp[1].md}</span>. Contest <span data-datum>{p540.image_id}</span>, random allocation, a separate replication case: <span data-datum>{num(p540.exposure_rho, 3)}</span>. Per-pool values: website recomputation from the raw files with the project code; it reproduces the medians <span data-datum>{grp[0].md}</span> and <span data-datum>{grp[1].md}</span>.</caption>
+          <caption>Data behind the chart. Even contests (<span data-datum>{pU.length}</span>): exposure–rating correlation from <span data-datum>{grp[0].lo}</span> to <span data-datum>{grp[0].hi}</span>, median <span data-datum>{grp[0].md}</span>. Uneven contests (<span data-datum>{pA.length}</span>): from <span data-datum>{grp[1].lo}</span> to <span data-datum>{grp[1].hi}</span>, median <span data-datum>{grp[1].md}</span>. Contest <span data-datum>{p540.image_id}</span>, random allocation, a separate replication case: <span data-datum>{num(p540.exposure_rho, 3)}</span>. Per-pool values recomputed from the raw vote files; they reproduce the medians <span data-datum>{grp[0].md}</span> and <span data-datum>{grp[1].md}</span>.</caption>
           <thead><tr><th scope="col">Group</th><th scope="col" class="num">Contests</th><th scope="col" class="num">Lowest</th><th scope="col" class="num">Median</th><th scope="col" class="num">Highest correlation</th></tr></thead>
           <tbody>
             {grp.map((g) => <tr><th scope="row">{g.name}</th><td class="num"><span data-datum>{g.n}</span></td><td class="num"><span data-datum>{g.lo}</span></td><td class="num"><span data-datum>{g.md}</span></td><td class="num"><span data-datum>{g.hi}</span></td></tr>)}
@@ -93,34 +80,13 @@ const ids = ['a2_uniform_pools', 'a1_window', 'a2_rho_uniform', 'a2_uneven_pools
     </Figure>
     <Step index={0}><p><StoryText text="In {{a2_uniform_pools}} contests from {{a1_window}}, every caption was shown about equally often, and exposure says almost nothing about rating: the typical correlation is {{a2_rho_uniform}}." /></p></Step>
     <Step index={1}><p><StoryText text="In the other {{a2_uneven_pools}}, better-rated captions collected more votes, as if the software showed promising captions more often: the correlation jumps to {{a2_rho_uneven}}, so vote counts there partly reflect early luck." /></p></Step>
-    <Step index={2}><p><StoryText text="So the {{a2_uniform_pools}} even contests ({{a2_uniform_captions}} captions, {{a2_uniform_ratings}} ratings) carry the main results; the uneven ones are a separate replication, never pooled with them in rating comparisons. One contest where captions were shown at random is kept as its own replication case; we had already looked at it while building the analysis." /></p></Step>
+    <Step index={2}><p><StoryText text="So the {{a2_uniform_pools}} even contests ({{a2_uniform_captions}} captions, {{a2_uniform_ratings}} ratings) carry the main results; the uneven ones are a separate replication, never pooled with them in rating comparisons. One contest where captions were shown fully at random serves as an extra check." /></p></Step>
   </StickyScene>
 
-  <Caveat text="Even in these contests the source files do not document random assignment, so we call them 'approximately uniform', and every result on this page is an association." />
   <Bridge text="So, with a fair test in hand, we began with the simplest advice: keep it short." />
-  <Sources slot="sources" ids={[...ids]} />
 </Section>
 
-<script>
-  // v1 s04 guess: no reader state; the answer depends on the contest (v1 strings).
-  const root = document.getElementById('s04');
-  const out = root?.querySelector<HTMLElement>('#s04-guess-out');
-  const btns = Array.from(root?.querySelectorAll<HTMLButtonElement>('[data-guess]') ?? []);
-  for (const b of btns)
-    b.addEventListener('click', () => {
-      btns.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-      if (!out) return;
-      const you = document.createElement('b');
-      you.textContent = `You said: ${b.dataset.guess}. `;
-      out.replaceChildren(you, 'It depends on the contest: almost no link where every caption was shown equally, a strong one where better-rated captions were shown more often. Compare the two below.');
-    });
-</script>
-
 <style>
-  .s04-guess { display: grid; gap: 0.9rem; max-width: var(--measure); }
-  .s04-guess__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.75rem; }
-  .s04-guess__out { min-height: 1.55em; font-weight: 500; }
-  .s04-guess__out :global(b) { font-weight: 650; }
   .data-table + .data-table { margin-top: 1.25rem; }
   @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
     :global(html:not([data-frame=autosized]) #s04-scrolly) { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }

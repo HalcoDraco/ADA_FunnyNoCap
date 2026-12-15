@@ -6,9 +6,7 @@ import SplitHeadline from '../components/SplitHeadline.astro';
 import StoryText from '../components/StoryText.astro';
 import Lead from '../components/Lead.astro';
 import Prose from '../components/Prose.astro';
-import Caveat from '../components/Caveat.astro';
 import Bridge from '../components/Bridge.astro';
-import Sources from '../components/Sources.astro';
 import VerdictCard, { type Meter } from './s11/VerdictCard.astro';
 import { fact, factPairs, type FactId } from '../utils/facts';
 import ScoreRace from '../charts/s08/ScoreRace.svelte';
@@ -32,36 +30,33 @@ const meters: Record<string, Meter> = {
 <Section id="s11" chapter="verdicts" tone="cinema">
   <Fragment slot="head">
     <SplitHeadline id="s11-title" text="Four verdicts for the contestant." />
-    <Lead class="s11-lede" text="Flip each card to compare your opening guess with what the votes say." />
+    <Lead class="s11-lede" text="Each card puts the evidence next to the call you made at the start." />
   </Fragment>
 
-  <div class="s11-tools js-only"><button class="btn btn--ghost" type="button" id="s11-all">Flip all four</button></div>
-
   <ol class="s11-board">
-    <VerdictCard k="short" dir="hurts" no="Verdict 1" noBack="Verdict 1: keep it short" title="Keep it short" prompt="Writing a long caption…"
+    <VerdictCard k="short" dir="hurts" no="Verdict 1" title="Keep it short"
       verdict="**Long captions go with lower ratings.** The longest tenth sits below its drawing's average in {{a2_longest_below_avg}} of {{a2_course_pools}} pools, while the shortest tenth is no better than average (below it in {{a10_shortest_below_uniform}} even contests)."
       keyLine="**{{a2_longest_below_avg}} of {{a2_course_pools}}** pools, baseline: about half if length told nothing"
-      caveat="we compared different captions; trimming one was never tested." meter={meters.short} />
-    <VerdictCard k="original" dir="hurts" no="Verdict 2" noBack="Verdict 2: be original" title="Be original" prompt="Writing an idea few others had…"
+      caveat="We compared different captions; trimming one was never tested." meter={meters.short} />
+    <VerdictCard k="original" dir="hurts" no="Verdict 2" title="Be original"
       verdict="**Isolated captions rate lowest; a familiar idea is no handicap, and on average goes with slightly higher ratings** ({{a3_positive_minilm_uniform22}} even contests, {{p3_positive_minilm_uneven}} uneven ones). This does not mean that copying a common idea would help."
       keyLine="**{{a3_rho_minilm_uniform22}}** typical correlation, baseline: zero, no link"
-      caveat="crowded means common, not better; copying was never tested." meter={meters.original} />
-    <VerdictCard k="wording" dir="none helps" no="Verdict 3" noBack="Verdict 3: polish the wording" title="Polish the wording" prompt="Plainer, calmer phrasing (no '!')…"
+      caveat="Crowded means common, not better; copying was never tested." meter={meters.original} />
+    <VerdictCard k="wording" dir="none helps" no="Verdict 3" title="Polish the wording"
       verdict="**Tiny differences.** Plainer phrasing without '!' goes with slightly higher ratings, consistent in direction but weak in strength; wording explains {{a5_orig_r2}} of the differences within a family."
       keyLine="**{{a6_acc_stylelm_orig}}** the Model, baseline: the Coin, {{a6_chance}}"
-      caveat="families are provisional, and vote noise is bigger than the association." meter={meters.wording} />
-    <VerdictCard k="news" dir="none" no="Verdict 4" noBack="Verdict 4: joke about the news" title="Joke about the news" prompt="Naming a current news topic…"
-      verdict="**No clear rating advantage, but it splits the crowd.** News captions are ahead in only {{a7_rating_above}} contests, and across {{a10_ext_years}} they do no better with the crowd either ({{a8_q2_top10_share_topical}} vs {{a8_q2_top10_share_plain}} reach the top tenth), while the split ({{a7_extreme_gap_above}} core contests, {{a8_q3_all_above}} across the extension) passes all {{a8_q4_checks_passed}} planned checks (extension, with limits). Editors shortlisted them less often than their share of entries would predict: {{a8_fin_observed}} against {{a8_fin_expected}} (extension: the {{a8_fin_contests}} contests numbered {{a10_fin_range}})."
-      keyLine="**{{a8_fin_observed}}** finalists, baseline: {{a8_fin_expected}} by a random draw (extension)"
-      caveat="we only catch captions that name a topic." meter={meters.news} />
+      caveat="Vote noise is bigger than the wording effect." meter={meters.wording} />
+    <VerdictCard k="news" dir="none" no="Verdict 4" title="Joke about the news"
+      verdict="**No clear rating advantage, but it splits the crowd.** News captions are ahead in only {{a7_rating_above}} contests, and across {{a10_ext_years}} they do no better with the crowd either ({{a8_q2_top10_share_topical}} vs {{a8_q2_top10_share_plain}} reach the top tenth), while the split (in {{a7_extreme_gap_above}} core contests and {{a8_q3_all_above}} across nine years) passes all {{a8_q4_checks_passed}} planned checks. Editors shortlisted them less often than their share of entries would predict: {{a8_fin_observed}} against {{a8_fin_expected}}."
+      keyLine="**{{a8_fin_observed}}** finalists, baseline: {{a8_fin_expected}} by a random draw"
+      caveat="We only catch captions that name a topic outright." meter={meters.news} />
   </ol>
-  <p class="sr-only" id="s11-live" aria-live="polite" aria-atomic="true"></p>
 
   <!-- "The votes say" lines (story.md s11, v1 VOTES_SAY), cloned into each card's match line by board.ts -->
   <template id="s11-says-short"><StoryText text="a long caption goes with lower ratings ({{a2_longest_below_avg}} of {{a2_course_pools}} pools); the shortest are only average." /></template>
   <template id="s11-says-original"><StoryText text="an idea few others had goes with lower ratings, as far as 'unlike the others' can be measured: isolated captions rate lowest." /></template>
   <template id="s11-says-wording"><StoryText text="plainer, calmer phrasing goes with slightly higher ratings, but the difference is tiny, so 'no difference' and 'higher' both count." /></template>
-  <template id="s11-says-news"><StoryText text="no detectable difference in the crowd's rating. If you said 'lower': editors shortlist news captions less often (extension); in the crowd's top tenth they are slightly rarer, but only because of COVID captions (post hoc), so the robust reading is 'not higher', not 'lower'." /></template>
+  <template id="s11-says-news"><StoryText text="no detectable difference in the crowd's rating. If you said 'lower': editors shortlist news captions less often; in the crowd's top tenth they are slightly rarer, but only because of COVID captions (a check we added later), so the robust reading is 'not higher', not 'lower'." /></template>
 
   <section class="s11-score" aria-labelledby="s11-score-title">
     <h3 id="s11-score-title" class="s11-h3"><StoryText text="Final score: you vs the Model vs the Coin." /></h3>
@@ -79,10 +74,8 @@ const meters: Record<string, Meter> = {
       <h3 id="s11-limits-title" class="s11-h3">What this can't tell you</h3>
       <Prose paras={["**What travels.** Beyond the {{a2_uniform_pools}} even contests, a familiar idea still goes with a higher rating, but less strongly ({{a3_rho_minilm_uneven359}}, positive in {{p3_positive_minilm_uneven}}); families cover a similar share of captions, but ratings agree much less inside them ({{a3_icc_main_uneven359}} against {{a3_icc_main_uniform22}}); the language scores' extra edge over style alone does not hold up ({{a6_acc_stylelm_ext}}, against {{p3_acc_style_ext}}); and across {{a10_ext_years}} the news split stays positive but shrinks ({{a8_q3_all}}).", "**Limits.** These are associations in past contests, not recipes. Votes are anonymous totals, and the crowd is not the editors. The main results come from {{a2_uniform_pools}} contests with approximately even exposure; the uneven contests are a separate replication, and the news chapter's core is one season. Joke families are provisional. The news lists miss allusions (recall possibly as low as {{a10_core_recall_floor}} in the core; about {{a8_llm_recall}} in the extension, whose voting rules changed over time)."]} />
     </section>
-    <Caveat text="These verdicts describe past contests, not your next caption." />
     <Bridge text="How did we get these numbers? Here is the short version." />
   </Fragment>
-  <Sources slot="sources" ids={['p3_positive_minilm_uneven', 'p3_acc_style_ext', 'a3_rho_minilm_uneven359', 'a3_icc_main_uneven359', 'a3_icc_main_uniform22', 'a6_acc_stylelm_ext', 'a8_q3_all', 'a2_longest_below_avg', 'a2_course_pools', 'a10_shortest_below_uniform', 'a3_positive_minilm_uniform22', 'a3_rho_minilm_uniform22', 'a5_orig_r2', 'a6_acc_stylelm_orig', 'a6_chance', 'a6_game_vs_pairs', 'a7_rating_above', 'a7_extreme_gap_above', 'a10_ext_years', 'a8_q2_top10_share_topical', 'a8_q2_top10_share_plain', 'a8_q3_all_above', 'a8_q4_checks_passed', 'a8_fin_observed', 'a8_fin_expected', 'a8_fin_contests', 'a10_fin_range', 'a2_uniform_pools', 'a10_core_recall_floor', 'a8_llm_recall']} />
 </Section>
 
 <script>
@@ -92,20 +85,11 @@ const meters: Record<string, Meter> = {
 </script>
 
 <style is:global>
-  #s11 .s11-tools { display: flex; justify-content: flex-end; }
   #s11 .s11-board {
     list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2vw, 1.5rem);
     grid-template-columns: minmax(0, 1fr);
   }
   @media (min-width: 768px) { #s11 .s11-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  /* both faces keep their place in the card, so the card height never jumps on reveal */
-  #s11 .verdict__face[hidden] { display: grid; visibility: hidden; }
-  #s11 .verdict__back { background: var(--surface-2); }
-  /* no JS: the front header and the back stack (v1: both visible) */
-  .no-js #s11 .verdict__face { grid-area: auto; }
-  .no-js #s11 .verdict__front { padding-bottom: 0; }
-  #s11 .verdict__flip { justify-self: start; align-self: end; block-size: 44px; margin: 0 clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 3vw, 2.25rem); position: relative; z-index: 1; }
-  #s11 .verdict__prompt { font-size: var(--fs-body); }
   /* D23: the key line stays one inline line; key and baseline facts share size and weight */
   #s11 .s11-key__line { font-size: var(--fs-body); line-height: 1.45; color: var(--ink); }
   #s11 .verdict__key .s11-key__line b, #s11 .verdict__key .s11-key__line strong {

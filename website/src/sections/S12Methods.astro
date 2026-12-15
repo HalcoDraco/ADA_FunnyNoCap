@@ -1,24 +1,21 @@
 ---
 // s12 · Methods, data, team (owner B5). Spec: X3 §6; v1 s12.html. Light, quiet: accordion "How each chapter was
 // tested" (5 native <details>, tags verbatim), credits with exactly v1's two links, team line and AI disclosure
-// verbatim (BRIEF rule 7), caveat, glossary, the provenance index of the 102 facts (FactsIndex, kept from the stub),
-// bridge + "Play the first game again". No repo or notebook links (D18).
+// verbatim (BRIEF rule 7), glossary, bridge + "Play the first game again". Self-contained for the reader: no
+// notebook tags, source cards or number index (Nathan, 15 Dec); the numbers are still checked at build time.
 import Section from '../components/Section.astro';
 import SplitHeadline from '../components/SplitHeadline.astro';
 import StoryText from '../components/StoryText.astro';
 import Lead from '../components/Lead.astro';
 import Prose from '../components/Prose.astro';
-import Caveat from '../components/Caveat.astro';
 import Bridge from '../components/Bridge.astro';
-import Sources from '../components/Sources.astro';
-import FactsIndex from '../components/FactsIndex.astro';
 
 const methods = [
-  { name: 'Meet the data', tag: 'results.ipynb §0 Meet the data', text: "Each caption's votes are averaged and compared only with captions for the same drawing. Of {{a2_course_pools}} course pools, the {{a2_uniform_pools}} even contests carry the main results and the {{a2_uneven_pools}} uneven ones are a separate replication; one random-allocation contest, already inspected during development, is its own replication case. In all, {{p3_pools_total}} pools and {{p3_captions_total}} captions." },
-  { name: 'The idea', tag: 'results.ipynb §1 The idea', text: 'For each caption, how close are its nearest neighbours in the same pool, by meaning (MiniLM) and by shared words (TF-IDF)? We correlated that with rating pool by pool, controlling for length and predictability. Image fit is CLIP similarity between drawing and caption.' },
-  { name: 'The wording', tag: 'results.ipynb §2 The wording', text: 'Similar captions form provisional joke families ({{a4_review_same_punchline}} of {{a4_review_families}} audited share a punchline). Inside families, {{a5_n_features}} wording features were fitted together, checked at stricter and looser cuts and with precision weights. A model trained on other drawings then picked the better caption of a pair on unseen drawings.' },
-  { name: 'The news', tag: 'results.ipynb §3 The outside world', text: 'A frozen list of {{a7_lexicon_topics}} Wikipedia topics tags news captions, which are compared with plain captions of the same drawing on rating and, at equal rating, on extreme votes, then checked with vote halves, simulated null contests, leave-outs, a stricter list and a placebo.' },
-  { name: 'The extension', tag: 'results.ipynb · Nine years: 378 contests, 2016–2024', text: 'The same comparison over {{a8_n_contests}} contests, with {{a8_lex_topics}} dated topics and voting regimes tracked separately. Its {{a8_q4_checks_passed}} checks were fixed in advance; later additions, such as removing COVID jokes, are labelled post hoc.' },
+  { name: 'Meet the data', text: "Each caption's votes are averaged and compared only with captions for the same drawing. Of {{a2_course_pools}} course pools, the {{a2_uniform_pools}} even contests carry the main results and the {{a2_uneven_pools}} uneven ones are a separate replication; one random-allocation contest, already inspected during development, is its own replication case. In all, {{p3_pools_total}} pools and {{p3_captions_total}} captions." },
+  { name: 'The idea', text: 'For each caption, how close are its nearest neighbours in the same pool, by meaning (MiniLM) and by shared words (TF-IDF)? We correlated that with rating pool by pool, controlling for length and predictability. Image fit is CLIP similarity between drawing and caption. These pretrained models may have seen public captions during training.' },
+  { name: 'The wording', text: 'Similar captions form provisional joke families ({{a4_review_same_punchline}} of {{a4_review_families}} audited share a punchline). Inside families, {{a5_n_features}} wording features were fitted together, checked at stricter and looser cuts and with precision weights. A model trained on other drawings then picked the better caption of a pair on unseen drawings.' },
+  { name: 'The news', text: 'A frozen list of {{a7_lexicon_topics}} Wikipedia topics tags news captions, which are compared with plain captions of the same drawing on rating and, at equal rating, on extreme votes, then checked with vote halves, simulated null contests, leave-outs, a stricter list and a placebo.' },
+  { name: 'The extension', text: 'The same comparison over {{a8_n_contests}} contests, with {{a8_lex_topics}} dated topics and voting regimes tracked separately. Its {{a8_q4_checks_passed}} checks were fixed in advance. Leaving COVID jokes out was planned for the COVID years; for the other years it is an extra check we added after seeing the results.' },
 ];
 // Team and contributions: verbatim from the root README ("Contributions and AI use"), as AGENTS §6 asks.
 const contributions = [
@@ -33,21 +30,21 @@ const glossary = [
   { dt: 'pp (percentage points)', dd: "The plain difference between two percentages. At the same rating, news captions get {{a7_matched_topical_somewhat_funny}} 'somewhat funny' votes and plain ones {{a7_matched_plain_somewhat_funny}}: a difference of {{a7_extreme_gap_pp}}." },
   { dt: 'ρ (rho)', dd: 'A rank correlation: zero means no link, one a perfect match in rank order, negative values opposite directions. We report the typical ρ across drawings.' },
   { dt: 'Likely range', dd: 'A conventional confidence interval, sometimes from resampling or simulation: the range of values compatible with the data. It is not widened for the many comparisons on this page.' },
-  { dt: 'Post hoc', dd: 'An analysis added after we had seen the results. Treat it as a lead, not a finding.' },
+  { dt: 'Added after seeing the results', dd: 'A check we had not planned before looking at the data. Treat it as a lead, not a finding.' },
 ];
 ---
 
 <Section id="s12" chapter="methods" kicker="Methods, data and team">
   <Fragment slot="head">
-    <SplitHeadline id="s12-title" text="How we did it, who did it, || and where to check every number." rest="soft" />
-    <Lead class="s12-lede" text="Tap any number on this page to see its source file and location. Here is how each chapter was tested." />
+    <SplitHeadline id="s12-title" text="How we did it, || and who did it." rest="soft" />
+    <Lead class="s12-lede" text="Every result on this page is an association in past contests, not a recipe. Here is how each chapter was tested, where the data came from and who did what." />
   </Fragment>
 
   <div class="s12-acc">
     <h3 class="s12-h3">How each chapter was tested</h3>
     {methods.map((m) => (
       <details class="s12-det">
-        <summary><span class="s12-det__name">{m.name}</span> <span class="s12-tag" data-nolint>{m.tag}</span></summary>
+        <summary><span class="s12-det__name">{m.name}</span></summary>
         <Prose paras={[m.text]} />
       </details>
     ))}
@@ -67,25 +64,19 @@ const glossary = [
         <li><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/11/phumor.pdf">Shahaf et al., Inside Jokes (KDD paper, PDF)</a></li>
       </ul>
     </section>
-    <section class="tile s12-block" aria-labelledby="s12-team">
-      <h3 id="s12-team" class="s12-h4">Team</h3>
-      <div class="scroll" data-lenis-prevent tabindex="0" role="region" aria-label="Team contributions">
-        <table class="data-table s12-contrib">
-          <caption class="sr-only">Each member's contribution, from the project README.</caption>
-          <thead><tr><th scope="col">Member</th><th scope="col">Contribution</th></tr></thead>
-          <tbody>{contributions.map((c) => <tr><th scope="row">{c.member}</th><td>{c.what}</td></tr>)}</tbody>
-        </table>
-      </div>
-      <h3 id="s12-code" class="s12-h4">Code and data</h3>
-      <p>Code and full analysis: results.ipynb in the project repository. Precomputed model features: <a href="https://huggingface.co/datasets/thatsfunnynocap/newyorker-caption-features">the team's Hugging Face dataset</a>.</p>
-    </section>
     <section class="tile s12-block" aria-labelledby="s12-ai">
       <h3 id="s12-ai" class="s12-h4">AI disclosure</h3>
       <p data-nolint>LLMs assisted with coding, debugging, presentation, the initial semantic review of joke families and labelling caption samples to check the topic lists. A project author confirmed the family assessments; Chapter 3 reports human and model labels separately. The authors take responsibility for the submission.</p>
     </section>
+    <section class="tile s12-block s12-block--team" aria-labelledby="s12-team">
+      <h3 id="s12-team" class="s12-h4">Team</h3>
+      <dl class="s12-team" data-nolint>
+        {contributions.map((c) => <><dt>{c.member}</dt><dd>{c.what}</dd></>)}
+      </dl>
+      <h3 id="s12-code" class="s12-h4">Code and data</h3>
+      <p>The code and the full analysis are in the project repository. Precomputed model features: <a href="https://huggingface.co/datasets/thatsfunnynocap/newyorker-caption-features">the team's Hugging Face dataset</a>.</p>
+    </section>
   </div>
-
-  <Caveat text="Frozen pretrained models may have seen public captions, and all results are associations in past contests." />
 
   <div class="s12-acc">
     <details class="s12-det">
@@ -96,15 +87,8 @@ const glossary = [
     </details>
   </div>
 
-  <div class="s12-index">
-    <p class="s12-hint">Each row gives the file and the exact place (notebook cell, table row or JSON key) the number was read from, and the git branch of the project repository. Select a number to open the same card you get from the text.</p>
-    <!-- s12-index: the one provenance source (popover rows, lint cross-check). -->
-    <FactsIndex />
-  </div>
-
   <Bridge text="Want a rematch? Play the first game again." />
   <p><a class="btn" href="#s00">Play the first game again <span aria-hidden="true">&#8593;</span></a></p>
-  <Sources slot="sources" ids={['a7_matched_topical_somewhat_funny', 'a7_matched_plain_somewhat_funny', 'a7_extreme_gap_pp', 'a2_uniform_pools', 'a2_uneven_pools', 'a2_course_pools', 'a5_n_features', 'a4_review_same_punchline', 'a4_review_families', 'a7_lexicon_topics', 'a8_n_contests', 'a8_q4_checks_passed', 'a8_lex_topics']} />
 </Section>
 
 <style is:global>
@@ -124,18 +108,15 @@ const glossary = [
   }
   #s12 .s12-det[open] > summary::before { transform: rotate(45deg); }
   #s12 .s12-det > .prose, #s12 .s12-det > .s12-gloss { padding: 0 0 1.25rem 1.2rem; }
-  #s12 .s12-tag {
-    display: inline-flex; align-items: center; min-height: 24px; padding: 0 0.6em; border-radius: 9999px; border: var(--hairline) solid var(--axis);
-    font: 500 var(--fs-chart)/1.2 var(--ff-sans); color: var(--ink);
-  }
   #s12 .s12-credits { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); align-items: start; }
-  @media (min-width: 768px) { #s12 .s12-credits { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 768px) { #s12 .s12-credits { grid-template-columns: repeat(2, minmax(0, 1fr)); } #s12 .s12-block--team { grid-column: 1 / -1; } }
+  #s12 .s12-team { margin: 0; display: grid; grid-template-columns: minmax(6rem, max-content) minmax(0, 1fr); gap: 0.6rem 1.25rem; }
+  #s12 .s12-team dt { font-weight: 600; }
+  #s12 .s12-team dd { margin: 0; color: var(--ink); }
   #s12 .s12-block { display: grid; gap: 0.75rem; font-size: var(--fs-small); line-height: 1.5; }
   #s12 .s12-block p { color: var(--ink); }
   #s12 .s12-links { margin: 0; padding-left: 1.1em; display: grid; gap: 0.4rem; }
   #s12 .s12-gloss { margin: 0; display: grid; gap: 0.35rem; }
   #s12 .s12-gloss dt { font-weight: 600; margin-top: 0.6rem; }
   #s12 .s12-gloss dd { margin: 0; }
-  #s12 .s12-index { display: grid; gap: 0.75rem; }
-  #s12 .s12-hint { font-size: var(--fs-small); color: var(--ink); max-width: var(--measure); }
 </style>

@@ -1,15 +1,13 @@
 ---
 // s10 · Beyond 2016–2024: the extension (owner B5). Spec: X3 §4 with D23 (caveat at v1's position, after the
 // forest + shortlist grid), D24 (step buttons + focus auto-select), I1 M14 (v1's COVID note directly under the
-// toggle). Whole scene alt (D21); the extension ribbon at the top (verbatim) and again inside the stage.
+// toggle). Whole scene alt (D21). Ribbons and post hoc badges cut on 15 Dec (plain words instead).
 import Section from '../components/Section.astro';
 import SplitHeadline from '../components/SplitHeadline.astro';
 import StoryText from '../components/StoryText.astro';
 import Prose from '../components/Prose.astro';
 import Caveat from '../components/Caveat.astro';
 import Bridge from '../components/Bridge.astro';
-import Sources from '../components/Sources.astro';
-import Badge from '../components/Badge.astro';
 import Fact from '../components/Fact.astro';
 import Step from '../components/Step.astro';
 import TableView from '../components/TableView.astro';
@@ -55,7 +53,7 @@ const forest = regime.rows
   .map((r) => {
     const code = r.label.split(' ')[0];
     const kind = r.section === 'regime' ? 'regime' : /anchor/i.test(r.label) ? 'anchor' : 'all';
-    return { r, code, kind, name: kind === 'regime' ? `${NAMES[code] || r.label} (${code})` : kind === 'all' ? 'All contests' : '' };
+    return { r, code, kind, name: kind === 'regime' ? (NAMES[code] || r.label) : kind === 'all' ? 'All contests' : '' };
   });
 
 // ---- finalists (v1 finData / drawInk)
@@ -63,7 +61,7 @@ const noCovid = fin.rows.find((r) => r.split === 'all' && /covid captions become
 if (!noCovid) throw new Error('[s10] no "Without COVID (covid captions become plain)" finalist row');
 const sets = [
   { mode: 'all', obs: fin.overall.observed, exp: fin.overall.expected, say: `Shortlist with all news captions: ${fin.overall.observed} picked where a random draw predicts ${num(fin.overall.expected, 1)}.`, facts: 'a8_fin_observed a8_fin_expected' },
-  { mode: 'nocovid', obs: noCovid.observed, exp: noCovid.expected, say: `Shortlist without COVID captions, post hoc: ${noCovid.observed} picked where a random draw predicts ${num(noCovid.expected, 1)}.`, facts: 'a8_fin_nocovid_observed a8_fin_nocovid_expected' },
+  { mode: 'nocovid', obs: noCovid.observed, exp: noCovid.expected, say: `Shortlist without COVID captions, a check we added later: ${noCovid.observed} picked where a random draw predicts ${num(noCovid.expected, 1)}.`, facts: 'a8_fin_nocovid_observed a8_fin_nocovid_expected' },
 ].map((s) => {
   const nFull = Math.floor(s.exp), frac = s.exp - nFull;
   const n = nFull + (frac > 0.01 ? 1 : 0);
@@ -73,22 +71,20 @@ const sets = [
 
 <Section id="s10" chapter="world" tone="alt">
   <Fragment slot="head">
-    <p class="s10-ribbon"><Badge kind="extension" /></p>
     <p class="kicker"><StoryText text="Does it hold beyond {{a10_core_years}}?" /></p>
     <SplitHeadline id="s10-title" size="title" rest="full" text="Across {{a10_ext_years}} the split holds almost everywhere but shrinks, || and editors shortlist news jokes less often than their share of entries would predict." />
   </Fragment>
 
-  <Prose paras={["An extension with its own rules: {{a8_n_contests}} contests, {{a8_n_captions}} captions, mostly adaptive voting. A topic's share of captions rises and falls with its own Wikipedia views (average correlation {{a8_q1_mean_rho}}; chance alone rarely exceeds {{a8_q1_null_q95}}), though control topics such as films and brands track their views a little too ({{p3_q1_controls_rho}}). The split shows up in {{a8_q3_all_above}} contests: {{a8_q3_all}} more extreme votes at equal rating, {{a8_q3_anchor}} in the {{a1_ch3x_anchor}} evenly voted ones. It dips to {{a8_q3_epoch_P3}} once COVID arrives, {{a8_q5_P3_nocovid}} without COVID jokes. Naming any specific thing divides a little too ({{a8_q4_canon}}), so the split is only partly about the news. In the {{a8_fin_contests}} contests with finalist data (numbers {{a10_fin_range}}), editors shortlisted {{a8_fin_observed}} news captions where a random draw predicts {{a8_fin_expected}}; random draws are that far off only {{p3_fin_p_pct}} of the time."]} />
+  <Prose paras={["Next, nearly every contest from {{a10_ext_years}}: {{a8_n_contests}} contests and {{a8_n_captions}} captions, most of them voted adaptively. Captions follow the news: a topic's share of captions rises and falls with its own Wikipedia views (average correlation {{a8_q1_mean_rho}}, where chance alone rarely exceeds {{a8_q1_null_q95}}), though control topics such as films and brands track their views a little too ({{p3_q1_controls_rho}}).", "The split shows up in {{a8_q3_all_above}} contests: {{a8_q3_all}} more extreme votes at equal rating, and {{a8_q3_anchor}} in the {{a1_ch3x_anchor}} evenly voted ones. Naming any specific thing divides a little too ({{a8_q4_canon}}), so the split is only partly about the news.", "Editors are less keen. In the {{a8_fin_contests}} contests with finalist data, they shortlisted {{a8_fin_observed}} news captions where a random draw predicts {{a8_fin_expected}}; random draws are that far off only {{p3_fin_p_pct}} of the time."]} />
 
   <details class="s10-checks tile" open>
     <summary>Does it survive the checks?</summary>
-    <Prose paras={["With the crowd, news captions still do no better ({{a8_q2_top10_share_topical}} reach a contest's top tenth, against {{a8_q2_top10_share_plain}} of plain ones), while the split passes all {{a8_q4_checks_passed}} checks fixed in advance (overall, in the evenly voted contests, against simulated no-effect contests, in replays of adaptive voting, and with votes split in halves), with limits: the replays test calibration, the split halves give the sign only, and the p-values assume independent contests; the sign count ({{a8_q3_all_above}} contests) needs no such assumption."]} />
+    <Prose paras={["With the crowd, news captions still do no better: {{a8_q2_top10_share_topical}} reach a contest's top tenth, against {{a8_q2_top10_share_plain}} of plain ones. The split passes all {{a8_q4_checks_passed}} checks we fixed in advance: overall, in the evenly voted contests, against simulated contests with no effect, in replays of adaptive voting, and with the votes split in halves."]} />
   </details>
 
   <WideScrolly id="s10-scrolly" sceneH="300svh">
     <figure slot="stage" class="s10-stage tile" aria-labelledby="s10-stage-cap">
       <div class="s10-stage__top">
-        <Badge kind="extension" />
         <p class="s10-stage__title"><StoryText text="Every contest, {{a10_ext_years}}" /></p>
       </div>
       <div class="s10-controls">
@@ -101,7 +97,7 @@ const sets = [
           <span class="s10-covid__row">
             <button class="pill js-only" type="button" id="s10-covid" aria-pressed="false" data-with={pp(p3.with!.mean_pp)} data-without={pp(p3.without!.mean_pp)}>Remove COVID captions</button>
           </span>
-          <p class="s10-covid__note"><StoryText text="Leaving COVID captions out was planned for the two COVID eras; for the other eras it was added after seeing the results (post hoc, dotted)." /></p>
+          <p class="s10-covid__note"><StoryText text="Leaving COVID captions out was planned for the two COVID eras; for the other eras it is an extra check we added after seeing the results (dotted)." /></p>
         </div>
       </div>
       <div class="s10-stepcap js-only" data-stepcap></div>
@@ -127,14 +123,14 @@ const sets = [
       <button class="linkish js-only" type="button" data-go="2">Show the COVID era</button>
     </Step>
     <Step index={3}>
-      <p><StoryText text="**Remove COVID captions.** They divide the crowd much less ({{p3_q3_covid_P3}} against plain captions); leave them out and the COVID era is back to {{a8_q5_P3_nocovid}}, a check we planned in advance. A smaller dip remains in later years (post hoc), when voting rules also changed." /></p>
+      <p><StoryText text="**Remove COVID captions.** They divide the crowd much less ({{p3_q3_covid_P3}} against plain captions); leave them out and the COVID era is back to {{a8_q5_P3_nocovid}}, a check we planned in advance. A smaller dip remains in later years, when voting rules also changed." /></p>
       <button class="linkish js-only" type="button" data-go="3">Remove COVID captions</button>
     </Step>
   </WideScrolly>
 
   <TableView label="Table: the seven eras" region="Table: the seven eras">
     <table class="data-table">
-      <caption class="sr-only">One row per era: dates, voting regimes, contests in the split, share of news captions, COVID share of news captions, the split, and the split without COVID captions (planned for the two COVID eras, post hoc for the others).</caption>
+      <caption class="sr-only">One row per era: dates, voting regimes, contests in the split, share of news captions, COVID share of news captions, the split, and the split without COVID captions (planned for the two COVID eras, added later for the others).</caption>
       <thead><tr><th scope="col">Era</th><th scope="col">Dates</th><th scope="col">Voting</th><th scope="col" class="num">Contests in the split</th><th scope="col" class="num">News share</th><th scope="col" class="num">COVID share of news</th><th scope="col" class="num">Split (pp)</th><th scope="col" class="num">Without COVID</th></tr></thead>
       <tbody>
         {T.epochs.map((e) => {
@@ -142,14 +138,14 @@ const sets = [
           if (!p) throw new Error(`[s10] no notebook era row for ${e.epoch}`);
           return (
             <tr>
-              <td>{e.epoch} {e.name}</td>
+              <td>{e.name}</td>
               <td>{dlabel(e.start)} – {dlabel(e.end)}</td>
-              <td>{p.regimes}</td>
+              <td>{p.regimes.split(' + ').map((c: string) => NAMES[c] ?? c).join(', ')}</td>
               <td class="num">{p.contests}</td>
               <td class="num">{num(p.topical_pct, 1, { unit: '%' })}</td>
               <td class="num">{num(p.covid_share_of_topical_pct, 1, { unit: '%' })}</td>
               <td class="num">{`${num(p.gap_pp, 2, { sign: true })} (${num(p.gap_low_pp, 2)} to ${num(p.gap_high_pp, 2)})`}</td>
-              <td class="num">{num(p.gap_no_covid_pp, 2, { sign: true })}{p.no_covid_post_hoc ? ' (post hoc)' : ' (planned)'}</td>
+              <td class="num">{num(p.gap_no_covid_pp, 2, { sign: true })}{p.no_covid_post_hoc ? ' (added later)' : ' (planned)'}</td>
             </tr>
           );
         })}
@@ -210,7 +206,7 @@ const sets = [
         <div class="seg js-only" role="group" aria-label="Which captions count as news">
           {sets.map((s) => (
             <button class="pill" type="button" data-fin={s.mode} aria-pressed={s.mode === 'all' ? 'true' : 'false'} data-say={s.say}>
-              {s.mode === 'all' ? 'All news captions' : <>Without COVID <Badge kind="posthoc" /></>}
+              {s.mode === 'all' ? 'All news captions' : 'Without COVID'}
             </button>
           ))}
         </div>
@@ -228,7 +224,7 @@ const sets = [
         <p class="s10-fin__legend" aria-hidden="true"><span class="s10-key s10-key--exp"></span> expected by a random draw <span class="s10-key s10-key--obs"></span> picked by the editors</p>
         <p class="s10-fin__read" data-only="all"><StoryText text="Editors shortlisted {{a8_fin_observed}} news captions where a random draw predicts {{a8_fin_expected}}." /></p>
         <p class="note s10-fin__share" data-only="all">News captions were <span data-datum>{num(fin.overall.share_of_submissions_pct, 1, { unit: '%' })}</span> of all entries in those <span data-datum>{fin.overall.contests}</span> contests (mean per contest) but <span data-datum>{num(fin.overall.share_of_finalists_pct, 1, { unit: '%' })}</span> of finalists.</p>
-        <p class="s10-fin__read" data-only="nocovid"><StoryText text="Without COVID captions (post hoc): {{a8_fin_nocovid_observed}} where a random draw predicts {{a8_fin_nocovid_expected}}." /></p>
+        <p class="s10-fin__read" data-only="nocovid"><StoryText text="Without COVID captions, a check we added later: {{a8_fin_nocovid_observed}} where a random draw predicts {{a8_fin_nocovid_expected}}." /></p>
       </div>
     </section>
   </div>
@@ -249,9 +245,8 @@ const sets = [
   </section>
 
   <!-- D23 / I1 G2-I2: the (d) caveat stays at v1's position, after the forest + shortlist grid -->
-  <Caveat text="Voting rules and the news changed together after COVID, so the decline is described, not explained; captions and Wikipedia views may both just follow the same events; an LLM check suggests this list catches about {{a8_llm_recall}} of news captions, and the human check covers dated news topics only, with the model's labels in view; and how editors use crowd ratings is not documented." />
+  <Caveat text="Voting rules and the news changed together after COVID, so the smaller split is described, not explained." />
   <Bridge text="So we put the four pieces of advice side by side." />
-  <Sources slot="sources" ids={['a7_extreme_gap_pp', 'a10_core_years', 'a10_ext_years', 'a8_n_contests', 'a8_n_captions', 'a8_q1_mean_rho', 'a8_q1_null_q95', 'a8_q3_all_above', 'a8_q3_all', 'a8_q3_anchor', 'a1_ch3x_anchor', 'a8_q3_epoch_P3', 'a8_q5_P3_nocovid', 'a8_q4_canon', 'a8_fin_contests', 'a10_fin_range', 'a8_fin_observed', 'a8_fin_expected', 'a8_q2_top10_share_topical', 'a8_q2_top10_share_plain', 'a8_q4_checks_passed', 'a8_fin_nocovid_observed', 'a8_fin_nocovid_expected', 'a8_llm_recall', 'p3_q1_controls_rho', 'p3_fin_p_pct', 'p3_covid_share_topical_P3', 'p3_q3_covid_P3', 'p3_q3_politics', 'p3_q3_news', 'p3_q3_issues', 'p3_q3_no_trump', 'a8_q1_positive']} />
 </Section>
 
 <script>

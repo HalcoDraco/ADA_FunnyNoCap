@@ -11,7 +11,6 @@ import '../styles/global.css';
 import 'lenis/dist/lenis.css';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
 import LocalNav from '../components/LocalNav.astro';
-import { popoverFacts } from '../utils/facts';
 
 interface Props {
   title?: string;
@@ -66,31 +65,24 @@ const {
         <p class="ft-title">What makes a caption win?</p>
         <p>
           A data story by team ThatsFunnyNoCap (Roger Baiges, Pablo, Nathan, Zhihao Chen, Zhiqian Zhou) for EPFL's
-          Applied Data Analysis course. Every number on the page links to its source; the full list is in <a
-            href="#s12">Sources</a
-          >.
+          Applied Data Analysis course. How we did it, the data and the code: <a href="#s12">Methods</a>.
         </p>
         <p><a href="#top">Back to the top</a></p>
       </div>
     </footer>
-    <div id="cw-pop" class="cw-pop" role="dialog" aria-modal="false" aria-labelledby="cw-pop-title" hidden></div>
-    <script type="application/json" id="cw-facts" set:html={popoverFacts()} />
     <script>
       // Module bootstrap. FIRST: mark the boot and restore `js` in case a slow network tripped the 8 s
       // watchdog (D15a). Everything after is enhancement; each init guards itself.
       document.documentElement.dataset.boot = 'ok';
       document.documentElement.classList.replace('no-js', 'js');
-      import { setupMotion, revealBatch, maskedLines, litParagraph } from '../motion';
-      import { initProvenance } from '../scripts/provenance';
+      import { setupMotion } from '../motion';
       import { initNav } from '../scripts/nav';
       import { attachHotReload } from '../state/reader.svelte';
       attachHotReload();
-      initProvenance();
       initNav();
+      // Motion is kept to the charts (state changes, the families regroup). Text simply sits on the page:
+      // no rise-in, masked-line or lit-paragraph effects (final pass, 15 Dec).
       setupMotion();
-      revealBatch(document.body);
-      document.querySelectorAll<HTMLElement>('[data-split]').forEach(maskedLines);
-      document.querySelectorAll<HTMLElement>('[data-lit]').forEach(litParagraph);
     </script>
   </body>
 </html>

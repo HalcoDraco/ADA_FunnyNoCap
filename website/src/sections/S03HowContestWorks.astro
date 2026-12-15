@@ -7,9 +7,7 @@ import Section from '../components/Section.astro';
 import SplitHeadline from '../components/SplitHeadline.astro';
 import Lead from '../components/Lead.astro';
 import Prose from '../components/Prose.astro';
-import Caveat from '../components/Caveat.astro';
 import Bridge from '../components/Bridge.astro';
-import Sources from '../components/Sources.astro';
 import StoryText from '../components/StoryText.astro';
 import MiniContest from '../charts/s03/MiniContest.svelte';
 import c636 from '../data/cartoon_636.json';
@@ -48,7 +46,7 @@ const examples = [1, 2, 0].map((i, k) => ({
       <dd><StoryText text="How far a caption's average rating sits above or below the other captions for the same drawing, in units of that drawing's usual spread (shown as SD). Zero means exactly average; negative means below it. It lets us compare a caption on a hard drawing with one on an easy drawing." /></dd>
     </dl>
     <details class="disclosure s03-more">
-      <summary>pp, ρ, likely range and post hoc</summary>
+      <summary>pp, ρ and likely range</summary>
       <dl>
         <dt>pp (percentage points)</dt>
         <dd><StoryText text="The plain difference between two percentages. At the same rating, news captions get {{a7_matched_topical_somewhat_funny}} 'somewhat funny' votes and plain ones {{a7_matched_plain_somewhat_funny}}: a difference of {{a7_extreme_gap_pp}}." /></dd>
@@ -56,15 +54,11 @@ const examples = [1, 2, 0].map((i, k) => ({
         <dd><StoryText text="A rank correlation: zero means no link, one a perfect match in rank order, negative values opposite directions. We report the typical ρ across drawings." /></dd>
         <dt>Likely range</dt>
         <dd><StoryText text="A conventional confidence interval, sometimes from resampling or simulation: the range of values compatible with the data. It is not widened for the many comparisons on this page." /></dd>
-        <dt>Post hoc</dt>
-        <dd><StoryText text="An analysis added after we had seen the results. Treat it as a lead, not a finding." /></dd>
       </dl>
     </details>
   </aside>
 
-  <Caveat text="On the Reaper drawing every caption got roughly the same number of votes; most contests were not run that way, as the next scene shows." />
-  <Bridge text="So we checked whether the votes themselves can be trusted." />
-  <Sources slot="sources" ids={['a2_c636_median_votes', 'a2_c636_captions', 'a7_matched_topical_somewhat_funny', 'a7_matched_plain_somewhat_funny', 'a7_extreme_gap_pp']} />
+  <Bridge text="On the Reaper every caption got about the same number of votes, but most contests were not run that way. So we checked whether the votes themselves can be trusted." />
 </Section>
 
 <style>

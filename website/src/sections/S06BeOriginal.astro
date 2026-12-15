@@ -11,7 +11,6 @@ import StickyScene from '../components/StickyScene.astro';
 import Step from '../components/Step.astro';
 import Caveat from '../components/Caveat.astro';
 import Bridge from '../components/Bridge.astro';
-import Sources from '../components/Sources.astro';
 import Prose from '../components/Prose.astro';
 import ImageFitAside from './s06/ImageFitAside.astro';
 import SimilarityExplorer from '../charts/s06/SimilarityExplorer.svelte';
@@ -31,7 +30,6 @@ const kMed = rho.official_k_sizes_fluency_adjusted_median;
 const KS = Object.keys(kMed.uniform22).sort((a, b) => +a - +b) as ('5' | '10' | '20')[];
 const med = (a: number[]) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const groupName = { uniform22: 'Even contests', uneven359: 'Uneven contests', random540: 'contest 540 (random allocation, a separate replication case)' } as const;
-const ids = ['a2_uniform_pools', 'a3_positive_minilm_uniform22', 'a3_rho_minilm_uniform22', 'a3_rho_minilm_uniform22_fluency_adj', 'a3_decile_gap_minilm_uniform22', 'a3_decile_gap_minilm_uniform22_ci_low', 'a3_decile_gap_minilm_uniform22_ci_high', 'a3_ph_tfidf_decile_bottom_z_uniform22', 'a3_ph_tfidf_decile_top_z_uniform22', 'a10_636_top10_in_bottom_decile', 'a10_636_top10_n', 'a10_636_top10_in_top_decile', 'a4_clip_median_rho', 'a4_clip_positive_drawings', 'a2_uneven_pools', 'a3_rho_minilm_uneven359', 'p3_positive_minilm_uneven', 'p3_rho_minilm_540', 'p3_rho_tfidf_uniform', 'p3_rho_tfidf_uneven', 'p3_fit_mid_vs_low', 'p3_fit_mid_vs_low_ci', 'p3_fit_high_vs_mid', 'p3_fit_high_vs_mid_ci'] as const;
 ---
 
 <Section id="s06" chapter="idea" kicker="Advice two: be original?">
@@ -45,14 +43,14 @@ const ids = ['a2_uniform_pools', 'a3_positive_minilm_uniform22', 'a3_rho_minilm_
       <Fragment slot="table">
         <table class="data-table">
           <caption>Crowdedness tenths, from the loneliest (1) to the most crowded (10)</caption>
-          <thead><tr><th scope="col">Tenth</th><th scope="col" class="num">Reaper: mean rating of all its captions</th><th scope="col" class="num">Reaper: how many of the 10 best captions</th><th scope="col" class="num">Even contests: mean z, word-overlap measure (post hoc)</th></tr></thead>
+          <thead><tr><th scope="col">Tenth</th><th scope="col" class="num">Reaper: mean rating of all its captions</th><th scope="col" class="num">Reaper: how many of the 10 best captions</th><th scope="col" class="num">Even contests: mean z, word-overlap measure</th></tr></thead>
           <tbody>
             {dec.map((v, i) => <tr><th scope="row"><span data-datum>{i + 1}</span></th><td class="num"><span data-datum>{num(v, 3)}</span></td><td class="num"><span data-datum>{top[i]}</span></td><td class="num"><span data-datum>{num(curve[i], 2, { sign: true })}</span></td></tr>)}
           </tbody>
         </table>
         <table class="data-table">
           <thead>
-            <tr><th scope="col" rowspan="2">Group</th><th scope="col" rowspan="2" class="num">Word overlap: median of per-pool correlations, 10 neighbours, no controls (website recomputation, post hoc)</th><th scope="colgroup" colspan={KS.length}>Meaning (MiniLM): official median, after length and predictability controls, 5 / 10 / 20 neighbours</th></tr>
+            <tr><th scope="col" rowspan="2">Group</th><th scope="col" rowspan="2" class="num">Word overlap: median of per-pool correlations, 10 neighbours, no controls (recomputed for this page)</th><th scope="colgroup" colspan={KS.length}>Meaning (MiniLM): official median, after length and predictability controls, 5 / 10 / 20 neighbours</th></tr>
             <tr>{KS.map((k) => <th scope="col" class="num"><span data-datum>{k}</span></th>)}</tr>
           </thead>
           <tbody>
@@ -63,17 +61,16 @@ const ids = ['a2_uniform_pools', 'a3_positive_minilm_uniform22', 'a3_rho_minilm_
     </Figure>
     <Step index={0}><p><StoryText text="On the Reaper, the crowded regions hold the easy readings of the scene, and many of the loneliest captions are typos or keyboard mash (an illustration, not a count)." /></p></Step>
     <Step index={1}><p><StoryText text="Zoom out to the {{a2_uniform_pools}} even contests: crowdedness goes with a higher rating in {{a3_positive_minilm_uniform22}} (typical correlation {{a3_rho_minilm_uniform22}}), and still {{a3_rho_minilm_uniform22_fluency_adj}} after accounting for length and predictability." /></p></Step>
-    <Step index={2}><p><StoryText text="The most crowded tenth beats the most isolated by {{a3_decile_gap_minilm_uniform22}} (likely range {{a3_decile_gap_minilm_uniform22_ci_low}} to {{a3_decile_gap_minilm_uniform22_ci_high}}); on a word-overlap measure the curve is symmetric, from {{a3_ph_tfidf_decile_bottom_z_uniform22}} to {{a3_ph_tfidf_decile_top_z_uniform22}} (post hoc)." /></p></Step>
-    <Step index={3}><p><StoryText text="On the Reaper alone, {{a10_636_top10_in_bottom_decile}} of the {{a10_636_top10_n}} best captions sits in the loneliest tenth and {{a10_636_top10_in_top_decile}} in the most crowded (post hoc, one drawing)." /></p></Step>
+    <Step index={2}><p><StoryText text="The most crowded tenth beats the most isolated by {{a3_decile_gap_minilm_uniform22}} (likely range {{a3_decile_gap_minilm_uniform22_ci_low}} to {{a3_decile_gap_minilm_uniform22_ci_high}}); on the simpler word-overlap measure drawn here, an extra view we added later, the curve runs evenly from {{a3_ph_tfidf_decile_bottom_z_uniform22}} to {{a3_ph_tfidf_decile_top_z_uniform22}}." /></p></Step>
+    <Step index={3}><p><StoryText text="On the Reaper alone, {{a10_636_top10_in_bottom_decile}} of the {{a10_636_top10_n}} best captions sits in the loneliest tenth and {{a10_636_top10_in_top_decile}} in the most crowded (one drawing only)." /></p></Step>
   </StickyScene>
 
   <Prose paras={["The link travels, but it is smaller: in the {{a2_uneven_pools}} uneven contests, whose ratings are noisier and were collected adaptively, the typical correlation is {{a3_rho_minilm_uneven359}}, positive in {{p3_positive_minilm_uneven}}; in the single random-allocation contest it is {{p3_rho_minilm_540}}. In the course contests, shared words alone do at least as well ({{p3_rho_tfidf_uniform}} in the even contests, {{p3_rho_tfidf_uneven}} in the uneven ones), so the pattern does not hinge on the meaning model."]} />
 
   <ImageFitAside />
 
-  <Caveat text="Crowded means common, not better, and copying a popular idea was never tested; the Reaper map and the symmetric curve use a simpler word-overlap measure (post hoc)." />
+  <Caveat text="Crowded means common, not better: we never tested whether copying a popular idea would help." />
   <Bridge text="So the idea's neighbourhood goes with the rating. Next we held the idea roughly fixed and looked at the wording." />
-  <Sources slot="sources" ids={[...ids]} />
 </Section>
 
 <style>

@@ -6,7 +6,6 @@
 //   stage : optional full-bleed block between head and body with its own tone (default cinema), e.g. D21's s01
 //           dark zoom stage inside a light section. Holds its own .wrap if it needs a measure.
 //   tail  : optional slot after the body, no tone (follows the viewer), e.g. s11 limits + caveat + bridge.
-//   sources: Sources.astro, rendered at the very end of the scene (tail if present, else body).
 import StoryText from './StoryText.astro';
 import { CHAPTERS } from '../utils/chapters';
 interface Props {
@@ -40,12 +39,11 @@ const wrap = ['wrap', { 'wrap--media': width === 'media' }];
   <div class="scene__body" data-tone={tone}>
     <div class:list={wrap}>
       <slot />
-      {!hasTail && <slot name="sources" />}
     </div>
   </div>
   {hasTail && (
     <div class="scene__tail" data-tone="default">
-      <div class:list={wrap}><slot name="tail" /><slot name="sources" /></div>
+      <div class:list={wrap}><slot name="tail" /></div>
     </div>
   )}
 </section>

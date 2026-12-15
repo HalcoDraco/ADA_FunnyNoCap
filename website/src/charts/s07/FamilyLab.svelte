@@ -242,8 +242,6 @@
     background: var(--surface); border: var(--hairline) solid var(--grid); padding: clamp(0.9rem, 2vw, 1.25rem);
   }
   .folder__tab { font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
-  .is-tabin .folder__tab { animation: tab-in 0.2s var(--ease-reveal); }
-  @keyframes tab-in { from { opacity: 0; transform: translateY(6px); } }
 
   .chips { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
   .desk[data-state='loose'] .chips { gap: 1.1rem 1.25rem; padding-block: 0.5rem; }

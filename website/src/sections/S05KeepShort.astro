@@ -7,9 +7,7 @@ import SplitHeadline from '../components/SplitHeadline.astro';
 import StoryText from '../components/StoryText.astro';
 import Figure from '../components/Figure.astro';
 import Prose from '../components/Prose.astro';
-import Caveat from '../components/Caveat.astro';
 import Bridge from '../components/Bridge.astro';
-import Sources from '../components/Sources.astro';
 import LengthStrip from '../charts/s05/LengthStrip.svelte';
 import { readExport } from '../utils/exports';
 import { fact, factPairs } from '../utils/facts';
@@ -53,7 +51,6 @@ const rows = (['approx_uniform', 'uneven'] as const).map((k) => {
   const ps = pools.filter((p) => p.cohort === k);
   return { name: k === 'approx_uniform' ? 'Even exposure' : 'Uneven exposure', pools: sm.by_cohort[k].pools, lb: sm.by_cohort[k].longest_below_zero, mz: num(sm.by_cohort[k].mean_longest_z, 2), sb: below('shortest_z', ps) };
 });
-const ids = ['a2_longest_below_avg', 'a2_course_pools', 'a2_c636_longest_z', 'a10_longest_below_uniform', 'a10_longest_below_uneven', 'a2_longest_z_uniform'] as const;
 ---
 
 <Section id="s05" chapter="idea" opener kicker="Advice one: keep it short">
@@ -66,7 +63,7 @@ const ids = ['a2_longest_below_avg', 'a2_course_pools', 'a2_c636_longest_z', 'a1
       <label class="s05-q" for="s05-range"><StoryText text="Guess first: in how many of the {{a2_course_pools}} pools do the longest captions score below average? Drag the slider." /></label>
     </LengthStrip>
     <table slot="table" class="data-table">
-      <caption>Pools where the longest and the shortest tenth of captions score below the pool average (per-pool values: website recomputation from the raw files with the project code; it reproduces <span data-datum>{sm.longest_below_zero}</span> of <span data-datum>{sm.pools_in_count}</span>)</caption>
+      <caption>Pools where the longest and the shortest tenth of captions score below the pool average (per-pool values recomputed from the raw vote files; they reproduce <span data-datum>{sm.longest_below_zero}</span> of <span data-datum>{sm.pools_in_count}</span>)</caption>
       <thead><tr><th scope="col">Group</th><th scope="col" class="num">Pools</th><th scope="col" class="num">Longest tenth below average</th><th scope="col" class="num">Mean z of longest tenth</th><th scope="col" class="num">Shortest tenth below average</th></tr></thead>
       <tbody>
         {rows.map((r) => <tr><th scope="row">{r.name}</th><td class="num"><span data-datum>{r.pools}</span></td><td class="num"><span data-datum>{r.lb}</span></td><td class="num"><span data-datum>{r.mz}</span></td><td class="num"><span data-datum>{r.sb}</span></td></tr>)}
@@ -74,10 +71,8 @@ const ids = ['a2_longest_below_avg', 'a2_course_pools', 'a2_c636_longest_z', 'a1
     </table>
   </Figure>
 
-  <Prose paras={["On the Reaper drawing, the longest tenth of captions scores {{a2_c636_longest_z}} relative to the drawing's average. Zoom out, and the same happens almost everywhere: the longest tenth falls below its pool's average in {{a2_longest_below_avg}} of {{a2_course_pools}} pools, including {{a10_longest_below_uniform}} even contests and {{a10_longest_below_uneven}} uneven ones. In the even contests the longest group averages {{a2_longest_z_uniform}}. The shortest captions, though, are only about average: rambling tends to go with doing worse, but brevity alone is no guarantee."]} />
-  <Caveat text="We compared different captions, not one caption before and after trimming, so this does not show that cutting words would help." />
+  <Prose paras={["On the Reaper drawing, the longest tenth of captions scores {{a2_c636_longest_z}} relative to the drawing's average. Zoom out, and the same happens almost everywhere: the longest tenth falls below its pool's average in {{a2_longest_below_avg}} of {{a2_course_pools}} pools, including {{a10_longest_below_uniform}} even contests and {{a10_longest_below_uneven}} uneven ones. In the even contests the longest group averages {{a2_longest_z_uniform}}. The shortest captions, though, are only about average: rambling tends to go with doing worse, but brevity alone is no guarantee. And because we compared different captions, this does not show that trimming your own would help."]} />
   <Bridge text="Length goes with rating at the long end. Next we looked at the idea itself: does it pay to stand out?" />
-  <Sources slot="sources" ids={[...ids]} />
 </Section>
 
 <style>

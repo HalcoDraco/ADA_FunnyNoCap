@@ -35,8 +35,7 @@
   let loadFailed = $state(false);
   let want: 0 | 1 | 2 | 3 = $state(3);
   const st = $derived(want <= 1 && !pts ? 3 : want);
-  let measure: 'TF-IDF' | 'MiniLM' = $state('TF-IDF');
-  let kSel = $state('10');
+  const kSel = '10'; // the text quotes the 10-neighbour meaning median
   let sel = $state(-1);
   let W = $state(640), H = $state(420);
   let host: HTMLElement, area: HTMLElement, live: HTMLElement, cap: HTMLElement;
@@ -117,10 +116,9 @@
 
   function label() {
     if (st === 0) return `Map of a random sample of ${sample} of the ${num(poolCaptions)} captions for the Reaper drawing; captions with similar wording sit close together, coloured from lonely to crowded. A table version follows.`;
-    if (st === 1) return `The same captions sorted into ten crowdedness tenths. Mean rating of all captions rises from ${num(dec[0], 2)} in the loneliest tenth to ${num(dec[9], 2)} in the most crowded. The 10 best captions sit in tenths ${top.findIndex((n) => n) + 1} to ${10 - [...top].reverse().findIndex((n) => n)} (post hoc, one drawing).`;
-    if (st === 2) return `Even contests, word-overlap measure (post hoc): mean z by crowdedness tenth rises from ${num(curve[0], 2, { sign: true })} to ${num(curve[9], 2, { sign: true })}, symmetric around the average.`;
-    if (measure === 'MiniLM') return `Official MiniLM medians with the ${kSel} nearest neighbours, after length and predictability controls: even ${num(mlVal('uniform22'), 2)}, uneven ${num(mlVal('uneven359'), 2)}, ${N540} ${num(mlVal('random540'), 2)}. Per-pool MiniLM values are not available.`;
-    return `Beeswarm of the crowdedness–rating correlation in every pool, word-overlap measure, website recomputation (post hoc). Medians: even ${num(swarm[0].median, 2)}, uneven ${num(swarm[1].median, 2)}, ${N540} ${num(swarm[2].dots[0]?.v, 2)}.`;
+    if (st === 1) return `The same captions sorted into ten crowdedness tenths. Mean rating of all captions rises from ${num(dec[0], 2)} in the loneliest tenth to ${num(dec[9], 2)} in the most crowded. The 10 best captions sit in tenths ${top.findIndex((n) => n) + 1} to ${10 - [...top].reverse().findIndex((n) => n)} (one drawing only).`;
+    if (st === 2) return `Even contests, word-overlap measure: mean z by crowdedness tenth rises from ${num(curve[0], 2, { sign: true })} to ${num(curve[9], 2, { sign: true })}, symmetric around the average.`;
+    return `Crowdedness–rating correlation in every pool. Dots: word-overlap measure, medians even ${num(swarm[0].median, 2)}, uneven ${num(swarm[1].median, 2)}, ${N540} ${num(swarm[2].dots[0]?.v, 2)}. Meaning measure (MiniLM, after length and predictability controls), medians: even ${num(mlVal('uniform22'), 2)}, uneven ${num(mlVal('uneven359'), 2)}, ${N540} ${num(mlVal('random540'), 2)}.`;
   }
 
   // ---------- selection (states 0/1) ----------
@@ -182,7 +180,6 @@
   });
   $effect(() => { st; if (mounted && cap) fillCap(); });
 
-  const ph = (b: boolean) => (b ? 'badge badge--ph' : 'badge');
   const selP = $derived(sel >= 0 && pts ? pts[sel] : null);
   const selXY = $derived(sel >= 0 && geo ? dotPos(sel) : null);
 </script>
@@ -197,15 +194,13 @@
   <p class="s06-head">
     {#if st === 0}
       <b>The Reaper:</b> <span data-datum>{sample}</span> of <span data-datum>{num(poolCaptions)}</span> captions, similar wording sits close (the axes mean nothing).
-      <span class="s06-ramp" aria-hidden="true">lonely<i></i>crowded</span> <span class={ph(true)}>post hoc</span>
+      <span class="s06-ramp" aria-hidden="true">lonely<i></i>crowded</span>
     {:else if st === 1}
-      <b>The Reaper, by crowdedness tenth.</b> Each star is one of the <span data-datum>{top.reduce((a, b) => a + b, 0)}</span> best captions. <span class={ph(true)}>post hoc, one drawing</span>
+      <b>The Reaper, by crowdedness tenth.</b> Each star is one of the <span data-datum>{top.reduce((a, b) => a + b, 0)}</span> best captions.
     {:else if st === 2}
-      <b><span data-datum>{lanes[0].pools.length}</span> even contests:</b> how far each crowdedness tenth sits from its drawing’s average, word-overlap measure. <span class={ph(true)}>post hoc</span>
-    {:else if measure === 'MiniLM'}
-      <b>Meaning measure (MiniLM): official medians only.</b> <span class="badge">official</span>
+      <b><span data-datum>{lanes[0].pools.length}</span> even contests:</b> how far each crowdedness tenth sits from its drawing’s average, word-overlap measure.
     {:else}
-      <b>Every pool, word-overlap measure.</b> <span class={ph(true)}>website recomputation, post hoc</span>
+      <b>Every pool:</b> how strongly crowdedness goes with rating. <span class="s06-key"><i class="s06-key__dot"></i>one pool, word-overlap measure</span> <span class="s06-key"><i class="s06-key__ml"></i>median, meaning measure</span>
     {/if}
   </p>
 
@@ -228,22 +223,22 @@
         <!-- state 2: the even-contest curve (post hoc: dotted outline) -->
         <g class="s06-layer" class:is-on={st === 2} aria-hidden="true">
           {#each zTicks as t (t.v)}{#if t.v}<line class="gridline" x1="0" x2="100%" y1="{t.pos}%" y2="{t.pos}%" />{/if}{/each}
-          {#each curve as v, i (i)}<rect class="s06-cbar ph-stroke" x="{i * 10 + 1.2}%" width="7.6%" y="{Math.min(yz(v), yz(0))}%" height="{Math.max(0.3, Math.abs(yz(v) - yz(0)))}%" />{/each}
+          {#each curve as v, i (i)}<rect class="s06-cbar" x="{i * 10 + 1.2}%" width="7.6%" y="{Math.min(yz(v), yz(0))}%" height="{Math.max(0.3, Math.abs(yz(v) - yz(0)))}%" />{/each}
           <line class="s06-axis" x1="0" x2="100%" y1="{yz(0)}%" y2="{yz(0)}%" />
         </g>
         <!-- state 3: per-pool swarm (word overlap) or official MiniLM medians -->
         <g class="s06-layer" class:is-on={st === 3} aria-hidden="true">
           {#each sTicks as t (t.v)}<line class={t.v ? 'gridline' : 's06-nolink'} y1="0" y2="100%" x1="{t.pos}%" x2="{t.pos}%" />{/each}
           <line class="baseline" x1="0" x2="100%" y1="100%" y2="100%" />
-          <g class="s06-sub" class:is-on={measure === 'TF-IDF'}>
+          <g>
             {#each swarm as ln (ln.key)}
               {#each ln.dots as d (d.pool)}<circle class="s06-sw s06-sw--{ln.key}" cx="{d.x}%" cy="{LANE_Y[ln.key]}%" r={R0 * RF[ln.key]} style:transform="translateY({d.dy}px)" />{/each}
               {#each ln.dots as d (d.pool)}{#if d.pool === 636}<circle class="reaper-ring" cx="{d.x}%" cy="{LANE_Y[ln.key]}%" r="7" style:transform="translateY({d.dy}px)" />{/if}{/each}
               {#if ln.n > 1}{@const h = Math.min(LANE_MAX[ln.key], H * 0.14) + 6}<rect class="s06-med" x="{sx(ln.median)}%" y="{LANE_Y[ln.key]}%" width="2" height={2 * h} style:transform="translate(-1px, -{h}px)" />{/if}
             {/each}
           </g>
-          <g class="s06-sub" class:is-on={measure === 'MiniLM'}>
-            {#each lanes as ln (ln.key)}<rect class="s06-medm" x="{sx(mlVal(ln.key))}%" y="{LANE_Y[ln.key]}%" width="3" height="20" style:transform="translate(-1.5px, -10px)" />{/each}
+          <g>
+            {#each lanes as ln (ln.key)}{@const h = Math.min(LANE_MAX[ln.key], H * 0.14) + 2}<rect class="s06-medm" x="{sx(mlVal(ln.key))}%" y="{LANE_Y[ln.key]}%" width="3" height={2 * h} style:transform="translate(-1.5px, -{h}px)" />{/each}
           </g>
         </g>
         <!-- states 0 and 1: the 600 captions -->
@@ -274,12 +269,9 @@
           <span class="dl dl--muted" style:left="{sx(0)}%" style:top="100%" style:transform="translate(4px, calc(-100% - 4px))">no link</span>
           {#each swarm as ln (ln.key)}
             <span class="dl s06-lane" style:top="calc({LANE_Y[ln.key]}% - {Math.min(LANE_MAX[ln.key], H * 0.14) + 10}px)"><span class="s06-wide">{#if ln.key === 'random540'}contest <span data-datum>{ln.dots[0]?.pool}</span> (random allocation, a separate replication case){:else}<span data-datum>{ln.n}</span> {ln.key === 'uniform22' ? 'even' : 'uneven'} contests{/if}</span><span class="s06-narrow">{#if ln.key === 'random540'}contest <span data-datum>{ln.dots[0]?.pool}</span> (separate case){:else}<span data-datum>{ln.n}</span> {ln.key === 'uniform22' ? 'even' : 'uneven'} contests{/if}</span></span>
-            {#if measure === 'TF-IDF'}
-              {#if ln.n > 1}<span class="dl s06-medlab" style:left="{sx(ln.median)}%" style:top="calc({LANE_Y[ln.key]}% - {Math.min(LANE_MAX[ln.key], H * 0.14) + 2}px)">median <span data-datum>{num(ln.median, 2)}</span></span>{/if}
-              {#each ln.dots as d (d.pool)}{#if d.pool === 636}<span class="dl s06-reaper" style:left="{d.x}%" style:top="calc({LANE_Y[ln.key]}% + {d.dy}px)">Reaper</span>{/if}{/each}
-            {:else}
-              <span class="dl s06-medlab is-ml" class:is-left={sx(mlVal(ln.key)) > 70} style:left="{sx(mlVal(ln.key))}%" style:top="{LANE_Y[ln.key]}%">median <span data-datum>{num(mlVal(ln.key), 2)}</span></span>
-            {/if}
+            {#if ln.n > 1}<span class="dl s06-medlab" style:left="{sx(ln.median)}%" style:top="calc({LANE_Y[ln.key]}% - {Math.min(LANE_MAX[ln.key], H * 0.14) + 2}px)">median <span data-datum>{num(ln.median, 2)}</span></span>{/if}
+            {#each ln.dots as d (d.pool)}{#if d.pool === 636}<span class="dl s06-reaper" style:left="{d.x}%" style:top="calc({LANE_Y[ln.key]}% + {d.dy}px)">Reaper</span>{/if}{/each}
+            <span class="dl s06-medlab is-ml" style:left="{sx(mlVal(ln.key))}%" style:top="calc({LANE_Y[ln.key]}% + {Math.min(LANE_MAX[ln.key], H * 0.14) + 4}px)">meaning <span data-datum>{num(mlVal(ln.key), 2)}</span></span>
           {/each}
         {/if}
       </div>
@@ -288,7 +280,7 @@
   </div>
   <p class="s06-xcap" aria-hidden="true">
     {#if st === 1 || st === 2}<span>← lonely</span><span>tenth</span><span>crowded →</span>
-    {:else if st === 3}<span><span class="s06-wide">{measure === 'MiniLM' ? 'official median per group, after length and predictability controls' : 'correlation between crowdedness and rating, one dot per pool'}</span><span class="s06-narrow">{measure === 'MiniLM' ? 'official median per group, after controls' : 'correlation per pool (one dot each)'}</span></span>{/if}
+    {:else if st === 3}<span><span class="s06-wide">'correlation between crowdedness and rating'</span><span class="s06-narrow">'correlation per pool'</span></span>{/if}
   </p>
 
   <!-- sub-controls: one row, per state (v1) -->
@@ -301,20 +293,6 @@
         <button class="btn btn--ghost" type="button" aria-label="Previous readable caption, towards lonely" onclick={() => step(-1)}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></button>
         <button class="btn btn--ghost" type="button" aria-label="Next readable caption, towards crowded" onclick={() => step(1)}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 L11 8 L6 13" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></button>
       </span>
-    </div>
-  {:else if st === 3}
-    <div class="controls s06-subrow">
-      <span class="s06-sublab" id="s06-m-lab">Measure</span>
-      <span class="seg" role="group" aria-labelledby="s06-m-lab">
-        <button type="button" class="pill" aria-pressed={measure === 'TF-IDF'} onclick={() => { measure = 'TF-IDF'; queueMicrotask(() => announce(live, label())); }}>Word overlap</button>
-        <button type="button" class="pill" aria-pressed={measure === 'MiniLM'} onclick={() => { measure = 'MiniLM'; queueMicrotask(() => announce(live, label())); }}>Meaning</button>
-      </span>
-      {#if measure === 'MiniLM'}
-        <span class="s06-sublab" id="s06-k-lab">Neighbours</span>
-        <span class="seg" role="group" aria-labelledby="s06-k-lab">
-          {#each KS as kk (kk)}<button type="button" class="pill" aria-pressed={kSel === kk} aria-label="{kk} nearest neighbours" data-datum onclick={() => { kSel = kk; queueMicrotask(() => announce(live, label())); }}>{kk}</button>{/each}
-        </span>
-      {/if}
     </div>
   {/if}
   </div>
@@ -331,12 +309,9 @@
         {#if selP.allowlisted && selP.nearest_caption}<p class="s06-twin">Nearest neighbour in the pool: <q class="cq cq--sm">{selP.nearest_caption}</q></p>{/if}
       {/if}
     {:else if st === 2}
-      <p class="s06-twin">Each bar averages the <span data-datum>{lanes[0].pools.length}</span> even contests. Dotted outline: post hoc. The main meaning-based measure (MiniLM) gives the gap in the text; its per-tenth values are not on this page.</p>
-    {:else if measure === 'MiniLM'}
-      <p>The <span data-datum>{kSel}</span> nearest neighbours, after length and predictability controls (official): even <span data-datum>{num(mlVal('uniform22'), 2)}</span>, uneven <span data-datum>{num(mlVal('uneven359'), 2)}</span>, contest <span data-datum>{swarm[2].dots[0]?.pool}</span> <span data-datum>{num(mlVal('random540'), 2)}</span>. Try <span data-datum>{KS.join(', ').replace(/, (?=[^,]*$)/, ' or ')}</span> neighbours.</p>
-      <p class="s06-twin">Per-pool MiniLM values were not available to us, so this view shows the official group medians only, never mixed with the word-overlap dots.</p>
+      <p class="s06-twin">Each bar averages the <span data-datum>{lanes[0].pools.length}</span> even contests, using the simpler word-overlap measure; the gap in the text uses the meaning measure.</p>
     {:else}
-      <p class="s06-twin">Dots: our website recomputation of the word-overlap correlation per pool, with the <span data-nolint>10</span> nearest neighbours and no controls; its medians reproduce the official ones. The Reaper is ringed. The text quotes the main meaning measure (MiniLM): switch to Meaning to see its medians.</p>
+      <p class="s06-twin">Dots: one pool each, with the simpler word-overlap measure (shared words, <span data-nolint>10</span> nearest neighbours). Teal ticks: the median with the meaning measure (MiniLM), which the text quotes, after allowing for length and predictability. The Reaper is ringed.</p>
     {/if}
   </div>
   <p class="sr-only" aria-live="polite" aria-atomic="true" bind:this={live}></p>
@@ -348,7 +323,9 @@
   .s06-cap { display: none; font-size: var(--fs-body); line-height: 1.5; border-left: 3px solid var(--axis); padding: 0.1rem 0 0.1rem 0.8rem; max-width: var(--measure); }
   .s06-head { font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); }
   .s06-head b { color: var(--ink); font-weight: 600; }
-  .s06-head .badge { margin-left: 0.2rem; }
+  .s06-key { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: 0.6rem; white-space: nowrap; }
+  .s06-key__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c-tfidf); }
+  .s06-key__ml { width: 3px; height: 12px; background: var(--c-minilm); }
   .s06-ramp { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: 0.4rem; color: var(--ink-2); white-space: nowrap; }
   .s06-ramp i { display: inline-block; width: 64px; height: 10px; border-radius: 3px;
     background: linear-gradient(90deg, var(--tfidf-q1), var(--tfidf-q2), var(--tfidf-q3), var(--tfidf-q4), var(--tfidf-q5)); }
@@ -356,10 +333,8 @@
   @media (min-width: 1024px) { .s06-plot { --plot-h: clamp(320px, calc(100svh - var(--nav-offset) - 25rem), var(--plot-h-main)); } }
   .s06-area { touch-action: pan-y; }
   .s06-area:focus-visible { outline: var(--ring-w) solid var(--link); outline-offset: 4px; border-radius: 4px; }
-  .s06-layer { opacity: 0; visibility: hidden; transition: opacity 0.45s, visibility 0s 0.45s; }
-  .s06-layer.is-on { opacity: 1; visibility: visible; transition: opacity 0.45s, visibility 0s; }
-  .s06-sub { opacity: 0; transition: opacity 0.45s; }
-  .s06-sub.is-on { opacity: 1; }
+  .s06-layer { opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
+  .s06-layer.is-on { opacity: 1; visibility: visible; transition: opacity 0.3s, visibility 0s; }
 
   .q1 { --q: var(--tfidf-q1); --qs: var(--tfidf-q2); } .q2 { --q: var(--tfidf-q2); --qs: var(--tfidf-q3); }
   .q3 { --q: var(--tfidf-q3); --qs: var(--tfidf-q4); } .q4 { --q: var(--tfidf-q4); --qs: var(--tfidf-q5); }
@@ -386,8 +361,7 @@
   .s06-avg { right: 0; transform: translateY(6px); }
   .s06-lane { left: 0; transform: translateY(-100%); font-weight: 600; }
   .s06-medlab { transform: translate(6px, -100%); }
-  .s06-medlab.is-ml { transform: translate(8px, -50%); }
-  .s06-medlab.is-ml.is-left { transform: translate(calc(-100% - 8px), -50%); }
+  .s06-medlab.is-ml { transform: translate(-50%, 0); color: var(--c-minilm-ink, var(--ink)); font-weight: 600; }
   .s06-reaper { transform: translate(calc(-100% - 10px), -1.3rem); font-weight: 600; }
 
   .s06-xcap { display: flex; justify-content: space-between; gap: 1rem; margin-left: 44px; font-size: var(--fs-chart); color: var(--ink-2); min-height: 1.3em; }

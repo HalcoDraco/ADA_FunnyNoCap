@@ -2,16 +2,14 @@
 // s11 verdict card (owner B5). X1 §3.13 markup + v1 s11.html card + the key meter (v1 METERS, s11.js:28),
 // computed here at build time from fact values. D23 / I1 G2-I1: the key line is ONE inline line; the key number
 // and baseline numbers that are facts share the same size and weight; "(extension)" is never shrunk.
-// No JS: front header (title + prompt) and back both show (v1). JS (board.ts): one face at a time, wipe reveal.
+// One face, always visible (the flip/wipe reveal was cut on 15 Dec). board.ts fills the reader's match line.
 import StoryText from '../../components/StoryText.astro';
 export interface Meter { lo: number; hi: number; v: number; base: number; baseLab: string; zero?: boolean }
 interface Props {
   k: 'short' | 'original' | 'wording' | 'news';
   dir: string;
   no: string;
-  noBack: string;
   title: string;
-  prompt: string;
   verdict: string;
   keyLine: string;
   caveat: string;
@@ -25,14 +23,9 @@ const b = m.zero ? Math.max(X(0), X(m.v)) : X(m.v);
 const bx = X(m.base);
 ---
 <li class="verdict s11-card" data-key={p.k} data-dir={p.dir}>
-  <div class="verdict__face verdict__front" id={`s11-f-${p.k}`}>
+  <div class="verdict__face">
     <p class="verdict__no" data-nolint>{p.no}</p>
     <h3 class="verdict__title">{p.title}</h3>
-    <p class="verdict__prompt">{p.prompt}</p>
-    <p class="verdict__you js-only">You said: <b data-you>no guess yet</b></p>
-  </div>
-  <div class="verdict__face verdict__back" id={`s11-b-${p.k}`}>
-    <p class="verdict__no" data-nolint>{p.noBack}</p>
     <p class="verdict__text"><StoryText text={p.verdict} /></p>
     <div class="verdict__key s11-key">
       <p class="s11-key__line"><StoryText text={p.keyLine} /></p>
@@ -42,8 +35,7 @@ const bx = X(m.base);
         <span class:list={['s11-meter__lab', { 's11-meter__lab--r': bx > 80 }]} style={`left:${bx}%`}>{m.baseLab}</span>
       </div>
     </div>
-    <p class="verdict__cav"><i>Caveat:</i> <StoryText text={p.caveat} /></p>
+    <p class="verdict__cav"><StoryText text={p.caveat} /></p>
     <p class="verdict__match js-only"></p>
   </div>
-  <button class="btn btn--ghost verdict__flip js-only" type="button" aria-expanded="true" aria-controls={`s11-b-${p.k}`}>See the verdict</button>
 </li>

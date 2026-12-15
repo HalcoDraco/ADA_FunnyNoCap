@@ -189,8 +189,7 @@
   .mark { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 26px; padding: 0 0.65rem; border-radius: 9999px;
     font-size: 0.8125rem; font-weight: 600; }
   .mark--you { border: 2px solid var(--c-you); color: var(--ink); }
-  .mark--crowd { background: var(--ink); color: var(--surface); animation: stamp 0.2s var(--ease-reveal) both; }
-  @keyframes stamp { from { scale: 0.92; opacity: 0; } to { scale: 1; opacity: 1; } }
+  .mark--crowd { background: var(--ink); color: var(--surface); }
   .vmeta { font-size: var(--fs-small); color: var(--ink-2); }
   .vmeta b { color: var(--ink); font-weight: 650; }
 
@@ -209,6 +208,6 @@
   .is-hit .sum-ic { background: var(--ink); color: var(--surface); border-color: var(--ink); }
   .sumnote { color: var(--ink-2); max-width: var(--measure); }
   @media (prefers-reduced-motion: reduce) {
-    .reveal :global(.stack-bar), .mark--crowd { animation: none; }
+    .reveal :global(.stack-bar) { animation: none; }
   }
 </style>

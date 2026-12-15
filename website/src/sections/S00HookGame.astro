@@ -8,9 +8,7 @@ import Section from '../components/Section.astro';
 import SplitHeadline from '../components/SplitHeadline.astro';
 import Lead from '../components/Lead.astro';
 import Prose from '../components/Prose.astro';
-import Caveat from '../components/Caveat.astro';
 import Bridge from '../components/Bridge.astro';
-import Sources from '../components/Sources.astro';
 import StoryText from '../components/StoryText.astro';
 import CartoonCard from '../components/CartoonCard.astro';
 import CaptionQuote from '../components/CaptionQuote.astro';
@@ -47,7 +45,7 @@ const sentence = (v: { n1: number; n2: number; n3: number }) => `${num(v.n1)} no
       <SplitHeadline id="s00-title" text="Before we explain anything: || which caption did the crowd prefer?" rest="soft" />
       <div class="s00-intro__text">
         <Lead text="You are a contestant. Every week The New Yorker Cartoon Caption Contest runs a cartoon without words; readers send in thousands of captions, and online voting rates them." />
-        <Prose paras={["Test your instincts first: here are {{a6_game_hook_pairs}} pairs of real captions, each pair written for the same drawing. Tap the one you think the crowd rated higher. These verdicts were clear-cut. Later in the story you will play again, on much harder pairs, against a computer model and a coin."]} />
+        <Prose paras={["Test your instincts first: here are {{a6_game_hook_pairs}} pairs of real captions, each pair written for the same drawing. Tap the one you think the crowd rated higher, meaning a higher average vote. We picked pairs with a clear-cut verdict; later in the story you will play again, on much harder pairs, against a computer model and a coin."]} />
       </div>
     </div>
   </Fragment>
@@ -79,9 +77,7 @@ const sentence = (v: { n1: number; n2: number; n3: number }) => `${num(v.n1)} no
     </div>
   </div>
 
-  <Caveat text="These pairs were hand-picked to be clear-cut, and 'preferred' means a higher average crowd rating, not the contest's official winner." />
   <Bridge text="So we started with one drawing, the one where the Grim Reaper joins the lunch break." />
-  <Sources slot="sources" ids={['a6_game_hook_pairs']} />
 </Section>
 
 <style>

@@ -3,11 +3,9 @@
 // paragraph: story.md S2(b) has no ** spans). v1: site/src/scenes/s02.{html,js}.
 //  - Four native radio groups (work without JS; W3_G2 M7). The <script> below writes reader.predictions
 //    (read by s11 with v1's grading map in data-dir), paints "You said: …" and the status line (v1 strings).
-//  - Cast row = the page's colour key: each chip is the mark that entity wears in later charts.
 import Section from '../components/Section.astro';
 import SplitHeadline from '../components/SplitHeadline.astro';
 import Lead from '../components/Lead.astro';
-import Prose from '../components/Prose.astro';
 import Caveat from '../components/Caveat.astro';
 import Bridge from '../components/Bridge.astro';
 
@@ -30,16 +28,6 @@ const OPTS = [
     <SplitHeadline id="s02-title" text="Contestants hear four pieces of advice. || We tested each one." rest="soft" />
     <Lead class="s02-lead" text="Ask around and you will hear the same tips: keep it short, be original, polish the wording, joke about the news. Tell us what you expect for each card below; we will check your answers on the last screen." />
   </Fragment>
-
-  <Prose paras={["Our cast: you, the Reaper, the crowd, a computer model, and a coin. Do not underestimate the coin."]} />
-
-  <ul class="s02-cast" aria-label="The cast">
-    <li><span class="chip chip--you" aria-hidden="true"></span>You</li>
-    <li><span class="chip chip--reaper" aria-hidden="true"></span>the Reaper</li>
-    <li><span class="chip chip--crowd" aria-hidden="true"><i class="bg-vote-1"></i><i class="bg-vote-2"></i><i class="bg-vote-3"></i></span>the Crowd</li>
-    <li><span class="chip chip--model" aria-hidden="true"></span>the Model</li>
-    <li><span class="chip chip--coin" aria-hidden="true"></span>the Coin</li>
-  </ul>
 
   <div class="s02-cards" id="s02-cards" data-reveal>
     {CARDS.map((c) => (
@@ -122,18 +110,6 @@ const OPTS = [
 
 <style>
   :global(#s02 .s02-lead) { margin-top: 2rem; }
-  .s02-cast { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; padding: 0; list-style: none; font-weight: 600; }
-  .s02-cast li { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 32px; }
-  .chip { display: inline-flex; gap: 2px; width: 16px; height: 16px; flex: none; }
-  .chip--you { border-radius: 50%; background: var(--c-you); }
-  .chip--reaper { border-radius: 50%; box-shadow: inset 0 0 0 2px var(--c-mark); }
-  .chip--crowd { width: auto; height: 12px; }
-  .chip--crowd i { display: block; width: 10px; height: 12px; }
-  .chip--crowd i:first-child { border-radius: 3px 0 0 3px; }
-  .chip--crowd i:last-child { border-radius: 0 3px 3px 0; }
-  .chip--model { border-radius: 3px; background: var(--c-model); width: 14px; height: 14px; }
-  .chip--coin { border-radius: 50%; border: 1.5px dashed var(--c-coin); }
-
   .s02-cards { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
   @media (min-width: 768px) { .s02-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .s02-card { position: relative; margin: 0; border: 0; min-width: 0; display: grid; gap: 1rem; align-content: start; }

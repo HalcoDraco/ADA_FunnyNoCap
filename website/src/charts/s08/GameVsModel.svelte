@@ -141,8 +141,7 @@
   .game__tag { margin-left: auto; font-weight: 600; color: var(--ink); }
   .game__res { display: grid; gap: 0.6rem; justify-items: start; }
   .game__stamp { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; padding: 0.35rem 0.9rem; border-radius: 9999px;
-                 border: 1.5px solid var(--ink); animation: stamp-in 0.2s var(--ease-reveal); }
-  @keyframes stamp-in { from { transform: scale(0.92); opacity: 0; } }
+                 border: 1.5px solid var(--ink); }
   .game__stamp-big { font-weight: 650; color: var(--ink); }
   .game__stamp-small { font-size: var(--fs-small); color: var(--ink-2); }
   .game__msg { color: var(--ink); }

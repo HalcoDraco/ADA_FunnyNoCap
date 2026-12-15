@@ -126,7 +126,7 @@
     {/each}
   </div>
   <p class="s04-cap" bind:this={cap}></p>
-  <p class="s04-head">Typical correlation between exposure and rating: <span class="badge">even&nbsp;<FactSpan f={f.a2_rho_uniform} /></span> <span class="badge s04-b-a">uneven&nbsp;<FactSpan f={f.a2_rho_uneven} /></span>{#if st === 2} <span class="badge">website recomputation</span>{/if}</p>
+  <p class="s04-head">Typical correlation between exposure and rating: <span class="badge">even&nbsp;<FactSpan f={f.a2_rho_uniform} /></span> <span class="badge s04-b-a">uneven&nbsp;<FactSpan f={f.a2_rho_uneven} /></span></p>
 
   <p class="s04-ytitle" aria-hidden="true">{st !== 2 ? '↑ times shown (votes)' : ''}</p>
   <div class="plot s04-plot" style:--y-gutter="44px">

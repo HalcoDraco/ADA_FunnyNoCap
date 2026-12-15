@@ -64,6 +64,13 @@
     ladderTitle?.focus({ preventScroll: false });
   }
 
+  /** back to the blank ballot */
+  function reset() {
+    votes = {}; shown = {}; skipped = false; lastDrawn = '';
+    examples.forEach((e) => { ticks[e.tag].m.set(exact(e), { duration: 0 }); ticks[e.tag].z.set(e.z, { duration: 0 }); });
+    announce(live, 'Ballot cleared. Vote again.');
+  }
+
   // ---- ladder geometry (percent of a 420px-tall area) ----
   const ZMIN = -3.6, ZMAX = 4.8;
   const y = (z: number) => Math.round((4 + ((ZMAX - z) / (ZMAX - ZMIN)) * 92) * 100) / 100;
@@ -146,8 +153,10 @@
         </li>
       {/each}
     </ol>
-    {#if !skipped}
+    {#if !skipped && Object.keys(shown).length < examples.length}
       <button type="button" class="linkish js-only" onclick={skip}>Skip the vote: show the crowd's verdict</button>
+    {:else if mounted}
+      <button type="button" class="linkish js-only" onclick={reset}>Clear and vote again</button>
     {/if}
     <p class="sr-only" aria-live="polite" aria-atomic="true" bind:this={live}></p>
   </div>

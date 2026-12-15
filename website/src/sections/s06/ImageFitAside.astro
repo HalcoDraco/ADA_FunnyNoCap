@@ -8,7 +8,6 @@ import StoryText from '../../components/StoryText.astro';
 import fx from '../../data/families_examples.json';
 import IntervalChart from '../../components/IntervalChart.astro';
 import TableView from '../../components/TableView.astro';
-import Badge from '../../components/Badge.astro';
 import fit from '../../data/p3_image_fit.json';
 import { display } from '../../utils/facts';
 import { num } from '../../utils/format';
@@ -21,7 +20,7 @@ const ex = [...fx.extras.drawing_635_image_fit_examples].sort((a, b) => b.image_
   <div class="s06-fit__text">
     <h3 id="s06-fit-h" class="s06-fit__h">And fitting the picture?</h3>
     <p><StoryText text="Fitting the picture closely barely goes with rating: typical correlation {{a4_clip_median_rho}}, positive in only {{a4_clip_positive_drawings}} drawings." /></p>
-    <p><StoryText text="Image fit measures how closely a caption matches the scene (CLIP), not how funny it is. This drawing was chosen before we looked at ratings; the three captions sit near the fifth, fiftieth and ninety-fifth image-fit percentiles among short captions (four to eighteen words, at most a hundred and thirty characters)." /></p>
+    <p><StoryText text="Image fit measures how closely a caption matches the scene, not how funny it is. Here are three captions for one drawing, from a close fit to a loose one." /></p>
     <ol class="s06-fit__list" aria-label="Three captions for this drawing, from closest to loosest image fit">
       {ex.map((c) => (
         <li>
@@ -31,11 +30,11 @@ const ex = [...fx.extras.drawing_635_image_fit_examples].sort((a, b) => b.image_
       ))}
     </ol>
     <figure class="s06-fit__fig" aria-labelledby="s06-fit-cap">
-      <p class="s06-fit__figtitle">Image fit in ten groups per drawing <Badge kind="posthoc" /></p>
+      <p class="s06-fit__figtitle">Image fit in ten groups per drawing</p>
       <IntervalChart rows={fitRows} domain={[-0.2, 0.3]} ticks={[-0.1, 0, 0.1, 0.2]} tick={(t) => (t === 0 ? '0' : num(t, 1, { sign: true }))} refs={[{ at: 0, strong: true }]}
         facts="p3_fit_mid_vs_low p3_fit_high_vs_mid" ariaLabel={`The middle image-fit groups rate ${display('p3_fit_mid_vs_low')} above the lowest-fit group; the highest-fit group sits at ${display('p3_fit_high_vs_mid')} against the middle.`} />
       <p><StoryText text="Ten fit groups per drawing: the middle groups rate {{p3_fit_mid_vs_low}} above the loosest-fit group (likely range {{p3_fit_mid_vs_low_ci}}), with no further gain above the middle: the closest-fit group sits at {{p3_fit_high_vs_mid}} against the middle (likely range {{p3_fit_high_vs_mid_ci}})." /></p>
-      <figcaption class="fig__caption" id="s06-fit-cap">Difference in mean z within drawing, averaged over the <span data-datum>{fit.drawings}</span> even-contest drawings, with likely ranges. Which groups count as the middle was chosen after seeing the curve, and caption length is not controlled.</figcaption>
+      <figcaption class="fig__caption" id="s06-fit-cap">Difference in rating (z within drawing), averaged over the <span data-datum>{fit.drawings}</span> even-contest drawings, with likely ranges. Which groups count as the middle was chosen after seeing the curve, and caption length is not controlled.</figcaption>
       <TableView label="Table: image-fit groups" region="Table: image-fit groups">
         <table class="data-table">
           <thead><tr><th scope="col">Comparison</th><th scope="col" class="num">Difference (SD)</th><th scope="col" class="num">Likely range</th></tr></thead>

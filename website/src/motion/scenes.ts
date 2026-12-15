@@ -14,6 +14,8 @@ type Build = (v: Variant, root: HTMLElement) => void | Cleanup;
 
 /** Run build() once per active variant; reverts tweens, triggers and splits when the variant changes or on cleanup. */
 export function scene(root: HTMLElement, build: Build): Cleanup {
+  // An island can hydrate before Base.astro's setupMotion() runs: register here too (idempotent, browser only).
+  gsap.registerPlugin(ScrollTrigger, Flip);
   const mm = gsap.matchMedia(root);
   mm.add(Q, (ctx) => {
     const c = ctx.conditions as Record<Variant, boolean>;

@@ -37,7 +37,7 @@ export function initTimeline(root: HTMLElement): void {
     tl!.classList.toggle('is-nocovid', st.covid);
     covidBtn.setAttribute('aria-pressed', String(st.covid));
     covidBtn.textContent = st.covid ? 'Put COVID captions back' : 'Remove COVID captions';
-    views.forEach((b) => b.setAttribute('aria-pressed', String(!st.covid && Number(b.dataset.view) === Math.min(st.step, 2))));
+    views.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.view) === Math.min(st.step, 2))));
     const i = st.covid ? 3 : Math.min(st.step, 2);
     if (stepcap && i !== lastCap && stepCards[i]) {
       lastCap = i;
@@ -56,7 +56,7 @@ export function initTimeline(root: HTMLElement): void {
     if (say) {
       const w = covidBtn.dataset.with || '', wo = covidBtn.dataset.without || '';
       announce(live, on
-        ? 'COVID captions left out (planned for the two COVID eras, post hoc for the others). The COVID era split moves from ' + w + ' to ' + wo + '.'
+        ? 'COVID captions left out (planned for the two COVID eras, added later for the others). The COVID era split moves from ' + w + ' to ' + wo + '.'
         : 'COVID captions back in. The COVID era split is ' + w + '.');
     }
   }

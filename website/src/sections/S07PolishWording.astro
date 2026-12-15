@@ -5,18 +5,15 @@
 // bad-cop twins + "!" duel · caveat · bridge · sources.
 import Section from '../components/Section.astro';
 import SplitHeadline from '../components/SplitHeadline.astro';
-import StoryText from '../components/StoryText.astro';
 import Lead from '../components/Lead.astro';
 import Prose from '../components/Prose.astro';
 import Caveat from '../components/Caveat.astro';
 import Bridge from '../components/Bridge.astro';
-import Sources from '../components/Sources.astro';
 import Figure from '../components/Figure.astro';
 import DetailsReveal from '../components/DetailsReveal.astro';
 import CaptionQuote from '../components/CaptionQuote.astro';
 import FamilyLab from '../charts/s07/FamilyLab.svelte';
 import CoefPlot from '../charts/s07/CoefPlot.svelte';
-import WordingGuess from '../charts/s07/WordingGuess.svelte';
 import BangDuel from '../charts/s07/BangDuel.svelte';
 import BangStrip from '../charts/s07/BangStrip.svelte';
 import FamilyContrast from './s07/FamilyContrast.astro';
@@ -52,7 +49,6 @@ const coefRows = wc.main.map((r) => ({
 const order = wc.sort_order_original;
 const keyFacts = factPairs(['a5_beta_surprisal_orig', 'a5_beta_exclamation_orig']);
 const r2Facts = factPairs(['a5_orig_r2', 'a5_ext_r2']);
-const wordLen = coefRows.find((r) => r.cohort === 'original' && r.feature === 'mean_word_len')!.est;
 const tableRows = (['original', 'extension'] as const).flatMap((c) => order.map((f) => coefRows.find((r) => r.cohort === c && r.feature === f)!));
 const sgn = (v: number) => num(v, 3, { sign: true });
 
@@ -70,19 +66,9 @@ const bangFacts = factPairs(['a5_excl_pairs_n', 'a5_excl_pairs_without_higher'])
     <SplitHeadline id="s07-title" text="Same joke, different words: || wording goes with only hair-thin rating differences." rest="full" />
   </Fragment>
 
-  <!-- 1-2. Guess first (story.md "Guess"; needs JS) beside body sentences 1-3 (v1 s07.html:21): one split row, no empty half (D22). -->
-  <div class="split s07-open">
-  <div class="tile s07-guess js-only" role="group" aria-labelledby="s07-guess-q">
-    <p class="kicker">Your guess</p>
-    <p id="s07-guess-q" class="s07-guess__q"><StoryText text="Guess first: which writing habits go with a lower rating inside a family? Exclamation marks, long words, unusual phrasing? Pick any." /></p>
-    <WordingGuess client:near={{ margin: 1 }} keyFacts={{ surprisal: keyFacts.a5_beta_surprisal_orig, exclamation: keyFacts.a5_beta_exclamation_orig }} wordLen={wordLen} />
-  </div>
-
   <div class="s07-text">
     <Lead text="Many contestants send the same joke in different words." />
     <Prose paras={["We grouped very similar captions into provisional joke families; {{a4_fam_uniform_main_coverage}} of captions in the even contests belong to one. Ratings agree strongly within a family ({{a3_icc_main_uniform22}} on a zero-to-one scale, against {{a3_icc_main_uniform22_shuffled}} for shuffled ratings), so captions in the same family (often near-identical wordings) get similar ratings; in the uneven contests the agreement is weaker ({{a3_icc_main_uneven359}})."]} />
-  </div>
-
   </div>
 
   <!-- 3. Families lab: the chapter hero (Flip regroup). JS: tabs + loose/grouped/revealed. No JS: both families revealed. -->
@@ -113,16 +99,16 @@ const bangFacts = factPairs(['a5_excl_pairs_n', 'a5_excl_pairs_without_higher'])
     </table>
   </Figure>
 
-  <Prose paras={["All capitals is very rare in the even-contest families, so its coefficient cannot support a writing rule. Less predictable phrasing and exclamation marks keep their sign at looser and stricter cuts and with precision weights; in the even contests neither clears the multiple-testing bar at the strictest cut, a cut that also splits {{p3_review_strict_fragments}} audited families that shared a punchline."]} />
+  <Prose paras={["All capitals is very rare in the even-contest families, so its coefficient cannot support a writing rule. Less predictable phrasing and exclamation marks point the same way however strictly we draw the families, but with the strictest families neither stands out from the noise once we allow for testing many features at once."]} />
 
   <!-- 7. Body 3 -->
-  <Prose paras={[`One illustration, not evidence, from an uneven-exposure contest: the identical caption "Oh? You think I'm the bad cop?" scored {{a10_badcop_high}} and {{a10_badcop_low}}, the lower copy with far fewer votes. Among {{a5_excl_pairs_n}} pairs with the same words, one with an exclamation mark, the one without it wins {{a5_excl_pairs_without_higher}} times, never clearly (post hoc).`]} />
+  <Prose paras={[`Vote noise alone can open gaps like these. In an uneven-exposure contest the identical caption "Oh? You think I'm the bad cop?" scored {{a10_badcop_high}} and {{a10_badcop_low}}, the lower copy with far fewer votes. And among {{a5_excl_pairs_n}} pairs with the same words, one with an exclamation mark, the one without it wins {{a5_excl_pairs_without_higher}} times, never by more than the noise.`]} />
 
   <!-- 8. Bad-cop twins + "!" mini-duel -->
   <div class="s07-pair-row">
     <BadCopTwins />
     <div class="tile s07-bang" id="s07-bang">
-      <p class="s07-bang__k">With or without '!' <span class="badge badge--ph">post hoc</span></p>
+      <p class="s07-bang__k">With or without '!'</p>
       <div class="js-only">
         <BangDuel client:near={{ margin: 1 }} pairs={pairs} maxGapSe={wp.summary.max_abs_gap_in_se} facts={{ n: bangFacts.a5_excl_pairs_n, withoutHigher: bangFacts.a5_excl_pairs_without_higher }} />
       </div>
@@ -144,18 +130,12 @@ const bangFacts = factPairs(['a5_excl_pairs_n', 'a5_excl_pairs_without_higher'])
     </div>
   </div>
 
-  <Caveat text="Families are machine-made: in an audit of {{a4_review_families}} of them (an LLM's first reading, accepted by a team member; bigger families were likelier to be drawn, so not a purity rate), {{a4_review_same_punchline}} shared one punchline, {{p3_review_contrastive}} reversed a claim and {{p3_review_uncertain}} were unclear. Family agreement is not the share of humour an idea causes." />
+  <Caveat text="Families are grouped by a computer. We checked {{a4_review_families}} by hand, favouring bigger families: {{a4_review_same_punchline}} shared one punchline, {{p3_review_contrastive}} reversed a claim and {{p3_review_uncertain}} were unclear." />
   <Bridge text="So if wording barely goes with the rating, can anyone, human or machine, tell the better version apart?" />
 
-  <Sources slot="sources" ids={['p3_review_strict_fragments', 'p3_review_contrastive', 'p3_review_uncertain', 'a4_fam_uniform_main_coverage', 'a3_icc_main_uniform22', 'a3_icc_main_uniform22_shuffled', 'a3_icc_main_uneven359', 'a5_n_features', 'a5_orig_r2', 'a5_ext_r2', 'a5_beta_surprisal_orig', 'a5_beta_exclamation_orig', 'a10_badcop_high', 'a10_badcop_low', 'a5_excl_pairs_n', 'a5_excl_pairs_without_higher', 'a4_review_same_punchline', 'a4_review_families']} />
 </Section>
 
 <style>
-  .s07-guess { display: grid; gap: 0.25rem; align-self: start; }
-  .s07-open { align-items: start; }
-  :global(.no-js) .s07-open { grid-template-columns: minmax(0, 1fr); }
-  .s07-guess .kicker { margin-bottom: 0.25rem; }
-  .s07-guess__q { font-size: var(--fs-lead); line-height: 1.35; font-weight: 500; color: var(--ink); margin-bottom: 1rem; }
   .s07-text { display: grid; gap: 1.25rem; }
   .s07-pair-row { display: grid; gap: var(--gap); align-items: start; }
   @media (min-width: 900px) { .s07-pair-row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }

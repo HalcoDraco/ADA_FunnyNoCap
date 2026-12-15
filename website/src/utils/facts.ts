@@ -60,20 +60,6 @@ export const factIndex = index as { id: FactId; scenes: string[] }[];
 /** Is this id renderable? (for lints and dev tooling) */
 export const isUsedFact = (id: string): id is FactId => USED.has(id);
 
-/**
- * Inline JSON for the provenance popover (Base.astro #cw-facts): {display, value, unit, post_hoc} for the
- * renderable ids only. Label, caveat, source, locator and branch are read from the s12 row #f-<id>
- * (v1 prov(); X1 §4.1). Already escaped for <script> (I3 M-7).
- */
-export function popoverFacts(): string {
-  const out: Record<string, unknown> = {};
-  for (const { id } of factIndex) {
-    const f = fact(id);
-    out[id] = { display: f.display, value: f.value, unit: f.unit, post_hoc: !!f.post_hoc };
-  }
-  return jsonForScript(out);
-}
-
 /** JSON safe to put inside <script type="application/json"> (I3 M-7: a display can never close the tag). */
 export function jsonForScript(v: unknown): string {
   return JSON.stringify(v).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');

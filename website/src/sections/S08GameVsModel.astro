@@ -8,7 +8,6 @@ import Lead from '../components/Lead.astro';
 import Prose from '../components/Prose.astro';
 import Caveat from '../components/Caveat.astro';
 import Bridge from '../components/Bridge.astro';
-import Sources from '../components/Sources.astro';
 import Figure from '../components/Figure.astro';
 import GameVsModel from '../charts/s08/GameVsModel.svelte';
 import ScoreRace from '../charts/s08/ScoreRace.svelte';
@@ -50,7 +49,7 @@ const f = factPairs(['a6_acc_stylelm_orig', 'a6_acc_stylelm_orig_ci', 'a6_pairs_
 
   <div class="s08-text">
     <Lead text="Your turn again, on the hard version. Each round shows two similar captions from one provisional joke family on the same drawing; pick the one the crowd liked more." />
-    <Prose paras={["Your opponents are a model trained on other drawings, which reads length, punctuation, how common the words are and how predictable the phrasing is, and a coin. On {{a2_uniform_pools}} drawings it had never seen ({{a6_pairs_orig}} pairs), the model was right {{a6_acc_stylelm_orig}} of the time on average (likely range {{a6_acc_stylelm_orig_ci}}), against {{a6_chance}} for the coin; models that read only the words or only the style were barely above the coin ({{a6_acc_tfidf_orig}}, {{a6_acc_style_orig}}). In these rounds the crowd's own gaps are only {{a6_game_vs_gap_range}} (post hoc), so do not be surprised if you feel like a coin."]} />
+    <Prose paras={["Your opponents are a model trained on other drawings, which reads length, punctuation, how common the words are and how predictable the phrasing is, and a coin. On {{a2_uniform_pools}} drawings it had never seen ({{a6_pairs_orig}} pairs), the model was right {{a6_acc_stylelm_orig}} of the time on average (likely range {{a6_acc_stylelm_orig_ci}}), against {{a6_chance}} for the coin; models that read only the words or only the style were barely above the coin ({{a6_acc_tfidf_orig}}, {{a6_acc_style_orig}}). In these rounds the crowd's own gaps are only {{a6_game_vs_gap_range}}, so do not be surprised if you feel like a coin."]} />
   </div>
 
   <div class="s08-arena">
@@ -60,7 +59,7 @@ const f = factPairs(['a6_acc_stylelm_orig', 'a6_acc_stylelm_orig_ci', 'a6_pairs_
     </div>
     <div class="tile s08-board">
       <Figure id="s08-board" title="Scoreboard" caption="Share of rounds won, with a likely range." main>
-        <ScoreRace client:near={{ margin: 1 }} bench={bench} total={pairs.length} showCoins context="s08"
+        <ScoreRace client:near={{ margin: 1 }} bench={bench} total={pairs.length} showCoins={false} context="s08"
           facts={{ model: f.a6_acc_stylelm_orig, ci: f.a6_acc_stylelm_orig_ci, pairs: f.a6_pairs_orig, chance: f.a6_chance }} />
       </Figure>
     </div>
@@ -82,10 +81,9 @@ const f = factPairs(['a6_acc_stylelm_orig', 'a6_acc_stylelm_orig_ci', 'a6_pairs_
     </TableView>
   </figure>
 
-  <Caveat text="With only {{a6_game_vs_pairs}} rounds nobody can be told apart from a coin; {{a10_game_pairs_unchecked}} of the pairs come from families drawn for an earlier review that recorded no verdicts, so their punchlines were never checked, and the model's per-pair answers were not saved, so you face its overall score." />
+  <Caveat text="With only {{a6_game_vs_pairs}} rounds, nobody can be told apart from a coin. You play against the model's overall score, not its answers to these exact pairs, and {{a10_game_pairs_unchecked}} of the pairs come from families nobody checked by hand." />
   <Bridge text="The words inside a caption explain little. So we turned to the world outside it: the news." />
 
-  <Sources slot="sources" ids={['a6_acc_stylelm_orig', 'a6_chance', 'a6_pairs_orig', 'a6_acc_stylelm_orig_ci', 'a6_acc_tfidf_orig', 'a6_acc_style_orig', 'a6_game_vs_gap_range', 'a6_game_vs_pairs', 'a10_game_pairs_unchecked', 'a2_uniform_pools', 'p3_pools_pred_ext', 'a6_acc_stylelm_ext', 'p3_acc_style_ext', 'p3_acc_stylelm_540', 'p3_acc_style_540', 'p3_lm_gain_orig', 'p3_lm_gain_orig_ci']} />
 </Section>
 
 <style>

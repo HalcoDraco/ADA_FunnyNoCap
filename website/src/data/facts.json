@@ -102,7 +102,7 @@
     "value": 1.093
   },
   "a10_core_recall_floor": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "caveat": "A worst case allowed by the thin sample of untagged captions, not an estimate",
     "display": "52%",
     "label": "Ch3 core lexicon: lowest recall compatible with 0 misses among the 100 sampled \"other\" captions (95%)",
@@ -397,7 +397,7 @@
     "value": 1098739
   },
   "a2_course_pools": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "381",
     "label": "Usable course caption pools",
     "locator": "analysis_scope.eda_course_caption_pools",
@@ -409,7 +409,7 @@
     "value": 381
   },
   "a2_longest_below_avg": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "371",
     "label": "Pools where the longest length group averages below the pool mean (z<0)",
     "locator": "cell 18 markdown",
@@ -421,7 +421,7 @@
     "value": 371
   },
   "a2_longest_z_uniform": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "−0.22 SD",
     "label": "Longest length group (top decile by words) mean z, approx-uniform pools",
     "locator": "cell 18 markdown",
@@ -433,7 +433,7 @@
     "value": -0.22
   },
   "a2_rho_uneven": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "0.96",
     "label": "Median within-pool exposure–rating rank correlation, 359 uneven pools",
     "locator": "cell 18 markdown",
@@ -445,7 +445,7 @@
     "value": 0.96
   },
   "a2_rho_uniform": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "0.03",
     "label": "Median within-pool exposure–rating rank correlation, 22 approx-uniform pools",
     "locator": "cell 18 markdown",
@@ -457,7 +457,7 @@
     "value": 0.03
   },
   "a2_uneven_pools": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "359",
     "label": "Predominantly uneven exposure: caption pools",
     "locator": "cell 9 output, scope table",
@@ -469,7 +469,7 @@
     "value": 359
   },
   "a2_uniform_captions": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "137,879",
     "label": "Approximately uniform exposure: captions",
     "locator": "cell 9 output, scope table",
@@ -481,7 +481,7 @@
     "value": 137879
   },
   "a2_uniform_pools": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "22",
     "label": "Approximately uniform exposure: caption pools",
     "locator": "cell 9 output, scope table",
@@ -493,7 +493,7 @@
     "value": 22
   },
   "a2_uniform_ratings": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "26.7 million",
     "label": "Approximately uniform exposure: total ratings",
     "locator": "cell 9 output, scope table",
@@ -505,7 +505,7 @@
     "value": 26690143
   },
   "a3_decile_gap_minilm_uniform22": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "caveat": "Association; t-interval across 22 pools",
     "display": "0.77 SD",
     "label": "Top minus bottom MiniLM neighbour-score decile, mean z gap, 22 uniform pools",
@@ -518,7 +518,7 @@
     "value": 0.77
   },
   "a3_decile_gap_minilm_uniform22_ci_high": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "0.88 SD",
     "label": "Upper bound approx. 95% interval of decile gap",
     "locator": "cell 27 (0-based) markdown output",
@@ -530,7 +530,7 @@
     "value": 0.88
   },
   "a3_decile_gap_minilm_uniform22_ci_low": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "0.65 SD",
     "label": "Lower bound approx. 95% interval of decile gap",
     "locator": "cell 27 (0-based) markdown output",
@@ -690,7 +690,7 @@
     "value": 0.2035979958
   },
   "a4_clip_median_rho": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "0.020",
     "label": "Median per-drawing correlation between CLIP image fit and within-drawing rating z",
     "locator": "cell 30 (0-based) markdown output",
@@ -702,7 +702,7 @@
     "value": 0.02
   },
   "a4_clip_positive_drawings": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "14 of 22",
     "label": "Drawings where image fit and rating correlate positively",
     "locator": "cell 30 markdown output \"positive in 14/22\"",
@@ -727,7 +727,7 @@
     "value": 0.096
   },
   "a4_review_families": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "caveat": "Drawn with probability proportional to size, with quotas for the two small groups; author-confirmed",
     "display": "24",
     "label": "Main-cut families drawn for semantic review (size-weighted, seed 42, no replacement)",
@@ -740,7 +740,7 @@
     "value": 24
   },
   "a4_review_same_punchline": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "19",
     "label": "Families judged to share one punchline",
     "locator": "cell 38 table, column \"Shared punchline\", summed over the three samples",
@@ -880,7 +880,7 @@
     "value": 51.18150773
   },
   "a6_acc_stylelm_ext": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "52.4%",
     "label": "Style + LM accuracy, extension pools (notebook: 52.4%)",
     "locator": "cell 47 table, row \"Predominantly uneven exposure / Style + LM\", column \"Accuracy\"",
@@ -904,7 +904,7 @@
     "value": 53.75380009
   },
   "a6_acc_stylelm_orig_ci": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "52.2% to 55.3%",
     "label": "Approximate 95% interval across the 22 drawings, Style + LM (t interval on per-drawing accuracies)",
     "locator": "cell 49 output (analysis.mean_interval)",
@@ -931,7 +931,7 @@
     "value": 50.64087989
   },
   "a6_chance": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "50%",
     "label": "Accuracy of guessing (dashed line)",
     "locator": "cell 48 markdown",
@@ -1025,7 +1025,7 @@
     "value": 22
   },
   "a7_extreme_gap_pp": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "1.39 pp",
     "label": "Extra extreme-vote share of topical captions at equal rating (20 score bins)",
     "locator": "cell 65 table, row \"Same votes, other checks / All 22 drawings\", column \"Gap (pp)\"; = reports/ch3_checks/summary.csv row check=full, outcome=polar_matched, variant=main, group=topical; column mean ×100",
@@ -1037,7 +1037,7 @@
     "value": 1.39
   },
   "a7_kind_persistent_politics_pp": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "1.77 pp",
     "label": "Gap for persistent_politics (22/22 contests)",
     "locator": "cell 65 table, row \"By kind of topic / Persistent politics\", column \"Gap (pp)\"; = reports/ch3_checks/summary.csv row check=full, outcome=polar_matched, variant=main_by_kind, group=persistent_politics; column mean ×100",
@@ -1049,7 +1049,7 @@
     "value": 1.77
   },
   "a7_lexicon_topics": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "20",
     "label": "Topics in the frozen lexicon",
     "locator": "cell 55 table: number of topic rows",
@@ -1089,7 +1089,7 @@
     "value": 15.31
   },
   "a7_no_trump_pp": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "1.01 pp",
     "label": "Gap without Trump captions (21/22 above)",
     "locator": "cell 65 table, row \"Other samples / Without Trump captions\", column \"Gap (pp)\"; = reports/ch3_checks/summary.csv row check=full, outcome=polar_matched, variant=no_trump, group=topical; column mean ×100",
@@ -1101,7 +1101,7 @@
     "value": 1.01
   },
   "a7_placebo_canon_pp": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "0.24 pp",
     "label": "Gap for evergreen names (myths, fairy tales, classics) vs plain'",
     "locator": "cell 65 table, row \"Placebo / Evergreen names (myths, fairy tales, classics)\", column \"Gap (pp)\"; = reports/ch3_checks/placebo/summary.csv row check=full, outcome=polar_matched, family=placebo, group=canon; column mean ×100",
@@ -1113,7 +1113,7 @@
     "value": 0.24
   },
   "a7_precision": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "94%",
     "label": "Lexicon precision vs blind human labels (pooled, all 20 topics)",
     "locator": "cell 57 table, row \"Frozen lexicon / All topics\", column \"Precision\"",
@@ -1164,7 +1164,7 @@
     "value": 0.0608084
   },
   "a7_recall": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "86%",
     "label": "Lexicon recall vs human labels (in-sample, optimistic)",
     "locator": "cell 57 table, row \"Frozen lexicon / All topics\", column \"Recall\"",
@@ -1175,7 +1175,7 @@
     "value": 0.86
   },
   "a7_topical_share": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "2.6%",
     "label": "Share of captions that are topical",
     "locator": "cell 59 Markdown output: \"Topical captions are 2.6%\"",
@@ -1735,7 +1735,7 @@
     "value": 1.191
   },
   "p3_acc_style_540": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "54.5%",
     "label": "Style pair accuracy on random-allocation contest 540",
     "locator": "cell 47 table, row \"Random sampling · Contest 540 / Style\", column \"Accuracy\"",
@@ -1747,7 +1747,7 @@
     "value": 54.5
   },
   "p3_acc_style_ext": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "52.1%",
     "label": "Style held-out pair accuracy, uneven-exposure pools (five grouped folds)",
     "locator": "cell 47 table, row \"Predominantly uneven exposure / Style\", column \"Accuracy\"",
@@ -1759,7 +1759,7 @@
     "value": 52.1
   },
   "p3_acc_stylelm_540": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "caveat": "One drawing and 387 pairs, already inspected during development",
     "display": "47.5%",
     "label": "Style + LM pair accuracy on random-allocation contest 540, with models trained on the 22 even contests only",
@@ -1772,7 +1772,7 @@
     "value": 47.5
   },
   "p3_captions_total": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "2.28 million",
     "label": "Captions in Chapters 1–2 (all 382 pools)",
     "locator": "analysis_scope.ch1_captions",
@@ -1784,7 +1784,7 @@
     "value": 2279945
   },
   "p3_covid_share_topical_P3": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "73%",
     "label": "COVID captions as a share of topical captions in the acute COVID period (P3)",
     "locator": "cell 84 table, row \"P3 · acute COVID\", column \"COVID share of topical (%)\"; = reports/ch3_extension/q5_time/composition_by_epoch.csv P3 covid/topical; = cell 85 Markdown cell: \"about 73% of topical captions were about COVID\"",
@@ -1820,7 +1820,7 @@
     "value": 0.12998700129987
   },
   "p3_fit_high_vs_mid": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "caveat": "Approximate 95% interval across the 22 drawings",
     "display": "−0.04 SD",
     "label": "Image fit, ten groups per drawing: the highest-fit group minus the middle two groups (mean z over 22 drawings)",
@@ -1833,7 +1833,7 @@
     "value": -0.04
   },
   "p3_fit_high_vs_mid_ci": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "−0.12 to +0.04 SD",
     "label": "Likely range of the highest-minus-middle image-fit gap",
     "locator": "cell 30 Markdown output: \"relative to the middle ([-0.12, +0.04])\"",
@@ -1848,7 +1848,7 @@
     ]
   },
   "p3_fit_mid_vs_low": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "caveat": "Approximate 95% interval across the 22 drawings",
     "display": "+0.14 SD",
     "label": "Image fit, ten groups per drawing: the middle two groups minus the lowest-fit group (mean z over 22 drawings)",
@@ -1861,7 +1861,7 @@
     "value": 0.14
   },
   "p3_fit_mid_vs_low_ci": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "+0.08 to +0.20 SD",
     "label": "Likely range of the middle-minus-lowest image-fit gap",
     "locator": "cell 30 Markdown output: \"lowest-fit group (approximate 95% interval [+0.08, +0.20]\"",
@@ -1876,7 +1876,7 @@
     ]
   },
   "p3_lm_gain_orig": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "caveat": "Tests the three language scores together, not a mechanism",
     "display": "+2.6 pp",
     "label": "Style + LM minus Style pair accuracy, mean over the 22 even contests (leave one drawing out)",
@@ -1889,7 +1889,7 @@
     "value": 2.57
   },
   "p3_lm_gain_orig_ci": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "+0.8 to +4.3 pp",
     "label": "Paired likely range of the language-score gain, 22 even contests",
     "locator": "cell 49 Markdown output: \"paired interval [+0.83, +4.31]\"",
@@ -1904,7 +1904,7 @@
     ]
   },
   "p3_pools_pred_ext": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "356",
     "label": "Uneven-exposure pools evaluated in pair prediction",
     "locator": "cell 47 table, row \"Predominantly uneven exposure / Style + LM\", column \"Pools\"",
@@ -1916,7 +1916,7 @@
     "value": 356
   },
   "p3_pools_total": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "382",
     "label": "Caption pools in Chapters 1–2: the 381 course pools plus random-allocation contest 540",
     "locator": "analysis_scope.ch1_caption_pools",
@@ -2031,7 +2031,7 @@
     "value": 1.406780758660378
   },
   "p3_review_contrastive": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "caveat": "Unequal-probability sample: not a population purity estimate",
     "display": "3",
     "label": "Audited families whose similar words reverse a claim or stance (contrastive)",
@@ -2044,7 +2044,7 @@
     "value": 3
   },
   "p3_review_strict_fragments": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "18 of 19",
     "label": "Plausible shared-punchline families that the stricter cut breaks apart",
     "locator": "cell 37 Markdown cell: \"fragments 18 of the 19 plausible\"",
@@ -2060,7 +2060,7 @@
     ]
   },
   "p3_review_uncertain": {
-    "branch": "zhihao/p3-integration@ff4cd32",
+    "branch": "website@af167f2",
     "display": "2",
     "label": "Audited families judged uncertain",
     "locator": "cell 38 table, column \"Uncertain\", summed over the three samples",

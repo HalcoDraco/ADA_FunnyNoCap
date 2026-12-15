@@ -5,7 +5,6 @@ import StoryText from '../../components/StoryText.astro';
 // Labelled as an illustration, never evidence (story.md:198).
 import CaptionQuote from '../../components/CaptionQuote.astro';
 import Fact from '../../components/Fact.astro';
-import Badge from '../../components/Badge.astro';
 import { num } from '../../utils/format';
 import fe from '../../data/families_examples.json';
 
@@ -15,7 +14,7 @@ const lo = members.find((m) => m.caption_id === '613:6362')!;
 if (!hi || !lo) throw new Error('[s07] bad-cop twins missing from families_examples.json');
 ---
 <div class="tile s07-twins">
-  <p class="s07-twins__k">Same words, twice <Badge kind="illustration" /></p>
+  <p class="s07-twins__k">Same words, twice</p>
   <ul class="s07-twins__slips">
     <li><CaptionQuote text={hi.caption} size="md" /><span class="s07-twins__r"><Fact id="a10_badcop_high" /></span><span class="s07-twins__v" data-datum>{`${num(hi.votes, 0)} votes`}</span></li>
     <li><CaptionQuote text={lo.caption} size="md" /><span class="s07-twins__r"><Fact id="a10_badcop_low" /></span><span class="s07-twins__v" data-datum>{`${num(lo.votes, 0)} votes`}</span></li>

@@ -2,8 +2,7 @@
   {
     "id": "a6_game_hook_pairs",
     "scenes": [
-      "s00",
-      "base"
+      "s00"
     ]
   },
   {
@@ -92,7 +91,6 @@
       "s04",
       "s06",
       "s08",
-      "s09",
       "s10",
       "s11",
       "s12"
@@ -402,8 +400,7 @@
     "id": "a6_game_vs_pairs",
     "scenes": [
       "s08",
-      "s11",
-      "base"
+      "s11"
     ]
   },
   {
@@ -587,15 +584,13 @@
   {
     "id": "a8_fin_contests",
     "scenes": [
-      "s10",
-      "s11"
+      "s10"
     ]
   },
   {
     "id": "a10_fin_range",
     "scenes": [
-      "s10",
-      "s11"
+      "s10"
     ]
   },
   {
@@ -649,7 +644,6 @@
   {
     "id": "a8_llm_recall",
     "scenes": [
-      "s10",
       "s11"
     ]
   },
@@ -735,12 +729,6 @@
   },
   {
     "id": "p3_review_contrastive",
-    "scenes": [
-      "s07"
-    ]
-  },
-  {
-    "id": "p3_review_strict_fragments",
     "scenes": [
       "s07"
     ]
