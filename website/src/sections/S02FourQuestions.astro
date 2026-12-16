@@ -113,19 +113,26 @@ const OPTS = [
   .s02-cards { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
   @media (min-width: 768px) { .s02-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .s02-card { position: relative; margin: 0; border: 0; min-width: 0; display: grid; gap: 1rem; align-content: start; }
-  .s02-legend { float: left; width: 100%; padding: 0 3rem 0 0; font-size: var(--fs-title); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; }
+  /* OV-53: each piece of advice keeps one colour, here and on its s11 verdict card. The cards are paper
+     index cards, light in both page themes (like the drawings). */
+  .s02-card { color-scheme: light; color: var(--ink); }
+  .s02-card[data-key="short"] { background-color: var(--wash-short); }
+  .s02-card[data-key="original"] { background-color: var(--wash-original); }
+  .s02-card[data-key="wording"] { background-color: var(--wash-wording); }
+  .s02-card[data-key="news"] { background-color: var(--wash-news); }
+  .s02-legend { float: left; width: 100%; padding: 0 3rem 0 0; font-family: var(--ff-display); font-size: var(--fs-title); line-height: 1.12; letter-spacing: -0.012em; font-weight: var(--fw-display); }
   .s02-legend + * { clear: both; }
   .s02-go { position: absolute; top: clamp(0.75rem, 2vw, 1.75rem); right: clamp(0.75rem, 2vw, 1.75rem); width: var(--target); height: var(--target);
-    display: grid; place-items: center; border-radius: 50%; color: var(--ink); border: 1px solid var(--axis); }
+    display: grid; place-items: center; border-radius: 50%; color: var(--ink); border: var(--pen) solid var(--ink-2); }
   .s02-go:hover { background: var(--surface); border-color: var(--ink-2); }
   .s02-go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .s02-q { color: var(--ink-2); font-size: var(--fs-body); }
   .s02-opts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .s02-opt { position: relative; display: inline-flex; }
   .s02-opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-  .s02-opt span { display: inline-flex; align-items: center; min-height: var(--target); padding: 0 1.1em; border-radius: 9999px;
-    border: 1px solid var(--axis); background: var(--surface); color: var(--ink); font-weight: 500; transition: background-color var(--dur-hover), color var(--dur-hover); }
-  .s02-opt:hover span { border-color: var(--ink-2); }
+  .s02-opt span { display: inline-flex; align-items: center; min-height: var(--target); padding: 0 1.1em; border-radius: var(--r-pill);
+    border: var(--pen) solid var(--ink-2); background: var(--surface); color: var(--ink); font-weight: 500; transition: background-color var(--dur-hover), color var(--dur-hover); }
+  .s02-opt:hover span { border-color: var(--ink); }
   .s02-opt input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--surface); }
   .s02-opt input:focus-visible + span { outline: var(--ring-w) solid var(--link); outline-offset: 2px; }
   .s02-said { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 1.5rem; font-size: var(--fs-small); font-weight: 600; color: var(--ink); }

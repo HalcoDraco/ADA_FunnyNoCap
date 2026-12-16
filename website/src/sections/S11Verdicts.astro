@@ -90,6 +90,12 @@ const meters: Record<string, Meter> = {
     grid-template-columns: minmax(0, 1fr);
   }
   @media (min-width: 768px) { #s11 .s11-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* OV-53: four index cards pinned to the ink board, each in the colour its advice had on s02 */
+  #s11 .s11-card { color-scheme: light; color: var(--ink); }
+  #s11 .s11-card[data-key="short"] { background-color: var(--wash-short); }
+  #s11 .s11-card[data-key="original"] { background-color: var(--wash-original); }
+  #s11 .s11-card[data-key="wording"] { background-color: var(--wash-wording); }
+  #s11 .s11-card[data-key="news"] { background-color: var(--wash-news); }
   /* D23: the key line stays one inline line; key and baseline facts share size and weight */
   #s11 .s11-key__line { font-size: var(--fs-body); line-height: 1.45; color: var(--ink); }
   #s11 .verdict__key .s11-key__line b, #s11 .verdict__key .s11-key__line strong {

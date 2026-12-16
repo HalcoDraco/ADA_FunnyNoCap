@@ -5,11 +5,13 @@
 //  3. inline classic bootstrap: no-js -> js before first paint (R5 G1) + the D15a watchdog: data-boot is
 //     "wait" until the module bootstrap sets "ok"; a failed <script> load, or no boot within 8 s (opaque-origin
 //     frame), sets "failed" and reverts to no-js, so the <details> answers show again (I3 I-2, tested)
-//  4. Inter latin preload (same specifier as the @font-face url(), so one download; D7)
+//  4. Inter latin preload (same specifier as the @font-face url(), so one download; D7), and Newsreader roman,
+//     the h1's face since the sketchbook redesign (OV-53)
 // No favicon and no <link rel=icon> (I3 M-6).
 import '../styles/global.css';
 import 'lenis/dist/lenis.css';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
+import newsreaderRoman from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
 import LocalNav from '../components/LocalNav.astro';
 
 interface Props {
@@ -52,6 +54,7 @@ const {
       })(document.documentElement);
     </script>
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={newsreaderRoman} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
