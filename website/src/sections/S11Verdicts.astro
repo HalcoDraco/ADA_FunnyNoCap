@@ -35,8 +35,8 @@ const meters: Record<string, Meter> = {
 
   <ol class="s11-board">
     <VerdictCard k="short" dir="hurts" no="Verdict 1" title="Keep it short"
-      verdict="**Long captions go with lower ratings.** The longest tenth sits below its drawing's average in {{a2_longest_below_avg}} of {{a2_course_pools}} pools, while the shortest tenth is no better than average (below it in {{a10_shortest_below_uniform}} even contests)."
-      keyLine="**{{a2_longest_below_avg}} of {{a2_course_pools}}** pools, baseline: about half if length told nothing"
+      verdict="**Long captions go with lower ratings.** The longest tenth sits below its drawing's average in {{a2_longest_below_avg}} of {{a2_course_pools}} contests, while the shortest tenth is no better than average (below it in {{a10_shortest_below_uniform}} even contests)."
+      keyLine="**{{a2_longest_below_avg}} of {{a2_course_pools}}** contests, baseline: about half if length told nothing"
       caveat="We compared different captions; trimming one was never tested." meter={meters.short} />
     <VerdictCard k="original" dir="hurts" no="Verdict 2" title="Be original"
       verdict="**Isolated captions rate lowest; a familiar idea is no handicap, and on average goes with slightly higher ratings** ({{a3_positive_minilm_uniform22}} even contests, {{p3_positive_minilm_uneven}} uneven ones). This does not mean that copying a common idea would help."
@@ -53,7 +53,7 @@ const meters: Record<string, Meter> = {
   </ol>
 
   <!-- "The votes say" lines (story.md s11, v1 VOTES_SAY), cloned into each card's match line by board.ts -->
-  <template id="s11-says-short"><StoryText text="a long caption goes with lower ratings ({{a2_longest_below_avg}} of {{a2_course_pools}} pools); the shortest are only average." /></template>
+  <template id="s11-says-short"><StoryText text="a long caption goes with lower ratings ({{a2_longest_below_avg}} of {{a2_course_pools}} contests); the shortest are only average." /></template>
   <template id="s11-says-original"><StoryText text="an idea few others had goes with lower ratings, as far as 'unlike the others' can be measured: isolated captions rate lowest." /></template>
   <template id="s11-says-wording"><StoryText text="plainer, calmer phrasing goes with slightly higher ratings, but the difference is tiny, so 'no difference' and 'higher' both count." /></template>
   <template id="s11-says-news"><StoryText text="no detectable difference in the crowd's rating. If you said 'lower': editors shortlist news captions less often; in the crowd's top tenth they are slightly rarer, but only because of COVID captions (a check we added later), so the robust reading is 'not higher', not 'lower'." /></template>

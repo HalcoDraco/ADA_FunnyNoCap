@@ -49,7 +49,7 @@
   const m855 = { x: hx((b855 + 0.5) * BW), y: Math.round(((hy(hist.cu[b855]) + hy(hist.cu[b855] + hist.ca[b855])) / 2) * 100) / 100 };
   const iA = hist.ca.reduce((b, c, i, a) => (c > a[b] ? i : b), 0);
 
-  const ROLE_LABELS = ['Even: the Reaper', 'Uneven example', 'All pools'];
+  const ROLE_LABELS = ['Even: the Reaper', 'Uneven example', 'All contests'];
   let mounted = $state(false);
   let st: 0 | 1 | 2 = $state(2);
   // dot positions (current layout); SSR state 2 starts with the 855 layout collapsed into its marker
@@ -63,7 +63,7 @@
   function svgLabel(s: number) {
     if (s === 2) return `Histogram of the exposure–rating correlation in every contest. The ${hist.nU} even contests all sit near zero; most of the ${hist.nA} uneven contests sit near one. Contest ${hist.c540} is drawn apart as a separate replication case.`;
     const src = s ? uneven : even;
-    return `${s ? `Pool ${uneven.file}, uneven exposure` : 'Contest 636, even exposure'}: ${src.sampled} captions placed by mean rating, dot area by votes. Correlation between votes and rating in this contest: ${num(src.rho, 2)}${s ? '. The most-shown captions are the best-rated ones.' : '. All captions got about the same number of votes.'}`;
+    return `${s ? `Contest ${uneven.file}, uneven exposure` : 'Contest 636, even exposure'}: ${src.sampled} captions placed by mean rating, dot area by votes. Correlation between votes and rating in this contest: ${num(src.rho, 2)}${s ? '. The most-shown captions are the best-rated ones.' : '. All captions got about the same number of votes.'}`;
   }
 
   function moveDots(to: { x: number; y: number; r: number }[], dur: number) {
@@ -155,7 +155,7 @@
           <span class="dl s04-title">Contest 636, the Reaper: even exposure</span>
           <span class="dl" style:left="{sx(1.35)}%" style:top="max(1.6rem, calc({yMaxU}% - 1.4rem))" style:transform="translateX(-50%)"><span class="s04-wide">every caption shown about equally often</span><span class="s04-narrow">all shown about equally</span></span>
         {:else if st === 1}
-          <span class="dl s04-title">Pool <span data-datum>{uneven.file}</span>: uneven exposure</span>
+          <span class="dl s04-title">Contest <span data-datum>{uneven.file}</span>: uneven exposure</span>
           <span class="dl" style:left="{PA[iBest].x}%" style:top="{PA[iBest].y}%" style:transform="translate(calc(-100% - {PA[iBest].r + 8}px), -50%)">shown most, rated high</span>
         {:else}
           <span class="dl" style:left="{ring636.x}%" style:top="{ring636.y}%" style:transform="translate(14px, -1.9rem)"><span data-datum>{hist.nU}</span> even contests</span>

@@ -205,17 +205,14 @@
         <CaptionQuote text="Yes, we all had the potato salad. Why?" size="sm" /> stands at the very top of the ladder, <CaptionQuote text="Can you at least wait till' we're finished?" size="sm" /> on the middle rung, and <CaptionQuote text="The Grim Reaper is not allowed!!!" size="sm" /> near the bottom.
       {:else}{note}{/if}
     </figcaption>
-    <details class="table-view">
-      <summary>Show the numbers as a table</summary>
-      <div class="scroll" data-lenis-prevent tabindex="0" role="region" aria-label="The drawing's ladder: table">
+    <div class="sr-only" role="region" aria-label="The drawing's ladder: table">
         <table class="data-table">
           <thead><tr><th scope="col">Caption</th><th scope="col" class="num">not funny</th><th scope="col" class="num">somewhat funny</th><th scope="col" class="num">funny</th><th scope="col" class="num">votes</th><th scope="col" class="num">z</th></tr></thead>
           <tbody>
             {#each examples as e (e.tag)}<tr><td><CaptionQuote text={e.caption} size="sm" /></td><td class="num">{num(e.nf)}</td><td class="num">{num(e.sf)}</td><td class="num">{num(e.f)}</td><td class="num">{num(e.votes)}</td><td class="num">{fz(e.z)}</td></tr>{/each}
           </tbody>
         </table>
-      </div>
-    </details>
+    </div>
   </figure>
 </div>
 

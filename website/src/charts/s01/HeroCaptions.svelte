@@ -206,9 +206,7 @@
     <figcaption class="fig__caption">
       Not one caption averages as high as 'somewhat funny'. The median caption scores <FactSpan f={facts.a2_c636_median_mean} />; the best, <FactSpan f={facts.a2_c636_best_mean} />.
     </figcaption>
-    <details class="table-view">
-      <summary>Show the numbers as a table</summary>
-      <div class="scroll" data-lenis-prevent tabindex="0" role="region" aria-label="How the captions rated: table">
+    <div class="sr-only" role="region" aria-label="How the captions rated: table">
         <table class="data-table">
           <thead><tr><th scope="col">Average rating (bin)</th><th scope="col" class="num">Captions</th></tr></thead>
           <tbody>
@@ -219,8 +217,7 @@
             <tr><th scope="row">best</th><td class="num">{num(best.mean, 2)}</td></tr>
           </tfoot>
         </table>
-      </div>
-    </details>
+    </div>
   </figure>
 </div>
 

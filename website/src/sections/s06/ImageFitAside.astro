@@ -20,7 +20,7 @@ const ex = [...fx.extras.drawing_635_image_fit_examples].sort((a, b) => b.image_
   <div class="s06-fit__text">
     <h3 id="s06-fit-h" class="s06-fit__h">And fitting the picture?</h3>
     <p><StoryText text="Fitting the picture closely barely goes with rating: typical correlation {{a4_clip_median_rho}}, positive in only {{a4_clip_positive_drawings}} drawings." /></p>
-    <p><StoryText text="Image fit measures how closely a caption matches the scene, not how funny it is. Here are three captions for one drawing, from a close fit to a loose one." /></p>
+    <p><StoryText text="Image fit measures how closely a caption matches the scene, not how funny it is. Here are three captions for one drawing, picked by image fit alone before we looked at their ratings, from a close fit to a loose one." /></p>
     <ol class="s06-fit__list" aria-label="Three captions for this drawing, from closest to loosest image fit">
       {ex.map((c) => (
         <li>
@@ -29,6 +29,7 @@ const ex = [...fx.extras.drawing_635_image_fit_examples].sort((a, b) => b.image_
         </li>
       ))}
     </ol>
+    <p><StoryText text="Three captions cannot show a trend. Here the closest fit happens to rate lowest, but across the {{a2_uniform_pools}} even contests the closest-fitting captions rate about the same as the middle ones (below)." /></p>
     <figure class="s06-fit__fig" aria-labelledby="s06-fit-cap">
       <p class="s06-fit__figtitle">Image fit in ten groups per drawing</p>
       <IntervalChart rows={fitRows} domain={[-0.2, 0.3]} ticks={[-0.1, 0, 0.1, 0.2]} tick={(t) => (t === 0 ? '0' : num(t, 1, { sign: true }))} refs={[{ at: 0, strong: true }]}

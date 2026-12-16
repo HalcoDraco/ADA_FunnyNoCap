@@ -9,6 +9,6 @@ export const CHAPTERS = [
 ] as const;
 /** v1 base.html scene labels, verbatim: the menu's second level and the popover's "Used in" names. */
 export const SCENE_LABELS: Record<string, string> = {
-  s00: 'Duel', s01: 'The Reaper', s02: 'Four tips', s03: 'How it works', s04: 'Trust', s05: 'Short', s06: 'Original',
+  s00: 'Duel', s01: 'The Reaper', s02: 'Four tips', s03: 'How it works', s04: 'Fair comparison', s05: 'Short', s06: 'Original',
   s07: 'Wording', s08: 'Rematch', s09: 'News', s10: 'Beyond', s11: 'Verdicts', s12: 'Sources',
 };

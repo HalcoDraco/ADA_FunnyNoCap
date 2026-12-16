@@ -56,10 +56,10 @@
   ],
   "notebook_sha256": "310311092f6bd9c385c7d011d85cb0ef1cf94286c1a17cf07fa8a6f58b7ebafb",
   "p3_update": {
-    "facts_read": 42,
+    "facts_read": 49,
     "generator": "scripts/p3_update.py (reads the merged results.ipynb and reports/; no recomputation)",
     "inputs_sha256": {
-      "README.md": "4340d86ef1f694884bf4683158c211565f58c13b71f51a4a99d49331de369d71",
+      "README.md": "dcc628d53fa7e04631a34b4090e53e9e78b98cf030077ac4d1213bc2ab9059dd",
       "data/lexicon/world_topics_ext_v1.json": "4b66a61e4d70d99c865f52a4a17f42de9ffdf1c338cefba5018f9517c4282db9",
       "data/raw/nextml/summaries/636_lil-KLUCB.csv": "213ab9dbf13237c545a6c83a893db009d8312710056b9594d491c89e40e449e6",
       "reports/ch12_replication.json": "fba01ef03ea79da74d65fd074b43809366a0934f98490a6b036bbe00cd86642a",
@@ -101,14 +101,14 @@
       "website/src/data/rho_by_pool.json": "d032ea528b0d464b88c5d88b58f890aa51bc5d5db87aad1965550f9233b2b86d",
       "website/src/data/wording_pairs.json": "718c27b6c0906aabca6465a1e00bf61a8dc20a1b5e2e0ac7e7704e6f733276a9"
     },
-    "story_p3_sha256": "cbd5b4ff3ed8766cbc60d7f6ce3af4ea5c8592354299140a96d1ddcd467ac48b"
+    "story_p3_sha256": "90db88cdc3bec8d61459106ad476dbd2c431cb9849ab9106f7d0be7303cf9635"
   },
   "rows": {
     "drawings": 24,
     "ext_timeline.contests": 378,
-    "facts": 163,
+    "facts": 170,
     "length_by_pool.pools": 382,
-    "renderable_facts": 131,
+    "renderable_facts": 136,
     "rho_by_pool.pools": 382,
     "similarity_636.allowlisted": 60,
     "similarity_636.points": 600

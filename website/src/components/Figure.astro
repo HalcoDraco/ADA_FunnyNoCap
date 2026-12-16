@@ -1,11 +1,13 @@
 ---
 // AGENTS §9 figure anatomy: title (what it shows) · controls row · plot · one-line caption · table view.
+// Tables (Nathan, 16 Dec): no visible "Show the numbers as a table" toggle; every table stays in the page for
+// screen readers only (tableMode 'sr', the default), which keeps the §9 / §10 text alternative.
 // Title/caption: v1's own panel text where it exists; any NEW string goes to COPY_ADDITIONS (D2), no numbers.
 // Slots: badges, controls (one row ABOVE the plot, class js-only if the controls need JS), default (plot or island),
 //        caption (if it needs facts), table (<table class="data-table"> with EVERY state of every toggle).
 // main: the scene's main figure (D22): full wide measure, plot area >= 55svh on desktop (use --plot-h: var(--plot-h-main)).
 interface Props { id: string; title?: string; caption?: string; tableLabel?: string; tableMode?: 'details' | 'sr' | 'none'; class?: string; main?: boolean }
-const { id, title, caption, tableLabel = 'Show the numbers as a table', tableMode = 'details', class: cls, main = false } = Astro.props;
+const { id, title, caption, tableLabel = 'Show the numbers as a table', tableMode = 'sr', class: cls, main = false } = Astro.props;
 const hasCap = Astro.slots.has('caption') || caption;
 ---
 <figure id={id} class:list={['fig', { 'fig--main': main }, cls]} aria-labelledby={title ? `${id}-t` : undefined}>

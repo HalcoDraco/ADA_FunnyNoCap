@@ -55,7 +55,7 @@
   const gv = $derived(guess != null ? guess : !revealed ? draft : null); // the "you" mark
   const p = $derived(pools[sel]);
   const valuetext = $derived(
-    `${p[1] ? 'Contest' : 'Pool'} ${contest(p[0])}, ${p[1] ? 'even' : 'uneven'} exposure${p[0] === 636 ? ' (the Reaper)' : ''}: longest tenth ${num(p[2], 2, { sign: true })} SD, shortest tenth ${num(p[3], 2, { sign: true })} SD, ${num(p[4])} captions.`,
+    `Contest ${contest(p[0])}, ${p[1] ? 'even' : 'uneven'} exposure${p[0] === 636 ? ' (the Reaper)' : ''}: longest tenth ${num(p[2], 2, { sign: true })} SD, shortest tenth ${num(p[3], 2, { sign: true })} SD, ${num(p[4])} captions.`,
   );
 
   onMount(() => {
@@ -74,7 +74,7 @@
   });
 
   function msgFor(fl: Field) {
-    return `${fl === 'longest_z' ? 'Longest' : 'Shortest'} tenth: below its pool’s average in ${TOT[fl]} of ${N} pools.` +
+    return `${fl === 'longest_z' ? 'Longest' : 'Shortest'} tenth: below its contest’s average in ${TOT[fl]} of ${N} contests.` +
       (guess != null && fl === 'longest_z' ? ` Your guess was ${guess}.` : '');
   }
 
@@ -167,7 +167,7 @@
 
   function showPool(i: number, say: boolean) {
     sel = Math.max(0, Math.min(N - 1, i));
-    if (say) announce(live, revealed ? valuetext : `${pools[sel][1] ? 'Contest' : 'Pool'} ${contest(pools[sel][0])}.`);
+    if (say) announce(live, revealed ? valuetext : `Contest ${contest(pools[sel][0])}.`);
   }
   function nearest(e: PointerEvent | MouseEvent) {
     const b = area.getBoundingClientRect(), px = e.clientX - b.left, py = e.clientY - b.top;
@@ -203,7 +203,7 @@
     {@render children?.()}
     <div class="s05-guess__row">
       <input type="range" id="s05-range" class="s05-range" min="0" max={N} step="1" bind:value={draft}
-        disabled={!mounted || revealed} data-datum aria-valuetext="{draft} of {N} pools{guess != null ? ' (your guess)' : ''}" />
+        disabled={!mounted || revealed} data-datum aria-valuetext="{draft} of {N} contests{guess != null ? ' (your guess)' : ''}" />
       <output class="s05-out" for="s05-range" aria-hidden="true"><span data-datum>{!mounted ? '?' : guess != null ? guess : revealed ? '–' : draft}</span></output>
     </div>
     <div class="s05-guess__btns">
@@ -220,7 +220,7 @@
   <div class="s05-top">
     <p class="s05-counter" aria-hidden="true">
       <b class="s05-big">{#if !revealed}?{:else if dropping}<span data-datum>{landed}</span>{:else if field === 'longest_z'}<FactSpan f={f.a2_longest_below_avg} />{:else}<span data-datum>{TOT.shortest_z}</span>{/if}<small>of <span data-datum>{N}</span></small></b>
-      <span class="s05-counter__txt">{field === 'longest_z' ? 'pools where the longest tenth' : 'pools where the shortest tenth'} scores below its pool’s average</span>
+      <span class="s05-counter__txt">{field === 'longest_z' ? 'contests where the longest tenth' : 'contests where the shortest tenth'} scores below its contest’s average</span>
     </p>
     <div class="seg js-only" role="group" aria-label="Which length group">
       <button type="button" class="pill" aria-pressed={field === 'longest_z'} onclick={() => setField('longest_z')}>Longest tenth</button>
@@ -246,10 +246,10 @@
 
   <!-- the strip -->
   <div class="s05-strip" bind:this={stripEl}>
-    <p class="ax-y s05-ytitle" aria-hidden="true">{field === 'longest_z' ? 'Longest' : 'Shortest'} tenth of captions against its pool’s average <small>(SD; below the line = rated lower)</small></p>
+    <p class="ax-y s05-ytitle" aria-hidden="true">{field === 'longest_z' ? 'Longest' : 'Shortest'} tenth of captions against its contest’s average <small>(SD; below the line = rated lower)</small></p>
     <ul class="legend-row s05-legend" aria-hidden="true">
       <li><svg width="10" height="10"><circle class="s05-dot is-u" cx="5" cy="5" r="4" /></svg>even-exposure contest</li>
-      <li><svg width="10" height="10"><circle class="s05-dot is-a" cx="5" cy="5" r="3.5" /></svg>uneven-exposure pool</li>
+      <li><svg width="10" height="10"><circle class="s05-dot is-a" cx="5" cy="5" r="3.5" /></svg>uneven-exposure contest</li>
     </ul>
     <div class="plot s05-plot" style:--y-gutter="var(--s05-gutter)">
       <div class="plot__y" aria-hidden="true">
@@ -259,7 +259,7 @@
       </div>
       <div class="plot__area s05-area" bind:this={area}
         role={mounted ? 'slider' : undefined} tabindex={mounted ? 0 : undefined}
-        aria-label={mounted ? 'Browse the pools one by one with the arrow keys' : undefined}
+        aria-label={mounted ? 'Browse the contests one by one with the arrow keys' : undefined}
         aria-valuemin={mounted ? 1 : undefined} aria-valuemax={mounted ? N : undefined} aria-valuenow={mounted ? sel + 1 : undefined}
         aria-valuetext={mounted ? valuetext : undefined}
         onkeydown={key}
@@ -286,7 +286,7 @@
         </div>
       </div>
     </div>
-    <p class="ax-x s05-axisnote" aria-hidden="true">Pools, one dot each, in contest order →</p>
+    <p class="ax-x s05-axisnote" aria-hidden="true">Contests, one dot each, in contest order →</p>
   </div>
 
   <!-- readout -->
@@ -296,13 +296,13 @@
       <div class="paper s05-thumb"><img src={t.src} srcset={t.srcset} sizes="96px" width={t.width} height={t.height} alt={t.alt} loading="lazy" decoding="async" /></div>
     {/if}
     <div class="s05-readout__txt">
-      <p><b>{p[1] ? 'Contest' : 'Pool'} <span data-datum>{contest(p[0])}</span>{p[0] === 636 ? ', the Reaper' : ''}</b>, {p[1] ? 'even exposure' : 'uneven exposure'}, <span data-datum>{num(p[4])}</span> captions</p>
+      <p><b>Contest <span data-datum>{contest(p[0])}</span>{p[0] === 636 ? ', the Reaper' : ''}</b>, {p[1] ? 'even exposure' : 'uneven exposure'}, <span data-datum>{num(p[4])}</span> captions</p>
       {#if revealed}
         <p>Longest tenth: <span data-datum>{num(p[2], 2, { sign: true })}</span> SD. Shortest tenth: <span data-datum>{num(p[3], 2, { sign: true })}</span> SD.</p>
       {:else}
         <p>Lock in a guess (or skip) to drop the dots.</p>
       {/if}
-      <p class="s05-key">Hover, tap or use the arrow keys on the strip to visit any pool. Contest <span data-datum>{excluded}</span> is not counted (random allocation, a separate replication case). Coin flip: if length told nothing, about half of the pools would fall below average.</p>
+      <p class="s05-key">Hover, tap or use the arrow keys on the strip to visit any contest. Contest <span data-datum>{excluded}</span> is not counted (random allocation, a separate replication case). Coin flip: if length told nothing, about half of the contests would fall below average.</p>
     </div>
   </div>
   <p class="sr-only" aria-live="polite" aria-atomic="true" bind:this={live}></p>

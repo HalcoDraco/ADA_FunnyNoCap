@@ -145,6 +145,7 @@
   {
     "id": "a2_course_pools",
     "scenes": [
+      "s04",
       "s05",
       "s11",
       "s12"
@@ -835,6 +836,36 @@
     "id": "p3_q3_politics",
     "scenes": [
       "s10"
+    ]
+  },
+  {
+    "id": "p3_median_rating_all",
+    "scenes": [
+      "s04"
+    ]
+  },
+  {
+    "id": "p3_median_votes_all",
+    "scenes": [
+      "s04"
+    ]
+  },
+  {
+    "id": "p3_median_votes_uniform",
+    "scenes": [
+      "s04"
+    ]
+  },
+  {
+    "id": "p3_median_words_all",
+    "scenes": [
+      "s04"
+    ]
+  },
+  {
+    "id": "p3_longest_z_uneven",
+    "scenes": [
+      "s05"
     ]
   }
 ]

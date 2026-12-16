@@ -70,8 +70,8 @@ Chapter 3 first examines the 22 core cartoons (`137,879` captions) in depth, and
 
 | Member | Contribution |
 |---|---|
-| **Pablo** | Initial data curation, sampling-era analysis, Chapter 1 EDA and pilots; second blind annotator for Chapter 3 validation; data story |
-| **Nathan** | Dataset introduction, initial Chapter 2 features, models and experiments; data story |
+| **Pablo** | Initial data curation, sampling-era analysis, Chapter 1 EDA and pilots; second blind annotator for Chapter 3 validation; data story: designed the website, integrated the P3 results into the story, audited every claim and number against the notebook |
+| **Nathan** | Dataset introduction; initial Chapter 2 wording features, pair-prediction models and experiments; data story: designed the website, integrated the P3 results into the story, audited every claim and number against the notebook |
 | **Roger Baiges** | Led data auditing and expansion of Chapters 1–2 to all 382 pools; built the feature pipeline, validated FP16 storage and published the Hugging Face release; added the 24-family semantic audit, repeated-text checks, and notebook/figure refinements |
 | **Zhiqian** | Chapter 3 Wikipedia sources, core and 2016–2024 time-windowed topic lexicons, polarization/placebo/attention checks, extension to 378 contests, and initial web prototype |
 | **Zhihao** | First blind annotator for Chapter 3 lexicon validation; P3 branch integration, cross-chapter consistency review, notebook explanations, and documentation alignment |

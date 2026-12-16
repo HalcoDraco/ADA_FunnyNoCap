@@ -1903,6 +1903,91 @@
       4.31
     ]
   },
+  "p3_longest_z_uneven": {
+    "branch": "website@af167f2",
+    "caveat": "Adaptive exposure: a separate replication, never pooled with the even contests",
+    "display": "−0.20 SD",
+    "label": "Longest tenth of captions: mean z against its pool, 359 uneven pools",
+    "locator": "cell 18 Markdown cell: \"−0.20 in the predominantly uneven-exposure group\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 18 Markdown cell: \"−0.20 in the predominantly uneven-exposure group\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "SD",
+    "value": -0.2
+  },
+  "p3_median_rating_all": {
+    "branch": "website@af167f2",
+    "display": "1.20",
+    "label": "Median mean rating per caption (1–3 scale), all 381 course pools",
+    "locator": "cell 16 Markdown cell: \"from 1.26 to 1.20 on the 1–3\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 16 Markdown cell: \"from 1.26 to 1.20 on the 1–3\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "rating",
+    "value": 1.2
+  },
+  "p3_median_rating_uniform": {
+    "branch": "website@af167f2",
+    "display": "1.26",
+    "label": "Median mean rating per caption (1–3 scale), 22 even contests",
+    "locator": "cell 16 Markdown cell: \"from 1.26 to 1.20 on the 1–3\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 16 Markdown cell: \"from 1.26 to 1.20 on the 1–3\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "rating",
+    "value": 1.26
+  },
+  "p3_median_votes_all": {
+    "branch": "website@af167f2",
+    "display": "83",
+    "label": "Median ratings per caption, all 381 course pools",
+    "locator": "cell 16 Markdown cell: \"from 171 ratings per caption in P2 to 83\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 16 Markdown cell: \"from 171 ratings per caption in P2 to 83\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "ratings",
+    "value": 83.0
+  },
+  "p3_median_votes_uniform": {
+    "branch": "website@af167f2",
+    "display": "171",
+    "label": "Median ratings per caption, 22 even contests",
+    "locator": "cell 16 Markdown cell: \"from 171 ratings per caption in P2 to 83\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 16 Markdown cell: \"from 171 ratings per caption in P2 to 83\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "ratings",
+    "value": 171.0
+  },
+  "p3_median_words_all": {
+    "branch": "website@af167f2",
+    "display": "9",
+    "label": "Median words per caption, all 381 course pools",
+    "locator": "cell 16 Markdown cell: \"from 10 to 9 words\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 16 Markdown cell: \"from 10 to 9 words\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "words",
+    "value": 9.0
+  },
+  "p3_median_words_uniform": {
+    "branch": "website@af167f2",
+    "display": "10",
+    "label": "Median words per caption, 22 even contests",
+    "locator": "cell 16 Markdown cell: \"from 10 to 9 words\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 16 Markdown cell: \"from 10 to 9 words\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "words",
+    "value": 10.0
+  },
   "p3_pools_pred_ext": {
     "branch": "website@af167f2",
     "display": "356",

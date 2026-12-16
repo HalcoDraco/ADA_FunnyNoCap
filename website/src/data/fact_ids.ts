@@ -132,6 +132,11 @@ export const USED_FACT_IDS = [
   'p3_q3_news',
   'p3_q3_no_trump',
   'p3_q3_politics',
+  'p3_median_rating_all',
+  'p3_median_votes_all',
+  'p3_median_votes_uniform',
+  'p3_median_words_all',
+  'p3_longest_z_uneven',
 ] as const;
 
 export type FactId = (typeof USED_FACT_IDS)[number];

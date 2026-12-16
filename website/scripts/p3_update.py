@@ -409,6 +409,26 @@ new('p3_rho_tfidf_uniform', neigh_checked(UNI, 'TF-IDF', 'rho', 'Raw ρ'), fmt_n
 new('p3_rho_tfidf_uneven', neigh_checked(UNEVEN, 'TF-IDF', 'rho', 'Raw ρ'), fmt_num(2),
     'Median per-pool correlation of the TF-IDF (shared words) neighbour score with rating, 359 uneven pools', 'rho')
 
+# Meet the data (s04, s05): medians of all course captions and the length curve, read from the Chapter 0 text.
+# ch0_export.py recomputes the same values from the feature bundle and fails if they differ.
+MEDIANS = 'The medians move from'
+LONGEST = 'The longest captions still rate lower'
+new('p3_median_words_uniform', nb_md(MEDIANS, r'from ' + NUM + r' to ' + NUM + r' words', (1,), cell_md=True), fmt_int,
+    'Median words per caption, 22 even contests', 'words')
+new('p3_median_words_all', nb_md(MEDIANS, r'from ' + NUM + r' to ' + NUM + r' words', (2,), cell_md=True), fmt_int,
+    'Median words per caption, all 381 course pools', 'words')
+new('p3_median_rating_uniform', nb_md(MEDIANS, r'from ' + NUM + r' to ' + NUM + r' on the 1–3', (1,), cell_md=True), fmt_num(2),
+    'Median mean rating per caption (1–3 scale), 22 even contests', 'rating')
+new('p3_median_rating_all', nb_md(MEDIANS, r'from ' + NUM + r' to ' + NUM + r' on the 1–3', (2,), cell_md=True), fmt_num(2),
+    'Median mean rating per caption (1–3 scale), all 381 course pools', 'rating')
+new('p3_median_votes_uniform', nb_md(MEDIANS, r'from ' + NUM + r' ratings per caption in P2 to ' + NUM, (1,), cell_md=True), fmt_int,
+    'Median ratings per caption, 22 even contests', 'ratings')
+new('p3_median_votes_all', nb_md(MEDIANS, r'from ' + NUM + r' ratings per caption in P2 to ' + NUM, (2,), cell_md=True), fmt_int,
+    'Median ratings per caption, all 381 course pools', 'ratings')
+new('p3_longest_z_uneven', nb_md(LONGEST, NUM + r' in the predominantly uneven-exposure group', cell_md=True), fmt_num(2, ' SD', True),
+    'Longest tenth of captions: mean z against its pool, 359 uneven pools', 'SD',
+    caveat='Adaptive exposure: a separate replication, never pooled with the even contests')
+
 # Image fit in ten groups per drawing (s06)
 FIT_CAVEAT = 'Approximate 95% interval across the 22 drawings'
 new('p3_fit_mid_vs_low', nb_md(FIT, r'middle groups rate \*\*' + NUM + r' SDs\*\*'), fmt_num(2, ' SD', True),

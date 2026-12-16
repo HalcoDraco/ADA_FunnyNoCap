@@ -1,8 +1,7 @@
 ---
-// Stand-alone table view (outside a Figure). Same markup as Figure's table slot (R5 G8).
+// Stand-alone table (outside a Figure). Nathan, 16 Dec: no visible toggle; the table stays in the page for screen
+// readers only, which keeps the text alternative AGENTS §9 / §10 require. `label` is kept for the call sites.
 interface Props { label?: string; region: string }
-const { label = 'Show the numbers as a table', region } = Astro.props;
+const { region } = Astro.props;
 ---
-<details class="table-view"><summary>{label}</summary>
-  <div class="scroll" data-lenis-prevent tabindex="0" role="region" aria-label={region}><slot /></div>
-</details>
+<div class="sr-only" role="region" aria-label={region}><slot /></div>

@@ -14,6 +14,8 @@ import { fact, factPairs } from '../utils/facts';
 import { cartoonProps, drawing } from '../utils/cartoons';
 import drawings from '../data/drawings.json';
 import { num } from '../utils/format';
+import RankCurves from '../charts/RankCurves.svelte';
+import ch0 from '../data/ch0_overview.json';
 
 type P = { image_id: number; cohort: string; in_381_count: boolean; longest_z: number; shortest_z: number; n_captions: number };
 const lbp = readExport<{ pools: P[]; summary: any }>('length_by_pool');
@@ -47,6 +49,10 @@ const props = pools.map((p) => [p.image_id, p.cohort === 'approx_uniform' ? 1 : 
 
 // table (v1 buildTable): both toggle states in one table
 const sm = lbp.summary;
+// results.ipynb cell 17 (ch0_overview.json, written by scripts/ch0_export.py and cross-checked there)
+const NAME = { uniform: 'even contests', uneven: 'uneven contests' } as const;
+const lengthCurve = (['uniform', 'uneven'] as const).map((key) => ({ key, name: NAME[key], ...ch0.curves.length[key] }));
+
 const rows = (['approx_uniform', 'uneven'] as const).map((k) => {
   const ps = pools.filter((p) => p.cohort === k);
   return { name: k === 'approx_uniform' ? 'Even exposure' : 'Uneven exposure', pools: sm.by_cohort[k].pools, lb: sm.by_cohort[k].longest_below_zero, mz: num(sm.by_cohort[k].mean_longest_z, 2), sb: below('shortest_z', ps) };
@@ -55,23 +61,36 @@ const rows = (['approx_uniform', 'uneven'] as const).map((k) => {
 
 <Section id="s05" chapter="idea" opener kicker="Advice one: keep it short">
   <Fragment slot="head">
-    <SplitHeadline id="s05-title" text="Long captions rate lower: || the longest tenth sits below its drawing's average in {{a2_longest_below_avg}} of {{a2_course_pools}} pools." rest="full" />
+    <SplitHeadline id="s05-title" text="Long captions rate lower: || the longest tenth sits below its drawing's average in {{a2_longest_below_avg}} of {{a2_course_pools}} contests." rest="full" />
   </Fragment>
 
   <Figure id="s05-fig" main>
     <LengthStrip client:near={{ margin: 1 }} pools={props} thumbs={thumbs} excluded={excluded[0].image_id} f={factPairs(['a2_longest_below_avg', 'a2_course_pools'])}>
-      <label class="s05-q" for="s05-range"><StoryText text="Guess first: in how many of the {{a2_course_pools}} pools do the longest captions score below average? Drag the slider." /></label>
+      <label class="s05-q" for="s05-range"><StoryText text="Guess first: in how many of the {{a2_course_pools}} contests do the longest captions score below average? Drag the slider." /></label>
     </LengthStrip>
     <table slot="table" class="data-table">
-      <caption>Pools where the longest and the shortest tenth of captions score below the pool average (per-pool values recomputed from the raw vote files; they reproduce <span data-datum>{sm.longest_below_zero}</span> of <span data-datum>{sm.pools_in_count}</span>)</caption>
-      <thead><tr><th scope="col">Group</th><th scope="col" class="num">Pools</th><th scope="col" class="num">Longest tenth below average</th><th scope="col" class="num">Mean z of longest tenth</th><th scope="col" class="num">Shortest tenth below average</th></tr></thead>
+      <caption>Contests where the longest and the shortest tenth of captions score below the contest average (per-contest values recomputed from the raw vote files; they reproduce <span data-datum>{sm.longest_below_zero}</span> of <span data-datum>{sm.pools_in_count}</span>)</caption>
+      <thead><tr><th scope="col">Group</th><th scope="col" class="num">Contests</th><th scope="col" class="num">Longest tenth below average</th><th scope="col" class="num">Mean z of longest tenth</th><th scope="col" class="num">Shortest tenth below average</th></tr></thead>
       <tbody>
         {rows.map((r) => <tr><th scope="row">{r.name}</th><td class="num"><span data-datum>{r.pools}</span></td><td class="num"><span data-datum>{r.lb}</span></td><td class="num"><span data-datum>{r.mz}</span></td><td class="num"><span data-datum>{r.sb}</span></td></tr>)}
       </tbody>
     </table>
   </Figure>
 
-  <Prose paras={["On the Reaper drawing, the longest tenth of captions scores {{a2_c636_longest_z}} relative to the drawing's average. Zoom out, and the same happens almost everywhere: the longest tenth falls below its pool's average in {{a2_longest_below_avg}} of {{a2_course_pools}} pools, including {{a10_longest_below_uniform}} even contests and {{a10_longest_below_uneven}} uneven ones. In the even contests the longest group averages {{a2_longest_z_uniform}}. The shortest captions, though, are only about average: rambling tends to go with doing worse, but brevity alone is no guarantee. And because we compared different captions, this does not show that trimming your own would help."]} />
+  <Prose paras={["Rank every contest's captions from shortest to longest and the shape is clear: close to average for most lengths, then a drop at the long end, in the uneven contests ({{p3_longest_z_uneven}} for the longest tenth) as in the even contests."]} />
+
+  <Figure id="s05-curve" title="Rating by caption length, within each contest" caption="Line: mean over contests; band: the middle half of contests. Even contests in teal, uneven contests in grey, never mixed together.">
+    <p class="ax-y" aria-hidden="true" data-nolint>Rating against the contest's average <small>(SD; 0 = average)</small></p>
+    <RankCurves series={lengthCurve} yDomain={[-0.5, 0.25]} label={`Mean rating by length group within each contest. The longest tenth: ${num(lengthCurve[0].mean[9], 2, { sign: true })} SD in the even contests and ${num(lengthCurve[1].mean[9], 2, { sign: true })} SD in the uneven contests; the other groups stay close to average. A table follows.`} />
+    <p class="ax-x" aria-hidden="true">Length group <small>(within each contest, from the shortest to the longest captions)</small></p>
+    <table slot="table" class="data-table">
+      <caption>Mean rating (SD against the contest's average) by length group, with the middle half of contests</caption>
+      <thead><tr><th scope="col">Group</th>{lengthCurve.map((c) => <th scope="col" class="num"><span data-datum>{c.pools}</span> {c.name}</th>)}</tr></thead>
+      <tbody>{lengthCurve[0].mean.map((_, i) => <tr><th scope="row"><span data-datum>{i + 1}</span>{i === 0 ? ' (shortest)' : i === 9 ? ' (longest)' : ''}</th>{lengthCurve.map((c) => <td class="num"><span data-datum>{num(c.mean[i], 2, { sign: true })}</span> (<span data-datum>{num(c.q25[i], 2, { sign: true })}</span> to <span data-datum>{num(c.q75[i], 2, { sign: true })}</span>)</td>)}</tr>)}</tbody>
+    </table>
+  </Figure>
+
+  <Prose paras={["On the Reaper drawing, the longest tenth of captions scores {{a2_c636_longest_z}} relative to the drawing's average. Zoom out, and the same happens almost everywhere: the longest tenth falls below its contest's average in {{a2_longest_below_avg}} of {{a2_course_pools}} contests, including {{a10_longest_below_uniform}} even contests and {{a10_longest_below_uneven}} uneven ones. In the even contests the longest group averages {{a2_longest_z_uniform}}. The shortest captions, though, are only about average: rambling tends to go with doing worse, but brevity alone is no guarantee. And because we compared different captions, this does not show that trimming your own would help."]} />
   <Bridge text="Length goes with rating at the long end. Next we looked at the idea itself: does it pay to stand out?" />
 </Section>
 
