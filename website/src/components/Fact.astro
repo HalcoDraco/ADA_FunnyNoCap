@@ -2,7 +2,11 @@
 // Inline fact: the display string verbatim. Plain text for the reader; data-fact keeps the digit lint and the
 // build-time fact check (every number still comes from facts.json, see scripts/p3_update.py).
 import { fact, type FactId } from '../utils/facts';
-interface Props { id: FactId }
+interface Props { id: FactId; long?: boolean }
 const f = fact(Astro.props.id);
+// First appearance of an abbreviated unit ({{id|long}}): spell it out, keep the short form in brackets.
+const LONG: [RegExp, string][] = [[/ pp$/, ' percentage points (pp)'], [/ SD$/, ' standard deviations (SD)']];
+const shown = Astro.props.long ? LONG.reduce((d, [re, to]) => d.replace(re, to), f.display) : f.display;
+if (Astro.props.long && shown === f.display) throw new Error(`[Fact] ${Astro.props.id}: |long given, but "${f.display}" has no unit to spell out`);
 ---
-<span class="fact" data-fact={Astro.props.id}>{f.display}</span>
+<span class="fact" data-fact={Astro.props.id}>{shown}</span>

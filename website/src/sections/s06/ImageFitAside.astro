@@ -6,21 +6,24 @@ import CartoonCard from '../../components/CartoonCard.astro';
 import CaptionQuote from '../../components/CaptionQuote.astro';
 import StoryText from '../../components/StoryText.astro';
 import fx from '../../data/families_examples.json';
-import IntervalChart from '../../components/IntervalChart.astro';
+import RankCurves from '../../charts/RankCurves.svelte';
+import ch1 from '../../data/ch1_overview.json';
 import TableView from '../../components/TableView.astro';
 import fit from '../../data/p3_image_fit.json';
 import { display } from '../../utils/facts';
 import { num } from '../../utils/format';
-const FIT_LABEL = { mid_vs_low: 'Middle groups against the lowest-fit group', high_vs_mid: 'Highest-fit group against the middle groups' } as const;
-const fitRows = fit.rows.map((r) => ({ label: FIT_LABEL[r.key as keyof typeof FIT_LABEL], mean: r.mean_sd, low: r.low_sd, high: r.high_sd, value: display(r.fact as 'p3_fit_mid_vs_low'), accent: r.key === 'mid_vs_low' }));
+// Ten image-fit groups (ch1_export.py = notebook cell 30's deciles): mean over the 22 drawings, band = approximate 95% interval.
+const g = ch1.image_fit;
+const fitCurve = [{ key: 'uniform' as const, name: 'even contests', pools: fit.drawings, mean: g.map((r) => r.mean), q25: g.map((r) => r.low), q75: g.map((r) => r.high) }];
 const ex = [...fx.extras.drawing_635_image_fit_examples].sort((a, b) => b.image_fit - a.image_fit);
 ---
 <aside class="s06-fit" aria-labelledby="s06-fit-h">
   <CartoonCard id={635} size="lg" class="s06-fit__card" />
   <div class="s06-fit__text">
-    <h3 id="s06-fit-h" class="s06-fit__h">And fitting the picture?</h3>
-    <p><StoryText text="Fitting the picture closely barely goes with rating: typical correlation {{a4_clip_median_rho}}, positive in only {{a4_clip_positive_drawings}} drawings." /></p>
-    <p><StoryText text="Image fit measures how closely a caption matches the scene, not how funny it is. Here are three captions for one drawing, picked by image fit alone before we looked at their ratings, from a close fit to a loose one." /></p>
+    <h3 id="s06-fit-h" class="s06-fit__h">Do captions that match the drawing rate higher?</h3>
+    <p><StoryText text="To measure how well a caption matches its drawing, we use CLIP, an AI model trained on a huge number of pictures paired with their descriptions. It turns the drawing and each caption into lists of numbers that can be compared: the closer they are, the more the caption talks about what is drawn. We call this the caption's image fit." /></p>
+    <p><StoryText text="The answer is: barely. Across the even contests, the typical correlation between image fit and rating is {{a4_clip_median_rho}}, positive in only {{a4_clip_positive_drawings}} drawings. Image fit tells whether a caption describes the scene, not whether it is funny." /></p>
+    <p><StoryText text="Here are three captions for one drawing, picked by image fit alone before we looked at their ratings, from a close match to a loose one." /></p>
     <ol class="s06-fit__list" aria-label="Three captions for this drawing, from closest to loosest image fit">
       {ex.map((c) => (
         <li>
@@ -32,15 +35,15 @@ const ex = [...fx.extras.drawing_635_image_fit_examples].sort((a, b) => b.image_
     <p><StoryText text="Three captions cannot show a trend. Here the closest fit happens to rate lowest, but across the {{a2_uniform_pools}} even contests the closest-fitting captions rate about the same as the middle ones (below)." /></p>
     <figure class="s06-fit__fig" aria-labelledby="s06-fit-cap">
       <p class="s06-fit__figtitle">Image fit in ten groups per drawing</p>
-      <IntervalChart rows={fitRows} domain={[-0.2, 0.3]} ticks={[-0.1, 0, 0.1, 0.2]} tick={(t) => (t === 0 ? '0' : num(t, 1, { sign: true }))} refs={[{ at: 0, strong: true }]}
-        xTitle="Difference in rating" xSub="SD within the drawing; right of 0 = rated higher"
-        facts="p3_fit_mid_vs_low p3_fit_high_vs_mid" ariaLabel={`The middle image-fit groups rate ${display('p3_fit_mid_vs_low')} above the lowest-fit group; the highest-fit group sits at ${display('p3_fit_high_vs_mid')} against the middle.`} />
+      <p class="ax-y" aria-hidden="true" data-nolint>Rating against the drawing's average <small>(SD; 0 = average)</small></p>
+      <RankCurves series={fitCurve} yDomain={[-0.2, 0.2]} height={240} label={`Mean rating by image-fit group within each drawing: the loosest-fit tenth at ${num(g[0].mean, 2, { sign: true })} SD, the middle groups slightly above average, the closest-fit tenth at ${num(g[9].mean, 2, { sign: true })} SD. ${display('p3_fit_mid_vs_low')} from the loosest group to the middle; ${display('p3_fit_high_vs_mid')} from the middle to the closest. A table follows.`} />
+      <p class="ax-x" aria-hidden="true">Image-fit group <small>(within each drawing, from the loosest fit to the closest)</small></p>
       <p><StoryText text="Ten fit groups per drawing: the middle groups rate {{p3_fit_mid_vs_low}} above the loosest-fit group (likely range {{p3_fit_mid_vs_low_ci}}), with no further gain above the middle: the closest-fit group sits at {{p3_fit_high_vs_mid}} against the middle (likely range {{p3_fit_high_vs_mid_ci}})." /></p>
-      <figcaption class="fig__caption" id="s06-fit-cap">Difference in rating (z within drawing), averaged over the <span data-datum>{fit.drawings}</span> even-contest drawings, with likely ranges. Which groups count as the middle was chosen after seeing the curve, and caption length is not controlled.</figcaption>
+      <figcaption class="fig__caption" id="s06-fit-cap">Line: mean over the <span data-datum>{fit.drawings}</span> even-contest drawings; band: likely range <span data-nolint>(approximate 95% interval)</span>. Which groups count as the middle was chosen after seeing the curve, and caption length is not controlled.</figcaption>
       <TableView label="Table: image-fit groups" region="Table: image-fit groups">
         <table class="data-table">
-          <thead><tr><th scope="col">Comparison</th><th scope="col" class="num">Difference (SD)</th><th scope="col" class="num">Likely range</th></tr></thead>
-          <tbody>{fit.rows.map((r) => <tr><th scope="row">{FIT_LABEL[r.key as keyof typeof FIT_LABEL]}</th><td class="num"><span data-datum>{num(r.mean_sd, 2, { sign: true })}</span></td><td class="num"><span data-datum>{num(r.low_sd, 2, { sign: true })}</span> to <span data-datum>{num(r.high_sd, 2, { sign: true })}</span></td></tr>)}</tbody>
+          <thead><tr><th scope="col">Image-fit group</th><th scope="col" class="num">Mean rating (SD)</th><th scope="col" class="num">Likely range</th></tr></thead>
+          <tbody>{g.map((r) => <tr><th scope="row"><span data-datum>{r.group}</span>{r.group === 1 ? ' (loosest fit)' : r.group === 10 ? ' (closest fit)' : ''}</th><td class="num"><span data-datum>{num(r.mean, 2, { sign: true })}</span></td><td class="num"><span data-datum>{num(r.low, 2, { sign: true })}</span> to <span data-datum>{num(r.high, 2, { sign: true })}</span></td></tr>)}</tbody>
         </table>
       </TableView>
     </figure>

@@ -5,13 +5,13 @@ import { tokenize, type FactId } from '../utils/facts';
 interface Props { text: string }
 const toks = tokenize(Astro.props.text);
 // group into a flat render list with strong spans
-type Node = { k: 'text' | 'fact' | 'cq'; v: string; strong: boolean };
+type Node = { k: 'text' | 'fact' | 'cq'; v: string; strong: boolean; long?: boolean };
 const nodes: Node[] = []; let strong = false;
 for (const t of toks) {
   if (t.t === 'strong-open') strong = true; else if (t.t === 'strong-close') strong = false;
-  else nodes.push({ k: t.t as Node['k'], v: t.v, strong });
+  else nodes.push({ k: t.t as Node['k'], v: t.v, strong, long: t.long });
 }
 ---
 {nodes.map((n) => n.strong
-  ? <strong>{n.k === 'fact' ? <Fact id={n.v as FactId} /> : n.k === 'cq' ? <q class="cq">{n.v}</q> : n.v}</strong>
-  : n.k === 'fact' ? <Fact id={n.v as FactId} /> : n.k === 'cq' ? <q class="cq">{n.v}</q> : n.v)}
+  ? <strong>{n.k === 'fact' ? <Fact id={n.v as FactId} long={n.long} /> : n.k === 'cq' ? <q class="cq">{n.v}</q> : n.v}</strong>
+  : n.k === 'fact' ? <Fact id={n.v as FactId} long={n.long} /> : n.k === 'cq' ? <q class="cq">{n.v}</q> : n.v)}

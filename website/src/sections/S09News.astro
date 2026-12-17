@@ -68,8 +68,15 @@ const newsExamples = Array.from({ length: Math.min(NEX, pool.length) }, (_, i) =
 const pct = (x: number) => num(x * 100, 1, { unit: '%' });
 
 // check tiles (v1 buildStamps): 11 robustness checks; the 4 attention checks go to the attention list
-const robust = checks.checks.filter((c) => !/^attention/.test(c.id));
-const attn = checks.checks.filter((c) => /^attention/.test(c.id));
+// First appearance of "CI" on the page (robust rows render before attn rows): spell it out once.
+let ciDone = false;
+const longCI = <T extends { result: string }>(c: T): T => {
+  if (ciDone || !c.result.includes('95% CI')) return c;
+  ciDone = true;
+  return { ...c, result: c.result.replace('95% CI', '95% confidence interval (CI)') };
+};
+const robust = checks.checks.filter((c) => !/^attention/.test(c.id)).map(longCI);
+const attn = checks.checks.filter((c) => /^attention/.test(c.id)).map(longCI);
 if (robust.length !== 11) throw new Error(`[s09] expected 11 check tiles, got ${robust.length}`);
 const ICON: Record<string, string> = {
   pass: 'M4.5 12.8 L9.6 18.2 L19.8 5.4',
@@ -99,7 +106,6 @@ const ICON: Record<string, string> = {
           </li>
         ))}
       </ul>
-      <figcaption class="s09-ex__note">Picked for readability, not at random.</figcaption>
     </figure>
     <Prose paras={["But look at how people vote. At the same average rating, news captions get {{a7_extreme_gap_pp}} more votes at both ends of the scale, in {{a7_extreme_gap_above}} contests: their lukewarm 'somewhat funny' share is {{a7_matched_topical_somewhat_funny}}, against {{a7_matched_plain_somewhat_funny}} for plain captions. The split is largest for political topics ({{a7_kind_persistent_politics_pp}}) and survives without Trump ({{a7_no_trump_pp}}). Naming evergreen things, like fairy tales, goes with only {{a7_placebo_canon_pp}}."]} />
     <!-- I1 I5 / M13: the method text with the recall caveat stays in the scene, closed, directly under the body -->
@@ -193,7 +199,6 @@ const ICON: Record<string, string> = {
   .s09-ex__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
   .s09-ex__card { display: grid; gap: 0.5rem; align-content: space-between; padding: 1rem 1.1rem; border-radius: var(--r-tile); background: var(--surface-2); }
   .s09-ex__meta { font-size: var(--fs-small); color: var(--ink-2); }
-  .s09-ex__note { font-size: var(--fs-small); color: var(--ink-2); }
   .s09-how { max-width: var(--measure); padding: 0.5rem 1.5rem; border-radius: 20px; }
   .s09-how > summary, .s09-attn__more > summary {
     display: flex; align-items: center; gap: 0.6rem; min-height: var(--target); cursor: pointer; font-weight: 600; list-style: none;

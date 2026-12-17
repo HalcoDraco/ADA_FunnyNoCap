@@ -287,7 +287,7 @@
     "value": 23
   },
   "a1_window": {
-    "branch": "zhihao/p3-integration@83d0a10",
+    "branch": "website@534b650",
     "display": "October 2018 to April 2019",
     "label": "Time window of the 22 uniform contests (files 635-659)",
     "locator": "line 44 (Methods, Data and sample)",

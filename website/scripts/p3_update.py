@@ -749,8 +749,35 @@ def ch3_checks(A: Analysis) -> dict:
     return d
 
 
+REVIEW_CSV = 'reports/review/family_review.csv'
+VERDICT = {'same_punchline': 'same', 'shared_topic_only': 'contrast', 'uncertain': 'uncertain'}
+GROUP = {'Approximately uniform exposure': 'even', 'Predominantly uneven exposure': 'uneven', 'Random sampling · Contest 540': 'random'}
+
+
+def family_review(A: Analysis) -> dict:
+    """s07 gallery: the 24 hand-checked families, read as recorded in the worksheet (ratings are not in it)."""
+    with (A.root / REVIEW_CSV).open(encoding='utf-8', newline='') as fh:
+        rows = list(csv.DictReader(fh))
+    by_id = {s['id']: s for s in SPECS}
+    want = {k: by_id[f]['read'](A)[0] for k, f in (('all', 'a4_review_families'), ('same', 'a4_review_same_punchline'),
+                                                   ('contrast', 'p3_review_contrastive'), ('uncertain', 'p3_review_uncertain'))}
+    got = {'all': len(rows), **{v: sum(VERDICT[r['human_label']] == v for r in rows) for v in ('same', 'contrast', 'uncertain')}}
+    if got != want:
+        raise SystemExit(f'{REVIEW_CSV} disagrees with the notebook review table: {got} vs {want}')
+    fams = []
+    for r in rows:
+        caps = [c.strip() for c in r['captions'].split('\n') if c.strip()]
+        if len(caps) != int(r['size']):
+            raise SystemExit(f'{REVIEW_CSV} case {r["case_id"]}: {len(caps)} captions, size {r["size"]}')
+        v = VERDICT[r['human_label']]
+        fams.append({'case': int(r['case_id']), 'title': r['title'], 'group': GROUP[r['cohort']], 'verdict': v,
+                     'captions': caps, 'reason': r['reason'] if v != 'same' else ''})
+    return {'source_file': REVIEW_CSV, 'branch': A.branch(REVIEW_CSV), 'locator': 'worksheet rows; counts checked against the notebook review table',
+            'families': fams}
+
+
 FIGURES = {'ch3_checks.json': ch3_checks, 'p3_prediction.json': p3_prediction, 'p3_image_fit.json': p3_image_fit, 'p3_divisive.json': p3_divisive,
-           'p3_eras.json': p3_eras, 'ext_split_by_regime.json': ext_split_by_regime}
+           'p3_eras.json': p3_eras, 'ext_split_by_regime.json': ext_split_by_regime, 'family_review.json': family_review}
 
 
 # ----------------------------------------------------------------------------- outputs

@@ -47,7 +47,7 @@
       ', while one caption’s vote noise alone is about ±' + num(noise, 2) + '.';
     if (fam.cohort === 'uneven') msg += ' Uneven exposure: the better-rated versions also got more votes (' +
       num(best.votes, 0) + ' vs ' + num(worst.votes, 0) + '), so the counts are not comparable.';
-    const axis = 'Rating zoomed in: ' + num(lo, 2) + ' to ' + num(hi, 2) + NUMSCALE + '. Dot: mean; line: about ±2 standard errors of vote noise.';
+    const axis = 'Rating zoomed in: ' + num(lo, 2) + ' to ' + num(hi, 2) + NUMSCALE + '. Dot: mean; line: about ±2 standard errors (SE) of vote noise.';
     return { X, best, msg, axis };
   }
   const ranked = (c: Chip[]) => c.slice().sort((a, b) => b.mean - a.mean);

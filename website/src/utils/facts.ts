@@ -81,17 +81,18 @@ export const factPair = (id: FactId) => ({ id, display: fact(id).display });
  *   **phrase**   emphasis markup added by the builder (<strong>); never wraps half a qualifier (D1b)
  * Stripping ** (and a SplitHeadline " || ") reproduces the story.md line exactly; scripts/lint-story.mjs checks it.
  */
-export type Tok = { t: 'text' | 'fact' | 'cq' | 'strong-open' | 'strong-close'; v: string };
+// long: {{id|long}} spells the unit out at its first appearance, e.g. '+2.6 pp' -> '+2.6 percentage points (pp)'.
+export type Tok = { t: 'text' | 'fact' | 'cq' | 'strong-open' | 'strong-close'; v: string; long?: boolean };
 export function tokenize(s: string): Tok[] {
   const out: Tok[] = [];
-  const re = /\{\{([A-Za-z0-9_]+)(?:\|raw)?\}\}|"([^"]+)"|\*\*/g;
+  const re = /\{\{([A-Za-z0-9_]+)(?:\|(raw|long))?\}\}|"([^"]+)"|\*\*/g;
   let last = 0,
     strong = false,
     m: RegExpExecArray | null;
   while ((m = re.exec(s))) {
     if (m.index > last) out.push({ t: 'text', v: s.slice(last, m.index) });
-    if (m[1]) out.push({ t: 'fact', v: asFactId(m[1]) });
-    else if (m[2] !== undefined) out.push({ t: 'cq', v: m[2] });
+    if (m[1]) out.push({ t: 'fact', v: asFactId(m[1]), long: m[2] === 'long' });
+    else if (m[3] !== undefined) out.push({ t: 'cq', v: m[3] });
     else {
       out.push({ t: strong ? 'strong-close' : 'strong-open', v: '' });
       strong = !strong;

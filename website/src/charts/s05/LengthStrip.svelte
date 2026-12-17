@@ -291,10 +291,13 @@
 
   <!-- readout -->
   <div class="s05-readout">
-    {#if thumbs[p[0]]}
-      {@const t = thumbs[p[0]]}
-      <div class="paper s05-thumb"><img src={t.src} srcset={t.srcset} sizes="96px" width={t.width} height={t.height} alt={t.alt} loading="lazy" decoding="async" /></div>
-    {/if}
+    <!-- fixed slot (sized for the tallest drawing), so the page never jumps between contests with and without a drawing -->
+    <div class="s05-thumbslot">
+      {#if thumbs[p[0]]}
+        {@const t = thumbs[p[0]]}
+        <div class="paper s05-thumb"><img src={t.src} srcset={t.srcset} sizes="384px" width={t.width} height={t.height} alt={t.alt} loading="lazy" decoding="async" /></div>
+      {/if}
+    </div>
     <div class="s05-readout__txt">
       <p><b>Contest <span data-datum>{contest(p[0])}</span>{p[0] === 636 ? ', the Reaper' : ''}</b>, {p[1] ? 'even exposure' : 'uneven exposure'}, <span data-datum>{num(p[4])}</span> captions</p>
       {#if revealed}
@@ -369,7 +372,8 @@
 
   .s05-readout { display: flex; gap: 1rem; align-items: flex-start; min-height: 6rem; font-size: 0.9375rem; line-height: 1.45; }
   .s05-readout__txt { display: grid; gap: 0.25rem; max-width: var(--measure); }
-  .s05-thumb { flex: none; width: 96px; padding: 0.35rem; border-radius: 8px; }
+  .s05-thumbslot { flex: none; width: 384px; aspect-ratio: 384 / 412; }
+  .s05-thumb { width: 100%; padding: 0.5rem; border-radius: 12px; }
   .s05-key { font-size: var(--fs-small); color: var(--ink-2); }
 
   .s05-narrow { display: none; }
@@ -379,7 +383,8 @@
     .s05-narrow { display: inline; }
     .s05-dot.is-u { r: 2.4px; }
     .s05-dot.is-a { r: 1.9px; }
-    .s05-thumb { width: 76px; }
+    .s05-readout { flex-direction: column; }
+    .s05-thumbslot { width: min(304px, 100%); order: 1; }  /* text first on phones, so the numbers stay next to the strip */
     .s05-top .seg { width: 100%; }
     .s05-top .seg .pill { flex: 1 1 auto; }
   }

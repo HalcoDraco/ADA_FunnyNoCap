@@ -7,7 +7,6 @@ import Section from '../components/Section.astro';
 import SplitHeadline from '../components/SplitHeadline.astro';
 import Lead from '../components/Lead.astro';
 import Prose from '../components/Prose.astro';
-import Caveat from '../components/Caveat.astro';
 import Bridge from '../components/Bridge.astro';
 import Figure from '../components/Figure.astro';
 import DetailsReveal from '../components/DetailsReveal.astro';
@@ -17,6 +16,9 @@ import CoefPlot from '../charts/s07/CoefPlot.svelte';
 import BangDuel from '../charts/s07/BangDuel.svelte';
 import BangStrip from '../charts/s07/BangStrip.svelte';
 import FamilyContrast from './s07/FamilyContrast.astro';
+import FamilyGallery from './s07/FamilyGallery.astro';
+import NeighbourHist from '../charts/s07/NeighbourHist.svelte';
+import ch1 from '../data/ch1_overview.json';
 import BadCopTwins from './s07/BadCopTwins.astro';
 import { cartoonProps } from '../utils/cartoons';
 import { factPairs } from '../utils/facts';
@@ -59,11 +61,15 @@ const pairs = wp.all_pairs.map((p) => ({
   gapInSe: p.gap_in_se, gap: p.gap_without_minus_with,
 }));
 const bangFacts = factPairs(['a5_excl_pairs_n', 'a5_excl_pairs_without_higher']);
+
+// ---- how families are cut (ch1_export.py: cell 32 MiniLM panel + cell 35 cut-offs)
+const sim = ch1.similarity;
+const simLabel = `Meaning similarity of two random captions (median ${num(sim.minilm.random_median, 2)}) and of a caption with its closest neighbour (median ${num(sim.minilm.nearest_median, 2)}), with the family cut-off at ${num(sim.cuts.Primary, 3)}. A table follows.`;
 ---
 
 <Section id="s07" chapter="wording" opener kicker="Advice three: polish the wording">
   <Fragment slot="head">
-    <SplitHeadline id="s07-title" text="Same joke, different words: || wording goes with only hair-thin rating differences." rest="full" />
+    <SplitHeadline id="s07-title" text="Same joke, different words: || the wording barely shows in the rating." rest="full" />
   </Fragment>
 
   <div class="s07-text">
@@ -77,8 +83,25 @@ const bangFacts = factPairs(['a5_excl_pairs_n', 'a5_excl_pairs_without_higher'])
     <div class="nojs-only"><FamilyLab families={families} images={images} mode="static" idp="s07-lab-nojs" /></div>
   </div>
 
-  <!-- 4. Families are not perfect -->
+  <!-- 4. How close is close enough: the family cut-off, then families are not perfect -->
+  <Prose paras={["Pick two captions of the same drawing at random and they rarely say the same thing. Pick a caption and its closest neighbour and they usually do: most captions have a close relative in the contest. We drew the family line where only one caption in ten has a neighbour that close, and chose it without looking at ratings."]} />
+  <Figure id="s07-sim" title="How close is a caption to its closest neighbour, and to a random one?" caption="Meaning similarity in the even contests: the same number of captions from each drawing. Dotted lines: the broader and stricter cut-offs we also tested.">
+    <p class="ax-y" aria-hidden="true">Share of pairs</p>
+    <NeighbourHist d={sim.minilm} cuts={sim.cuts} label={simLabel} />
+    <p class="ax-x" aria-hidden="true" data-nolint>Meaning similarity <small>(1 = the same meaning)</small></p>
+    <table slot="table" class="data-table">
+      <caption>Meaning similarity of caption pairs, and the family cut-offs</caption>
+      <tbody>
+        <tr><th scope="row">Two random captions, median</th><td class="num"><span data-datum>{num(sim.minilm.random_median, 2)}</span></td></tr>
+        <tr><th scope="row">A caption and its closest neighbour, median</th><td class="num"><span data-datum>{num(sim.minilm.nearest_median, 2)}</span></td></tr>
+        <tr><th scope="row">Broader cut-off</th><td class="num"><span data-datum>{num(sim.cuts.Broad, 3)}</span></td></tr>
+        <tr><th scope="row">Main cut-off</th><td class="num"><span data-datum>{num(sim.cuts.Primary, 3)}</span></td></tr>
+        <tr><th scope="row">Stricter cut-off</th><td class="num"><span data-datum>{num(sim.cuts.Strict, 3)}</span></td></tr>
+      </tbody>
+    </table>
+  </Figure>
   <FamilyContrast />
+  <FamilyGallery />
 
   <!-- 5. Body 2 -->
   <Prose paras={["Less predictable phrasing and exclamation marks go with slightly lower ratings, but all {{a5_n_features}} wording features together explain {{a5_orig_r2}} of the rating differences inside families ({{a5_ext_r2}} in the uneven contests)."]} />
@@ -130,7 +153,6 @@ const bangFacts = factPairs(['a5_excl_pairs_n', 'a5_excl_pairs_without_higher'])
     </div>
   </div>
 
-  <Caveat text="Families are grouped by a computer. We checked {{a4_review_families}} by hand, favouring bigger families: {{a4_review_same_punchline}} shared one punchline, {{p3_review_contrastive}} reversed a claim and {{p3_review_uncertain}} were unclear." />
   <Bridge text="So if wording barely goes with the rating, can anyone, human or machine, tell the better version apart?" />
 
 </Section>

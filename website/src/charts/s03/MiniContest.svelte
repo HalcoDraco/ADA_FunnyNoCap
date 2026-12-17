@@ -163,7 +163,7 @@
 
   <figure class="fig ladder" aria-labelledby="s03-ladder-t">
     <div class="fig__head"><p class="fig__title" id="s03-ladder-t" tabindex="-1" bind:this={ladderTitle}>The drawing's ladder: how far each caption sits above or below the Reaper's average</p></div>
-    <p class="ax-y" aria-hidden="true" data-nolint>Rating against the drawing's average <small>(SD; 0 = average, higher = rated better)</small></p>
+    <p class="ax-y" aria-hidden="true" data-nolint>Rating against the drawing's average, in standard deviations (SD) <small>(0 = average, higher = rated better)</small></p>
     <p class="distkey" aria-hidden="true"><span class="sw bg-context"></span><span>grey bars: all <span data-datum>{num(nCaptions)}</span> captions</span></p>
 
     <div class="rails">

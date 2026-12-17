@@ -17,11 +17,13 @@
   import { scrollySteps, requestRefresh, prefersReduced } from '../../motion';
 
   type Lane = { key: 'uniform22' | 'uneven359' | 'random540'; pools: [number, number][] }; // [pool, tfidf_rho]
-  let { lanes, dec, top, curve, tfMed, poolCaptions, sample }:
-    { lanes: Lane[]; dec: number[]; top: number[]; curve: number[]; tfMed: Record<Lane['key'], number>; poolCaptions: number; sample: number } = $props();
+  // nbCut: website display rule for the neighbour list (ch1_export.py: 75th percentile of nearest-neighbour shared-words
+  // similarity in the even contests, the notebook's broader-cut rule). Only neighbours at or above it are listed.
+  let { lanes, dec, top, curve, tfMed, poolCaptions, sample, nbCut }:
+    { lanes: Lane[]; dec: number[]; top: number[]; curve: number[]; tfMed: Record<Lane['key'], number>; poolCaptions: number; sample: number; nbCut: number } = $props();
 
   type SimPt = { allowlisted: boolean; density: number; density_decile: number; mean_rating: number; text: string | null;
-                 nearest_caption: string | null; votes: number; x: number; y: number; z: number };
+                 nearest_caption: string | null; neighbours?: { text: string; similarity: number }[]; votes: number; x: number; y: number; z: number };
   const ORDER = [0, 3, 2, 1] as const; // v1 pill and step order
   const LABEL: Record<number, string> = { 0: "The Reaper's map", 3: 'All contests', 2: 'Even contests, by tenth', 1: 'The Reaper, by tenth' };
   const N540 = 'contest 540 (random allocation, a separate replication case)';
@@ -188,7 +190,7 @@
   <p class="s06-cap" bind:this={cap}></p>
   <p class="s06-head">
     {#if st === 0}
-      <b>The Reaper:</b> <span data-datum>{sample}</span> of <span data-datum>{num(poolCaptions)}</span> captions, similar wording sits close (the axes mean nothing).
+      <b>The Reaper:</b> <span data-datum>{sample}</span> of <span data-datum>{num(poolCaptions)}</span> captions. Each dot is one caption, coloured by how crowded its neighbourhood is:
       <span class="s06-ramp" aria-hidden="true">lonely<i></i>crowded</span>
     {:else if st === 1}
       <b>The Reaper, by crowdedness tenth.</b> Each star is one of the <span data-datum>{top.reduce((a, b) => a + b, 0)}</span> best captions.
@@ -200,7 +202,7 @@
   </p>
 
   <p class="ax-y s06-ytitle" aria-hidden="true" data-nolint>
-    {#if st === 0}Caption map <small>(no axes: captions with similar wording sit close together)</small>
+    {#if st === 0}Caption map <small>(a flat PCA picture of shared words: nearby dots usually share words; no axes, only nearness counts)</small>
     {:else if st === 1}Average vote <small>(dots: single captions; bars: the tenth’s average; 1 = not funny)</small>
     {:else if st === 2}Rating against the drawing’s average <small>(SD; bars above 0 = rated higher)</small>
     {:else}One row per group of contests{/if}
@@ -276,7 +278,7 @@
     {#if st === 1 || st === 2}<Axis orient="x" ticks={decTicks} />{:else if st === 3}<Axis orient="x" ticks={sTicks} />{:else}<div class="plot__x"></div>{/if}
   </div>
   <p class="s06-xcap" aria-hidden="true" data-nolint>
-    {#if st === 1 || st === 2}<span>← lonely</span><span class="ax-x">Crowdedness tenth <small>(how many similar captions)</small></span><span>crowded →</span>
+    {#if st === 1 || st === 2}<span>← lonely</span><span class="ax-x">Crowdedness tenth <small>(how close its ten nearest captions are)</small></span><span>crowded →</span>
     {:else if st === 3}<span class="ax-x s06-xfull">How strongly crowdedness goes with rating in each contest <small>(correlation; 0 = no link)</small></span>{/if}
   </p>
 
@@ -303,7 +305,21 @@
       {:else}
         {#if selP.allowlisted && selP.text}<q class="cq cq--md">{selP.text}</q>{:else}<p class="s06-hidden">Caption text not shown: only hand-checked captions are displayed.</p>{/if}
         <p class="s06-twin">Rating <span data-datum>{num(selP.mean_rating, 2)}</span> (<span data-datum>{num(selP.z, 2, { sign: true })}</span> SD), <span data-datum>{selP.votes}</span> votes, crowdedness tenth <span data-datum>{selP.density_decile}</span> of <span data-datum>{dec.length}</span>.</p>
-        {#if selP.allowlisted && selP.nearest_caption}<p class="s06-twin">Nearest neighbour in the pool: <q class="cq cq--sm">{selP.nearest_caption}</q></p>{/if}
+        {#if selP.allowlisted && selP.neighbours?.length}
+          {@const close = selP.neighbours.filter((n) => n.similarity >= nbCut)}
+          {#if close.length}
+            <p class="s06-twin">Captions that share much of its wording (similarity <span data-datum>{num(nbCut, 2)}</span> or more; 1 = identical). Shared words, not always the same joke:</p>
+            <ol class="s06-nb">
+              {#each close as n, k (k)}<li><span class="s06-nb__v" data-datum>{num(n.similarity, 2)}</span><span class="s06-nb__bar" style:--w="{Math.max(0, n.similarity) * 100}%" aria-hidden="true"></span><q class="cq cq--sm">{n.text}</q></li>{/each}
+            </ol>
+          {:else}
+            {@const n = selP.neighbours[0]}
+            <p class="s06-twin">No other caption shares much of its wording (none reaches <span data-datum>{num(nbCut, 2)}</span>). Its closest:</p>
+            <ol class="s06-nb is-lonely">
+              <li><span class="s06-nb__v" data-datum>{num(n.similarity, 2)}</span><span class="s06-nb__bar" style:--w="{Math.max(0, n.similarity) * 100}%" aria-hidden="true"></span><q class="cq cq--sm">{n.text}</q></li>
+            </ol>
+          {/if}
+        {/if}
       {/if}
     {:else if st === 2}
       <p class="s06-twin">Each bar averages the <span data-datum>{lanes[0].pools.length}</span> even contests, using the shared-words measure (TF-IDF).</p>
@@ -327,7 +343,8 @@
   .s06-ramp i { display: inline-block; width: 64px; height: 10px; border-radius: 3px;
     background: linear-gradient(90deg, var(--tfidf-q1), var(--tfidf-q2), var(--tfidf-q3), var(--tfidf-q4), var(--tfidf-q5)); }
   .s06-plot { --plot-h: var(--plot-h-main); }
-  @media (min-width: 1024px) { .s06-plot { --plot-h: clamp(320px, calc(100svh - var(--nav-offset) - 25rem), var(--plot-h-main)); } }
+  /* 33rem (was 25rem): room under the map for a caption and its five closest neighbours */
+  @media (min-width: 1024px) { .s06-plot { --plot-h: clamp(240px, calc(100svh - var(--nav-offset) - 33rem), var(--plot-h-main)); } }
   .s06-area { touch-action: pan-y; }
   .s06-area:focus-visible { outline: var(--ring-w) solid var(--link); outline-offset: 4px; border-radius: 4px; }
   .s06-layer { opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
@@ -368,12 +385,24 @@
   @media (min-width: 1024px) {
     .s06-subbox { min-height: var(--target); }
     .s06-head { min-height: 3.4rem; }
-    .s06-read { min-height: 8.75rem; align-content: start; }
+    .s06-read { min-height: 16.5rem; align-content: start; }
+  }
+  /* short desktop screens: three neighbours, so the sticky stage still fits the window */
+  @media (min-width: 1024px) and (max-height: 860px) {
+    .s06-nb li:nth-child(n + 4) { display: none; }
+    .s06-read { min-height: 13rem; }
   }
   .s06-pn { display: inline-flex; gap: 0.5rem; }
   .s06-sublab { font-size: var(--fs-small); font-weight: 600; color: var(--ink-2); }
   .s06-read { display: grid; gap: 0.35rem; min-height: 6.5rem; max-width: var(--measure); font-size: 0.9375rem; }
   .s06-twin { font-size: var(--fs-small); color: var(--ink-2); }
+  /* neighbour list: similarity, a small bar, the caption; one line each */
+  .s06-nb { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+  .s06-nb.is-lonely li { opacity: 0.55; }
+  .s06-nb q { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .s06-nb li { display: grid; grid-template-columns: 2.6em 2.5rem minmax(0, 1fr); align-items: baseline; gap: 0.5rem; line-height: 1.35; }
+  .s06-nb__v { font-size: var(--fs-small); font-variant-numeric: tabular-nums; color: var(--ink); text-align: right; }
+  .s06-nb__bar { align-self: center; height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--c-tfidf, var(--series-2)) var(--w), var(--grid) var(--w)); }
   .s06-hidden { font-size: var(--fs-small); color: var(--ink); font-style: normal; }
   .s06-narrow { display: none; }
   @media (max-width: 600px) {

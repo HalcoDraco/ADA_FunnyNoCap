@@ -17,7 +17,7 @@
   const TONE = { uniform: { line: 'stroke-uniform', band: 'fill-uniform', dot: 'fill-uniform' }, uneven: { line: 'stroke-context', band: 'fill-context', dot: 'fill-context' } } as const;
   const path = (vals: number[]) => vals.map((v, i) => `${i ? 'L' : 'M'}${x(i + 1)},${y(v)}`).join('');
   const band = (s: Series) => `${path(s.q75)}${[...s.q25].reverse().map((v, i) => `L${x(10 - i)},${y(v)}`).join('')}Z`;
-  // direct label at the right end; the lower line's label goes under it so the two never collide
+  // direct label at the right end; the lower line's label (or a lone line's) goes under it so labels never collide
   const order = $derived([...series].sort((a, b) => b.mean[9] - a.mean[9]).map((s) => s.key));
 </script>
 
@@ -32,7 +32,7 @@
   {/snippet}
   {#snippet overlay()}
     {#each series as s (s.key)}
-      <span class="dl rc-lab" class:is-below={order[1] === s.key} style:left="{x(10)}%" style:top="{y(s.mean[9])}%"
+      <span class="dl rc-lab" class:is-below={series.length === 1 || order[1] === s.key} style:left="{x(10)}%" style:top="{y(s.mean[9])}%"
         ><span data-datum>{s.pools}</span> {s.name}: <span data-datum>{num(s.mean[9], 2, { sign: true })}</span> SD</span>
     {/each}
   {/snippet}

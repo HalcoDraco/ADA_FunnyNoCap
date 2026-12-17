@@ -380,18 +380,6 @@
     ]
   },
   {
-    "id": "a6_acc_tfidf_orig",
-    "scenes": [
-      "s08"
-    ]
-  },
-  {
-    "id": "a6_acc_style_orig",
-    "scenes": [
-      "s08"
-    ]
-  },
-  {
     "id": "a6_game_vs_gap_range",
     "scenes": [
       "s08"
@@ -402,12 +390,6 @@
     "scenes": [
       "s08",
       "s11"
-    ]
-  },
-  {
-    "id": "a10_game_pairs_unchecked",
-    "scenes": [
-      "s08"
     ]
   },
   {

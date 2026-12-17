@@ -15,6 +15,7 @@ import Prose from '../components/Prose.astro';
 import ImageFitAside from './s06/ImageFitAside.astro';
 import SimilarityExplorer from '../charts/s06/SimilarityExplorer.svelte';
 import rho from '../data/rho_by_pool.json';
+import ch1 from '../data/ch1_overview.json';
 import { readExport } from '../utils/exports';
 import { num } from '../utils/format';
 
@@ -38,9 +39,11 @@ const groupName = { uniform22: 'Even contests', uneven359: 'Uneven contests', ra
     <SplitHeadline id="s06-title" text="Not exactly: familiar ideas rate higher, || and isolated captions rate lowest." rest="soft" />
   </Fragment>
 
+  <Prose paras={["How can a computer tell whether a caption is original? We turn every caption into a long list of numbers, so that two captions can be compared. We do it in two ways. Shared words (TF-IDF) records which words a caption uses, giving rare words more weight than common ones like “the”. Meaning (MiniLM, a small pretrained language model) gives captions that say the same thing similar numbers, even when they use different words.", "Comparing two lists gives a closeness score, where one means identical. A caption's crowdedness is its average closeness to the ten nearest captions written for the same drawing: high when many entrants had nearly the same idea, low when the caption stands alone.", "The map below is a flat picture of the Reaper's captions by shared words. Each caption's list has thousands of numbers, one per word or word pair, and a screen has only two directions. So we squeeze each list down to two numbers with principal component analysis (PCA), a standard method that keeps the directions in which captions differ most. Two numbers cannot hold everything: dots close together usually share words, but not always, and the two directions have no meaning of their own, so the map has no axes. The colour and the closest captions listed under the map are measured on the full lists, not on the map."]} />
+
   <StickyScene id="s06-scrolly" sceneH="330svh">
     <Figure id="s06-fig" main slot="stage">
-      <SimilarityExplorer client:near lanes={lanes} dec={dec} top={top} curve={curve} tfMed={tfMed} poolCaptions={sim.meta.pool_captions} sample={sim.points.length} />
+      <SimilarityExplorer client:near lanes={lanes} dec={dec} top={top} curve={curve} tfMed={tfMed} poolCaptions={sim.meta.pool_captions} sample={sim.points.length} nbCut={ch1.similarity.tfidf.nearest_q75} />
       <Fragment slot="table">
         <table class="data-table">
           <caption>Crowdedness tenths, from the loneliest (1) to the most crowded (10)</caption>
@@ -70,7 +73,7 @@ const groupName = { uniform22: 'Even contests', uneven359: 'Uneven contests', ra
 
   <ImageFitAside />
 
-  <Caveat text="Crowded means common, not better: we never tested whether copying a popular idea would help." />
+  <Caveat text="A pattern, not a recipe: captions whose idea many other entrants also had tend to rate a little higher, but we only observed this. We never tested whether switching to a more common idea would make a caption rate higher." />
   <Bridge text="So the idea's neighbourhood goes with the rating. Next we held the idea roughly fixed and looked at the wording." />
 </Section>
 
