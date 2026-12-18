@@ -375,7 +375,7 @@ def divisive_rows(root=ROOT):
 
 
 def period_gaps(root=ROOT):
-    """Extreme-vote gap (pp) per news period, all topical captions and without COVID (post hoc)."""
+    """Extreme-vote gap (pp) per news period, all topical captions and without COVID (planned in P3–P4, post hoc elsewhere)."""
     t = pd.read_csv(root / "q5_time" / "effects_by_time.csv").query(
         "question == 'Q3' and by == 'epoch' and level != 'all' and group in ['topical', 'topical_no_covid']")
     t = t.assign(**{c: 100 * t[c] for c in ["mean", "low", "high"]})

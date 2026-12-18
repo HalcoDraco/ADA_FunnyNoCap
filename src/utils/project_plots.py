@@ -447,7 +447,7 @@ def covid_periods(gaps, periods, regimes_by_period, reference):
     fig, ax = plt.subplots(figsize=(10, 4), layout="constrained")
     order = list(periods)
     for group, color, shift, label in [("topical", TEAL, -.12, "All topical captions"),
-                                       ("topical_no_covid", AMBER, .12, "Without COVID captions (added after the results)")]:
+                                       ("topical_no_covid", AMBER, .12, "Without COVID captions (planned in P3–P4, added after the results elsewhere)")]:
         rows = gaps[gaps.group == group].set_index("level").loc[order]
         x = np.arange(len(order)) + shift
         ax.errorbar(x, rows["mean"], yerr=[rows["mean"] - rows.low, rows.high - rows["mean"]], fmt="o",
