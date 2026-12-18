@@ -300,10 +300,10 @@
   <div class="s06-read">
     {#if st <= 1}
       {#if !selP}
-        <p class="s06-twin">Hover or tap a dot, or use the buttons. Outlined dots are the <span data-datum>{readable.length}</span> hand-checked captions whose text we show; the others stay hidden.</p>
+        <p class="s06-twin">Hover or tap a dot, or use the buttons. Outlined dots are the <span data-datum>{readable.length}</span> screened captions whose text we show; the others stay hidden.</p>
         {#if st === 1}<p class="s06-twin">Dots: the same <span data-datum>{sample}</span> captions, now by tenth and rating. Bars: the mean rating of all <span data-datum>{num(poolCaptions)}</span> captions in each tenth.</p>{/if}
       {:else}
-        {#if selP.allowlisted && selP.text}<q class="cq cq--md">{selP.text}</q>{:else}<p class="s06-hidden">Caption text not shown: only hand-checked captions are displayed.</p>{/if}
+        {#if selP.allowlisted && selP.text}<q class="cq cq--md">{selP.text}</q>{:else}<p class="s06-hidden">Caption text not shown: only screened captions are displayed.</p>{/if}
         <p class="s06-twin">Rating <span data-datum>{num(selP.mean_rating, 2)}</span> (<span data-datum>{num(selP.z, 2, { sign: true })}</span> SD), <span data-datum>{selP.votes}</span> votes, crowdedness tenth <span data-datum>{selP.density_decile}</span> of <span data-datum>{dec.length}</span>.</p>
         {#if selP.allowlisted && selP.neighbours?.length}
           {@const close = selP.neighbours.filter((n) => n.similarity >= nbCut)}
