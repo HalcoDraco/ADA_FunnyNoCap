@@ -1,7 +1,7 @@
 ---
 // s08 · Rematch: you vs the Model and the Coin (owner B4). Spec: V1/v2/plan/X3_scenes_s07_s12.md §2; v1 s08.*.
-// Cinema game room (D21). Headline: two lines of equal size and weight, both ink (D1b, I1 I6): the coin clause
-// is never demoted. Arena: game tile (7 cols) + scoreboard tile (5 cols), stacked below 1024px.
+// Light closing block of the wording chapter (Pablo, 18 Dec; was the D21 cinema game room). Headline: two lines of
+// equal size and weight, both ink (D1b, I1 I6): the coin clause is never demoted. Arena: game tile (7 cols) + scoreboard tile (5 cols), stacked below 1024px.
 import Section from '../components/Section.astro';
 import SplitHeadline from '../components/SplitHeadline.astro';
 import Lead from '../components/Lead.astro';
@@ -44,9 +44,9 @@ const bench = { model: mb.style_lm_original.value, ci: [mb.style_lm_original_ci9
 const f = factPairs(['a6_acc_stylelm_orig', 'a6_acc_stylelm_orig_ci', 'a6_pairs_orig', 'a6_chance']);
 ---
 
-<Section id="s08" chapter="wording" tone="cinema" kicker="Rematch: you against the Model and the Coin">
+<Section id="s08" chapter="wording" kicker="Rematch: you against the Model and the Coin">
   <Fragment slot="head">
-    <SplitHeadline id="s08-title" text="A model picks the better-rated wording {{a6_acc_stylelm_orig}} of the time. || A coin gets {{a6_chance}}." rest="full" />
+    <SplitHeadline id="s08-title" size="title" text="A model picks the better-rated wording {{a6_acc_stylelm_orig}} of the time. || A coin gets {{a6_chance}}." rest="full" />
   </Fragment>
 
   <div class="s08-text measure center">
@@ -90,9 +90,11 @@ const f = factPairs(['a6_acc_stylelm_orig', 'a6_acc_stylelm_orig_ci', 'a6_pairs_
 </Section>
 
 <style>
-  /* D1b / X3 §2.1: both headline sentences at the same Display size and weight, both ink. */
+  /* Chapter two's closing block (Pablo, 18 Dec): light, no section break after s07, Title-size headline.
+     D1b / X3 §2.1 still hold: both headline sentences at the same size and weight, both ink. */
+  :global(#s08 > .scene__head) { padding-top: var(--space-block); }
   :global(#s08-title .h-lead), :global(#s08-title .h-rest) {
-    font-size: var(--fs-display); line-height: 1.04; letter-spacing: var(--ls-display); font-weight: var(--fw-display); color: var(--ink); max-width: 22ch;
+    font-size: var(--fs-title); line-height: 1.12; letter-spacing: -0.012em; font-weight: var(--fw-display); color: var(--ink); max-width: 30ch;
   }
   :global(#s08-title .h-rest) { margin-top: 0.15em; }
   .s08-text { display: grid; gap: 1.25rem; }

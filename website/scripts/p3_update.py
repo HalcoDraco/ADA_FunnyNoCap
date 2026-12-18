@@ -787,7 +787,7 @@ def family_review(A: Analysis) -> dict:
             raise SystemExit(f'{REVIEW_CSV} case {r["case_id"]}: {len(caps)} captions, size {r["size"]}')
         v = VERDICT[r['human_label']]
         fams.append({'case': int(r['case_id']), 'title': r['title'], 'group': GROUP[r['cohort']], 'verdict': v,
-                     'captions': caps, 'reason': r['reason'] if v != 'same' else ''})
+                     'captions': caps, 'reason': r['reason'] if v != 'same' else '', 'drawing': int(r['cartoon'])})
     return {'source_file': REVIEW_CSV, 'branch': A.branch(REVIEW_CSV), 'locator': 'worksheet rows; counts checked against the notebook review table',
             'families': fams}
 

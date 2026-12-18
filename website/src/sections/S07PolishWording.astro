@@ -1,7 +1,7 @@
 ---
 // s07 · Polish the wording (owner B4). Spec: V1/v2/plan/X3_scenes_s07_s12.md §1; v1 site/src/scenes/s07.*.
 // Cinema opener band (D21), then a light body. Chapter hero (D17): FamilyLab's Flip regroup ("Group by idea").
-// Blocks in v1 order: guess · body 1 · families lab · contrast pair · body 2 · coefficients + R² · body 3 ·
+// Blocks in v1 order: guess · body 1 · families lab · contrast pair · body 2 · coefficients + R² line · body 3 ·
 // bad-cop twins + "!" duel · caveat · bridge · sources.
 import Section from '../components/Section.astro';
 import SplitHeadline from '../components/SplitHeadline.astro';
@@ -51,6 +51,7 @@ const coefRows = wc.main.map((r) => ({
 const order = wc.sort_order_original;
 const keyFacts = factPairs(['a5_beta_surprisal_orig', 'a5_beta_exclamation_orig']);
 const r2Facts = factPairs(['a5_orig_r2', 'a5_ext_r2']);
+const nFact = factPairs(['a5_n_features']).a5_n_features;
 const tableRows = (['original', 'extension'] as const).flatMap((c) => order.map((f) => coefRows.find((r) => r.cohort === c && r.feature === f)!));
 const sgn = (v: number) => num(v, 3, { sign: true });
 
@@ -106,21 +107,27 @@ const simLabel = `Meaning similarity of two random captions (median ${num(sim.mi
   <!-- 5. Body 2 -->
   <Prose paras={["Less predictable phrasing and exclamation marks go with slightly lower ratings, but all {{a5_n_features}} wording features together explain {{a5_orig_r2}} of the rating differences inside families ({{a5_ext_r2}} in the uneven contests)."]} />
 
-  <!-- 6. Coefficients + R² sliver (no post-hoc badge here: D18) -->
-  <Figure id="s07-coef" title="Which wording features go with the rating, inside a family">
-    <CoefPlot client:near={{ margin: 1 }} rows={coefRows} order={order} r2={{ original: wc.cohorts.original.r2_within, extension: wc.cohorts.extension.r2_within }}
-      keyFacts={{ surprisal: keyFacts.a5_beta_surprisal_orig, exclamation: keyFacts.a5_beta_exclamation_orig }}
-      r2Facts={{ original: r2Facts.a5_orig_r2, extension: r2Facts.a5_ext_r2 }} />
-    <table slot="table" class="data-table">
-      <caption>Wording coefficients by feature</caption>
-      <thead><tr><th scope="col">Feature</th><th scope="col">Cohort</th><th scope="col" class="num">Estimate</th><th scope="col" class="num">Likely range</th><th scope="col">After correcting for many tests (Holm)</th></tr></thead>
-      <tbody>
-        {tableRows.map((r) => (
-          <tr><th scope="row">{r.label}</th><td>{r.cohort === 'original' ? 'Even contests' : 'Uneven contests'}</td><td class="num">{sgn(r.est)}</td><td class="num">{sgn(r.lo)} to {sgn(r.hi)}</td><td>{r.holm ? 'clear' : 'not clear'}</td></tr>
-        ))}
-      </tbody>
-    </table>
-  </Figure>
+  <!-- 6. Coefficients + R² takeaway line (no post-hoc badge here: D18). Sticky scene (global.css §6: sticky only at
+       >= 1024 px with motion and JS): CoefPlot switches from the even to the uneven contests at the scene's halfway line. Elsewhere a
+       plain block and the pills drive the state. -->
+  <div class="scene--tall s07-coef-scene" data-sticky-scene style="--scene-h:220svh">
+    <div class="stage--sticky s07-coef-stage">
+      <Figure id="s07-coef" title="Which wording features go with the rating, inside a family">
+        <CoefPlot client:near={{ margin: 1 }} rows={coefRows} order={order} nFeatures={nFact}
+          keyFacts={{ surprisal: keyFacts.a5_beta_surprisal_orig, exclamation: keyFacts.a5_beta_exclamation_orig }}
+          r2Facts={{ original: r2Facts.a5_orig_r2, extension: r2Facts.a5_ext_r2 }} />
+        <table slot="table" class="data-table">
+          <caption>Wording coefficients by feature</caption>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Cohort</th><th scope="col" class="num">Estimate</th><th scope="col" class="num">Likely range</th><th scope="col">After correcting for many tests (Holm)</th></tr></thead>
+          <tbody>
+            {tableRows.map((r) => (
+              <tr><th scope="row">{r.label}</th><td>{r.cohort === 'original' ? 'Even contests' : 'Uneven contests'}</td><td class="num">{sgn(r.est)}</td><td class="num">{sgn(r.lo)} to {sgn(r.hi)}</td><td>{r.holm ? 'clear' : 'not clear'}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </Figure>
+    </div>
+  </div>
 
   <Prose paras={["All capitals is very rare in the even-contest families, so its coefficient cannot support a writing rule. Less predictable phrasing and exclamation marks point the same way however strictly we draw the families, but with the strictest families neither stands out from the noise once we allow for testing many features at once."]} />
 
@@ -170,4 +177,9 @@ const simLabel = `Meaning similarity of two random captions (median ${num(sim.mi
   .s07-bang__list li { display: grid; gap: 0.2rem; }
   .s07-bang__v { font-size: var(--fs-small); }
   .s07-bang__gap { font-size: var(--fs-small); font-weight: 600; }
+  /* coefficient scene: centre the figure in the sticky stage (same gate as global.css §6); `safe` keeps the title
+     below the nav if the figure ever outgrows the stage */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    :global(html.js:not([data-frame=autosized])) .s07-coef-scene > .s07-coef-stage { justify-content: center; justify-content: safe center; }
+  }
 </style>

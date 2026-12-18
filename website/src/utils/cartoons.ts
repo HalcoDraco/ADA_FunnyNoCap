@@ -5,7 +5,7 @@
 //    Never import a .jpg inside a .svelte file (it ships the JPEG and an absolute path, T1 §2).
 // JPEG gotcha (X1 §3.8): Vite imports every file the glob matches (eager or lazy), and Astro deletes an
 // original JPEG only if getImage processed it. processAllDrawings() (called once from pages/index.astro)
-// makes the 24 × 480 px WebP files D1a expects, so dist/ ships 0 JPEGs (I3 checklist #8).
+// makes the 480 px WebP files (24 from D1a + the hand-checked families' drawings, scripts/review_drawings.py), so dist/ ships 0 JPEGs (I3 checklist #8).
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import drawings from '../data/drawings.json';
@@ -86,7 +86,7 @@ export async function cartoonProps(id: string | number, size: 'md' | 'lg' = 'md'
   };
 }
 
-/** Process every drawing at 480 px WebP once (D1a: 24 files; 636/635 also get 720 px where shown large). */
+/** Process every drawing in drawings.json at 480 px WebP once (636/635 also get 720 px where shown large). */
 export async function processAllDrawings(): Promise<void> {
   await Promise.all(Object.keys(D).map((id) => cartoonProps(id, 'md')));
 }

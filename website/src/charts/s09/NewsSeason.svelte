@@ -254,7 +254,7 @@
           onclick={() => select(i, true)}
         >
           <span class="ns-tile__vis" aria-hidden="true">
-            <span class="ns-tile__paper"><img src={w.src} alt="" width="96" height="72" loading="lazy" decoding="async" /></span>
+            <span class="ns-tile__paper"><img src={w.src} alt="" width="160" height="120" loading="lazy" decoding="async" /></span>
             <span class="ns-tile__no" data-datum>{w.contest === REAPER ? 'Reaper' : 'No. ' + w.contest}</span>
             <span class="ns-tile__wk" data-datum>{(w.unsure ? '≈ ' : '') + weekLabel(w.start, w.end)}</span>
             <span class="ns-tile__topics">{w.topics.join(', ')}</span>
@@ -385,26 +385,28 @@
   .ns-arrow:hover { border-color: var(--ink-2); }
   .ns-tiles__row {
     display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain;
-    padding: 4px 2px 10px; scrollbar-width: thin;
+    padding: 4px 2px 8px; scrollbar-width: thin; min-width: 0;
   }
-  .ns-tile__vis { display: grid; gap: 0.2rem; align-content: start; }
+  .ns-tile__vis { display: grid; gap: 0.15rem; align-content: start; }
   .ns-tile {
-    position: relative; flex: 0 0 8.4rem; scroll-snap-align: start; scroll-margin-inline: 1rem; display: grid; gap: 0.2rem; align-content: start;
-    text-align: left; padding: 0.55rem; border-radius: 16px; cursor: pointer; color: var(--ink);
+    position: relative; flex: 0 0 11rem; scroll-snap-align: start; scroll-margin-inline: 1rem; display: grid; gap: 0.2rem; align-content: start;
+    text-align: left; padding: 0.5rem; border-radius: 16px; cursor: pointer; color: var(--ink);
     background: var(--surface-2); border: var(--ring-w) solid transparent; min-height: var(--target);
     font: 400 var(--fs-chart)/1.3 var(--ff-sans); transition: border-color var(--dur-hover);
   }
   .ns-tile:hover { border-color: var(--axis); }
   .ns-tile[aria-pressed='true'] { border-color: var(--ink); }
-  .ns-tile--all { flex-basis: 7rem; align-content: center; }
+  .ns-tile--all { flex-basis: 8.5rem; align-content: center; }
   .ns-tile__big { font-size: var(--fs-title); font-weight: 650; letter-spacing: -0.02em; line-height: 1.05; }
-  .ns-tile__paper { display: grid; place-items: center; height: 56px; background: var(--paper); border: var(--hairline) solid var(--paper-edge); border-radius: 8px; padding: 4px; color-scheme: light; }
-  .ns-tile__paper img { max-height: 46px; width: auto; max-width: 100%; }
+  /* the drawing: a 104px paper box, the image contained (never cropped, tinted or filtered) */
+  .ns-tile__paper { display: grid; place-items: center; height: 104px; margin-bottom: 0.15rem; background: var(--paper); border: var(--hairline) solid var(--paper-edge); border-radius: 8px; padding: 4px; color-scheme: light; }
+  .ns-tile__paper img { max-height: 94px; width: auto; height: auto; max-width: 100%; }
   .ns-tile__no { font-weight: 600; font-size: var(--fs-small); }
   .ns-tile--reaper .ns-tile__no::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: 0.4em; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--c-mark); }
   .ns-tile__wk, .ns-tile__topics { color: var(--ink-2); }
   .ns-tile__topics { display: -webkit-box; -webkit-line-clamp: 1; line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-  .ns-tile__share { display: grid; gap: 0.2rem; }
+  /* the wider tile has room for the share bar and its value on one line */
+  .ns-tile__share { display: grid; grid-template-columns: minmax(1.5rem, 1fr) auto; align-items: center; gap: 0.5rem; }
   .ns-tile__bar { display: block; height: 6px; border-radius: 3px; background: var(--grid); }
   .ns-tile__bar i { display: block; height: 100%; border-radius: 3px; background: var(--c-topical); }
   .ns-tiles__note { font-size: var(--fs-chart); color: var(--ink-2); }
@@ -414,9 +416,6 @@
   .ns-stepcap :global(.linkish) { min-height: var(--target); font-size: var(--fs-small); padding: 0; }
   :global(html.js) .ns-stepcap:not(:empty) { display: block; }
   @media (min-width: 1024px) { :global(html.js) .ns-stepcap { display: block; } }
-  @media (min-width: 1024px) {
-    .ns-stepcap :global(p) { font-size: 1rem; }
-  }
   /* panel */
   .ns-panel { display: grid; gap: 0.75rem; }
   .ns-panel__head { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; align-items: baseline; }
@@ -493,12 +492,31 @@
   .strip__x .tick:last-child { transform: translateX(-100%); }
   .strip__hints { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
   .strip__legend { display: flex; align-items: center; gap: 0.4rem; }
+  /* >= 1024px the stage is sticky and calc(100svh - nav) tall (WideScrolly): 744px at 1280 x 800. Measured budget
+     at 1280: tiles head 44 + tile row 217 + step caption 70 + panel title 26 + chart 314 + caption 20 + gaps, about 734. */
   @media (min-width: 1024px) {
-    .ns-chart { min-height: 21.5rem; }
-    .ns-stepcap { min-height: calc(3 * 1.45em + var(--target)); }
-    .mag__track { height: 52px; }
-    .mag__bar { top: 16px; height: 20px; }
-    .mag__bar--both { top: 14px; height: 24px; }
-    .mag__ci { top: 25px; }
+    .ns { gap: 0.75rem; }
+    /* the "≈" note joins the title row instead of taking a line of its own */
+    .ns-tiles { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 1.25rem; }
+    .ns-tiles__head { display: contents; }
+    .ns-tiles__title { grid-area: 1 / 1; }
+    .ns-tiles__note { grid-area: 1 / 2; line-height: 1.3; text-wrap: pretty; }
+    .ns-tiles__nav { grid-area: 1 / 3; }
+    .ns-tiles__row { grid-area: 2 / 1 / 3 / -1; }
+    /* step caption: the step's button runs on after its text; still a 44px target, without opening up the line.
+       The reserve is in rem lines of the 1rem text (it used em of the inherited body size, 19px). */
+    .ns-stepcap { font-size: 1rem; line-height: 1.45; min-height: calc(4 * 1.45rem); }
+    .ns-stepcap :global(p) { display: inline; font-size: 1rem; line-height: 1.45; margin-right: 0.4em; }
+    .ns-stepcap :global(.linkish) { font-size: 1rem; margin-block: calc((1.45rem - var(--target)) / 2); }
+    .ns-panel { gap: 0.6rem; }
+    .ns-chart { min-height: 19.625rem; }   /* Magnify, the tallest view: 314px (mix 278, strips 289) */
+    .ns-cap { max-width: none; min-height: 1.45em; }   /* one line at this width for all three captions */
+    .mag__track { height: 46px; }
+    .mag__bar { top: 13px; height: 20px; }
+    .mag__bar--both { top: 11px; height: 24px; }
+    .mag__ci { top: 22px; }
+  }
+  @media (min-width: 1200px) {
+    .ns-stepcap { min-height: calc(3 * 1.45rem); }   /* at 640px every step text is two lines; the button ends the third */
   }
 </style>

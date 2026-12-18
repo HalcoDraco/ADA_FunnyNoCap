@@ -135,6 +135,16 @@ away early, one look for every visitor. Code comments cite the group as OV-54. T
 | OV-54h | D17 interaction of s05 | Drag, lock in, compare, try again; nothing locks. The "Longest / Shortest" switch is removed. Hovering an even contest shows its drawing and a typical long caption, chosen by rule (`scripts/ch0_export.py`): in the longest tenth, the rating closest to that group's median. | User | — | adopt |
 | OV-54i | — | Running text, notes and checklists share one centred column (`measure center`); headlines stay on the page's left edge and figures keep the wide measure. | User | — | adopt |
 
+## J. Pablo's review (user, 18 Dec 2026)
+
+Changes Pablo asked for after the tips edition. Code comments cite the group as OV-55.
+
+| ID | AGENTS rule | v2 decision | Authority | From | Status |
+|---|---|---|---|---|---|
+| OV-55a | A§2.5 / A§5 "only the 22 study drawings" ship | The family gallery shows each audited family's drawing, so 18 more drawings ship (42 in all), resized to 480 px by `scripts/review_drawings.py` from `data/raw/course/images/`, with official numbers from `reports/ch3_extension/contests.csv`. Re-run the script after any `export_data.py` run. | User | — | adopt |
+| OV-55b | A§7 light/dark rhythm: dark sections for "the game" | s08 (the rematch) is the light closing block of the wording chapter with a Title-size headline, not a dark band that reads as a new chapter. | User | — | adopt |
+| OV-55c | — | The coefficient chart in s07 is a sticky scene on desktop (A§8): scrolling switches it from the even to the uneven contests at the scene's halfway line; the pills still work, and below 1024 px or with reduced motion only the pills switch it. | User | — | adopt |
+
 ## F. Considered and NOT overrides (do not record)
 
 - **R4 A9, native horizontal scroll on all widths.** Rejected by D9 at G1, then adopted for the s09 tile row by D9b: now OV-51.

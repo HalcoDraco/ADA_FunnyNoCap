@@ -1,21 +1,26 @@
 <script lang="ts">
-  // s07 coefficient plot + R² sliver (owner B4). v1 s07.js:395-495, X3 §1.2 C. One shared x axis fixed at
+  // s07 coefficient plot + R² takeaway line (owner B4). v1 s07.js:395-495, X3 §1.2 C. One shared x axis fixed at
   // [-0.06, 0.06] (v1), 17 rows; Holm-passing dots solid ink, the rest hollow context rings;
   // whiskers ink-2. No post-hoc badge (D18). Cohort pills = v1's toggle; marks tween 0.45 s (reduce: instant).
+  // Desktop sticky scene (S07PolishWording .s07-coef-scene, variant 'full' only): the scroll picks the cohort,
+  // even exposure in the first half of the scene and uneven exposure in the second; a pill click holds until the
+  // reader crosses the halfway line again. compact / reduce / no JS: the pills alone drive the state.
   // All capitals carries a "very rare" note: its interval is narrow but it rests on a handful of captions.
   // All text is HTML (X1 §5.1).
   import { onMount } from 'svelte';
   import { Tween, prefersReducedMotion } from 'svelte/motion';
   import { cubicInOut } from 'svelte/easing';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { scene, requestRefresh } from '../../motion';
   import { num } from '../../utils/format';
   import { announce } from '../../utils/announce';
   import FactSpan from '../FactSpan.svelte';
 
   type F = { id: string; display: string };
   type Row = { cohort: 'original' | 'extension'; feature: string; label: string; est: number; lo: number; hi: number; holm: boolean };
-  let { rows, order, r2, keyFacts, r2Facts }: {
-    rows: Row[]; order: string[]; r2: { original: number; extension: number };
-    keyFacts: Record<string, F>; r2Facts: { original: F; extension: F };
+  let { rows, order, keyFacts, r2Facts, nFeatures }: {
+    rows: Row[]; order: string[];
+    keyFacts: Record<string, F>; r2Facts: { original: F; extension: F }; nFeatures: F;
   } = $props();
 
   type Co = 'original' | 'extension';
@@ -24,6 +29,7 @@
   let active = $state(-1);           // row with the tooltip (hover or focus)
   let focusIdx = $state(0);          // roving tab stop
   let live: HTMLElement | undefined = $state();
+  let root: HTMLElement | undefined = $state();
   const DOM: [number, number] = [-0.06, 0.06];
   const X = (v: number) => Math.round(((Math.max(DOM[0], Math.min(DOM[1], v)) - DOM[0]) / (DOM[1] - DOM[0])) * 10000) / 100;
   const TICKS = [-0.06, -0.04, -0.02, 0, 0.02, 0.04, 0.06].map((t, i) => ({
@@ -45,10 +51,10 @@
   const tipText = (r: Row) => r.label + ': ' + valueText(r) + ', likely range ' + num(r.lo, 3, { sign: true }) + ' to ' +
     num(r.hi, 3, { sign: true }) + '; ' + (r.holm ? 'clear' : 'not clear') + ' after the Holm correction';
 
-  function setCo(c: Co) {
+  function setCo(c: Co, say = true) {
     if (c === co) return;
     co = c;
-    announce(live, (c === 'original' ? 'Even contests' : 'Uneven contests') + '. ' + aria);
+    if (say) announce(live, (c === 'original' ? 'Even contests' : 'Uneven contests') + '. ' + aria);
   }
   let list: HTMLElement | undefined = $state();
   function onKey(e: KeyboardEvent, i: number) {
@@ -64,10 +70,31 @@
     focusIdx = j;
     list?.querySelectorAll<HTMLElement>('.row')[j]?.focus();
   }
-  onMount(() => { ready = true; });
+  onMount(() => {
+    ready = true;
+    const sc = root?.closest<HTMLElement>('[data-sticky-scene]');
+    const off = sc ? scene(sc, (v) => {
+      if (v !== 'full' || document.documentElement.dataset.frame === 'autosized') return;
+      let last: Co | null = null;                 // the cohort the scroll last decided
+      const sync = (p: number) => {
+        const want: Co = p >= 0.5 ? 'extension' : 'original';
+        if (want === last) return;                // a pill click holds until the halfway line is crossed again
+        last = want;
+        setCo(want, false);                       // scroll-driven: silent (announce.ts: never for scroll steps); pills announce
+      };
+      const st = ScrollTrigger.create({
+        trigger: sc, start: 'top top', end: 'bottom bottom',
+        onUpdate: (self) => sync(self.progress),
+        onRefresh: (self) => sync(self.progress),
+      });
+      return () => st.kill();
+    }) : () => {};
+    requestRefresh();
+    return off;
+  });
 </script>
 
-<div class="coef">
+<div class="coef" bind:this={root}>
   <div class="coef__controls">
     <div class="seg" role="group" aria-label="Choose contests">
       <button type="button" class="pill" aria-pressed={co === 'original'} onclick={() => setCo('original')}>Even contests</button>
@@ -127,19 +154,8 @@
     </ol>
   </div>
   <p class="fig__caption">Each row is one wording feature: how a caption’s rating changes, compared with other wordings of the same joke, when it has a bit more of that feature (one within-family SD).</p>
+  <p class="coef__takeaway"><strong>All <FactSpan f={nFeatures} /> features together explain only <FactSpan f={r2Facts.original} /> of the gap between versions of a joke</strong> (<FactSpan f={r2Facts.extension} /> in the uneven contests); the rest is the joke's execution, taste and vote noise.</p>
   <p class="sr-only" aria-live="polite" aria-atomic="true" bind:this={live}></p>
-
-  <div class="r2">
-    <p class="fig__title">How much of the gap between versions of a joke do all the features explain?</p>
-    <div class="r2__row" class:is-active={co === 'original'}>
-      <p class="r2__lab"><b>Even contests:</b> <FactSpan f={r2Facts.original} /> explained</p>
-      <div class="r2__bar" aria-hidden="true"><span class="r2__fill" style:width="max(3px, {(r2.original * 100).toFixed(3)}%)"></span><span class="r2__rest">the rest: the joke's execution, taste and vote noise</span></div>
-    </div>
-    <div class="r2__row" class:is-active={co === 'extension'}>
-      <p class="r2__lab"><b>Uneven contests:</b> <FactSpan f={r2Facts.extension} /> explained</p>
-      <div class="r2__bar" aria-hidden="true"><span class="r2__fill" style:width="max(3px, {(r2.extension * 100).toFixed(3)}%)"></span><span class="r2__rest">the rest</span></div>
-    </div>
-  </div>
 </div>
 
 <style>
@@ -184,13 +200,22 @@
     .row__track { grid-area: track; height: 26px; }
   }
 
-  .r2 { display: grid; gap: 0.9rem; margin-top: 1rem; padding-top: 1.25rem; border-top: var(--hairline) solid var(--grid); }
-  .r2__row { display: grid; gap: 0.4rem; color: var(--ink-2); }
-  .r2__row.is-active { color: var(--ink); }
-  .r2__lab { font-size: var(--fs-small); }
-  .r2__row.is-active .r2__lab b { color: var(--ink); }
-  .r2__bar { display: flex; gap: var(--gap-mark); height: 22px; align-items: stretch; }
-  .r2__fill { flex: none; border-radius: 4px 0 0 4px; background: var(--ink); }
-  .r2__rest { flex: 1; display: flex; align-items: center; padding: 0 0.75rem; border-radius: 0 4px 4px 0; font-size: var(--fs-chart);
-              background: color-mix(in oklab, var(--context) 35%, transparent); color: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .coef__takeaway { max-width: var(--measure); margin-top: 0.25rem; padding-top: 0.75rem; border-top: var(--hairline) solid var(--grid);
+                    font-size: 1.0625rem; line-height: 1.5; font-weight: 400; color: var(--ink); text-wrap: pretty; }
+  .coef__takeaway strong { font-weight: 600; }
+
+  /* Desktop sticky stage (the same gate as the sticky contract, global.css §6: >= 1024 px, motion allowed, JS, not an
+     autosized frame). The whole figure must fit the stage (100svh - nav), so the 17 rows share what the fixed parts
+     leave. Fixed parts measured with the real fonts: title 24 + figure gap 14 + pills 54 + axis title 20 + ticks 24 +
+     caption 41 (2 lines) + takeaway 68 (2 lines + rule) + three 12px gaps = ~282px (17.6rem); 20rem leaves ~2.4rem
+     of air for the centred stage. Floor 26px (1280x800 lands on it: 17 x 26 + 282 = 724 <= 744). Applied by CSS,
+     not by [data-motion], so the stage fits before the island hydrates too. */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    :global(html.js:not([data-frame='autosized']) .s07-coef-scene) .coef {
+      --coef-row: clamp(26px, calc((100svh - var(--nav-offset, 0px) - 20rem) / 17), 44px);
+      gap: 0.75rem;
+    }
+    :global(html.js:not([data-frame='autosized']) .s07-coef-scene) .row { min-height: var(--coef-row); }
+    :global(html.js:not([data-frame='autosized']) .s07-coef-scene) .row__track { height: var(--coef-row); }
+  }
 </style>

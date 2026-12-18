@@ -111,6 +111,17 @@ Strings inside components that came with the tips edition; the story copy is in 
 | T8 | two random captions (median {m}) · a caption and its closest neighbour (median {m}) · family cut-offs · main cut-off {v} · broader {v} · stricter {v} · tooltip: Similarity {a} to {b}: {x} of random pairs, {y} of closest neighbours | `charts/s07/NeighbourHist.svelte` | figure labels | plan #17 |
 | T9 | Even contest · Uneven contest · Even contests · Uneven contests | `charts/s07/FamilyLab.svelte` tabs, `charts/s07/CoefPlot.svelte` pills, `S05KeepShort.astro` / `S07PolishWording.astro` tables | labels | plan #16: one name per group |
 | T10 | by shared words · (random allocation) | `charts/s06/SimilarityExplorer.svelte` | labels | one word per concept (replaces word overlap, separate replication case) |
-| T11 | The {n} families we audited · Read all {n} families and their verdicts | `sections/s07/FamilyGallery.astro` | labels | 24 cards folded by default |
+| T11 | The {n} families we audited | `sections/s07/FamilyGallery.astro` | label | the 24 cards are open again, each with its drawing (R2; was folded behind "Read all {n} families and their verdicts") |
 | T12 | of these: {n} even + contest 540 | `S10Extension.astro` forest sub-row | label | the anchor group shown as a subset of Even voting |
 | T13 | Tip one · Tip two · Tip three · Tip four · The length · The news | `Section.astro` kickers, `utils/chapters.ts` nav | labels | OV-54d, OV-54e |
+
+## Pablo's review (18 Dec)
+
+Strings that came with Pablo's review of chapters 2–3 (scroll-driven wording chart, drawings in the family gallery,
+s08 as the wording chapter's ending, news cards). No story copy changed; `STORY_P3.md` is untouched.
+
+| # | String (exact) | Where (file, element) | Kind | Why |
+|---|---|---|---|---|
+| R1 | **All {n} features together explain only {orig} of the gap between versions of a joke** ({ext} in the uneven contests); the rest is the joke's execution, taste and vote noise. | `charts/s07/CoefPlot.svelte`, takeaway under the coefficient chart | figure takeaway | replaces the R² title and bars ("How much of the gap between versions of a joke do all the features explain?"); the numbers are the facts `a5_n_features`, `a5_orig_r2`, `a5_ext_r2`; "the rest" reuses the old bar label |
+| R2 | Contest {n} · alt text of 18 drawings | `sections/s07/FamilyGallery.astro` credit under each card's drawing; `src/data/drawings.json` via `scripts/review_drawings.py` | credit, alt text | OV-55a; alt texts describe the scene only (from the scene descriptions and the drawings) |
+| R3 | {topic} · {week} · The Reaper · Contest 636 · Contest {n} · ≈ submission dates uncertain by a day or more (timing only; votes unaffected). | `sections/S09News.astro`, news caption cards | labels | data labels on each card; the ≈ note repeats NewsSeason's own note and shows only when a card's dates are uncertain |
