@@ -14,7 +14,7 @@ the "I1" column records the rulings (I1 G3, `V1/v2/validation/I1_G3.md` §2: all
 | # | String (exact) | Where (file, element) | Kind | Why (v1 equivalent or decision) | Builder | I1 |
 |---|---|---|---|---|---|---|
 | 1 | Skip to content | `layouts/Base.astro`, `a.skip-link` | skip link | R5; v1 had only "Skip to the first game" (kept) | B1 (X1 §9) | approved (I1 G3) |
-| 2 | The contest · The idea · The wording · The world · Verdicts · Methods | `components/LocalNav.astro` (from `utils/chapters.ts`); opener eyebrows s05/s07/s09 | nav labels | D3 | B1 (X1 §9) | approved (I1 G3) |
+| 2 | The contest · The length · The idea · The wording · The news · Verdicts · Methods | `components/LocalNav.astro` (from `utils/chapters.ts`) | nav labels | D3; OV-54e (was "The world", without "The length"; opener eyebrows removed) | B1 (X1 §9) | approved (I1 G3) |
 | 3 | Chapters | nav `aria-label`; compact nav summary before a chapter is current | nav micro-copy | X1 §9 | B1 | approved (I1 G3) |
 | 4 | Menu | compact nav summary | nav micro-copy | R1, X1 §9 | B1 | approved (I1 G3) |
 | 5 | Show the numbers as a table | `Figure.astro`, `TableView.astro` summary | table toggle | R5 G8, X1 §9 | B1 | approved (I1 G3) |
@@ -94,3 +94,23 @@ labels that come with it. Each change traces to `docs/P3_HANDOFF.md` (D1–D9, V
 | P6 | example pair, family not verified | `s07/FamilyContrast.astro` badge | label | V2 #1: the pair is picked at a target similarity, not "the closest pair" | Nathan |
 | P7 | not clearly above zero · none shown · Caveat: … | `ch3_checks.json` (s09 stamps, via p3_update.py) | data labels | A6 (controls = notebook cell 63 row, +0.36 pp), B3 (single topics: low power) | Nathan |
 | P8 | Team contributions table · Research context · Code and data · AI disclosure (notebook cell 90 verbatim) | `S12Methods.astro` | credits | D6; contributions verbatim from the root README | Nathan |
+
+## Tips edition (OV-54; 18 Dec)
+
+Strings inside components that came with the tips edition; the story copy is in `STORY_P3.md`.
+
+| # | String (exact) | Where (file, element) | Kind | Why |
+|---|---|---|---|---|
+| T1 | Switch to the dark theme · Switch to the light theme | `components/LocalNav.astro`, `scripts/nav.ts`: theme button `aria-label` | aria text | OV-54a |
+| T2 | Number of captions (per 0.05 / 0.01 points of rating) · screened captions · unscreened text | `charts/s01/HeroCaptions.svelte`: y title after zoom, draw note | labels | plan #5; s01 wording (no record of who checked) |
+| T3 | 1 point · 2 points · 3 points · Your vote moves the average from {m0} to {m1} ({diff}). · Average: {m} | `charts/s03/MiniContest.svelte`: vote buttons, reveal line, live region | labels | plan #7 |
+| T4 | The Reaper: even · Contest {n}: uneven · All contests · Times each caption was shown (votes, log scale) · Average vote of each caption (1 = not funny, 3 = funny) · shown most, rated high · How unequally votes were shared (Gini index; 0 = every caption got the same number) · How closely votes follow the rating (ρ; 0 = no link, 1 = a perfect match) · Contest number (oldest to newest) · {n} even contests · {n} uneven contests · contest 540 (random allocation) · uneven contest with corrupted vote counts · the vote counts in this file are corrupted · tooltip: Contest {n}, group, Gini index, ρ | `charts/s04/ExposureChart.svelte` | figure labels | OV-54g; notebook cell 15 (`project_plots.allocation`) |
+| T5 | all contests ({n} captions) · 22 even contests ({n} captions) · median · Density (share of captions per point of rating / per word / per factor of ten in votes) · Average vote · Words per caption · Votes per caption (log scale) · tooltip: {range}: {x}% of all captions, {y}% of the even contests’ captions | `charts/s04/DataGlance.svelte` | figure labels | plan #10; notebook cell 15 histograms as densities |
+| T6 | Lock in my guess · Skip, just show me · The dots drop in after your guess. · Your guess: {n} · {k} too low / too high / exactly right · Guess again · you: {n} · result: {n} · coin flip: about half · contests where the longest tenth scores below its contest’s average · Average rating of the longest tenth (SD against the contest’s average; below the line = rated lower) · even contest · uneven contest · the Reaper · A typical long caption here ({w} words, average {m}): · We show drawings for the {n} even contests only. · Hover, tap or use the arrow keys to visit any contest. | `charts/s05/LengthStrip.svelte` | interaction labels | OV-54h; typical long caption chosen by rule in `scripts/ch0_export.py` |
+| T7 | shortest · longest · loosest · closest · middle half of contests · likely range · tooltip: Group {k} ({end word}): {z} SD | `charts/RankCurves.svelte` (s05 length curve, s06 image fit) | figure labels | plan #13, #15 |
+| T8 | two random captions (median {m}) · a caption and its closest neighbour (median {m}) · family cut-offs · main cut-off {v} · broader {v} · stricter {v} · tooltip: Similarity {a} to {b}: {x} of random pairs, {y} of closest neighbours | `charts/s07/NeighbourHist.svelte` | figure labels | plan #17 |
+| T9 | Even contest · Uneven contest · Even contests · Uneven contests | `charts/s07/FamilyLab.svelte` tabs, `charts/s07/CoefPlot.svelte` pills, `S05KeepShort.astro` / `S07PolishWording.astro` tables | labels | plan #16: one name per group |
+| T10 | by shared words · (random allocation) | `charts/s06/SimilarityExplorer.svelte` | labels | one word per concept (replaces word overlap, separate replication case) |
+| T11 | The {n} families we audited · Read all {n} families and their verdicts | `sections/s07/FamilyGallery.astro` | labels | 24 cards folded by default |
+| T12 | of these: {n} even + contest 540 | `S10Extension.astro` forest sub-row | label | the anchor group shown as a subset of Even voting |
+| T13 | Tip one · Tip two · Tip three · Tip four · The length · The news | `Section.astro` kickers, `utils/chapters.ts` nav | labels | OV-54d, OV-54e |

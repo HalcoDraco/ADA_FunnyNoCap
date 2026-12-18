@@ -8,8 +8,8 @@
 export type S09Mode = 'mix' | 'magnify' | 'strips';
 
 export interface Story {
-  /** s04 exposure: 0 "Even: the Reaper", 1 "Uneven example", 2 "All pools" (h2 state: 2). Owner B3. */
-  s04: 0 | 1 | 2;
+  /** s04 vote counts: 0 the Reaper, 1 contest 855, 2 every contest as it appears, 3 every contest, the even ones lit (h2 state: 3). Owner B3. */
+  s04: 0 | 1 | 2 | 3;
   /** s06 similarity, v1 state ids: 0 Reaper's map, 3 All pools, 2 Even contests by tenth, 1 Reaper by tenth (h2: 3). Owner B3. */
   s06: 0 | 1 | 2 | 3;
   /** s09 mode + selected contest tile (-1 = all 22 pooled). Owner B5. */
@@ -19,7 +19,7 @@ export interface Story {
 }
 
 export const story: Story = $state({
-  s04: 2,
+  s04: 3,
   s06: 3,
   s09: { mode: 'mix', sel: -1 },
   s10: 0,

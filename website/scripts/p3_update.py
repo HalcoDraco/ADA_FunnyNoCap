@@ -554,14 +554,30 @@ spec('a7_recall', nb_table(RELIABILITY, ('Frozen lexicon', 'All topics'), 'Recal
 spec('a7_topical_share', nb_md('Topical captions are **', r'Topical captions are \*\*' + NUM + r'%\*\*'), fmt_num(1, '%'))
 
 
-def table_rows(needle):
+# The news tag is the 17 topical topics; the 3 controls (films, brands, stars) are not news (cell 57, "Topical only")
+TOPICAL = ('Frozen lexicon', 'Topical only')
+new('p3_precision_news', nb_table(RELIABILITY, TOPICAL, 'Precision'), lambda v: f'{v * 100:.0f}%',
+    'Ch3: precision of the news tag (topical topics only)', 'share of tagged captions')
+new('p3_recall_news', nb_table(RELIABILITY, TOPICAL, 'Recall'), lambda v: f'{v * 100:.0f}%',
+    'Ch3: recall of the news tag (topical topics only)', 'share of news captions')
+new('p3_recall_floor_news', nb_table(RELIABILITY, TOPICAL, 'Recall 95%, allowing misses', cast=lambda t: to_float(t.split('–')[0])), lambda v: f'{v * 100:.0f}%',
+    'Ch3: lowest recall of the news tag compatible with 0 misses among the sampled untagged captions (95%)', 'share of news captions',
+    caveat='A worst case allowed by the thin sample of untagged captions, not an estimate')
+
+
+def table_rows(needle, kind=lambda k: True, what='topic'):
     def read(A: Analysis):
         g = A.table(needle)
-        return len(g.rows), NOTEBOOK, f'cell {g.cell} table: number of topic rows'
+        return sum(kind(g.get(r, 'Kind')) for r in g.rows), NOTEBOOK, f'cell {g.cell} table: number of {what} rows'
     return read
 
 
-spec('a7_lexicon_topics', table_rows('display(analysis.topic_table(world)'), fmt_int)
+TOPIC_TABLE = 'display(analysis.topic_table(world)'
+spec('a7_lexicon_topics', table_rows(TOPIC_TABLE), fmt_int)
+new('p3_news_topics', table_rows(TOPIC_TABLE, lambda k: not k.startswith('Control'), 'news topic'), fmt_int,
+    'Ch3: news topics in the frozen lexicon (dated events, persistent politics and issues)', 'topics')
+new('p3_control_topics', table_rows(TOPIC_TABLE, lambda k: k.startswith('Control'), 'control topic'), fmt_int,
+    'Ch3: control topics in the frozen lexicon (pop culture and brands)', 'topics')
 spec('a10_core_recall_floor', nb_md('could be as low as', r'could be as low as ' + NUM, cell_md=True), lambda v: f'{v * 100:.0f}%',
      was='about 50%', label='Ch3 core lexicon: lowest recall compatible with 0 misses among the 100 sampled "other" captions (95%)',
      caveat='A worst case allowed by the thin sample of untagged captions, not an estimate')

@@ -1,5 +1,5 @@
 ---
-// s05 · Advice one: keep it short (B3). Spec: V1/v2/plan/X2_scenes_s00_s06.md card s05; D17 hero moment
+// s05 · Tip one: keep it short (B3). Spec: V1/v2/plan/X2_scenes_s00_s06.md card s05; D17 hero moment
 // "381 pools fall into place"; D21 tone (cinema opener band, light body); D22 main figure; D23 readout numbers.
 // Copy verbatim from V1 story.md Scene 5 (v1 order: guess, panel, then body, caveat, bridge).
 import Section from '../components/Section.astro';
@@ -33,11 +33,15 @@ if (excluded.length !== 1) throw new Error('[s05] expected exactly one pool outs
 
 // thumbnails + official contest numbers for the uniform pools (the only pools with a drawing; D4, I1 G2-I4)
 const D = drawings as Record<string, { official_contest: number; uniform: boolean }>;
-const thumbs: Record<string, { src: string; srcset?: string; width: number; height: number; alt: string; official: number }> = {};
+// `long` = one typical long caption (rated at the median of the contest's longest tenth; scripts/ch0_export.py)
+type LongCaption = { text: string; words: number; mean: number };
+const LONG = ch0.long_captions as Record<string, LongCaption>;
+const thumbs: Record<string, { src: string; srcset?: string; width: number; height: number; alt: string; official: number; long: LongCaption }> = {};
 for (const p of pools) {
   if (p.cohort !== 'approx_uniform') continue;
   const c = await cartoonProps(p.image_id, 'md');
-  thumbs[p.image_id] = { src: c.src, width: c.width, height: c.height, alt: c.alt, official: drawing(p.image_id).official };
+  if (!LONG[p.image_id]) throw new Error(`[s05] no typical long caption for ${p.image_id}`);
+  thumbs[p.image_id] = { src: c.src, width: c.width, height: c.height, alt: c.alt, official: drawing(p.image_id).official, long: LONG[p.image_id] };
 }
 // G2-I4 build assertion: every offset file (official != file id) is a uniform pool, so the island prints its official number
 for (const [id, d] of Object.entries(D))
@@ -55,18 +59,18 @@ const lengthCurve = (['uniform', 'uneven'] as const).map((key) => ({ key, name: 
 
 const rows = (['approx_uniform', 'uneven'] as const).map((k) => {
   const ps = pools.filter((p) => p.cohort === k);
-  return { name: k === 'approx_uniform' ? 'Even exposure' : 'Uneven exposure', pools: sm.by_cohort[k].pools, lb: sm.by_cohort[k].longest_below_zero, mz: num(sm.by_cohort[k].mean_longest_z, 2), sb: below('shortest_z', ps) };
+  return { name: k === 'approx_uniform' ? 'Even contests' : 'Uneven contests', pools: sm.by_cohort[k].pools, lb: sm.by_cohort[k].longest_below_zero, mz: num(sm.by_cohort[k].mean_longest_z, 2), sb: below('shortest_z', ps) };
 });
 ---
 
-<Section id="s05" chapter="idea" opener kicker="Advice one: keep it short">
+<Section id="s05" chapter="length" opener kicker="Tip one">
   <Fragment slot="head">
-    <SplitHeadline id="s05-title" text="Long captions rate lower: || the longest tenth sits below its drawing's average in {{a2_longest_below_avg}} of {{a2_course_pools}} contests." rest="full" />
+    <SplitHeadline id="s05-title" text="Keep it **short**. || Do long captions really rate lower?" rest="full" />
   </Fragment>
 
   <Figure id="s05-fig" main>
     <LengthStrip client:near={{ margin: 1 }} pools={props} thumbs={thumbs} excluded={excluded[0].image_id} f={factPairs(['a2_longest_below_avg', 'a2_course_pools'])}>
-      <label class="s05-q" for="s05-range"><StoryText text="Guess first: in how many of the {{a2_course_pools}} contests do the longest captions score below average? Drag the slider." /></label>
+      <label class="s05-q" for="s05-range"><StoryText text="Take the longest tenth of captions in each contest. In how many of the {{a2_course_pools}} contests does that group score below average? Drag the slider to your guess, then lock it in." /></label>
     </LengthStrip>
     <table slot="table" class="data-table">
       <caption>Contests where the longest and the shortest tenth of captions score below the contest average (per-contest values recomputed from the raw vote files; they reproduce <span data-datum>{sm.longest_below_zero}</span> of <span data-datum>{sm.pools_in_count}</span>)</caption>
@@ -79,9 +83,9 @@ const rows = (['approx_uniform', 'uneven'] as const).map((k) => {
 
   <Prose paras={["Rank every contest's captions from shortest to longest and the shape is clear: close to average for most lengths, then a drop at the long end, in the uneven contests ({{p3_longest_z_uneven}} for the longest tenth) as in the even contests."]} />
 
-  <Figure id="s05-curve" title="Rating by caption length, within each contest" caption="Line: mean over contests; band: the middle half of contests. Even contests in teal, uneven contests in grey, never mixed together.">
+  <Figure id="s05-curve" title="Rating by caption length, within each contest">
     <p class="ax-y" aria-hidden="true" data-nolint>Rating against the contest's average <small>(SD; 0 = average)</small></p>
-    <RankCurves series={lengthCurve} yDomain={[-0.5, 0.25]} label={`Mean rating by length group within each contest. The longest tenth: ${num(lengthCurve[0].mean[9], 2, { sign: true })} SD in the even contests and ${num(lengthCurve[1].mean[9], 2, { sign: true })} SD in the uneven contests; the other groups stay close to average. A table follows.`} />
+    <RankCurves client:near series={lengthCurve} yDomain={[-0.5, 0.25]} ends={['shortest', 'longest']} band="middle half of contests" label={`Mean rating by length group within each contest. The longest tenth: ${num(lengthCurve[0].mean[9], 2, { sign: true })} SD in the even contests and ${num(lengthCurve[1].mean[9], 2, { sign: true })} SD in the uneven contests; the other groups stay close to average. A table follows.`} />
     <p class="ax-x" aria-hidden="true">Length group <small>(within each contest, from the shortest to the longest captions)</small></p>
     <table slot="table" class="data-table">
       <caption>Mean rating (SD against the contest's average) by length group, with the middle half of contests</caption>

@@ -1,6 +1,6 @@
 <script lang="ts">
   // s07 coefficient plot + R² sliver (owner B4). v1 s07.js:395-495, X3 §1.2 C. One shared x axis fixed at
-  // [-0.06, 0.06] (v1), 17 rows; Holm-passing dots solid teal (--c-minilm), the rest hollow context rings;
+  // [-0.06, 0.06] (v1), 17 rows; Holm-passing dots solid ink, the rest hollow context rings;
   // whiskers ink-2. No post-hoc badge (D18). Cohort pills = v1's toggle; marks tween 0.45 s (reduce: instant).
   // All capitals carries a "very rare" note: its interval is narrow but it rests on a handful of captions.
   // All text is HTML (X1 §5.1).
@@ -38,7 +38,7 @@
 
   const nSig = $derived(cur.filter((r) => r.holm).length);
   const aria = $derived('Dot and whisker plot of ' + order.length + ' wording coefficients, ' +
-    (co === 'original' ? 'even-exposure' : 'uneven-exposure') + ' contests. ' + nSig + ' are clear after the Holm correction. ' +
+    (co === 'original' ? 'even' : 'uneven') + ' contests. ' + nSig + ' are clear after the Holm correction. ' +
     'Caption surprise and exclamation marks sit below zero; every coefficient is within a few hundredths of an SD. Table below.');
   const RARE = new Set(['all_caps']);
   const valueText = (r: Row) => num(r.est, 3, { sign: true }) + ' SD';
@@ -48,7 +48,7 @@
   function setCo(c: Co) {
     if (c === co) return;
     co = c;
-    announce(live, (c === 'original' ? 'Even exposure' : 'Uneven exposure') + '. ' + aria);
+    announce(live, (c === 'original' ? 'Even contests' : 'Uneven contests') + '. ' + aria);
   }
   let list: HTMLElement | undefined = $state();
   function onKey(e: KeyboardEvent, i: number) {
@@ -70,8 +70,8 @@
 <div class="coef">
   <div class="coef__controls">
     <div class="seg" role="group" aria-label="Choose contests">
-      <button type="button" class="pill" aria-pressed={co === 'original'} onclick={() => setCo('original')}>Even exposure</button>
-      <button type="button" class="pill" aria-pressed={co === 'extension'} onclick={() => setCo('extension')}>Uneven exposure</button>
+      <button type="button" class="pill" aria-pressed={co === 'original'} onclick={() => setCo('original')}>Even contests</button>
+      <button type="button" class="pill" aria-pressed={co === 'extension'} onclick={() => setCo('extension')}>Uneven contests</button>
     </div>
     <ul class="key coef__key" aria-hidden="true">
       <li><span class="coef__sw-pair"><span class="sw sw--line coef__sw-sig"></span><span class="sw sw--dot coef__sw-sig"></span></span>clear after correcting for testing many features (Holm)</li>
@@ -106,7 +106,7 @@
             <svg class="row__svg" aria-hidden="true" focusable="false">
               {#each TICKS as k (k.t)}<line class={k.t === 0 ? 'zero' : 'gridline'} x1="{k.pos}%" x2="{k.pos}%" y1="0" y2="100%" />{/each}
               <line class="whisker coef__wh" class:coef__wh--sig={r.holm} x1="{v[i * 3 + 1]}%" x2="{v[i * 3 + 2]}%" y1="50%" y2="50%" />
-              <circle class="dot" class:fill-minilm={r.holm} class:dot--hollow={!r.holm} class:coef__ns={!r.holm} cx="{v[i * 3]}%" cy="50%" r="5.5" />
+              <circle class="dot" class:fill-ink={r.holm} class:dot--hollow={!r.holm} class:coef__ns={!r.holm} cx="{v[i * 3]}%" cy="50%" r="5.5" />
               {#if active === i}<circle class="focus-ring" cx="{v[i * 3]}%" cy="50%" r="10" />{/if}
             </svg>
             {#if active === i}
@@ -132,11 +132,11 @@
   <div class="r2">
     <p class="fig__title">How much of the gap between versions of a joke do all the features explain?</p>
     <div class="r2__row" class:is-active={co === 'original'}>
-      <p class="r2__lab"><b>Even exposure:</b> <FactSpan f={r2Facts.original} /> explained</p>
+      <p class="r2__lab"><b>Even contests:</b> <FactSpan f={r2Facts.original} /> explained</p>
       <div class="r2__bar" aria-hidden="true"><span class="r2__fill" style:width="max(3px, {(r2.original * 100).toFixed(3)}%)"></span><span class="r2__rest">the rest: the joke's execution, taste and vote noise</span></div>
     </div>
     <div class="r2__row" class:is-active={co === 'extension'}>
-      <p class="r2__lab"><b>Uneven exposure:</b> <FactSpan f={r2Facts.extension} /> explained</p>
+      <p class="r2__lab"><b>Uneven contests:</b> <FactSpan f={r2Facts.extension} /> explained</p>
       <div class="r2__bar" aria-hidden="true"><span class="r2__fill" style:width="max(3px, {(r2.extension * 100).toFixed(3)}%)"></span><span class="r2__rest">the rest</span></div>
     </div>
   </div>
@@ -148,7 +148,7 @@
   .coef__dir { font-weight: 400; color: var(--ink-2); white-space: nowrap; }
   .coef { display: grid; gap: 1.25rem; }
   .coef__controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
-  .coef__sw-sig { color: var(--c-minilm); }
+  .coef__sw-sig { color: var(--ink); }
   .coef__sw-pair { display: inline-flex; align-items: center; }
   .coef__sw-pair .sw--dot { margin-left: -13px; }
   .coef__sw-ns { color: var(--ink-2); }
@@ -166,7 +166,7 @@
   .row__track { position: relative; height: 44px; }
   .row__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .coef__wh { stroke: var(--ink-2); }
-  .coef__wh--sig { stroke: var(--c-minilm); }
+  .coef__wh--sig { stroke: var(--ink); }
   .coef__ns { stroke: var(--ink-2); stroke-width: 1.5; }
   .row__val { font-size: var(--fs-chart); font-weight: 600; color: var(--ink); white-space: nowrap; }
   .coef__tip { top: 50%; transform: translate(14px, -50%); display: grid; min-width: 12rem; }
@@ -190,7 +190,7 @@
   .r2__lab { font-size: var(--fs-small); }
   .r2__row.is-active .r2__lab b { color: var(--ink); }
   .r2__bar { display: flex; gap: var(--gap-mark); height: 22px; align-items: stretch; }
-  .r2__fill { flex: none; border-radius: 4px 0 0 4px; background: var(--c-minilm); }
+  .r2__fill { flex: none; border-radius: 4px 0 0 4px; background: var(--ink); }
   .r2__rest { flex: 1; display: flex; align-items: center; padding: 0 0.75rem; border-radius: 0 4px 4px 0; font-size: var(--fs-chart);
               background: color-mix(in oklab, var(--context) 35%, transparent); color: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>

@@ -7,10 +7,11 @@
    SKETCHBOOK EDITION (16 Dec, user request, OVERRIDES.md OV-53): the look moved from a clean tech-brand
    page to a cartoonist's desk. Warm paper with a faint grain, ink-blue "cinema" bands with painted edges,
    Newsreader serif headlines, Caveat handwriting for kickers and pencil notes, and colour washes for the
-   four pieces of advice. Only the look changed: markup roles, motion and chart encodings are as before.
+   four tips. Only the look changed: markup roles, motion and chart encodings are as before.
 
    THEME MODEL (T4_tokens.md §2)
-   - <html data-theme="light|dark|absent"> belongs to the claude.ai viewer. Our code never writes it.
+   - The page is light unless <html data-theme="dark">: the nav's sun/moon button writes it and remembers the
+     choice (Base.astro, scripts/nav.ts). The system setting is not followed, so everybody first sees the same page.
    - <section data-tone="cinema"> forces the dark token set (color-scheme: dark), here an ink-blue band.
    - <section data-tone="alt"> paints surface-2; tiles inside it switch to surface.
    - .paper forces the light set and a constant white: drawings never invert, tint or recolour.
@@ -81,7 +82,7 @@
    cinema band, all pairs; ink-2 >= 4.5:1 on every surface and wash; accents >= 4.5:1 where they are text.
    -------------------------------------------------------------------------- */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* surfaces and text: warm paper by day, blue-black ink by night */
   --surface:   light-dark(#FBF7EF, #121419);
@@ -129,9 +130,8 @@
   --paper-shadow: 0 1px 2px rgb(70 52 30 / 0.08), 0 16px 32px -18px rgb(70 52 30 / 0.42);
 
   /* SEMANTIC ROLES (D10). Builders use these, never series-N directly. */
-  --c-minilm:   var(--series-1);  /* MiniLM / meaning */
-  --c-uniform:  var(--series-1);  /* even contests, regime U */
-  --c-you:      var(--series-1);  /* the reader */
+  --c-uniform:  var(--series-1);  /* even contests, and nothing else (the vote ramp aside) */
+  --c-you:      var(--link);      /* the reader: blue pen */
   --c-tfidf:    var(--series-2);  /* TF-IDF / word overlap: ALWAYS amber, nothing else is amber */
   --c-topical:  var(--series-3);  /* news / topical captions */
   --c-covid:    light-dark(color-mix(in oklab, #6A4D9F 45%, #FFFFFF), color-mix(in oklab, #8A6DC3 60%, #000000));
@@ -145,7 +145,7 @@
   /* THE DESK (OV-53): UI accents only, never chart marks and never body text.
      pencil  = the editor's red pencil: handwritten notes, the reading line, circled words
      marker  = highlighter: selected pills, text selection
-     washes  = the four pieces of advice keep one colour each (s02 cards, s11 cards, their scene notes)
+     washes  = the four tips keep one colour each (s02 cards, s11 cards, their scene notes)
      hand-*  = the same four colours as text (deep on paper, pastel on ink) */
   --pencil:        light-dark(#B53A22, #FF9F86);
   --marker:        light-dark(#F6DC86, #E9C65E);
@@ -170,6 +170,8 @@
   --loop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 100' preserveAspectRatio='none'%3E%3Cpath d='M38 17C80 4 164 4 199 27c24 16 15 51-37 62-49 10-121 6-146-21C-3 47 22 23 76 13c38-7 86-6 117 6' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 
+  --crumple: url("../assets/paper.webp");   /* tile of soft shadows (scripts/paper_texture.py): the sheet under the page, on light paper only */
+
   /* type: AGENTS §7 fluid scale; display faces from OV-53 */
   --ff-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --ff-serif: "Newsreader Variable", Georgia, serif;                    /* captions: italic only */
@@ -183,6 +185,7 @@
   --fs-small: 0.875rem;                                     /* 14px */
   --fs-chart: 0.8125rem;                                    /* 13px floor (v1 W3_G2 T-5; I3 I-1.4) */
   --fs-hand: clamp(1.5rem, 1.3rem + 0.55vw, 1.875rem);      /* kicker notes */
+  --fs-tip: clamp(2.75rem, 2rem + 2.6vw, 4.25rem);          /* "Tip one": the chapter numbers */
   --fs-cq-lg: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);       /* caption quote, hero size */
   --fs-cq-md: 1.25rem;
   --fs-cq-sm: 1.0625rem;
@@ -223,14 +226,14 @@
 }
 
 :root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"]  { color-scheme: dark; }
+:root[data-theme="dark"]  { color-scheme: dark; --crumple: none; }
 
 @media (min-width: 900px) {
   :root { --nav-offset: var(--nav-h); }
 }
 
 /* The cinema band is ink-blue in both page themes. Its light half repeats the root light values, so
-   anything that switches back to light inside a band (.paper, the advice cards) still reads as paper. */
+   anything that switches back to light inside a band (.paper, the tip cards) still reads as paper. */
 [data-tone="cinema"] {
   --surface:   light-dark(#FBF7EF, #17203A);
   --surface-2: light-dark(#F3EBDD, #222C4A);
@@ -243,7 +246,7 @@
   --paper-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 22px 44px -20px rgb(0 0 0 / 0.75);
   /* roles built from ink/context are re-declared so they pick up the band's own values */
   --c-plain: var(--context); --c-adaptive: var(--context); --c-null: var(--context);
-  --c-model: var(--ink); --c-coin: var(--ink-2); --c-mark: var(--ink);
+  --c-model: var(--ink); --c-coin: var(--ink-2); --c-mark: var(--ink); --c-you: var(--link);
   --sketch: color-mix(in oklab, var(--ink) 62%, transparent);
 }
 
@@ -312,7 +315,6 @@
   --color-ramp-9: var(--ramp-9);
   --color-ramp-10: var(--ramp-10);
   --color-ramp-11: var(--ramp-11);
-  --color-minilm: var(--c-minilm);
   --color-uniform: var(--c-uniform);
   --color-you: var(--c-you);
   --color-tfidf: var(--c-tfidf);
@@ -397,8 +399,8 @@
     font-size: var(--fs-body);
     line-height: 1.55;
     background-color: var(--surface);
-    background-image: var(--grain);
-    background-size: 220px 220px;
+    background-image: var(--grain), var(--crumple);
+    background-size: 220px 220px, 900px 900px;
     color: var(--ink);
     overflow-x: clip;                  /* never overflow:hidden on an ancestor of a sticky stage */
   }
@@ -449,8 +451,11 @@
   .center { margin-inline: auto; }
 
   /* ---- tones (on blocks: scene head, body, tail, page header, footer; never on <html>) ----
-     Every toned block is a sheet of the same grainy paper (or ink); the grain reads on both. */
+     Default blocks are transparent: the one crumpled sheet behind the whole page shows through, without a seam
+     between blocks. Ink and alternate blocks are sheets of their own. Tiles keep only the grain: charts stay calm. */
   [data-tone] { background-color: var(--surface); background-image: var(--grain); background-size: 220px 220px; color: var(--ink); }
+  [data-tone="default"] { background: none; }
+  [data-tone="alt"] { background-image: var(--grain), var(--crumple); background-size: 220px 220px, 900px 900px; }
   [data-tone="cinema"] { color-scheme: dark; }
   [data-tone="alt"] { background-color: var(--surface-2); }
 
@@ -468,14 +473,10 @@
   .scene__body:has(+ .scene__tail) { padding-bottom: var(--space-block); }
   .scene__body > .wrap > * + * { margin-top: var(--space-block); }
   .scene__body > .wrap > .caveat, .fig + .caveat { margin-top: 1.25rem; }     /* caveat sits right under its claim */
+  .scene__body > .wrap > .tile + .caveat { margin-top: 2rem; }
   .scene__head + .scene__body { padding-top: 0; }
   .scene__head--band + .scene__body { padding-top: var(--space-block); }
 
-  .eyebrow {                                  /* chapter name in an opener band (nav label, D2): a stamped label */
-    display: inline-flex; align-items: center; min-height: 28px; padding: 0 0.8em; margin-bottom: 1.25rem;
-    font: 600 0.8125rem/1 var(--ff-sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-2);
-    border: var(--pen) solid currentColor; border-radius: var(--r-pill);
-  }
   .kicker {                                   /* v1 kicker strings, verbatim: the pencil note above a headline */
     font-family: var(--ff-hand); font-size: var(--fs-hand); font-weight: 600; line-height: 1.05;
     color: var(--accent); margin-bottom: 1.1rem;
@@ -484,6 +485,9 @@
     content: ""; display: block; width: 4.6em; max-width: 100%; height: 0.36em; margin-top: 0.08em;
     background: currentColor; -webkit-mask: var(--squiggle) left center / 100% 100% no-repeat; mask: var(--squiggle) left center / 100% 100% no-repeat;
   }
+
+  .kicker--tip { font-size: var(--fs-tip); font-weight: 700; line-height: 0.95; margin-bottom: 1.6rem; }
+  .kicker--tip::after { width: 3.4em; height: 0.2em; }
 
   /* ---- headline (SplitHeadline.astro, D1/D1b): Newsreader roman, the soft rest in a lighter cut ---- */
   .headline { color: var(--ink); }
@@ -738,7 +742,7 @@
   .step__card { max-width: 30rem; }
   .step .caveat { color: var(--ink); }
 
-  /* ---- verdict card (s11): an index card; the advice colours are set in S11Verdicts.astro ---- */
+  /* ---- verdict card (s11): an index card; the tip colours are set in S11Verdicts.astro ---- */
   .verdict {
     position: relative; display: grid; border-radius: var(--r-tile); overflow: clip;
     background-color: var(--surface-2); background-image: var(--grain); background-size: 220px 220px;
@@ -805,6 +809,12 @@
   .nav__menu-panel a { display: flex; align-items: center; min-height: var(--target); padding: 0 0.75rem; border-radius: 12px; color: var(--ink); text-decoration: none; }
   .nav__menu-panel a:hover { background: var(--surface-2); }
   .nav__menu-panel .nav__scenes a { min-height: 40px; padding-left: 1.5rem; font-size: var(--fs-small); color: var(--ink-2); }
+  .nav__theme {                               /* sun / moon: shows the theme it switches to */
+    display: grid; place-items: center; flex: none; width: var(--target); height: var(--target); margin-left: -0.5rem; padding: 0;
+    border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer;
+  }
+  .nav__theme:hover { background: var(--surface-2); }
+  .nav__theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .nav__progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--pencil); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
   @media (min-width: 1100px) {
     .nav__chapters { display: flex; }
@@ -871,6 +881,8 @@
 }
 @keyframes nav-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
+:root:not([data-theme="dark"]) .nav__sun, :root[data-theme="dark"] .nav__moon { display: none; }
+
 /* no-JS / JS layers (R5 G1, D15a): the inline head script swaps no-js -> js; the watchdog reverts */
 .no-js .js-only { display: none !important; }
 .js .nojs-only  { display: none !important; }
@@ -921,12 +933,29 @@
 /* --------------------------------------------------------------------------
    7. Sketchbook edition (OV-53): scene notes and the painted edges of the ink bands.
    -------------------------------------------------------------------------- */
-/* Each piece of advice keeps one colour from its question card (s02) to its verdict (s11); the scenes that
+/* Each tip keeps one colour from its question card (s02) to its verdict (s11); the scenes that
    test it write their pencil notes (kicker, option letters, bridge dash) in that colour. */
 #s05 { --accent: var(--hand-short); }
 #s06 { --accent: var(--hand-original); }
 #s07, #s08 { --accent: var(--hand-wording); }
 #s09, #s10 { --accent: var(--hand-news); }
+
+/* The word each tip is about is drawn the way the tip says, wherever the tip is named: its question card (s02),
+   its chapter headline and its verdict (s11). Only the look: the text stays plain for readers and search. */
+:is([data-tip="short"], #s05-title) strong {          /* short: pressed flat */
+  display: inline-block; font-weight: inherit; transform: scaleY(0.58); transform-origin: 50% 76%;
+}
+:is([data-tip="original"], #s06-title) strong {       /* original: the only handwritten word in the line */
+  display: inline-block; font: 700 1.22em/0.8 var(--ff-hand); letter-spacing: 0; color: var(--hand-original); transform: rotate(-3deg); margin-right: 0.14em;
+}
+:is([data-tip="wording"], #s07-title) strong {        /* polish: gone over with the highlighter */
+  font-weight: inherit; color: var(--on-marker); padding: 0 0.14em; margin: 0 -0.08em; border-radius: 0.3em 0.12em 0.26em 0.16em / 0.14em 0.3em 0.12em 0.28em;
+  background: var(--marker); -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+:is([data-tip="news"], #s09-title) strong {           /* news: a newspaper's nameplate */
+  display: inline-block; font-size: 0.74em; font-weight: 750; line-height: 1.1; letter-spacing: 0.07em; text-transform: uppercase;
+  padding: 0.06em 0.1em 0.02em 0.16em; border-block: 0.055em solid currentColor; vertical-align: 0.1em;
+}
 
 /* The story's big figures (the reader's score, the s05 counter, the bad-cop ratings) are set in the
    headline serif, like .stat__value. Control readouts (slider output, picker tiles) stay in Inter. */
@@ -948,7 +977,7 @@
 [data-tone="cinema"]:has(+ [data-tone]:not([data-tone="cinema"]))::after,
 .scene:has(> [data-tone]:last-child:not([data-tone="cinema"])) + .scene > [data-tone="cinema"]:first-child::before {
   content: ""; position: absolute; left: 0; right: 0; height: 18px; z-index: 1; pointer-events: none;
-  background-color: var(--page-surface); background-image: var(--grain); background-size: 220px 220px;
+  background-color: var(--page-surface); background-image: var(--grain), var(--crumple); background-size: 220px 220px, 900px 900px;
 }
 [data-tone="cinema"]:has(+ [data-tone]:not([data-tone="cinema"]))::after {
   bottom: -1px;

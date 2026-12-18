@@ -25,7 +25,7 @@ const bx = X(m.base);
 <li class="verdict s11-card" data-key={p.k} data-dir={p.dir}>
   <div class="verdict__face">
     <p class="verdict__no" data-nolint>{p.no}</p>
-    <h3 class="verdict__title">{p.title}</h3>
+    <h3 class="verdict__title" data-tip={p.k}><StoryText text={p.title} /></h3>
     <p class="verdict__text"><StoryText text={p.verdict} /></p>
     <div class="verdict__key s11-key">
       <p class="s11-key__line"><StoryText text={p.keyLine} /></p>

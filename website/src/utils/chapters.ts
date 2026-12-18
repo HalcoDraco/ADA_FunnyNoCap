@@ -1,9 +1,10 @@
-// D3 nav: six chapters. Labels are nav micro-copy (D2). `scenes` are v1 ids; the first is the link target.
+// D3 nav: one chapter per tip (length, idea, wording, news) between the contest and the verdicts. Labels are nav micro-copy (D2). `scenes` are v1 ids; the first is the link target.
 export const CHAPTERS = [
   { key: 'contest',  label: 'The contest', scenes: ['s00', 's01', 's02', 's03', 's04'] },
-  { key: 'idea',     label: 'The idea',    scenes: ['s05', 's06'] },
+  { key: 'length',   label: 'The length',  scenes: ['s05'] },
+  { key: 'idea',     label: 'The idea',    scenes: ['s06'] },
   { key: 'wording',  label: 'The wording', scenes: ['s07', 's08'] },
-  { key: 'world',    label: 'The world',   scenes: ['s09', 's10'] },
+  { key: 'news',     label: 'The news',    scenes: ['s09', 's10'] },
   { key: 'verdicts', label: 'Verdicts',    scenes: ['s11'] },
   { key: 'methods',  label: 'Methods',     scenes: ['s12'] },
 ] as const;

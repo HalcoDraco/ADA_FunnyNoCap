@@ -1,122 +1,96 @@
 <script lang="ts">
-  // s05 "Keep it short": slider guess, then 381 pools fall into place (D17, The idea's hero moment).
-  // Port of v1 s05.js (B3). Geometry contract X1 §5.1: no viewBox, % coordinates, all text in HTML.
-  //  - SSR / no-JS: the REVEALED strip (dots at longest_z), the counter on the h2 fact, the tally with the
-  //    crowd bar, no guess mark, the readout on the Reaper (the state the h2 claims).
-  //  - JS, figure still below the viewport on hydration: dots on the zero line, counter "?", slider live.
-  //    Figure already on screen (deep link): stays revealed, treated as skipped.
-  //  - Lock / Skip: the 381 dots fall in contest order (0.42s each, starts spread over 0.8s, the Reaper last),
-  //    the counter and the crowd bar follow the landed dots (v1 logic; the page's only count-up, D17),
-  //    then the Reaper ring draws itself. Axis never rescales; the reader's guess stays drawn.
-  //  - Reduced motion: final state at once.
+  // s05 "Keep it short": guess first, then 381 contests fall into place. All text is HTML, marks sit at % coordinates.
+  //  - SSR / no-JS: the revealed picture without a guess.
+  //  - JS, figure still below the viewport: question state. Already on screen (deep link): stays revealed,
+  //    so nothing the reader has seen disappears.
+  //  - Both states share one grid cell: the panel never changes height, so the strip never moves.
   import { onMount, tick, type Snippet } from 'svelte';
   import { gsap } from 'gsap';
   import FactSpan from '../FactSpan.svelte';
+  import CaptionQuote from '../CaptionQuote.svelte';
   import { num } from '../../utils/format';
   import { announce } from '../../utils/announce';
   import { prefersReduced, requestRefresh, scrollToTarget, navOffset } from '../../motion';
 
-  type Pool = [number, 0 | 1, number, number, number]; // image_id, even exposure, longest_z, shortest_z, n_captions
-  type Thumb = { src: string; srcset?: string; width: number; height: number; alt: string; official: number };
+  type Pool = [number, 0 | 1, number, number, number]; // image_id, even, longest_z, shortest_z (unused here), n_captions
+  type Thumb = { src: string; srcset?: string; width: number; height: number; alt: string; official: number; long: { text: string; words: number; mean: number } };
   type F = { id: string; display: string };
   let { pools, thumbs, excluded, f, children }:
     { pools: Pool[]; thumbs: Record<string, Thumb>; excluded: number; f: { a2_longest_below_avg: F; a2_course_pools: F }; children?: Snippet } = $props();
 
   const N = pools.length;
   const i636 = Math.max(0, pools.findIndex((p) => p[0] === 636));
-  const uIdx = pools.map((p, i) => (p[1] ? i : -1)).filter((i) => i >= 0);
-  const COL = { longest_z: 2, shortest_z: 3 } as const;
-  type Field = keyof typeof COL;
-  const Z0 = -0.6, Z1 = 0.45; // fixed y domain (v1): the axis never rescales
+  const Z0 = -0.6, Z1 = 0.3; // fixed y domain: the axis never rescales
   const yp = (z: number) => Math.round(((Z1 - z) / (Z1 - Z0)) * 10000) / 100;
   const xp = (i: number) => Math.round((0.8 + (i / (N - 1)) * 98.4) * 100) / 100;
   const tp = (v: number) => Math.round((v / N) * 10000) / 100; // tally x in %
-  const contest = (id: number) => thumbs[id]?.official ?? id; // G2-I4: official number, never the offset file id
-  const below = (fl: Field) => pools.reduce((n, p) => n + (p[COL[fl]] < 0 ? 1 : 0), 0);
-  const TOT = { longest_z: below('longest_z'), shortest_z: below('shortest_z') };
+  const contest = (id: number) => thumbs[id]?.official ?? id; // the official number, never the file id
+  const target = pools.map((p) => p[2]);
+  const parked = pools.map(() => 0);
+  const TOTAL = target.filter((z) => z < 0).length;
   const yTicks = [0.25, 0, -0.25, -0.5];
+  const xTicks = [550, 600, 650, 700, 750, 800, 850]
+    .map((c) => ({ c, i: pools.findIndex((p) => contest(p[0]) === c) })).filter((t) => t.i >= 0);
 
-  let field: Field = $state('longest_z');
   let revealed = $state(true);
-  let cur: number[] = $state.raw(pools.map((p) => p[2]));
-  let guess: number | null = $state(null);
-  let draft = $state(Math.round(N / 2));
-  let skipped = $state(false);
-  let mounted = $state(false);
   let dropping = $state(false);
+  let cur: number[] = $state.raw(target);
   let landed = $state(0);
-  let ringOn = $state(true);
+  let draft = $state(Math.round(N / 2));
+  let guess: number | null = $state(null);
+  let mounted = $state(false);
   let sel = $state(i636);
 
-  let host: HTMLElement, area: HTMLElement, live: HTMLElement, scoreEl: HTMLElement, stripEl: HTMLElement;
+  let host: HTMLElement, panel: HTMLElement, result: HTMLElement, range: HTMLInputElement, strip: HTMLElement, area: HTMLElement, live: HTMLElement;
   let tw: gsap.core.Tween | null = null;
 
-  const crowd = $derived(dropping ? landed : TOT[field]);
-  const gv = $derived(guess != null ? guess : !revealed ? draft : null); // the "you" mark
+  const settled = $derived(revealed && !dropping);
+  const count = $derived(dropping ? landed : TOTAL);
+  const off = $derived(guess == null ? 0 : guess - TOTAL);
   const p = $derived(pools[sel]);
+  const t = $derived(thumbs[p[0]]);
+  const browsable = $derived(mounted && revealed);
   const valuetext = $derived(
-    `Contest ${contest(p[0])}, ${p[1] ? 'even' : 'uneven'} exposure${p[0] === 636 ? ' (the Reaper)' : ''}: longest tenth ${num(p[2], 2, { sign: true })} SD, shortest tenth ${num(p[3], 2, { sign: true })} SD, ${num(p[4])} captions.`,
+    `Contest ${contest(p[0])}${p[0] === 636 ? ', the Reaper' : ''}, ${p[1] ? 'even' : 'uneven'}, ${num(p[4])} captions. Longest tenth: ${num(p[2], 2, { sign: true })} SD against the contest’s average.`,
   );
 
   onMount(() => {
     mounted = true;
-    const r = host.getBoundingClientRect();
-    if (r.top > innerHeight) {
-      // the reader has not seen the strip yet: set the pre-guess state (JS only, T2 §0)
-      revealed = false;
-      cur = pools.map(() => 0);
-      ringOn = false;
-    } else {
-      skipped = true; // deep link: keep it revealed, as if skipped
-    }
+    if (host.getBoundingClientRect().top > innerHeight) { revealed = false; cur = parked; }
     requestRefresh();
     return () => tw?.kill();
   });
 
-  function msgFor(fl: Field) {
-    return `${fl === 'longest_z' ? 'Longest' : 'Shortest'} tenth: below its contest’s average in ${TOT[fl]} of ${N} contests.` +
-      (guess != null && fl === 'longest_z' ? ` Your guess was ${guess}.` : '');
+  function finish() {
+    tw = null; cur = target; dropping = false;
+    const diff = guess == null ? '' : ` Your guess: ${guess}, ${off === 0 ? 'exactly right' : `${Math.abs(off)} too ${off < 0 ? 'low' : 'high'}`}.`;
+    announce(live, `${TOTAL} of ${N} contests where the longest tenth scores below its contest’s average.${diff}`);
   }
 
-  /** drop (stagger) or glide every dot to field fl */
-  function moveTo(fl: Field, stagger: boolean) {
-    tw?.kill();
-    const from = cur.slice(), to = pools.map((q) => q[COL[fl]]);
-    const finish = () => { cur = to; dropping = false; ringOn = true; tw = null; announce(live, msgFor(fl)); };
+  /** the dots fall in contest order; the Reaper lands last, so the eye ends on the drawing the story knows */
+  function drop() {
     if (prefersReduced()) { finish(); return; }
-    if (stagger) {
-      const each = 0.42, spread = 0.8;
-      // contest order; the Reaper is held to the end (X2 s05)
-      const start = pools.map((_, i) => (i === i636 ? spread : (spread * (i < i636 ? i : i - 1)) / (N - 2)));
-      const o = { t: 0 };
-      dropping = true; ringOn = false; landed = 0;
-      tw = gsap.to(o, {
-        t: each + spread, duration: each + spread, ease: 'none',
-        onUpdate: () => {
-          let n = 0;
-          cur = from.map((z0, i) => {
-            const k = Math.min(1, Math.max(0, (o.t - start[i]) / each));
-            if (k >= 1 && to[i] < 0) n++;
-            return z0 + (to[i] - z0) * (1 - Math.pow(1 - k, 3)); // power3.out
-          });
-          landed = n;
-        },
-        onComplete: finish,
-      });
-    } else {
-      const o = { k: 0 };
-      tw = gsap.to(o, {
-        k: 1, duration: 0.45, ease: 'power2.inOut',
-        onUpdate: () => { cur = from.map((z0, i) => z0 + (to[i] - z0) * o.k); },
-        onComplete: finish,
-      });
-    }
+    const each = 0.42, spread = 0.8;
+    const start = pools.map((_, i) => (i === i636 ? spread : (spread * i) / N));
+    const o = { t: 0 };
+    tw = gsap.to(o, {
+      t: each + spread, duration: each + spread, ease: 'none',
+      onUpdate: () => {
+        let n = 0;
+        cur = target.map((z, i) => {
+          const k = Math.min(1, Math.max(0, (o.t - start[i]) / each));
+          if (k >= 1 && z < 0) n++;
+          return z * (1 - Math.pow(1 - k, 3));
+        });
+        landed = n;
+      },
+      onComplete: finish,
+    });
   }
 
-  /** I2 G3 I-4: before the drop, bring the counter, tally and strip on screen (strip first if all do not fit). */
+  /** before the drop, bring the result and the strip on screen (the strip wins if both do not fit) */
   function frameStage(): Promise<void> {
-    if (!scoreEl || !stripEl) return Promise.resolve();
-    const nav = navOffset(), top = scoreEl.getBoundingClientRect().top + scrollY, bottom = stripEl.getBoundingClientRect().bottom + scrollY;
+    const nav = navOffset(), top = panel.getBoundingClientRect().top + scrollY, bottom = strip.getBoundingClientRect().bottom + scrollY;
     const yA = top - nav - 12, yB = bottom + 16 - innerHeight;
     const y = Math.max(0, bottom - yA <= innerHeight ? yA : yB);
     const visible = scrollY <= top - nav && scrollY + innerHeight >= bottom;
@@ -126,50 +100,30 @@
     return new Promise((res) => {
       const t0 = performance.now();
       const wait = () => {
-        const r = stripEl.getBoundingClientRect(), seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
-        if ((Math.abs(scrollY - y) < 3 && seen >= 0.6 * r.height) || performance.now() - t0 > 1200) res();
+        if (Math.abs(scrollY - y) < 3 || performance.now() - t0 > 1200) res();
         else requestAnimationFrame(wait);
       };
       requestAnimationFrame(wait);
     });
   }
 
-  async function reveal(viaSkip: boolean) {
-    if (!revealed) {
-      dropping = true; landed = 0; ringOn = false; // counter "0" while the stage scrolls in
-      revealed = true;
-      if (viaSkip) {
-        skipped = true;
-        await tick();
-        area?.focus({ preventScroll: true }); // the Skip button goes away: focus the strip (R5)
-      }
-      await frameStage();
-    }
-    moveTo(field, true);
-  }
-  function lock() { if (revealed) return; guess = draft; reveal(false); }
-  /** back to the question: clear the guess, park the dots, keep the slider where it was */
-  async function again() {
-    tw?.kill(); tw = null;
-    guess = null; skipped = false; dropping = false; landed = 0;
-    field = 'longest_z'; revealed = false; ringOn = false;
-    cur = pools.map(() => 0);
+  async function reveal(g: number | null) {
+    if (revealed) return;
+    guess = g; landed = 0; dropping = true; revealed = true;
     await tick();
-    host.querySelector<HTMLInputElement>('#s05-range')?.focus();
-    announce(live, 'Guess again: move the slider, then lock in.');
+    result.focus({ preventScroll: true }); // the pressed button is gone: next Tab is "Guess again", then the strip
+    await frameStage();
+    drop();
   }
-  function setField(fl: Field) {
-    if (fl === field && revealed) return;
-    field = fl;
-    if (!revealed) { reveal(false); return; } // v1: a toggle before the reveal reveals
-    moveTo(fl, false);
+  async function again() {
+    guess = null; revealed = false; cur = parked; sel = i636;
+    await tick();
+    range.focus();
+    announce(live, 'Guess again: move the slider, then lock in your guess.');
   }
 
-  function showPool(i: number, say: boolean) {
-    sel = Math.max(0, Math.min(N - 1, i));
-    if (say) announce(live, revealed ? valuetext : `Contest ${contest(pools[sel][0])}.`);
-  }
-  function nearest(e: PointerEvent | MouseEvent) {
+  const show = (i: number) => { if (revealed) sel = Math.max(0, Math.min(N - 1, i)); };
+  function nearest(e: MouseEvent) {
     const b = area.getBoundingClientRect(), px = e.clientX - b.left, py = e.clientY - b.top;
     let best = 0, bd = Infinity;
     for (let i = 0; i < N; i++) {
@@ -179,216 +133,223 @@
     return best;
   }
   function key(e: KeyboardEvent) {
-    let i = sel;
-    const k = e.key;
-    if (k === 'ArrowRight' || k === 'ArrowUp') i++;
-    else if (k === 'ArrowLeft' || k === 'ArrowDown') i--;
-    else if (k === 'PageUp') i += 10;
-    else if (k === 'PageDown') i -= 10;
-    else if (k === 'Home') i = 0;
-    else if (k === 'End') i = N - 1;
-    else if (k === 'r' || k === 'R') i = i636;
-    else return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return; // Ctrl+R must still reload the page
+    const to: Record<string, number> = {
+      ArrowRight: sel + 1, ArrowUp: sel + 1, ArrowLeft: sel - 1, ArrowDown: sel - 1,
+      PageUp: sel + 10, PageDown: sel - 10, Home: 0, End: N - 1, r: i636, R: i636,
+    };
+    if (!(e.key in to)) return;
     e.preventDefault();
-    showPool(i, true);
+    show(to[e.key]);
   }
-  const uX0 = xp(uIdx[0] ?? 0), uX1 = xp(uIdx[uIdx.length - 1] ?? 0);
-  const uTop = $derived(Math.max(0, ...uIdx.map((i) => cur[i]))); // the bracket sits just above the even-contest cluster
 </script>
 
 <div class="s05" bind:this={host}>
-  <div class="s05-head">
-  <!-- guess: the question is the section's verbatim story.md <label for="s05-range"> (children) -->
-  <div class="s05-guess js-only">
-    {@render children?.()}
-    <div class="s05-guess__row">
-      <input type="range" id="s05-range" class="s05-range" min="0" max={N} step="1" bind:value={draft}
-        disabled={!mounted || revealed} data-datum aria-valuetext="{draft} of {N} contests{guess != null ? ' (your guess)' : ''}" />
-      <output class="s05-out" for="s05-range" aria-hidden="true"><span data-datum>{!mounted ? '?' : guess != null ? guess : revealed ? '–' : draft}</span></output>
-    </div>
-    <div class="s05-guess__btns">
-      <button class="btn" type="button" onclick={lock} aria-disabled={!mounted || revealed}>Lock in my guess</button>
-      {#if !revealed}
-        <button class="linkish" type="button" onclick={() => reveal(true)} aria-disabled={!mounted}>Skip, just show me</button>
-      {:else if mounted && !dropping}
-        <button class="linkish" type="button" onclick={again}>Guess again</button>
-      {/if}
-    </div>
-  </div>
-
-  <div class="s05-score" bind:this={scoreEl}>
-  <div class="s05-top">
-    <p class="s05-counter" aria-hidden="true">
-      <b class="s05-big">{#if !revealed}?{:else if dropping}<span data-datum>{landed}</span>{:else if field === 'longest_z'}<FactSpan f={f.a2_longest_below_avg} />{:else}<span data-datum>{TOT.shortest_z}</span>{/if}<small>of <span data-datum>{N}</span></small></b>
-      <span class="s05-counter__txt">{field === 'longest_z' ? 'contests where the longest tenth' : 'contests where the shortest tenth'} scores below its contest’s average</span>
-    </p>
-    <div class="seg js-only" role="group" aria-label="Which length group">
-      <button type="button" class="pill" aria-pressed={field === 'longest_z'} onclick={() => setField('longest_z')}>Longest tenth</button>
-      <button type="button" class="pill" aria-pressed={field === 'shortest_z'} onclick={() => setField('shortest_z')}>Shortest tenth</button>
-    </div>
-  </div>
-    <!-- tally: your guess, the coin, the crowd (one fixed 0..N axis) -->
-    <div class="s05-tally" aria-hidden="true">
-      <div class="s05-track"></div>
-      {#if revealed}<div class="s05-bar" style:width="{tp(crowd)}%"></div>{/if}
-      <svg class="s05-coin" style:left="{tp(N / 2)}%" width="2" height="40" focusable="false"><line class="coin-line" x1="1" x2="1" y1="0" y2="40" /></svg>
-      <span class="dl dl--muted s05-coinlab" style:left="{tp(N / 2)}%">coin flip: about half</span>
-      {#if gv != null}
-        <svg class="s05-you" style:left="{tp(gv)}%" width="14" height="12" focusable="false"><path d="M0 0 L14 0 L7 12 Z" /></svg>
-        <span class="dl s05-youlab" class:is-end={gv > N * 0.8} class:is-start={gv < N * 0.2} style:left="{tp(gv)}%">you: <span data-datum>{gv}</span></span>
-      {/if}
-      {#if revealed && crowd >= N * 0.3}<span class="dl s05-crowdlab" style:left="{tp(crowd)}%">the crowd: <span data-datum>{crowd}</span></span>{/if}
-      <span class="dl dl--muted s05-t0" data-nolint>0</span>
-      {#if gv == null || gv < N * 0.85}<span class="dl dl--muted s05-tN"><span data-datum>{N}</span></span>{/if}
-    </div>
-  </div>
-  </div>
-
-  <!-- the strip -->
-  <div class="s05-strip" bind:this={stripEl}>
-    <p class="ax-y s05-ytitle" aria-hidden="true">{field === 'longest_z' ? 'Longest' : 'Shortest'} tenth of captions against its contest’s average <small>(SD; below the line = rated lower)</small></p>
-    <ul class="legend-row s05-legend" aria-hidden="true">
-      <li><svg width="10" height="10"><circle class="s05-dot is-u" cx="5" cy="5" r="4" /></svg>even-exposure contest</li>
-      <li><svg width="10" height="10"><circle class="s05-dot is-a" cx="5" cy="5" r="3.5" /></svg>uneven-exposure contest</li>
-    </ul>
-    <div class="plot s05-plot" style:--y-gutter="var(--s05-gutter)">
-      <div class="plot__y" aria-hidden="true">
-        {#each yTicks as t (t)}
-          <span class="tick" class:s05-avg={t === 0} style:top="{yp(t)}%">{#if t === 0}<span class="s05-wide">average</span><span class="s05-narrow">avg</span>{:else}<span data-datum>{num(t, 2, { sign: true })}</span>{/if}</span>
-        {/each}
-      </div>
-      <div class="plot__area s05-area" bind:this={area}
-        role={mounted ? 'slider' : undefined} tabindex={mounted ? 0 : undefined}
-        aria-label={mounted ? 'Browse the contests one by one with the arrow keys' : undefined}
-        aria-valuemin={mounted ? 1 : undefined} aria-valuemax={mounted ? N : undefined} aria-valuenow={mounted ? sel + 1 : undefined}
-        aria-valuetext={mounted ? valuetext : undefined}
-        onkeydown={key}
-        onpointermove={(e) => { if (e.pointerType === 'mouse') showPool(nearest(e), false); }}
-        onclick={(e) => showPool(nearest(e), false)}>
-        <svg class="plot__svg" aria-hidden="true" focusable="false">
-          <rect class="s05-below" x="0" width="100%" y="{yp(0)}%" height="{100 - yp(0)}%" />
-          {#each yTicks as t (t)}{#if t !== 0}<line class="gridline" x1="0" x2="100%" y1="{yp(t)}%" y2="{yp(t)}%" />{/if}{/each}
-          <line class="s05-zero" x1="0" x2="100%" y1="{yp(0)}%" y2="{yp(0)}%" />
-          <g class:is-pre={!revealed}>
-            {#each pools as q, i (q[0])}{#if !q[1]}<circle class="s05-dot is-a" cx="{xp(i)}%" cy="{yp(cur[i])}%" r="2.6" />{/if}{/each}
-            {#each pools as q, i (q[0])}{#if q[1]}<circle class="s05-dot is-u" cx="{xp(i)}%" cy="{yp(cur[i])}%" r="3.2" />{/if}{/each}
-          </g>
-          <circle class="reaper-ring s05-ring" class:is-off={!ringOn} pathLength="1" cx="{xp(i636)}%" cy="{yp(cur[i636])}%" r="7" />
-          {#if sel !== i636}<circle class="focus-ring" cx="{xp(sel)}%" cy="{yp(cur[sel])}%" r="6" />{/if}
-        </svg>
-        <div class="plot__layer" aria-hidden="true">
-          <span class="dl s05-reaper" class:is-off={!ringOn} style:left="{xp(i636)}%" style:top="{yp(cur[i636])}%">Reaper</span>
-          <span class="dl dl--muted s05-belowlab">below average</span>
-          {#if revealed}<div class="s05-bracket" style:left="{uX0}%" style:width="{uX1 - uX0}%" style:top="calc({yp(uTop)}% - 1.1rem)">
-            <span class="s05-bracket__lab">filled: <span data-datum>{uIdx.length}</span> even contests</span>
-          </div>{/if}
-          {#if !revealed}<span class="dl s05-pre">Lock in a guess (or skip) to drop the dots.</span>{/if}
+  <div class="s05-panel" bind:this={panel}>
+    <div class="s05-pane s05-ask js-only" class:is-off={revealed} inert={revealed}>
+      {@render children?.()}
+      <div class="s05-slide">
+        <p class="s05-now" aria-hidden="true"><b><span data-datum>{draft}</span></b> of <span data-datum>{N}</span> contests</p>
+        <div>
+          <input type="range" id="s05-range" class="s05-range" min="0" max={N} step="1" bind:value={draft} bind:this={range}
+            disabled={revealed} data-datum aria-valuetext="{draft} of {N} contests" />
+          <p class="s05-ends" aria-hidden="true"><span><span data-datum>0</span> (none)</span><span><span data-datum>{N}</span> (all)</span></p>
+        </div>
+        <div class="s05-btns">
+          <button class="btn" type="button" onclick={() => reveal(draft)}>Lock in my guess</button>
+          <button class="linkish" type="button" onclick={() => reveal(null)}>Skip, just show me</button>
         </div>
       </div>
     </div>
-    <p class="ax-x s05-axisnote" aria-hidden="true">Contests, one dot each, in contest order →</p>
+
+    <div class="s05-pane s05-result" class:is-off={!revealed} inert={!revealed} role="group" aria-label="Result" tabindex="-1" bind:this={result}>
+      <p class="s05-counter">
+        <b class="s05-big">{#if settled}<FactSpan f={f.a2_longest_below_avg} />{:else}<span data-datum>{count}</span>{/if} <small>of <span data-datum>{N}</span></small></b>
+        <span class="s05-counter__txt">contests where the longest tenth scores below its contest’s average</span>
+      </p>
+      <div class="s05-compare">
+        <div class="s05-verdict js-only" class:is-off={!settled} inert={!settled}>
+          {#if guess != null}
+            <p><b class="s05-yours">Your guess: <span data-datum>{guess}</span></b>
+              <span>{#if off === 0}exactly right{:else}<span data-datum>{Math.abs(off)}</span> too {off < 0 ? 'low' : 'high'}{/if}</span></p>
+          {/if}
+          <button class="btn btn--ghost" type="button" onclick={again}>Guess again</button>
+        </div>
+        <!-- guess above the bar, result inside it, axis below it: the labels cannot meet -->
+        <div class="s05-tally" aria-hidden="true">
+          <div class="s05-track"><div class="s05-bar" style:width="{tp(count)}%">{#if settled}<span>result: <span data-datum>{TOTAL}</span></span>{/if}</div></div>
+          <svg class="s05-coin" width="2" height="36" focusable="false"><line class="coin-line" x1="1" x2="1" y1="0" y2="36" /></svg>
+          <span class="dl dl--muted s05-coinlab">coin flip: about half</span>
+          {#if guess != null}
+            <svg class="s05-you" style:left="{tp(guess)}%" width="14" height="10" focusable="false"><path d="M0 0 L14 0 L7 10 Z" /></svg>
+            <span class="dl s05-youlab" style:left="{tp(guess)}%" style:transform="translateX(-{tp(guess)}%)">you: <span data-datum>{guess}</span></span>
+          {/if}
+          <span class="dl dl--muted s05-t0"><span data-datum>0</span></span>
+          <span class="dl dl--muted s05-tN"><span data-datum>{N}</span></span>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- readout -->
-  <div class="s05-readout">
-    <!-- fixed slot (sized for the tallest drawing), so the page never jumps between contests with and without a drawing -->
-    <div class="s05-thumbslot">
-      {#if thumbs[p[0]]}
-        {@const t = thumbs[p[0]]}
-        <div class="paper s05-thumb"><img src={t.src} srcset={t.srcset} sizes="384px" width={t.width} height={t.height} alt={t.alt} loading="lazy" decoding="async" /></div>
-      {/if}
+  <div bind:this={strip}>
+    <p class="ax-y" aria-hidden="true">Average rating of the longest tenth <small>(SD against the contest’s average; below the line = rated lower)</small></p>
+    <ul class="legend-row s05-legend" aria-hidden="true">
+      <li><svg width="10" height="10"><circle class="s05-dot is-u" cx="5" cy="5" r="4" /></svg>even contest</li>
+      <li><svg width="10" height="10"><circle class="s05-dot is-a" cx="5" cy="5" r="3.5" /></svg>uneven contest</li>
+      <li><svg width="16" height="16"><circle class="reaper-ring" cx="8" cy="8" r="7" /></svg>the Reaper</li>
+    </ul>
+    <div class="plot s05-plot" style:--y-gutter="var(--s05-gutter)">
+      <div class="plot__y" aria-hidden="true">
+        {#each yTicks as z (z)}
+          <span class="tick" class:s05-avg={z === 0} style:top="{yp(z)}%">{#if z === 0}<span class="s05-wide">average</span><span class="s05-narrow">avg</span>{:else}<span data-datum>{num(z, 2, { sign: true })}</span>{/if}</span>
+        {/each}
+      </div>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (a slider only while there are dots to visit) -->
+      <div class="plot__area s05-area" class:is-live={browsable} bind:this={area}
+        role={browsable ? 'slider' : undefined} tabindex={browsable ? 0 : undefined}
+        aria-label={browsable ? 'Browse the contests one by one with the arrow keys' : undefined}
+        aria-valuemin={browsable ? 1 : undefined} aria-valuemax={browsable ? N : undefined} aria-valuenow={browsable ? sel + 1 : undefined}
+        aria-valuetext={browsable ? valuetext : undefined}
+        onkeydown={key}
+        onpointermove={(e) => { if (e.pointerType === 'mouse') show(nearest(e)); }}
+        onclick={(e) => show(nearest(e))}>
+        <svg class="plot__svg" aria-hidden="true" focusable="false">
+          <rect class="s05-below" x="0" width="100%" y="{yp(0)}%" height="{100 - yp(0)}%" />
+          {#each yTicks as z (z)}{#if z !== 0}<line class="gridline" x1="0" x2="100%" y1="{yp(z)}%" y2="{yp(z)}%" />{/if}{/each}
+          <line class="s05-zero" x1="0" x2="100%" y1="{yp(0)}%" y2="{yp(0)}%" />
+          <g class:is-off={!revealed}>
+            {#each pools as q, i (q[0])}{#if !q[1]}<circle class="s05-dot is-a" cx="{xp(i)}%" cy="{yp(cur[i])}%" r="2.6" />{/if}{/each}
+            {#each pools as q, i (q[0])}{#if q[1]}<circle class="s05-dot is-u" cx="{xp(i)}%" cy="{yp(cur[i])}%" r="3.2" />{/if}{/each}
+          </g>
+          <circle class="reaper-ring s05-ring" class:is-undrawn={!settled} pathLength="1" cx="{xp(i636)}%" cy="{yp(cur[i636])}%" r="7" />
+          {#if settled && sel !== i636}<circle class="focus-ring" cx="{xp(sel)}%" cy="{yp(cur[sel])}%" r="6" />{/if}
+        </svg>
+        <div class="plot__layer" aria-hidden="true">
+          <span class="dl dl--muted s05-belowlab">below average</span>
+          {#if !revealed}<span class="dl s05-pre">The dots drop in after your guess.</span>{/if}
+        </div>
+      </div>
+      <div class="plot__x" aria-hidden="true">
+        {#each xTicks as { c, i } (c)}<span class="tick" style:left="{xp(i)}%"><span data-datum>{c}</span></span>{/each}
+      </div>
     </div>
-    <div class="s05-readout__txt">
-      <p><b>Contest <span data-datum>{contest(p[0])}</span>{p[0] === 636 ? ', the Reaper' : ''}</b>, {p[1] ? 'even exposure' : 'uneven exposure'}, <span data-datum>{num(p[4])}</span> captions</p>
-      {#if revealed}
-        <p>Longest tenth: <span data-datum>{num(p[2], 2, { sign: true })}</span> SD. Shortest tenth: <span data-datum>{num(p[3], 2, { sign: true })}</span> SD.</p>
+    <p class="ax-x s05-xtitle" aria-hidden="true">Contest number <small>(oldest to newest)</small></p>
+  </div>
+
+  <!-- fixed slots for the drawing and the caption: the page keeps its height from contest to contest -->
+  <div class="s05-readout" class:is-plain={!t}>
+    <div class="s05-facts">
+      <p class="s05-id"><b>Contest <span data-datum>{contest(p[0])}</span>{p[0] === 636 ? ', the Reaper' : ''}</b> <span>{p[1] ? 'even' : 'uneven'}, <span data-datum>{num(p[4])}</span> captions</span></p>
+      <p>{#if revealed}Longest tenth: <b><span data-datum>{num(p[2], 2, { sign: true })}</span> SD</b> against the contest’s average{:else}Lock in your guess to see how its longest tenth did.{/if}</p>
+    </div>
+    <div class="s05-slot">
+      {#if t}
+        <div class="paper s05-thumb"><img src={t.src} srcset={t.srcset} sizes="360px" width={t.width} height={t.height} alt={t.alt} loading="lazy" decoding="async" /></div>
       {:else}
-        <p>Lock in a guess (or skip) to drop the dots.</p>
+        <div class="s05-none"><p>We show drawings for the <span data-datum>{Object.keys(thumbs).length}</span> even contests only.</p></div>
       {/if}
-      <p class="s05-key">Hover, tap or use the arrow keys on the strip to visit any contest. Contest <span data-datum>{excluded}</span> is not counted (random allocation, a separate replication case). Coin flip: if length told nothing, about half of the contests would fall below average.</p>
     </div>
+    {#if t}
+      <div class="s05-long">
+        <p>A typical long caption here (<span data-datum>{t.long.words}</span> words, average <span data-datum>{num(t.long.mean, 2)}</span>):</p>
+        <CaptionQuote text={t.long.text} />
+      </div>
+    {/if}
+    <p class="s05-key" class:is-off={!revealed} inert={!revealed}><span class="js-only">Hover, tap or use the arrow keys to visit any contest.</span> Contest <span data-datum>{excluded}</span> (random allocation) is not counted. If length told nothing, about half of the contests would fall below average.</p>
   </div>
   <p class="sr-only" aria-live="polite" aria-atomic="true" bind:this={live}></p>
 </div>
 
 <style>
-  .s05 g.is-pre { visibility: hidden; } /* before the guess the dots are not shown at all (no flat line) */
-  .s05 { display: grid; gap: 1.25rem; --s05-gutter: 64px; }
-  .s05-head { display: grid; gap: 1.25rem 2.5rem; align-items: start; }
-  .s05-score { display: grid; gap: 0.75rem; min-width: 0; }
-  @media (min-width: 900px) { .s05-head { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
-  .s05-guess { display: grid; gap: 0.75rem; padding: clamp(1rem, 2.5vw, 1.75rem); border-radius: var(--r-tile); background: var(--surface-2); }
-  .s05-guess__row { display: flex; align-items: center; gap: 1rem; }
-  .s05-range { flex: 1 1 auto; min-height: 44px; margin: 0; accent-color: var(--c-you); cursor: pointer; }
-  .s05-range:disabled { cursor: default; }
-  .s05-out { flex: none; min-width: 3.2ch; text-align: right; font-size: 2rem; line-height: 1; font-weight: 650; font-variant-numeric: tabular-nums; }
-  .s05-guess__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+  .s05 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; --s05-gutter: 64px; }
+  .s05 .is-off { visibility: hidden; }
 
-  .s05-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; }
-  .s05-counter { display: grid; gap: 0.35rem; max-width: 34rem; }
+  .s05-panel { display: grid; grid-template-columns: minmax(0, 1fr); padding: clamp(1rem, 2.5vw, 1.75rem); border-radius: var(--r-tile); background: var(--surface-2); }
+  .s05-pane { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem 3rem; align-items: center; align-content: center; }
+  .s05-result:focus { outline: none; } /* focus only marks the place for the next Tab */
+  @media (min-width: 900px) { .s05-pane { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+
+  .s05-slide { display: grid; gap: 0.5rem; }
+  .s05-now { color: var(--ink-2); }
+  .s05-now b { font-size: 3rem; line-height: 1; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--c-you); }
+  .s05-range { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--c-you); cursor: pointer; }
+  .s05-ends { display: flex; justify-content: space-between; font-size: var(--fs-chart); color: var(--ink-2); }
+  .s05-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-top: 0.5rem; }
+
+  .s05-counter { display: grid; gap: 0.5rem; }
   .s05-big { font-size: var(--fs-display); line-height: 1; letter-spacing: -0.03em; font-weight: 650; font-variant-numeric: proportional-nums; }
-  .s05-big small { margin-left: 0.25em; font-size: 0.42em; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
+  .s05-big small { font-size: 0.42em; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
   .s05-big :global(.fact) { text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
-  .s05-counter__txt { font-size: var(--fs-small); color: var(--ink-2); }
+  .s05-counter__txt { max-width: 26rem; color: var(--ink-2); }
+  .s05-compare { display: grid; gap: 0.75rem; }
+  .s05-verdict { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .s05-verdict p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; }
+  .s05-verdict .btn { flex: none; }
+  .s05-yours { font-size: 1.25rem; color: var(--c-you); }
 
-  .s05-strip { position: relative; }
-  .s05-bracket { position: absolute; height: 0.55rem; border: 1.5px solid var(--ink-2); border-bottom: 0; }
-  .s05-pre { left: 50%; top: 22%; transform: translateX(-50%); font-size: var(--fs-small); font-weight: 600; }
-  .s05-bracket__lab { position: absolute; left: 50%; bottom: calc(100% + 0.2rem); transform: translateX(-50%);
-                      font-size: var(--fs-chart); color: var(--ink); white-space: nowrap; }
+  .s05-tally { position: relative; height: 80px; }
+  .s05-track { position: absolute; inset: 30px 0 auto; height: 26px; background: var(--grid); border-radius: 4px; }
+  .s05-bar { display: flex; align-items: center; justify-content: flex-end; height: 100%; padding-right: 0.5rem; box-sizing: border-box;
+             background: var(--ink); border-radius: 4px; color: var(--surface); font-size: var(--fs-chart); font-weight: 600; white-space: nowrap; }
+  .s05-coin { position: absolute; left: 50%; top: 26px; transform: translateX(-1px); }
+  .s05-coin line { stroke: var(--context); stroke-width: 2; } /* has to read on the ink bar too */
+  .s05-coinlab { left: 50%; top: 63px; transform: translateX(-50%); }
+  .s05-you { position: absolute; top: 19px; transform: translateX(-7px); overflow: visible; }
+  .s05-you path { fill: var(--c-you); }
+  .s05-youlab { top: 0; font-weight: 600; color: var(--c-you); }
+  .s05-t0 { left: 0; top: 63px; }
+  .s05-tN { right: 0; top: 63px; }
+
+  .s05-legend { margin-bottom: 0.6rem; }
+  .s05-legend circle.s05-dot { r: 4px; }
   .s05-plot { --plot-h: var(--plot-h-main); }
-  @media (min-width: 1024px) { .s05-plot { --plot-h: clamp(320px, calc(100svh - var(--nav-offset) - 30rem), var(--plot-h-main)); } }
-  .s05-area { cursor: crosshair; border-radius: 4px; }
+  @media (min-width: 1024px) { .s05-plot { --plot-h: clamp(320px, calc(100svh - var(--nav-offset) - 27rem), var(--plot-h-main)); } }
+  .s05-area { border-radius: 4px; }
+  .s05-area.is-live { cursor: crosshair; }
   .s05-area:focus-visible { outline: var(--ring-w) solid var(--link); outline-offset: 4px; }
   .s05-avg { color: var(--ink); }
   .s05-below { fill: var(--surface-2); }
   .s05-zero { stroke: var(--ink); stroke-width: 1.5; }
-  .s05-dot { stroke-width: 1; }
   .s05-dot.is-u { fill: var(--c-uniform); stroke: var(--surface); stroke-width: 0.6; r: 3.2px; }
   .s05-dot.is-a { fill: none; stroke: var(--ink-2); stroke-width: 1.1; r: 2.6px; }
   .s05-ring { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 0.3s ease-out; }
-  .s05-ring.is-off { stroke-dashoffset: 1; transition: none; }
-  .s05-reaper { transform: translate(10px, 8px); font-weight: 600; transition: opacity 0.3s 0.15s; }
-  .s05-reaper.is-off { opacity: 0; transition: none; }
-  .s05-belowlab { right: 0.25rem; bottom: 0.4rem; }
-  .s05-axisnote { margin-left: var(--s05-gutter); }
-  .s05-legend { margin: 0 0 0.6rem; }
-  .s05-legend svg { overflow: visible; }
-
-  .s05-tally { position: relative; height: 88px; margin-top: 0.25rem; }
-  .s05-track, .s05-bar { position: absolute; left: 0; top: 34px; height: 14px; }
-  .s05-track { right: 0; background: var(--grid); border-radius: 4px; }
-  .s05-bar { background: var(--ink); border-radius: 0 4px 4px 0; }
-  .s05-coin { position: absolute; top: 21px; transform: translateX(-1px); overflow: visible; }
-  .s05-coinlab { top: 66px; transform: translateX(-50%); }
-  .s05-you { position: absolute; top: 19px; transform: translateX(-7px); overflow: visible; }
-  .s05-you path { fill: var(--c-you); }
-  .s05-youlab { top: 0; transform: translateX(-50%); font-weight: 600; }
-  .s05-youlab.is-end { transform: translateX(calc(-100% + 8px)); }
-  .s05-youlab.is-start { transform: translateX(-8px); }
-  .s05-crowdlab { top: 52px; transform: translateX(-100%); font-weight: 600; }
-  .s05-t0 { left: 0; top: 52px; }
-  .s05-tN { right: 0; top: 14px; }
-
-  .s05-readout { display: flex; gap: 1rem; align-items: flex-start; min-height: 6rem; font-size: 0.9375rem; line-height: 1.45; }
-  .s05-readout__txt { display: grid; gap: 0.25rem; max-width: var(--measure); }
-  .s05-thumbslot { flex: none; width: 384px; aspect-ratio: 384 / 412; }
-  .s05-thumb { width: 100%; padding: 0.5rem; border-radius: 12px; }
-  .s05-key { font-size: var(--fs-small); color: var(--ink-2); }
-
+  .s05-ring.is-undrawn { stroke-dashoffset: 1; visibility: hidden; transition: none; }
+  .s05-belowlab { left: 0.5rem; bottom: 0.4rem; }
+  .s05-pre { left: 50%; top: 12%; transform: translateX(-50%); font-size: var(--fs-small); font-weight: 600; }
+  .s05-xtitle { margin-left: var(--s05-gutter); }
   .s05-narrow { display: none; }
-  @media (max-width: 600px) {
-    .s05 { --s05-gutter: 40px; }
+
+  .s05-readout { display: grid; grid-template: 'draw facts' auto 'draw long' 1fr 'draw key' auto / 360px minmax(0, 1fr); gap: 1rem 2rem; line-height: 1.45; }
+  .s05-facts { grid-area: facts; display: grid; gap: 0.15rem; }
+  .s05-id { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; }
+  .s05-id b { font-size: 1.25rem; }
+  .s05-id span { font-variant-numeric: tabular-nums; }
+  .s05-slot { grid-area: draw; aspect-ratio: 4 / 3; }
+  .s05-thumb { height: 100%; padding: 0.75rem; }
+  .s05-thumb img { height: 100%; object-fit: contain; }
+  .s05-none { display: flex; align-items: center; justify-content: center; height: 100%; padding: 1rem; border: var(--hairline) solid var(--grid); border-radius: var(--r-card);
+              text-align: center; font-size: var(--fs-small); color: var(--ink-2); }
+  .s05-long { grid-area: long; max-width: var(--measure); }
+  .s05-long p { margin-bottom: 0.35rem; color: var(--ink-2); }
+  .s05-key { grid-area: key; max-width: var(--measure); font-size: var(--fs-small); color: var(--ink-2); }
+
+  @media (max-width: 1000px) {
+    .s05-readout { grid-template: 'draw facts' auto 'draw long' minmax(10.5rem, 1fr) 'draw key' auto / 280px minmax(0, 1fr); }
+    .s05-id { flex-direction: column; }
+  }
+  @media (max-width: 700px) {
+    .s05 { --s05-gutter: 48px; }
     .s05-wide { display: none; }
     .s05-narrow { display: inline; }
     .s05-dot.is-u { r: 2.4px; }
     .s05-dot.is-a { r: 1.9px; }
-    .s05-readout { flex-direction: column; }
-    .s05-thumbslot { width: min(304px, 100%); order: 1; }  /* text first on phones, so the numbers stay next to the strip */
-    .s05-top .seg { width: 100%; }
-    .s05-top .seg .pill { flex: 1 1 auto; }
+    /* facts first, next to the strip; without a drawing a one-line note replaces it (the strip above never moves) */
+    .s05-readout { grid-template: 'facts' auto 'draw' auto 'long' auto 'key' auto / minmax(0, 1fr); }
+    .is-plain .s05-slot { aspect-ratio: auto; }
+    .s05-none { justify-content: flex-start; padding: 0.6rem 0.9rem; text-align: left; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .s05-ring, .s05-reaper { transition: none; }
+    /* global.css gives everything a 0.01 ms transition; on visibility it would make the new pane refuse focus */
+    .s05-ring, .s05-pane, .s05-pane :global(*) { transition-property: none !important; }
   }
 </style>

@@ -36,10 +36,10 @@ const ex = [...fx.extras.drawing_635_image_fit_examples].sort((a, b) => b.image_
     <figure class="s06-fit__fig" aria-labelledby="s06-fit-cap">
       <p class="s06-fit__figtitle">Image fit in ten groups per drawing</p>
       <p class="ax-y" aria-hidden="true" data-nolint>Rating against the drawing's average <small>(SD; 0 = average)</small></p>
-      <RankCurves series={fitCurve} yDomain={[-0.2, 0.2]} height={240} label={`Mean rating by image-fit group within each drawing: the loosest-fit tenth at ${num(g[0].mean, 2, { sign: true })} SD, the middle groups slightly above average, the closest-fit tenth at ${num(g[9].mean, 2, { sign: true })} SD. ${display('p3_fit_mid_vs_low')} from the loosest group to the middle; ${display('p3_fit_high_vs_mid')} from the middle to the closest. A table follows.`} />
+      <RankCurves client:near series={fitCurve} yDomain={[-0.2, 0.2]} height={240} ends={['loosest', 'closest']} band="likely range" label={`Mean rating by image-fit group within each drawing: the loosest-fit tenth at ${num(g[0].mean, 2, { sign: true })} SD, the middle groups slightly above average, the closest-fit tenth at ${num(g[9].mean, 2, { sign: true })} SD. ${display('p3_fit_mid_vs_low')} from the loosest group to the middle; ${display('p3_fit_high_vs_mid')} from the middle to the closest. A table follows.`} />
       <p class="ax-x" aria-hidden="true">Image-fit group <small>(within each drawing, from the loosest fit to the closest)</small></p>
       <p><StoryText text="Ten fit groups per drawing: the middle groups rate {{p3_fit_mid_vs_low}} above the loosest-fit group (likely range {{p3_fit_mid_vs_low_ci}}), with no further gain above the middle: the closest-fit group sits at {{p3_fit_high_vs_mid}} against the middle (likely range {{p3_fit_high_vs_mid_ci}})." /></p>
-      <figcaption class="fig__caption" id="s06-fit-cap">Line: mean over the <span data-datum>{fit.drawings}</span> even-contest drawings; band: likely range <span data-nolint>(approximate 95% interval)</span>. Which groups count as the middle was chosen after seeing the curve, and caption length is not controlled.</figcaption>
+      <figcaption class="fig__caption" id="s06-fit-cap">The likely range is <span data-nolint>an approximate 95% interval</span>. Which groups count as the middle was chosen after seeing the curve, and caption length is not controlled.</figcaption>
       <TableView label="Table: image-fit groups" region="Table: image-fit groups">
         <table class="data-table">
           <thead><tr><th scope="col">Image-fit group</th><th scope="col" class="num">Mean rating (SD)</th><th scope="col" class="num">Likely range</th></tr></thead>
@@ -51,7 +51,9 @@ const ex = [...fx.extras.drawing_635_image_fit_examples].sort((a, b) => b.image_
 </aside>
 <style>
   .s06-fit { display: grid; gap: var(--gap); align-items: start; }
-  @media (min-width: 900px) { .s06-fit { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 4vw, 4rem); } }
+  @media (min-width: 900px) { .s06-fit { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 4vw, 4rem); }
+    /* the drawing comes down the page with its text */
+    .s06-fit > :global(.s06-fit__card) { position: sticky; top: calc(var(--nav-offset) + 1.5rem); } }
   .s06-fit__text { display: grid; gap: 1rem; max-width: var(--measure); }
   .s06-fit__h { font-size: var(--fs-title); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; }
   .s06-fit__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }

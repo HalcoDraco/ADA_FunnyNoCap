@@ -55,6 +55,9 @@ const forest = regime.rows
     const kind = r.section === 'regime' ? 'regime' : /anchor/i.test(r.label) ? 'anchor' : 'all';
     return { r, code, kind, name: kind === 'regime' ? (NAMES[code] || r.label) : kind === 'all' ? 'All contests' : '' };
   });
+// The 22 even contests and contest 540 are part of the even-voting regime: show them as its subset, right under it.
+const anchorRow = forest.splice(forest.findIndex((f) => f.kind === 'anchor'), 1);
+forest.splice(forest.findIndex((f) => f.code === 'U') + 1, 0, ...anchorRow);
 
 // ---- finalists (v1 finData / drawInk)
 const noCovid = fin.rows.find((r) => r.split === 'all' && /covid captions become plain/i.test(r.variant));
@@ -69,17 +72,17 @@ const sets = [
 });
 ---
 
-<Section id="s10" chapter="world" tone="alt">
+<Section id="s10" chapter="news" tone="alt">
   <Fragment slot="head">
     <p class="kicker"><StoryText text="Does it hold beyond {{a10_core_years}}?" /></p>
     <SplitHeadline id="s10-title" size="title" rest="full" text="Across {{a10_ext_years}} the split holds almost everywhere but shrinks, || and editors shortlist news jokes less often than their share of entries would predict." />
   </Fragment>
 
-  <Prose paras={["Next, nearly every contest from {{a10_ext_years}}: {{a8_n_contests}} contests and {{a8_n_captions}} captions, most of them voted adaptively. Captions follow the news: a topic's share of captions rises and falls with its own Wikipedia views (average correlation {{a8_q1_mean_rho}}, where chance alone rarely exceeds {{a8_q1_null_q95}}), though control topics such as films and brands track their views a little too ({{p3_q1_controls_rho}}).", "The split shows up in {{a8_q3_all_above}} contests: {{a8_q3_all}} more extreme votes at equal rating, and {{a8_q3_anchor}} in the {{a1_ch3x_anchor}} evenly voted ones (our {{a2_uniform_pools}} even contests plus the random-allocation contest). Naming any specific thing divides a little too ({{a8_q4_canon}}), so the split is only partly about the news.", "Editors are less keen. In the {{a8_fin_contests}} contests with finalist data, they shortlisted {{a8_fin_observed}} news captions where a random draw predicts {{a8_fin_expected}}; random draws are that far off only {{p3_fin_p_pct}} of the time."]} />
+  <Prose paras={["Next, nearly every contest from {{a10_ext_years}}: {{a8_n_contests}} contests and {{a8_n_captions}} captions, most of them voted adaptively. Captions follow the news: a topic's share of captions rises and falls with its own Wikipedia views (average correlation {{a8_q1_mean_rho}}, where chance alone rarely exceeds {{a8_q1_null_q95}}), though control topics such as films and brands track their views a little too ({{p3_q1_controls_rho}}).", "The split shows up in {{a8_q3_all_above}} contests: {{a8_q3_all}} more extreme votes at equal rating, and {{a8_q3_anchor}} in our {{a2_uniform_pools}} even contests plus the random-allocation contest. Naming any specific thing divides a little too ({{a8_q4_canon}}), so the split is only partly about the news.", "Editors are less keen. In the {{a8_fin_contests}} contests with finalist data, they shortlisted {{a8_fin_observed}} news captions where a random draw predicts {{a8_fin_expected}}; random draws are that far off only {{p3_fin_p_pct}} of the time."]} />
 
   <details class="s10-checks tile" open>
     <summary>Does it survive the checks?</summary>
-    <Prose paras={["With the crowd, news captions still do no better: {{a8_q2_top10_share_topical}} reach a contest's top tenth, against {{a8_q2_top10_share_plain}} of plain ones. The split passes all {{a8_q4_checks_passed}} checks we fixed in advance: overall, in the evenly voted contests, against simulated contests with no effect, in replays of adaptive voting, and with the votes split in halves."]} />
+    <Prose paras={["With the crowd, news captions still do no better: {{a8_q2_top10_share_topical}} reach a contest's top tenth, against {{a8_q2_top10_share_plain}} of plain ones. The split passes all {{a8_q4_checks_passed}} checks we fixed in advance: overall, in the even and random-allocation contests, against simulated contests with no effect, in replays of adaptive voting, and with the votes split in halves."]} />
   </details>
 
   <WideScrolly id="s10-scrolly" sceneH="300svh">
@@ -166,9 +169,9 @@ const sets = [
       <p class="s10-sub">Extra extreme votes for news captions at equal rating, with likely range. Grey band: what no extra split would look like.</p>
       <div class="s10-fo" role="img" aria-label="The split is positive under every voting regime, largest under even voting and smallest under the floor-and-boost rule.">
         {forest.map(({ r, kind, name }) => (
-          <div class:list={['s10-fo__row', { 's10-fo__row--all': r.section === 'overall' }]}>
+          <div class:list={['s10-fo__row', { 's10-fo__row--all': kind === 'all' }]}>
             <p class="s10-fo__lab">
-              {kind === 'anchor' ? <span class="s10-fo__name">Evenly voted (the <Fact id="a2_uniform_pools" /> core contests plus one)</span> : <span class="s10-fo__name" data-datum>{name}</span>}
+              {kind === 'anchor' ? <span class="s10-fo__name s10-fo__name--sub">of these: <Fact id="a2_uniform_pools" /> even + contest <span data-datum>540</span></span> : <span class="s10-fo__name" data-datum>{name}</span>}
               <span class="s10-fo__n" data-datum>{r.cartoons} contests, positive in {Math.round(r.positive)}</span>
             </p>
             <div class="s10-fo__track" aria-hidden="true">
@@ -194,7 +197,7 @@ const sets = [
           <tbody>
             {forest.map(({ r, kind, name }) => (
               <tr>
-                <td>{kind === 'anchor' ? `Evenly voted (the ${display('a2_uniform_pools')} core contests plus one)` : name}</td>
+                <td>{kind === 'anchor' ? `Of these, the ${display('a2_uniform_pools')} even contests and contest 540` : name}</td>
                 <td class="num">{r.cartoons}</td>
                 <td class="num">{Math.round(r.positive)}</td>
                 <td class="num">{num(r.mean_pp, 2, { sign: true })}</td>
@@ -255,7 +258,7 @@ const sets = [
 
   <!-- D23 / I1 G2-I2: the (d) caveat stays at v1's position, after the forest + shortlist grid -->
   <Caveat text="Voting rules and the news changed together after COVID, so the smaller split is described, not explained." />
-  <Bridge text="So we put the four pieces of advice side by side." />
+  <Bridge text="So we put the four tips side by side." />
 </Section>
 
 <script>
@@ -265,9 +268,7 @@ const sets = [
 </script>
 
 <style is:global>
-  #s10 .s10-ribbon { margin-bottom: 1.25rem; }
-  #s10 .ribbon { display: inline-block; line-height: 1.35; }
-  #s10 .s10-checks { max-width: var(--measure); padding: 0.5rem 1.5rem 1.25rem; border-radius: 20px; }
+  #s10 .s10-checks { max-width: var(--measure); margin-inline: auto; padding: 0.5rem 1.5rem 1.25rem; border-radius: 20px; }
   #s10 .s10-checks > summary { display: flex; align-items: center; gap: 0.6rem; min-height: var(--target); cursor: pointer; font-weight: 600; list-style: none; }
   #s10 .s10-checks > summary::-webkit-details-marker { display: none; }
   #s10 .s10-checks > summary::before { content: ''; width: 0.5em; height: 0.5em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform var(--dur-hover); }
@@ -324,7 +325,7 @@ const sets = [
   #s10 .is-nocovid .s10-era__with { opacity: 0; }
   #s10 .s10-era__without.is-ph .s10-era__m { stroke-dasharray: 0.5 5; stroke-width: 3.5; }
   #s10 .s10-era__without.is-ph .s10-era__ci { fill: none; stroke: var(--c-topical); stroke-dasharray: 1 3; opacity: 0.8; }
-  #s10 .s10-labels > .s10-era__v { transform: translateX(-50%); color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  #s10 .s10-labels > .s10-era__v { transform: translateX(-50%); padding: 0 0.3em; border-radius: 4px; background: var(--surface); color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
   #s10 .s10-labels > .s10-era__v--without, #s10 .is-nocovid .s10-labels > .s10-era__v--with { visibility: hidden; }
   #s10 .is-nocovid .s10-labels > .s10-era__v--without { visibility: visible; }
   #s10 .s10-reg--u { fill: var(--c-uniform); }
@@ -345,6 +346,7 @@ const sets = [
   #s10 .s10-fo__lab { display: grid; gap: 0.1rem; font-size: var(--fs-chart); line-height: 1.25; }
   #s10 .s10-fo__name { color: var(--ink); font-weight: 600; }
   #s10 .s10-fo__row--all .s10-fo__name { font-weight: 700; }
+  #s10 .s10-fo__name--sub { padding-left: 1.1em; font-weight: 500; }
   #s10 .s10-fo__n { color: var(--ink-2); }
   #s10 .s10-fo__track { position: relative; height: 26px; }
   #s10 .s10-fo__grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--grid); }

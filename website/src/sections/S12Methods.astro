@@ -1,7 +1,7 @@
 ---
 // s12 · Methods, data, team (owner B5). Spec: X3 §6; v1 s12.html. Light, quiet: accordion "How each chapter was
-// tested" (5 native <details>, tags verbatim), credits with exactly v1's two links, team line and AI disclosure
-// verbatim (BRIEF rule 7), glossary, bridge + "Play the first game again". Self-contained for the reader: no
+// tested" (native <details>), credits with v1's two links, team line from the root README, AI disclosure (the
+// README's, plus this website), glossary, bridge + "Play the first game again". Self-contained for the reader: no
 // notebook tags, source cards or number index (Nathan, 15 Dec); the numbers are still checked at build time.
 import Section from '../components/Section.astro';
 import SplitHeadline from '../components/SplitHeadline.astro';
@@ -11,10 +11,11 @@ import Prose from '../components/Prose.astro';
 import Bridge from '../components/Bridge.astro';
 
 const methods = [
-  { name: 'Meet the data', text: "Each caption's votes are averaged and compared only with captions for the same drawing. Of {{a2_course_pools}} course contests, the {{a2_uniform_pools}} even contests carry the main results and the {{a2_uneven_pools}} uneven ones are a separate replication; one random-allocation contest, already inspected during development, is its own replication case. In all, {{p3_pools_total}} contests and {{p3_captions_total}} captions." },
+  { name: 'Meet the data', text: "Each caption's votes are averaged and compared only with captions for the same drawing. Of {{a2_course_pools}} course contests, the {{a2_uniform_pools}} even contests carry the main results and the {{a2_uneven_pools}} uneven ones are a separate replication; one random-allocation contest, already inspected during development, is an extra check. In all, {{p3_pools_total}} contests and {{p3_captions_total}} captions." },
+  { name: 'The length', text: "Within each contest, captions were ranked by number of words and cut into ten groups, with captions of equal length kept together. Each group's mean rating is compared with the contest's average." },
   { name: 'The idea', text: "For each caption, how close are its nearest neighbours in the same contest, by meaning (MiniLM) and by shared words (TF-IDF)? We correlated that with rating contest by contest, controlling for length and predictability. Image fit is CLIP similarity between drawing and caption. These pretrained models may have seen public captions during training. The Reaper map is drawn in two steps, without ratings: each caption's shared-words list (one number per word or word pair) is first cut down to fifty numbers with truncated singular value decomposition (SVD), a version of PCA made for word counts, and normalised; PCA then reduces those to the two map positions. The fit uses all of the drawing's captions. The map shows only rough nearness; crowdedness and the listed neighbours use the full lists." },
   { name: 'The wording', text: 'Similar captions form provisional joke families ({{a4_review_same_punchline}} of {{a4_review_families}} audited share a punchline). Inside families, {{a5_n_features}} wording features were fitted together, checked at stricter and looser cuts and with precision weights. A model trained on other drawings then picked the better caption of a pair on unseen drawings.' },
-  { name: 'The news', text: 'A frozen list of {{a7_lexicon_topics}} Wikipedia topics tags news captions, which are compared with plain captions of the same drawing on rating and, at equal rating, on extreme votes, then checked with vote halves, simulated null contests, leave-outs, a stricter list and a placebo.' },
+  { name: 'The news', text: 'A frozen list of {{p3_news_topics}} news topics and {{p3_control_topics}} control topics, built from Wikipedia, tags the captions. News captions are compared with plain captions of the same drawing on rating and, at equal rating, on extreme votes, then checked with vote halves, simulated null contests, leave-outs, a stricter list and a placebo.' },
   { name: 'The extension', text: 'The same comparison over {{a8_n_contests}} contests, with {{a8_lex_topics}} dated topics and voting regimes tracked separately. Its {{a8_q4_checks_passed}} checks were fixed in advance. Leaving COVID jokes out was planned for the COVID years; for the other years it is an extra check we added after seeing the results.' },
 ];
 // Team and contributions: verbatim from the root README ("Contributions and AI use"), as AGENTS §6 asks.
@@ -66,7 +67,7 @@ const glossary = [
     </section>
     <section class="tile s12-block" aria-labelledby="s12-ai">
       <h3 id="s12-ai" class="s12-h4">AI disclosure</h3>
-      <p data-nolint>LLMs assisted with coding, debugging, presentation, the initial semantic review of joke families and labelling caption samples to check the topic lists. A project author confirmed the family assessments; Chapter 3 reports human and model labels separately. The authors take responsibility for the submission.</p>
+      <p data-nolint>LLMs assisted with coding, debugging, this website and its text, the initial semantic review of joke families, and labelling caption samples to check the topic lists. A project author confirmed the family assessments; Chapter 3 reports human and model labels separately. The authors take responsibility for the submission.</p>
     </section>
     <section class="tile s12-block s12-block--team" aria-labelledby="s12-team">
       <h3 id="s12-team" class="s12-h4">Team</h3>
@@ -88,12 +89,12 @@ const glossary = [
   </div>
 
   <Bridge text="Want a rematch? Play the first game again." />
-  <p><a class="btn" href="#s00">Play the first game again <span aria-hidden="true">&#8593;</span></a></p>
+  <p class="measure center"><a class="btn" href="#s00">Play the first game again <span aria-hidden="true">&#8593;</span></a></p>
 </Section>
 
 <style is:global>
   #s12 .s12-lede { margin-top: 2rem; }
-  #s12 .s12-acc { max-width: var(--measure); border-top: var(--hairline) solid var(--grid); }
+  #s12 .s12-acc { max-width: var(--measure); margin-inline: auto; border-top: var(--hairline) solid var(--grid); }
   #s12 .s12-h3 { font-size: var(--fs-title); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; padding: 1.25rem 0 0.75rem; }
   #s12 .s12-h4 { font-size: 1.0625rem; font-weight: 600; }
   #s12 .s12-det { border-bottom: var(--hairline) solid var(--grid); }

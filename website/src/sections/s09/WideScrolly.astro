@@ -3,8 +3,10 @@
 // stage is NOT a 7/12 column (StickyScene) but the full .wrap width. At `full` (>= 1024 px, motion allowed, JS):
 // the stage is sticky and the step cards become invisible scroll triggers that sit under it (negative margin);
 // the active step's text and its "Show ..." button are cloned into the stage's step caption ([data-stepcap]),
-// so every step text and button stays on screen (v1 parity, D24). Everywhere else (phones, reduced motion, no JS)
-// the stage stacks above the readable steps, exactly like StickyScene. Islands call scrollySteps() on the root.
+// so every step text and button stays on screen (v1 parity, D24). On phones and under reduced motion the stage is
+// static and its caption still carries the active step, so the step stack is hidden once that caption is filled; the
+// buttons in the figure reach every state. Without JS the stage stacks above the readable steps, like StickyScene.
+// Islands call scrollySteps() on the root.
 interface Props { id: string; sceneH?: string }
 const { id, sceneH = '300svh' } = Astro.props;
 ---
@@ -15,7 +17,7 @@ const { id, sceneH = '300svh' } = Astro.props;
 
 <script>
   // At `full` the step cards are triggers only: hide them from assistive tech (the stage caption carries the
-  // text). Below 1024, under reduced motion or without JS they are the readable steps.
+  // text). Elsewhere they are readable steps until the stage caption is filled (see the style rule below).
   const full = matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 1024px)');
   const sync = () =>
     document.querySelectorAll<HTMLElement>('[data-wsteps]').forEach((s) => {
@@ -38,5 +40,9 @@ const { id, sceneH = '300svh' } = Astro.props;
       visibility: hidden; pointer-events: none; padding-bottom: 20svh;
     }
     html.js:not([data-frame='autosized']) .wscrolly__steps .step { min-height: 75svh; }
+  }
+  /* With JS the stage caption already shows the active step, so the step stack would repeat it (as in s04, s06). */
+  @media (max-width: 1023.98px), (prefers-reduced-motion: reduce) {
+    html.js .wscrolly:has([data-stepcap]:not(:empty)) .wscrolly__steps { display: none; }
   }
 </style>

@@ -1,5 +1,5 @@
 ---
-// s07 gallery: the 24 families checked by hand (reports/review/family_review.csv via p3_update.py).
+// s07 gallery: the 24 audited families (reports/review/family_review.csv via p3_update.py).
 // SSR only. The worksheet holds no ratings, so none are shown: the check was made without them.
 // Order: the five flagged families first (different jokes, then unclear), then the 19 shared punchlines, by case.
 import CaptionQuote from '../../components/CaptionQuote.astro';
@@ -11,60 +11,51 @@ const LABEL: Record<Verdict, string> = { same: 'Same joke', contrast: 'Different
 const GROUP: Record<string, string> = { even: 'even contest', uneven: 'uneven contest', random: 'random contest' };
 const RANK: Record<Verdict, number> = { contrast: 0, uncertain: 1, same: 2 };
 const SHOW = 2;   // captions per card before "more"
-const FIRST = 9;  // cards before "more families": the five flagged ones and the first four shared punchlines
 // Repeated identical captions are shown once with their count, as in the notebook's visual appendix.
 const distinct = (caps: string[]) => [...caps.reduce((m, c) => m.set(c, (m.get(c) ?? 0) + 1), new Map<string, number>())].map(([text, n]) => ({ text, n }));
 const fams = [...fr.families].sort((a, b) => RANK[a.verdict as Verdict] - RANK[b.verdict as Verdict] || a.case - b.case)
   .map((f) => ({ ...f, verdict: f.verdict as Verdict, lines: distinct(f.captions) }));
-const groups = [fams.slice(0, FIRST), fams.slice(FIRST)];
-if (groups[1].some((f) => f.verdict !== 'same')) throw new Error('FamilyGallery: a flagged family would hide behind "same joke"');
 ---
 <section class="s07-gal" aria-labelledby="s07-gal-h">
-  <h3 id="s07-gal-h" class="s07-gal__h">Every family we checked by hand</h3>
-  <p class="s07-gal__lead"><StoryText text="Families are grouped by a computer. We checked {{a4_review_families}} by hand, favouring bigger families: {{a4_review_same_punchline}} shared one punchline, {{p3_review_contrastive}} reversed a claim and {{p3_review_uncertain}} were unclear. Here they all are, read without their ratings." /></p>
-  {groups.map((list, gi) => {
-    const grid = (
-      <ul class="s07-gal__grid">
-        {list.map((f) => (
-          <li class:list={['s07-fam', `s07-fam--${f.verdict}`]}>
-            <p class="s07-fam__top"><span class="badge s07-fam__badge">{LABEL[f.verdict]}</span><span class="s07-fam__meta" data-datum>{`${f.captions.length} captions · ${GROUP[f.group]}`}</span></p>
-            <p class="s07-fam__title">{f.title}</p>
-            <ul class="s07-fam__caps">{f.lines.slice(0, SHOW).map((c) => <li><CaptionQuote text={c.text} size="sm" />{c.n > 1 && <span class="s07-fam__n" data-datum>{`×${c.n}`}</span>}</li>)}</ul>
-            {f.lines.length > SHOW && (
-              <details class="disclosure s07-fam__more">
-                <summary><span data-datum>{`${f.lines.length - SHOW} more`}</span></summary>
-                <ul class="s07-fam__caps">{f.lines.slice(SHOW).map((c) => <li><CaptionQuote text={c.text} size="sm" />{c.n > 1 && <span class="s07-fam__n" data-datum>{`×${c.n}`}</span>}</li>)}</ul>
-              </details>
-            )}
-            {f.reason && <p class="s07-fam__why"><span data-datum>{f.reason}</span></p>}
-          </li>
-        ))}
-      </ul>
-    );
-    return gi === 0 ? grid : (
-      <details class="disclosure s07-gal__rest">
-        <summary><span data-datum>{`Show the other ${list.length} families, all judged the same joke`}</span></summary>
-        {grid}
-      </details>
-    );
-  })}
+  <h3 id="s07-gal-h" class="s07-gal__h"><StoryText text="The {{a4_review_families}} families we audited" /></h3>
+  <p class="s07-gal__lead"><StoryText text="Families are grouped by a computer, so we audited {{a4_review_families}} of them, favouring bigger ones. A language model, shown no ratings, judged whether the captions share one joke, and a team member confirmed every verdict: {{a4_review_same_punchline}} shared one punchline, {{p3_review_contrastive}} reversed a claim and {{p3_review_uncertain}} were unclear." /></p>
+  <details class="disclosure s07-gal__all">
+    <summary><span data-datum>{`Read all ${fams.length} families and their verdicts`}</span></summary>
+    <ul class="s07-gal__grid">
+      {fams.map((f) => (
+        <li class:list={['s07-fam', `s07-fam--${f.verdict}`]}>
+          <p class="s07-fam__top"><span class="badge s07-fam__badge">{LABEL[f.verdict]}</span><span class="s07-fam__meta" data-datum>{`${f.captions.length} captions · ${GROUP[f.group]}`}</span></p>
+          <p class="s07-fam__title">{f.title}</p>
+          <ul class="s07-fam__caps">{f.lines.slice(0, SHOW).map((c) => <li><CaptionQuote text={c.text} size="sm" />{c.n > 1 && <span class="s07-fam__n" data-datum>{`×${c.n}`}</span>}</li>)}</ul>
+          {f.lines.length > SHOW && (
+            <details class="disclosure s07-fam__more">
+              <summary><span data-datum>{`${f.lines.length - SHOW} more`}</span></summary>
+              <ul class="s07-fam__caps">{f.lines.slice(SHOW).map((c) => <li><CaptionQuote text={c.text} size="sm" />{c.n > 1 && <span class="s07-fam__n" data-datum>{`×${c.n}`}</span>}</li>)}</ul>
+            </details>
+          )}
+          {f.reason && <p class="s07-fam__why"><span data-datum>{f.reason}</span></p>}
+        </li>
+      ))}
+    </ul>
+  </details>
 </section>
 
 <style>
   .s07-gal { display: grid; gap: 1rem; }
   .s07-gal__h { font-size: var(--fs-title); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; text-wrap: balance; }
-  .s07-gal__lead { max-width: var(--measure); color: var(--ink-2); }
+  .s07-gal > :not(details), .s07-gal__all > summary { width: 100%; max-width: var(--measure); margin-inline: auto; }
+  .s07-gal__all > summary { display: flex; }
+  .s07-gal__lead { color: var(--ink-2); }
   .s07-gal__grid { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
   .s07-fam { display: grid; gap: 0.6rem; align-content: start; padding: 1rem 1.1rem 1.1rem; border-radius: 20px; background: var(--surface-2); }
   .s07-fam--contrast, .s07-fam--uncertain { box-shadow: inset 0 0 0 1.5px var(--ink-2); }
   .s07-fam__top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; }
-  .s07-fam--same .s07-fam__badge { border-color: var(--series-1); }
   .s07-fam__meta { font-size: 0.8125rem; color: var(--ink-2); }
   .s07-fam__title { font-weight: 600; color: var(--ink); line-height: 1.3; }
   .s07-fam__caps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
   .s07-fam__more > summary { font-size: var(--fs-small); min-height: 24px; }
   .s07-fam__more[open] > summary { margin-bottom: 0.5rem; }
   .s07-fam__n { margin-left: 0.4em; font-size: 0.8125rem; color: var(--ink-2); }
-  .s07-gal__rest[open] > summary { margin-bottom: 1rem; }
+  .s07-gal__all[open] > summary { margin-bottom: 1rem; }
   .s07-fam__why { font-size: var(--fs-small); color: var(--ink-2); line-height: 1.45; }
 </style>

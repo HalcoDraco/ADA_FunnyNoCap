@@ -17,7 +17,7 @@
 
   type Chip = { key: string; text: string; mean: number; votes: number; se: number; dx: number; dy: number };
   type State = 'loose' | 'grouped' | 'revealed';
-  const TABS = ['Eminent domain', 'Shivering timbers'];
+  const TABS = families.map((f) => (f.cohort === 'uneven' ? 'Uneven contest' : 'Even contest'));
   const NUMSCALE = ' on the 1-to-3 scale';
 
   /** Chips of family i in v1's deterministic "loose" order, with jitter offsets (no rotation: D9). */
@@ -45,13 +45,13 @@
     let msg = (pickChip ? (pickChip === best ? 'You found the crowd’s top wording. ' : 'Not this time. ') : '') +
       'Top and bottom wording are ' + num(best.mean - worst.mean, 2) + ' points apart' + NUMSCALE +
       ', while one caption’s vote noise alone is about ±' + num(noise, 2) + '.';
-    if (fam.cohort === 'uneven') msg += ' Uneven exposure: the better-rated versions also got more votes (' +
+    if (fam.cohort === 'uneven') msg += ' In this uneven contest the better-rated versions also got more votes (' +
       num(best.votes, 0) + ' vs ' + num(worst.votes, 0) + '), so the counts are not comparable.';
     const axis = 'Rating zoomed in: ' + num(lo, 2) + ' to ' + num(hi, 2) + NUMSCALE + '. Dot: mean; line: about ±2 standard errors (SE) of vote noise.';
     return { X, best, msg, axis };
   }
   const ranked = (c: Chip[]) => c.slice().sort((a, b) => b.mean - a.mean);
-  const cohortCap = (f: Family) => (f.cohort === 'uneven' ? 'Uneven-exposure contest' : 'Even-exposure contest');
+  const cohortCap = (f: Family) => (f.cohort === 'uneven' ? 'Uneven contest' : 'Even contest');
 
   // ---- live state ----
   let fi = $state(0);

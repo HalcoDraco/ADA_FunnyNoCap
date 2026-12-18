@@ -1,5 +1,5 @@
 ---
-// s06 · Advice two: be original? (B3). Spec: V1/v2/plan/X2_scenes_s00_s06.md card s06; D21 light (never alt: the
+// s06 · Tip two: be original (B3). Spec: V1/v2/plan/X2_scenes_s00_s06.md card s06; D21 light (never alt: the
 // amber ramp fails on surface-2); D22 main figure; D23 / I1 G2-I3 state-3 table headers.
 // Copy verbatim from V1 story.md Scene 6: four steps = S6(b) split as v1 (states 0, 3, 2, 1); the last sentence of
 // S6(b) belongs to the image-fit aside (v1); caveat; bridge.
@@ -31,15 +31,15 @@ const kMed = rho.official_k_sizes_fluency_adjusted_median;
 // Official TF-IDF medians (results.ipynb cell 24, raw rho), so the chart and the text show the same value.
 const tfMed = Object.fromEntries(KEYS.map((k) => [k, rho.official_medians[k]['TF-IDF'].rho])) as Record<(typeof KEYS)[number], number>;
 const KS = Object.keys(kMed.uniform22).sort((a, b) => +a - +b) as ('5' | '10' | '20')[];
-const groupName = { uniform22: 'Even contests', uneven359: 'Uneven contests', random540: 'contest 540 (random allocation, a separate replication case)' } as const;
+const groupName = { uniform22: 'Even contests', uneven359: 'Uneven contests', random540: 'Contest 540 (random allocation)' } as const;
 ---
 
-<Section id="s06" chapter="idea" kicker="Advice two: be original?">
+<Section id="s06" chapter="idea" opener kicker="Tip two">
   <Fragment slot="head">
-    <SplitHeadline id="s06-title" text="Not exactly: familiar ideas rate higher, || and isolated captions rate lowest." rest="soft" />
+    <SplitHeadline id="s06-title" text="Be **original**. || Not exactly: familiar ideas rate higher, and isolated captions rate lowest." rest="full" />
   </Fragment>
 
-  <Prose paras={["How can a computer tell whether a caption is original? We turn every caption into a long list of numbers, so that two captions can be compared. We do it in two ways. Shared words (TF-IDF) records which words a caption uses, giving rare words more weight than common ones like “the”. Meaning (MiniLM, a small pretrained language model) gives captions that say the same thing similar numbers, even when they use different words.", "Comparing two lists gives a closeness score, where one means identical. A caption's crowdedness is its average closeness to the ten nearest captions written for the same drawing: high when many entrants had nearly the same idea, low when the caption stands alone.", "The map below is a flat picture of the Reaper's captions by shared words. Each caption's list has thousands of numbers, one per word or word pair, and a screen has only two directions. So we squeeze each list down to two numbers with principal component analysis (PCA), a standard method that keeps the directions in which captions differ most. Two numbers cannot hold everything: dots close together usually share words, but not always, and the two directions have no meaning of their own, so the map has no axes. The colour and the closest captions listed under the map are measured on the full lists, not on the map."]} />
+  <Prose paras={["How can a computer tell whether a caption is original? We turn every caption into a long list of numbers, so that two captions can be compared. We do it in two ways. Shared words (TF-IDF) records which words a caption uses, giving rare words more weight than common ones like “the”. Meaning (MiniLM, a small pretrained language model) gives captions that say the same thing similar numbers, even when they use different words.", "Comparing two lists gives a closeness score, where one means identical. A caption's crowdedness is its average closeness to the ten nearest captions written for the same drawing: high when many entrants had nearly the same idea, low when the caption stands alone.", "The map below is a flat picture of the Reaper's captions by shared words. Each caption's list has thousands of numbers, so we squeeze it down to two with principal component analysis (PCA). Dots close together usually share words, but not always, and the two directions have no meaning of their own. The colours and the closest captions listed under the map use the full lists."]} />
 
   <StickyScene id="s06-scrolly" sceneH="330svh">
     <Figure id="s06-fig" main slot="stage">
@@ -47,14 +47,14 @@ const groupName = { uniform22: 'Even contests', uneven359: 'Uneven contests', ra
       <Fragment slot="table">
         <table class="data-table">
           <caption>Crowdedness tenths, from the loneliest (1) to the most crowded (10)</caption>
-          <thead><tr><th scope="col">Tenth</th><th scope="col" class="num">Reaper: mean rating of all its captions</th><th scope="col" class="num">Reaper: how many of the 10 best captions</th><th scope="col" class="num">Even contests: mean z, word-overlap measure</th></tr></thead>
+          <thead><tr><th scope="col">Tenth</th><th scope="col" class="num">Reaper: mean rating of all its captions</th><th scope="col" class="num">Reaper: how many of the 10 best captions</th><th scope="col" class="num">Even contests: mean z, by shared words</th></tr></thead>
           <tbody>
             {dec.map((v, i) => <tr><th scope="row"><span data-datum>{i + 1}</span></th><td class="num"><span data-datum>{num(v, 3)}</span></td><td class="num"><span data-datum>{top[i]}</span></td><td class="num"><span data-datum>{num(curve[i], 2, { sign: true })}</span></td></tr>)}
           </tbody>
         </table>
         <table class="data-table">
           <thead>
-            <tr><th scope="col" rowspan="2">Group</th><th scope="col" rowspan="2" class="num">Word overlap (TF-IDF): median per-contest correlation, 10 neighbours, no controls</th><th scope="colgroup" colspan={KS.length}>Meaning (MiniLM): official median, after length and predictability controls, 5 / 10 / 20 neighbours</th></tr>
+            <tr><th scope="col" rowspan="2">Group</th><th scope="col" rowspan="2" class="num">Shared words (TF-IDF): median per-contest correlation, 10 neighbours, no controls</th><th scope="colgroup" colspan={KS.length}>Meaning (MiniLM): official median, after length and predictability controls, 5 / 10 / 20 neighbours</th></tr>
             <tr>{KS.map((k) => <th scope="col" class="num"><span data-datum>{k}</span></th>)}</tr>
           </thead>
           <tbody>
@@ -65,7 +65,7 @@ const groupName = { uniform22: 'Even contests', uneven359: 'Uneven contests', ra
     </Figure>
     <Step index={0}><p><StoryText text="On the Reaper, the crowded regions hold the easy readings of the scene, and many of the loneliest captions are typos or keyboard mash (an illustration, not a count)." /></p></Step>
     <Step index={1}><p><StoryText text="Zoom out to every contest. The chart uses shared words: the typical correlation between crowdedness and rating is {{p3_rho_tfidf_uniform}} in the {{a2_uniform_pools}} even contests and {{p3_rho_tfidf_uneven}} in the {{a2_uneven_pools}} uneven ones. Our main measure, meaning, agrees: positive in {{a3_positive_minilm_uniform22}} even contests (typical correlation {{a3_rho_minilm_uniform22}}), and still {{a3_rho_minilm_uniform22_fluency_adj}} after accounting for length and predictability." /></p></Step>
-    <Step index={2}><p><StoryText text="Drawn here with shared words (an extra view we added later), the even contests climb evenly from {{a3_ph_tfidf_decile_bottom_z_uniform22}} in the loneliest tenth to {{a3_ph_tfidf_decile_top_z_uniform22}} in the most crowded. With our main measure, meaning, the most crowded tenth beats the most isolated by {{a3_decile_gap_minilm_uniform22}} (likely range {{a3_decile_gap_minilm_uniform22_ci_low}} to {{a3_decile_gap_minilm_uniform22_ci_high}})." /></p></Step>
+    <Step index={2}><p><StoryText text="Drawn here with shared words (an extra view we added later), the even contests climb evenly from {{a3_ph_tfidf_decile_bottom_z_uniform22}} in the loneliest tenth to {{a3_ph_tfidf_decile_top_z_uniform22}} in the most crowded. With our main measure, meaning, the most crowded tenth beats the most isolated by {{a3_decile_gap_minilm_uniform22}} (likely range, the values compatible with the data: {{a3_decile_gap_minilm_uniform22_ci_low}} to {{a3_decile_gap_minilm_uniform22_ci_high}})." /></p></Step>
     <Step index={3}><p><StoryText text="On the Reaper alone, {{a10_636_top10_in_bottom_decile}} of the {{a10_636_top10_n}} best captions sits in the loneliest tenth and {{a10_636_top10_in_top_decile}} in the most crowded (one drawing only)." /></p></Step>
   </StickyScene>
 

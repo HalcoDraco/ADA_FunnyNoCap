@@ -34,19 +34,19 @@ const meters: Record<string, Meter> = {
   </Fragment>
 
   <ol class="s11-board">
-    <VerdictCard k="short" dir="hurts" no="Verdict 1" title="Keep it short"
+    <VerdictCard k="short" dir="hurts" no="Verdict 1" title="Keep it **short**"
       verdict="**Long captions go with lower ratings.** The longest tenth sits below its drawing's average in {{a2_longest_below_avg}} of {{a2_course_pools}} contests, while the shortest tenth is no better than average (below it in {{a10_shortest_below_uniform}} even contests)."
       keyLine="**{{a2_longest_below_avg}} of {{a2_course_pools}}** contests, baseline: about half if length told nothing"
       caveat="We compared different captions; trimming one was never tested." meter={meters.short} />
-    <VerdictCard k="original" dir="hurts" no="Verdict 2" title="Be original"
+    <VerdictCard k="original" dir="hurts" no="Verdict 2" title="Be **original**"
       verdict="**Isolated captions rate lowest; a familiar idea is no handicap, and on average goes with slightly higher ratings** ({{a3_positive_minilm_uniform22}} even contests, {{p3_positive_minilm_uneven}} uneven ones). This does not mean that copying a common idea would help."
       keyLine="**{{a3_rho_minilm_uniform22}}** typical correlation, baseline: zero, no link"
       caveat="A pattern, not a recipe: we never tested whether switching to a more common idea helps." meter={meters.original} />
-    <VerdictCard k="wording" dir="none helps" no="Verdict 3" title="Polish the wording"
+    <VerdictCard k="wording" dir="none helps" no="Verdict 3" title="**Polish** the wording"
       verdict="**Tiny differences.** Plainer phrasing without '!' goes with slightly higher ratings, consistent in direction but weak in strength; wording explains {{a5_orig_r2}} of the differences within a family."
       keyLine="**{{a6_acc_stylelm_orig}}** the Model, baseline: the Coin, {{a6_chance}}"
       caveat="Vote noise is bigger than the wording effect." meter={meters.wording} />
-    <VerdictCard k="news" dir="none" no="Verdict 4" title="Joke about the news"
+    <VerdictCard k="news" dir="none" no="Verdict 4" title="Joke about the **news**"
       verdict="**No clear rating advantage, but it splits the crowd.** News captions are ahead in only {{a7_rating_above}} contests, and across {{a10_ext_years}} they do no better with the crowd either ({{a8_q2_top10_share_topical}} vs {{a8_q2_top10_share_plain}} reach the top tenth), while the split (in {{a7_extreme_gap_above}} core contests and {{a8_q3_all_above}} across nine years) passes all {{a8_q4_checks_passed}} planned checks. Editors shortlisted them less often than their share of entries would predict: {{a8_fin_observed}} against {{a8_fin_expected}}."
       keyLine="**{{a8_fin_observed}}** finalists, baseline: {{a8_fin_expected}} by a random draw"
       caveat="We only catch captions that name a topic outright." meter={meters.news} />
@@ -67,12 +67,12 @@ const meters: Record<string, Meter> = {
     <p class="s11-calls js-only" id="s11-calls"></p>
   </section>
 
-  <p class="s11-punch"><StoryText text="Our reading: in past contests the crowd favoured captions that were not long-winded and were easy to place, and topical ones split the room." /></p>
+  <p class="s11-punch"><StoryText text="Our reading: in past contests the crowd favoured captions that were not long-winded and were easy to place, and news jokes split the room." /></p>
 
   <Fragment slot="tail">
     <section class="s11-limits tile" aria-labelledby="s11-limits-title">
       <h3 id="s11-limits-title" class="s11-h3">What this can't tell you</h3>
-      <Prose paras={["**What travels.** Beyond the {{a2_uniform_pools}} even contests, a familiar idea still goes with a higher rating, but less strongly ({{a3_rho_minilm_uneven359}}, positive in {{p3_positive_minilm_uneven}}); families cover a similar share of captions, but ratings agree much less inside them ({{a3_icc_main_uneven359}} against {{a3_icc_main_uniform22}}); the language scores' extra edge over style alone does not hold up ({{a6_acc_stylelm_ext}}, against {{p3_acc_style_ext}}); and across {{a10_ext_years}} the news split stays positive but shrinks ({{a8_q3_all}}).", "**Limits.** These are associations in past contests, not recipes. Votes are anonymous totals, and the crowd is not the editors. The main results come from {{a2_uniform_pools}} contests with approximately even exposure; the uneven contests are a separate replication, and the news chapter's core is one season. Joke families are provisional. The news lists miss allusions (recall possibly as low as {{a10_core_recall_floor}} in the core; about {{a8_llm_recall}} in the extension, whose voting rules changed over time)."]} />
+      <Prose paras={["**What travels.** Beyond the {{a2_uniform_pools}} even contests, a familiar idea still goes with a higher rating, but less strongly ({{a3_rho_minilm_uneven359}}, positive in {{p3_positive_minilm_uneven}}); families cover a similar share of captions, but ratings agree much less inside them ({{a3_icc_main_uneven359}} against {{a3_icc_main_uniform22}}); the language scores' extra edge over style alone does not hold up ({{a6_acc_stylelm_ext}}, against {{p3_acc_style_ext}}); and across {{a10_ext_years}} the news split stays positive but shrinks ({{a8_q3_all}}).", "**Limits.** These are associations in past contests, not recipes. Votes are anonymous totals, and the crowd is not the editors. The main results come from {{a2_uniform_pools}} contests with approximately even exposure; the uneven contests are a separate replication, and the news chapter's core is one season. Joke families are provisional. The news lists miss allusions (recall possibly as low as {{p3_recall_floor_news}} in the core; about {{a8_llm_recall}} in the extension, whose voting rules changed over time)."]} />
     </section>
     <Bridge text="How did we get these numbers? Here is the short version." />
   </Fragment>
@@ -90,7 +90,7 @@ const meters: Record<string, Meter> = {
     grid-template-columns: minmax(0, 1fr);
   }
   @media (min-width: 768px) { #s11 .s11-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  /* OV-53: four index cards pinned to the ink board, each in the colour its advice had on s02 */
+  /* OV-53: four index cards pinned to the ink board, each in the colour its tip had on s02 */
   #s11 .s11-card { color-scheme: light; color: var(--ink); }
   #s11 .s11-card[data-key="short"] { background-color: var(--wash-short); }
   #s11 .s11-card[data-key="original"] { background-color: var(--wash-original); }
@@ -116,7 +116,7 @@ const meters: Record<string, Meter> = {
   #s11 .s11-score { display: grid; gap: 1.25rem; }
   #s11 .s11-h3 { font-size: var(--fs-title); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; max-width: 30ch; }
   #s11 .s11-calls { font-weight: 600; max-width: var(--measure); }
-  #s11 .s11-punch { font-size: var(--fs-lead); line-height: 1.35; font-weight: 500; color: var(--ink); max-width: var(--measure); }
-  #s11 .s11-limits { display: grid; gap: 1rem; max-width: var(--wide); }
+  #s11 .s11-punch { font-size: var(--fs-lead); line-height: 1.35; font-weight: 500; color: var(--ink); max-width: var(--measure); margin-inline: auto; }
+  #s11 .s11-limits { display: grid; gap: 1rem; max-width: 50rem; margin-inline: auto; }
   #s11 .s11-lede { margin-top: 2rem; }
 </style>

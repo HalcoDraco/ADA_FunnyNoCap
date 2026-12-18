@@ -1,6 +1,6 @@
 ---
 // s04 · Can you trust this data? (B3). Spec: V1/v2/plan/X2_scenes_s00_s06.md card s04; D21 light; D22 main figure.
-// Three steps + bridge. The guess-first prompt and the caveat were cut on 15 Dec (too many gates; the
+// Four steps (two example contests, then results.ipynb cell 13 for every contest) + bridge. The guess-first prompt and the caveat were cut on 15 Dec (too many gates; the
 // association caveat is said once, in s02 and in the limits).
 import Section from '../components/Section.astro';
 import SplitHeadline from '../components/SplitHeadline.astro';
@@ -11,30 +11,15 @@ import Step from '../components/Step.astro';
 import Bridge from '../components/Bridge.astro';
 import ExposureChart from '../charts/s04/ExposureChart.svelte';
 import exposure from '../data/exposure_two_contests.json';
-import { readExport } from '../utils/exports';
-import { factPairs } from '../utils/facts';
 import { num } from '../utils/format';
 import Prose from '../components/Prose.astro';
-import RankCurves from '../charts/RankCurves.svelte';
 import DataGlance from '../charts/s04/DataGlance.svelte';
 import ch0 from '../data/ch0_overview.json';
 
-type P = { image_id: number; cohort: string; exposure_rho: number };
-const pools = readExport<{ pools: P[] }>('length_by_pool').pools;
-const pU = pools.filter((p) => p.cohort === 'approx_uniform');
-const pA = pools.filter((p) => p.cohort === 'uneven');
-const others = pools.filter((p) => p.cohort !== 'approx_uniform' && p.cohort !== 'uneven');
-const p540 = others[0];
-const p636 = pools.find((p) => p.image_id === 636);
-const p855 = pools.find((p) => String(p.image_id) === String(exposure.adaptive.file));
-if (!p540 || !p636 || !p855) throw new Error('[s04] missing contest 540, 636 or the uneven example in length_by_pool');
-
-// v1 histogram: 20 bins of 0.05, even and uneven counted separately
-const NB = 20;
-const bin = (v: number) => Math.max(0, Math.min(NB - 1, Math.floor(v / 0.05 + 1e-9)));
-const cu = Array(NB).fill(0), ca = Array(NB).fill(0);
-pU.forEach((p) => cu[bin(p.exposure_rho)]++);
-pA.forEach((p) => ca[bin(p.exposure_rho)]++);
+// results.ipynb cells 13 and 15 (ch0_overview.json, written by scripts/ch0_export.py and cross-checked there)
+type Row = [contest: number, gini: number, rho: number, group: 'even' | 'uneven' | 'random', corrupted: 0 | 1];
+const audit = ch0.audit as Row[];
+const GROUP = { even: 'Even contests', uneven: 'Uneven contests', random: 'Contest 540 (random allocation)' } as const;
 
 // island props: points sorted by mean rating (v1 pairs the two samples by rating rank so dots glide)
 const r3 = (x: number) => Math.round(x * 1000) / 1000;
@@ -43,19 +28,14 @@ const side = (s: typeof exposure.uniform) => ({
   sampled: s.sampled, n: s.n_captions, min: s.min_votes, max: s.max_votes, median: s.median_votes, rho: s.rho,
   file: String(s.file).split('_')[0],
 });
-const hist = { cu, ca, nU: pU.length, nA: pA.length, r636: p636.exposure_rho, r855: p855.exposure_rho, r540: p540.exposure_rho, c540: p540.image_id };
 
-// table view: v1's screen-reader twin sentence is the caption (I1 G2 M6); every state is in it
-const med = (a: number[]) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-const rU = pU.map((p) => p.exposure_rho), rA = pA.map((p) => p.exposure_rho);
-const grp = [
-  { name: 'Even exposure', n: pU.length, lo: num(Math.min(...rU), 2), md: num(med(rU), 2), hi: num(Math.max(...rU), 2) },
-  { name: 'Uneven exposure', n: pA.length, lo: num(Math.min(...rA), 2), md: num(med(rA), 2), hi: num(Math.max(...rA), 2) },
-];
-// results.ipynb cells 15 and 17 (ch0_overview.json, written by scripts/ch0_export.py and cross-checked there)
-const SERIES_NAME = { uniform: 'even contests', uneven: 'uneven contests' } as const;
-const curve = (k: 'votes' | 'length') => (['uniform', 'uneven'] as const).map((key) => ({ key, name: SERIES_NAME[key], ...ch0.curves[k][key] }));
-const votesCurve = curve('votes');
+// table view: the text alternative of every state
+const quantile = (a: number[], q: number) => { const s = [...a].sort((x, y) => x - y), i = (s.length - 1) * q, k = Math.floor(i); return s[k] + (i - k) * ((s[k + 1] ?? s[k]) - s[k]); };
+const spread = (a: number[]) => [0, 0.5, 1].map((q) => num(quantile(a, q), 2));
+const grp = (['even', 'uneven', 'random'] as const).map((g) => {
+  const rows = audit.filter((r) => r[3] === g);
+  return { name: GROUP[g], n: rows.length, gini: spread(rows.map((r) => r[1])), rho: spread(rows.map((r) => r[2])) };
+});
 const HIST = [['score', 'Average vote', 2], ['n_words', 'Words per caption', 0], ['votes', 'Votes per caption', 0]] as const;
 const MED = { score: 'rating', n_words: 'words', votes: 'votes' } as const;
 
@@ -71,48 +51,37 @@ const ex = [
 
   <Prose paras={["Voters never see all the captions. The contest website shows each voter one caption at a time and asks for a vote, and software decides which caption comes next. So each caption is shown a different number of times (we call this its exposure), and its score is the average of the votes it collected."]} />
 
-  <StickyScene id="s04-scrolly" sceneH="260svh">
+  <StickyScene id="s04-scrolly" sceneH="380svh">
     <Figure id="s04-fig" main slot="stage">
-      <ExposureChart client:near even={side(exposure.uniform)} uneven={side(exposure.adaptive)} hist={hist} f={factPairs(['a2_rho_uniform', 'a2_rho_uneven'])} />
+      <ExposureChart client:near even={side(exposure.uniform)} uneven={side(exposure.adaptive)} audit={audit} />
       <Fragment slot="table">
         <table class="data-table">
-          <caption>Data behind the chart. Even contests (<span data-datum>{pU.length}</span>): exposure–rating correlation from <span data-datum>{grp[0].lo}</span> to <span data-datum>{grp[0].hi}</span>, median <span data-datum>{grp[0].md}</span>. Uneven contests (<span data-datum>{pA.length}</span>): from <span data-datum>{grp[1].lo}</span> to <span data-datum>{grp[1].hi}</span>, median <span data-datum>{grp[1].md}</span>. Contest <span data-datum>{p540.image_id}</span>, random allocation, a separate replication case: <span data-datum>{num(p540.exposure_rho, 3)}</span>. Per-contest values recomputed from the raw vote files; they reproduce the medians <span data-datum>{grp[0].md}</span> and <span data-datum>{grp[1].md}</span>.</caption>
-          <thead><tr><th scope="col">Group</th><th scope="col" class="num">Contests</th><th scope="col" class="num">Lowest</th><th scope="col" class="num">Median</th><th scope="col" class="num">Highest correlation</th></tr></thead>
-          <tbody>
-            {grp.map((g) => <tr><th scope="row">{g.name}</th><td class="num"><span data-datum>{g.n}</span></td><td class="num"><span data-datum>{g.lo}</span></td><td class="num"><span data-datum>{g.md}</span></td><td class="num"><span data-datum>{g.hi}</span></td></tr>)}
-            <tr><th scope="row">contest <span data-datum>{p540.image_id}</span> (random allocation): a separate replication case</th><td class="num"><span data-datum>{others.length}</span></td><td class="num">–</td><td class="num"><span data-datum>{num(p540.exposure_rho, 3)}</span></td><td class="num">–</td></tr>
-          </tbody>
+          <caption>How votes were shared out in each contest: Gini index of votes per caption (0 = every caption got the same number) and rank correlation ρ between votes and rating (0 = no link, 1 = perfect match)</caption>
+          <thead>
+            <tr><th scope="col" rowspan="2">Group</th><th scope="col" rowspan="2" class="num">Contests</th><th scope="colgroup" colspan="3">Gini index</th><th scope="colgroup" colspan="3">ρ, votes and rating</th></tr>
+            <tr>{[0, 1].map(() => ['Lowest', 'Median', 'Highest'].map((h) => <th scope="col" class="num">{h}</th>))}</tr>
+          </thead>
+          <tbody>{grp.map((g) => <tr><th scope="row">{g.name}</th><td class="num"><span data-datum>{g.n}</span></td>{[...g.gini, ...g.rho].map((v) => <td class="num"><span data-datum>{v}</span></td>)}</tr>)}</tbody>
         </table>
         <table class="data-table">
-          <thead><tr><th scope="col">Contest</th><th scope="col" class="num">Captions sampled</th><th scope="col" class="num">Correlation</th></tr></thead>
+          <caption>The two example contests</caption>
+          <thead><tr><th scope="col">Contest</th><th scope="col" class="num">Captions sampled</th><th scope="col" class="num">ρ, votes and rating</th></tr></thead>
           <tbody>
-            {ex.map((e) => <tr><th scope="row">Contest <span data-datum>{e.c}</span>, {e.k} exposure</th><td class="num"><span data-datum>{e.s.sampled}</span> of <span data-datum>{num(e.s.n_captions)}</span></td><td class="num"><span data-datum>{num(e.s.rho, 2)}</span></td></tr>)}
+            {ex.map((e) => <tr><th scope="row">Contest <span data-datum>{e.c}</span>, {e.k}</th><td class="num"><span data-datum>{e.s.sampled}</span> of <span data-datum>{num(e.s.n_captions)}</span></td><td class="num"><span data-datum>{num(e.s.rho, 2)}</span></td></tr>)}
           </tbody>
         </table>
       </Fragment>
     </Figure>
-    <Step index={0}><p><StoryText text="In {{a2_uniform_pools}} contests from {{a1_window}}, the Reaper among them, every caption was shown about equally often. There, how often a caption was shown says almost nothing about its rating: the typical correlation is {{a2_rho_uniform}}." /></p></Step>
+    <Step index={0}><p><StoryText text="In {{a2_uniform_pools}} contests from {{a1_window}}, the Reaper among them, every caption was shown about equally often. There, how often a caption was shown says almost nothing about its rating: the typical correlation is {{a2_rho_uniform}} (ρ: zero means no link, one a perfect match)." /></p></Step>
     <Step index={1}><p><StoryText text="In the other {{a2_uneven_pools}}, the captions that started well were shown much more: the correlation jumps to {{a2_rho_uneven}}. That is less fair. A caption that gets a few unlucky early votes is shown less, so its low score sticks, while a lucky one keeps collecting votes." /></p></Step>
-    <Step index={2}><p><StoryText text="So the {{a2_uniform_pools}} even contests ({{a2_uniform_captions}} captions, {{a2_uniform_ratings}} ratings) are our fair comparison and give the main results. We still run every test on the other {{a2_uneven_pools}} contests and show both results side by side. One contest where captions were shown fully at random is an extra check." /></p></Step>
+    <Step index={2}><p><StoryText text="Now every contest, from the oldest to the newest. Top: how unequally the votes were shared out (Gini index; zero means every caption got the same number). Bottom: how closely the votes follow the rating (ρ again). Only the {{a2_uniform_pools}} even contests and the one contest with random allocation sit near zero on both." /></p></Step>
+    <Step index={3}><p><StoryText text="So the {{a2_uniform_pools}} even contests ({{a2_uniform_captions}} captions, {{a2_uniform_ratings}} ratings) are our fair comparison and give the main results. We repeat the main tests on the other {{a2_uneven_pools}} contests and show both results side by side. The contest where captions were shown fully at random is an extra check." /></p></Step>
   </StickyScene>
 
-  <Prose paras={["The same difference on the rating scale: rank each contest's captions from the fewest votes to the most. In the {{a2_uniform_pools}} even contests the line stays flat. In the {{a2_uneven_pools}} uneven ones it climbs steeply: the most-shown captions are the best rated, as if the software kept showing the ones that started well. We do not know exactly how the even contests were run (their files still carry the name of an adaptive method), but their vote counts show every caption had about the same chance."]} />
+  <Prose paras={["We do not know exactly how the even contests were run: their files still carry the name of an adaptive method. But their vote counts show that every caption had about the same chance of being seen.", "Across all {{a2_course_pools}} contests, the typical caption has {{p3_median_words_all}} words and averages {{p3_median_rating_all}}: most captions are short, and most land near 'not funny'. The typical caption collected {{p3_median_votes_all}} votes across all contests, against {{p3_median_votes_uniform}} in the even contests, so many averages rest on fewer votes."]} />
 
-  <Figure id="s04-curve" title="Rating by number of votes, within each contest" caption="Line: mean over contests; band: the middle half of contests. Even contests in teal, uneven contests in grey, never mixed together.">
-    <p class="ax-y" aria-hidden="true" data-nolint>Rating against the contest's average <small>(SD; 0 = average)</small></p>
-    <RankCurves series={votesCurve} yDomain={[-1.5, 2.5]} label={`Mean rating by number-of-votes group within each contest. Even contests: ${num(votesCurve[0].mean[0], 2, { sign: true })} to ${num(votesCurve[0].mean[9], 2, { sign: true })} SD. Uneven contests: ${num(votesCurve[1].mean[0], 2, { sign: true })} to ${num(votesCurve[1].mean[9], 2, { sign: true })} SD. A table follows.`} />
-    <p class="ax-x" aria-hidden="true">Number-of-votes group <small>(within each contest, from the fewest to the most votes)</small></p>
-    <table slot="table" class="data-table">
-      <caption>Mean rating (SD against the contest's average) by number-of-votes group, with the middle half of contests</caption>
-      <thead><tr><th scope="col">Group</th>{votesCurve.map((c) => <th scope="col" class="num"><span data-datum>{c.pools}</span> {c.name}</th>)}</tr></thead>
-      <tbody>{votesCurve[0].mean.map((_, i) => <tr><th scope="row"><span data-datum>{i + 1}</span>{i === 0 ? ' (fewest)' : i === 9 ? ' (most)' : ''}</th>{votesCurve.map((c) => <td class="num"><span data-datum>{num(c.mean[i], 2, { sign: true })}</span> (<span data-datum>{num(c.q25[i], 2, { sign: true })}</span> to <span data-datum>{num(c.q75[i], 2, { sign: true })}</span>)</td>)}</tr>)}</tbody>
-    </table>
-  </Figure>
-
-  <Prose paras={["Across all {{a2_course_pools}} contests, the typical caption has {{p3_median_words_all}} words and averages {{p3_median_rating_all}}: most captions are short, and most land near 'not funny'. The typical caption collected {{p3_median_votes_all}} votes across all contests, against {{p3_median_votes_uniform}} in the even contests, so many averages rest on fewer votes."]} />
-
-  <Figure id="s04-glance" title="Every course caption: its rating, length and votes" caption="Each panel leaves out its highest half percent of values; shares are of all course captions. Dashed line: median of all contests; teal line: median of the even contests.">
-    <DataGlance hist={ch0.hist} medians={ch0.medians} />
+  <Figure id="s04-glance" title="All captions at a glance: rating, length and votes" caption="Density: each shape has the same total area, so the few captions of the even contests can be compared with all captions. Each panel leaves out the highest half percent of values.">
+    <DataGlance client:near hist={ch0.hist} medians={ch0.medians} counts={{ all: ch0.captions.course, even: ch0.captions.uniform }} />
     <table slot="table" class="data-table">
       <caption>Medians per caption</caption>
       <thead><tr><th scope="col">Measure</th><th scope="col" class="num">All contests</th><th scope="col" class="num">Even contests</th><th scope="col" class="num">Uneven contests</th></tr></thead>
@@ -120,13 +89,18 @@ const ex = [
     </table>
   </Figure>
 
-  <Bridge text="So, with a fair test in hand, we began with the simplest advice: keep it short." />
+  <Bridge text="So, with a fair test in hand, we began with the simplest tip: keep it short." />
 </Section>
 
 <style>
   .data-table + .data-table { margin-top: 1.25rem; }
   @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-    :global(html:not([data-frame=autosized]) #s04-scrolly) { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+    :global(html.js:not([data-frame=autosized]) #s04-scrolly) { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+    /* the contests appear one by one while this step scrolls by, so its text stays put and gets more room */
+    :global(html.js:not([data-frame=autosized]) #s04-scrolly .step[data-step="2"]) { min-height: 150svh; align-items: flex-start; }
+    :global(html.js:not([data-frame=autosized]) #s04-scrolly .step[data-step="2"] .step__card) { position: sticky; top: 34svh; }
+    /* and the complete picture stays for a moment after the last text has come up */
+    :global(html.js:not([data-frame=autosized]) #s04-scrolly .step[data-step="3"]) { min-height: 130svh; align-items: flex-start; }
   }
   /* the island sets [data-cap] on the scene: outside the full scrolly variant its caption replaces the steps (v1) */
   @media (max-width: 1023.98px), (prefers-reduced-motion: reduce) {

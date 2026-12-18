@@ -1,9 +1,9 @@
 <script lang="ts">
   // s06 "Be original?" similarity explorer (B3). Port of v1 s06.js; X2 card s06; I1 G2-I3 (table headers in the section).
-  // v1 state ids (story.s06): 0 "The Reaper's map" (600-point cloud), 3 "All pools" (per-pool beeswarm, word overlap,
-  // with the official TF-IDF median per group; one measure per chart), 2 "Even contests, by tenth" (word-overlap curve, post hoc), 1 "The Reaper, by tenth" (the cloud
+  // v1 state ids (story.s06): 0 "The Reaper's map" (600-point cloud), 3 "All pools" (per-pool beeswarm, shared words,
+  // with the official TF-IDF median per group; one measure per chart), 2 "Even contests, by tenth" (shared-words curve, post hoc), 1 "The Reaper, by tenth" (the cloud
   // poured into ten crowdedness columns, stars = the 10 best captions).
-  // SSR / no-JS: state 3, measure "Word overlap" (the h2 state). The 600 points are NOT props (D8): they come from
+  // SSR / no-JS: state 3, measure "shared words" (the h2 state). The 600 points are NOT props (D8): they come from
   // loadData('similarity_636') after hydration; until then the state 0/1 pills are aria-disabled and the chart stays
   // in state 3. Caption text only for allowlisted points (v1 design §5b).
   import { onMount } from 'svelte';
@@ -26,7 +26,7 @@
                  nearest_caption: string | null; neighbours?: { text: string; similarity: number }[]; votes: number; x: number; y: number; z: number };
   const ORDER = [0, 3, 2, 1] as const; // v1 pill and step order
   const LABEL: Record<number, string> = { 0: "The Reaper's map", 3: 'All contests', 2: 'Even contests, by tenth', 1: 'The Reaper, by tenth' };
-  const N540 = 'contest 540 (random allocation, a separate replication case)';
+  const N540 = 'contest 540 (random allocation)';
   const q = (d: number) => Math.min(5, Math.max(1, Math.ceil(d / 2))); // 10 tenths -> 5 amber classes (X2 §0.4)
 
   let mounted = $state(false);
@@ -114,8 +114,8 @@
   function label() {
     if (st === 0) return `Map of a random sample of ${sample} of the ${num(poolCaptions)} captions for the Reaper drawing; captions with similar wording sit close together, coloured from lonely to crowded. A table version follows.`;
     if (st === 1) return `The same captions sorted into ten crowdedness tenths. Mean rating of all captions rises from ${num(dec[0], 2)} in the loneliest tenth to ${num(dec[9], 2)} in the most crowded. The 10 best captions sit in tenths ${top.findIndex((n) => n) + 1} to ${10 - [...top].reverse().findIndex((n) => n)} (one drawing only).`;
-    if (st === 2) return `Even contests, word-overlap measure: mean z by crowdedness tenth rises from ${num(curve[0], 2, { sign: true })} to ${num(curve[9], 2, { sign: true })}, symmetric around the average.`;
-    return `Crowdedness–rating correlation in every contest. Dots: word-overlap measure, medians even ${num(swarm[0].median, 2)}, uneven ${num(swarm[1].median, 2)}, ${N540} ${num(swarm[2].median, 2)}.`;
+    if (st === 2) return `Even contests, by shared words: mean z by crowdedness tenth rises from ${num(curve[0], 2, { sign: true })} to ${num(curve[9], 2, { sign: true })}, symmetric around the average.`;
+    return `Crowdedness–rating correlation in every contest. Dots: one contest each, by shared words; medians even ${num(swarm[0].median, 2)}, uneven ${num(swarm[1].median, 2)}, ${N540} ${num(swarm[2].median, 2)}.`;
   }
 
   // ---------- selection (states 0/1) ----------
@@ -195,9 +195,9 @@
     {:else if st === 1}
       <b>The Reaper, by crowdedness tenth.</b> Each star is one of the <span data-datum>{top.reduce((a, b) => a + b, 0)}</span> best captions.
     {:else if st === 2}
-      <b><span data-datum>{lanes[0].pools.length}</span> even contests:</b> how far each crowdedness tenth sits from its drawing’s average, word-overlap measure.
+      <b><span data-datum>{lanes[0].pools.length}</span> even contests:</b> how far each crowdedness tenth sits from its drawing’s average, by shared words.
     {:else}
-      <b>Every contest:</b> how strongly crowdedness goes with rating. <span class="s06-key"><i class="s06-key__dot"></i>one contest, word-overlap measure</span> <span class="s06-key"><i class="s06-key__med"></i>median</span>
+      <b>Every contest:</b> how strongly crowdedness goes with rating. <span class="s06-key"><i class="s06-key__dot"></i>one contest, by shared words</span> <span class="s06-key"><i class="s06-key__med"></i>median</span>
     {/if}
   </p>
 
@@ -229,7 +229,7 @@
           {#each curve as v, i (i)}<rect class="s06-cbar" x="{i * 10 + 1.2}%" width="7.6%" y="{Math.min(yz(v), yz(0))}%" height="{Math.max(0.3, Math.abs(yz(v) - yz(0)))}%" />{/each}
           <line class="s06-axis" x1="0" x2="100%" y1="{yz(0)}%" y2="{yz(0)}%" />
         </g>
-        <!-- state 3: per-pool swarm (word overlap) with the official median per group -->
+        <!-- state 3: per-pool swarm (shared words) with the official median per group -->
         <g class="s06-layer" class:is-on={st === 3} aria-hidden="true">
           {#each sTicks as t (t.v)}<line class={t.v ? 'gridline' : 's06-nolink'} y1="0" y2="100%" x1="{t.pos}%" x2="{t.pos}%" />{/each}
           <line class="baseline" x1="0" x2="100%" y1="100%" y2="100%" />
@@ -268,7 +268,7 @@
         {:else if st === 3}
           <span class="dl dl--muted" style:left="{sx(0)}%" style:top="100%" style:transform="translate(4px, calc(-100% - 4px))">no link</span>
           {#each swarm as ln (ln.key)}
-            <span class="dl s06-lane" style:top="calc({LANE_Y[ln.key]}% - {Math.min(LANE_MAX[ln.key], H * 0.14) + 10}px)"><span class="s06-wide">{#if ln.key === 'random540'}contest <span data-datum>{ln.dots[0]?.pool}</span> (random allocation, a separate replication case){:else}<span data-datum>{ln.n}</span> {ln.key === 'uniform22' ? 'even' : 'uneven'} contests{/if}</span><span class="s06-narrow">{#if ln.key === 'random540'}contest <span data-datum>{ln.dots[0]?.pool}</span> (separate case){:else}<span data-datum>{ln.n}</span> {ln.key === 'uniform22' ? 'even' : 'uneven'} contests{/if}</span></span>
+            <span class="dl s06-lane" style:top="calc({LANE_Y[ln.key]}% - {Math.min(LANE_MAX[ln.key], H * 0.14) + 10}px)">{#if ln.key === 'random540'}contest <span data-datum>{ln.dots[0]?.pool}</span> (random allocation){:else}<span data-datum>{ln.n}</span> {ln.key === 'uniform22' ? 'even' : 'uneven'} contests{/if}</span>
             {#if ln.n > 1}<span class="dl s06-medlab" style:left="{sx(ln.median)}%" style:top="calc({LANE_Y[ln.key]}% - {Math.min(LANE_MAX[ln.key], H * 0.14) + 2}px)">median <span data-datum>{num(ln.median, 2)}</span></span>{/if}
             {#each ln.dots as d (d.pool)}{#if d.pool === 636}<span class="dl s06-reaper" style:left="{d.x}%" style:top="calc({LANE_Y[ln.key]}% + {d.dy}px)">Reaper</span>{/if}{/each}
           {/each}
@@ -404,10 +404,7 @@
   .s06-nb__v { font-size: var(--fs-small); font-variant-numeric: tabular-nums; color: var(--ink); text-align: right; }
   .s06-nb__bar { align-self: center; height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--c-tfidf, var(--series-2)) var(--w), var(--grid) var(--w)); }
   .s06-hidden { font-size: var(--fs-small); color: var(--ink); font-style: normal; }
-  .s06-narrow { display: none; }
   @media (max-width: 600px) {
-    .s06-wide { display: none; }
-    .s06-narrow { display: inline; }
     .s06 > .seg { display: flex; }
     .s06 > .seg .pill { flex: 1 1 45%; padding: 0 0.6em; font-size: 0.9375rem; }
   }

@@ -67,12 +67,12 @@ const sim = ch1.similarity;
 const simLabel = `Meaning similarity of two random captions (median ${num(sim.minilm.random_median, 2)}) and of a caption with its closest neighbour (median ${num(sim.minilm.nearest_median, 2)}), with the family cut-off at ${num(sim.cuts.Primary, 3)}. A table follows.`;
 ---
 
-<Section id="s07" chapter="wording" opener kicker="Advice three: polish the wording">
+<Section id="s07" chapter="wording" opener kicker="Tip three">
   <Fragment slot="head">
-    <SplitHeadline id="s07-title" text="Same joke, different words: || the wording barely shows in the rating." rest="full" />
+    <SplitHeadline id="s07-title" text="**Polish** the wording. || Same joke, different words: the wording barely shows in the rating." rest="full" />
   </Fragment>
 
-  <div class="s07-text">
+  <div class="s07-text measure center">
     <Lead text="Many contestants send the same joke in different words." />
     <Prose paras={["We grouped very similar captions into provisional joke families; {{a4_fam_uniform_main_coverage}} of captions in the even contests belong to one. Ratings agree strongly within a family ({{a3_icc_main_uniform22}} on a zero-to-one scale, against {{a3_icc_main_uniform22_shuffled}} for shuffled ratings), so captions in the same family (often near-identical wordings) get similar ratings; in the uneven contests the agreement is weaker ({{a3_icc_main_uneven359}})."]} />
   </div>
@@ -85,9 +85,9 @@ const simLabel = `Meaning similarity of two random captions (median ${num(sim.mi
 
   <!-- 4. How close is close enough: the family cut-off, then families are not perfect -->
   <Prose paras={["Pick two captions of the same drawing at random and they rarely say the same thing. Pick a caption and its closest neighbour and they usually do: most captions have a close relative in the contest. We drew the family line where only one caption in ten has a neighbour that close, and chose it without looking at ratings."]} />
-  <Figure id="s07-sim" title="How close is a caption to its closest neighbour, and to a random one?" caption="Meaning similarity in the even contests: the same number of captions from each drawing. Dotted lines: the broader and stricter cut-offs we also tested.">
+  <Figure id="s07-sim" title="How close is a caption to its closest neighbour, and to a random one?" caption="Meaning similarity in the even contests: the same number of captions from each drawing. Solid line: the family cut-off we use; dotted lines: the broader and stricter ones we also tested.">
     <p class="ax-y" aria-hidden="true">Share of pairs</p>
-    <NeighbourHist d={sim.minilm} cuts={sim.cuts} label={simLabel} />
+    <NeighbourHist client:near d={sim.minilm} cuts={sim.cuts} label={simLabel} />
     <p class="ax-x" aria-hidden="true" data-nolint>Meaning similarity <small>(1 = the same meaning)</small></p>
     <table slot="table" class="data-table">
       <caption>Meaning similarity of caption pairs, and the family cut-offs</caption>
@@ -113,10 +113,10 @@ const simLabel = `Meaning similarity of two random captions (median ${num(sim.mi
       r2Facts={{ original: r2Facts.a5_orig_r2, extension: r2Facts.a5_ext_r2 }} />
     <table slot="table" class="data-table">
       <caption>Wording coefficients by feature</caption>
-      <thead><tr><th scope="col">Feature</th><th scope="col">Cohort</th><th scope="col" class="num">Estimate</th><th scope="col" class="num">Likely range</th><th scope="col">Holm</th></tr></thead>
+      <thead><tr><th scope="col">Feature</th><th scope="col">Cohort</th><th scope="col" class="num">Estimate</th><th scope="col" class="num">Likely range</th><th scope="col">After correcting for many tests (Holm)</th></tr></thead>
       <tbody>
         {tableRows.map((r) => (
-          <tr><th scope="row">{r.label}</th><td>{r.cohort === 'original' ? 'Even exposure' : 'Uneven exposure'}</td><td class="num">{sgn(r.est)}</td><td class="num">{sgn(r.lo)} to {sgn(r.hi)}</td><td>{r.holm ? 'clear' : 'not clear'}</td></tr>
+          <tr><th scope="row">{r.label}</th><td>{r.cohort === 'original' ? 'Even contests' : 'Uneven contests'}</td><td class="num">{sgn(r.est)}</td><td class="num">{sgn(r.lo)} to {sgn(r.hi)}</td><td>{r.holm ? 'clear' : 'not clear'}</td></tr>
         ))}
       </tbody>
     </table>
@@ -125,7 +125,7 @@ const simLabel = `Meaning similarity of two random captions (median ${num(sim.mi
   <Prose paras={["All capitals is very rare in the even-contest families, so its coefficient cannot support a writing rule. Less predictable phrasing and exclamation marks point the same way however strictly we draw the families, but with the strictest families neither stands out from the noise once we allow for testing many features at once."]} />
 
   <!-- 7. Body 3 -->
-  <Prose paras={[`Vote noise alone can open gaps like these. In an uneven-exposure contest the identical caption "Oh? You think I'm the bad cop?" scored {{a10_badcop_high}} and {{a10_badcop_low}}, the lower copy with far fewer votes. And among {{a5_excl_pairs_n}} pairs with the same words, one with an exclamation mark, the one without it wins {{a5_excl_pairs_without_higher}} times, never by more than the noise.`]} />
+  <Prose paras={[`Vote noise alone can open gaps like these. In an uneven contest the identical caption "Oh? You think I'm the bad cop?" scored {{a10_badcop_high}} and {{a10_badcop_low}}, the lower copy with far fewer votes. And among {{a5_excl_pairs_n}} pairs with the same words, one with an exclamation mark, the one without it wins {{a5_excl_pairs_without_higher}} times, never by more than the noise.`]} />
 
   <!-- 8. Bad-cop twins + "!" mini-duel -->
   <div class="s07-pair-row">

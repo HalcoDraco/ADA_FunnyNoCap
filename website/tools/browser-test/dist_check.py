@@ -17,7 +17,7 @@ FAIL  - more than 256 files, or a file over 16 MiB
       - external URLs in resource tags or CSS url() (no external requests)
       - <meta name="claude:search"> missing or not the element right after <title>
       - a hard-coded data-theme on <html>; <html> not lang="en" class="no-js"
-      - a favicon <link rel=icon> (the favicon is not shipped; I3 M-6)
+      - a <link rel=icon> that is not an inline data: URI (OV-54c)
       - any .jpg/.jpeg/.png file (D6 WebP only; I3 checklist #8)
 WARN  - not exactly 3 woff2 files (D7); digits in visible text outside a fact / data-nolint element
 """
@@ -110,8 +110,8 @@ def main():
             fails.append('index.html: <html> hard-codes data-theme')
         if not html_tag or not re.search(r'lang="en"', html_tag.group(0)) or not re.search(r'class="no-js"', html_tag.group(0)):
             fails.append(f'index.html: expected <html lang="en" class="no-js">, got {html_tag.group(0) if html_tag else None}')
-        if re.search(r'<link\b[^>]*rel="[^"]*\bicon\b', h, re.I):
-            fails.append('index.html: <link rel=icon> (favicons are not shipped)')
+        if re.search(r'<link\b(?=[^>]*rel="[^"]*\bicon\b)(?![^>]*href="data:)', h, re.I):
+            fails.append('index.html: <link rel=icon> must be an inline data: URI')
         d = Digits()
         d.feed(h)
         for t in d.hits[:15]:

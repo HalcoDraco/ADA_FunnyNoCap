@@ -1,6 +1,6 @@
 // s11 verdict board behaviour (owner B5). The cards are always visible (the clip-path flip was cut on 15 Dec).
 // It grades ONLY the reader's s02 calls against v1's grading map (data-dir, several answers can count: W1_G3 B1/I1);
-// it never grades the advice (D18, I1 I12). Reads the store, never writes it.
+// it never grades the tip (D18, I1 I12). Reads the store, never writes it.
 import { watchReader, type Preds } from './watch.svelte';
 
 // v1 SAID (s11.js:15), verbatim

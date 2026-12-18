@@ -88,9 +88,9 @@ const ICON: Record<string, string> = {
 };
 ---
 
-<Section id="s09" chapter="world" opener kicker="Advice four: joke about the news">
+<Section id="s09" chapter="news" opener kicker="Tip four">
   <Fragment slot="head">
-    <SplitHeadline id="s09-title" text="News jokes do not score higher, || but they split the crowd." rest="full" />
+    <SplitHeadline id="s09-title" text="Joke about the **news**. || News jokes do not score higher, but they split the crowd." rest="full" />
   </Fragment>
 
   <div id="s09-body" class="s09-body">
@@ -107,11 +107,11 @@ const ICON: Record<string, string> = {
         ))}
       </ul>
     </figure>
-    <Prose paras={["But look at how people vote. At the same average rating, news captions get {{a7_extreme_gap_pp}} more votes at both ends of the scale, in {{a7_extreme_gap_above}} contests: their lukewarm 'somewhat funny' share is {{a7_matched_topical_somewhat_funny}}, against {{a7_matched_plain_somewhat_funny}} for plain captions. The split is largest for political topics ({{a7_kind_persistent_politics_pp}}) and survives without Trump ({{a7_no_trump_pp}}). Naming evergreen things, like fairy tales, goes with only {{a7_placebo_canon_pp}}."]} />
+    <Prose paras={["But look at how people vote. At the same average rating, news captions get {{a7_extreme_gap_pp|long}} more votes at both ends of the scale, in {{a7_extreme_gap_above}} contests: their lukewarm 'somewhat funny' share is {{a7_matched_topical_somewhat_funny}}, against {{a7_matched_plain_somewhat_funny}} for plain captions. The split is largest for political topics ({{a7_kind_persistent_politics_pp}}) and survives without Trump ({{a7_no_trump_pp}}). Naming evergreen things, like fairy tales, goes with only {{a7_placebo_canon_pp}}."]} />
     <!-- I1 I5 / M13: the method text with the recall caveat stays in the scene, closed, directly under the body -->
     <details class="s09-how tile">
       <summary>How we measured this</summary>
-      <Prose paras={["A fixed list of {{a7_lexicon_topics}} news topics from Wikipedia's news pages finds the news captions. When it tags a caption it is right {{a7_precision}} of the time (two people checked blind). It misses some indirect references: it catches perhaps {{a7_recall}} of news captions, possibly as few as {{a10_core_recall_floor}}. Missed ones count as plain, which blurs the comparison."]} />
+      <Prose paras={["A fixed list of {{p3_news_topics}} news topics, built from Wikipedia's news pages, finds the news captions. When it tags a caption it is right {{p3_precision_news}} of the time (two people checked blind). It misses some indirect references: it catches about {{p3_recall_news}} of news captions, possibly as few as {{p3_recall_floor_news}}. Missed ones count as plain, which blurs the comparison."]} />
     </details>
   </div>
 
@@ -160,7 +160,7 @@ const ICON: Record<string, string> = {
 
   <section class="s09-checks" aria-labelledby="s09-checks-title">
     <h3 id="s09-checks-title" class="s09-h3">Does the split survive our checks?</h3>
-    <p class="prose"><StoryText text="Eleven ways the split could be a fluke of our method, and what we found. Open a row for the details." /></p>
+    <p class="prose"><StoryText text="The first two rows are the results; the other nine are ways the split could be a fluke of our method, and what we found. Open a row for the details." /></p>
     <div class="s09-tiles" id="s09-stamps">
       {robust.map((c) => (
         <details class="s09-check" data-verdict={c.verdict}>
@@ -194,9 +194,12 @@ const ICON: Record<string, string> = {
 
 <style>
   .s09-body { display: grid; gap: 1.5rem; }
+  .s09-body > :global(.prose), .s09-how { width: 100%; max-width: var(--measure); margin-inline: auto; }
   .s09-ex { margin: 0; display: grid; gap: 0.75rem; }
   .s09-ex__t { font-weight: 600; color: var(--ink); }
-  .s09-ex__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  .s09-ex__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+  @media (min-width: 600px) { .s09-ex__list { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .s09-ex__list { grid-template-columns: repeat(3, 1fr); } }
   .s09-ex__card { display: grid; gap: 0.5rem; align-content: space-between; padding: 1rem 1.1rem; border-radius: var(--r-tile); background: var(--surface-2); }
   .s09-ex__meta { font-size: var(--fs-small); color: var(--ink-2); }
   .s09-how { max-width: var(--measure); padding: 0.5rem 1.5rem; border-radius: 20px; }
@@ -212,9 +215,9 @@ const ICON: Record<string, string> = {
   .s09-how :global(.prose) { padding-bottom: 1rem; }
   .s09-stage { margin: 0; min-width: 0; width: 100%; }
   .s09-twin__note { margin-bottom: 0.75rem; max-width: var(--measure); }
-  .s09-checks { display: grid; gap: 1.25rem; }
+  .s09-checks { display: grid; gap: 1.25rem; max-width: var(--measure); margin-inline: auto; }
   .s09-h3 { font-size: var(--fs-title); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; }
-  .s09-tiles { display: grid; gap: 0; max-width: var(--wide); border-top: var(--hairline) solid var(--grid); }
+  .s09-tiles { display: grid; gap: 0; border-top: var(--hairline) solid var(--grid); }
   .s09-check { border-bottom: var(--hairline) solid var(--grid); }
   .s09-check > summary { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; flex-wrap: wrap;
     cursor: pointer; list-style: none; min-height: var(--target); padding: 0.7rem 0; }
@@ -223,7 +226,7 @@ const ICON: Record<string, string> = {
   .s09-check__q { font-weight: 500; line-height: 1.35; flex: 1 1 22rem; }
   .s09-check__res { margin: 0 0 0.9rem; font-size: var(--fs-small); line-height: 1.5; color: var(--ink); max-width: var(--measure); }
   .s09-check__cav { color: var(--ink); }
-  .s09-attn { display: grid; gap: 1rem; max-width: var(--wide); }
+  .s09-attn { display: grid; gap: 1rem; }
   .s09-attn__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-weight: 600; }
   .s09-attn__more ul { margin: 0.4rem 0 0; padding-left: 1.1em; font-size: var(--fs-small); display: grid; gap: 0.4rem; }
   .s09-attn__lab { color: var(--ink-2); }

@@ -7,7 +7,7 @@
 //     frame), sets "failed" and reverts to no-js, so the <details> answers show again (I3 I-2, tested)
 //  4. Inter latin preload (same specifier as the @font-face url(), so one download; D7), and Newsreader roman,
 //     the h1's face since the sketchbook redesign (OV-53)
-// No favicon and no <link rel=icon> (I3 M-6).
+// The tab icon (a speech bubble with the editor's red quotation marks) is inline, so it costs no request.
 import '../styles/global.css';
 import 'lenis/dist/lenis.css';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
@@ -21,8 +21,10 @@ interface Props {
 // v1's search text minus its "Blue-pencil look" sentence (X1 §3.1). Not visible copy.
 const {
   title = 'What makes a caption win?',
-  search = "An interactive data story that tests four pieces of advice caption-contest entrants always hear (keep it short, be original, polish the wording, joke about the news) against the crowd's own votes. You play a caption duel, make predictions, then play against a model and a coin, with every number linked to its source. Also: caption contest analysis, humour data visualisation, cartoon caption votes.",
+  search = "An interactive data story that tests four tips for caption contestants (keep it short, be original, polish the wording, joke about the news) against the crowd's own votes. You play a caption duel, make predictions, then play against a model and a coin. Also: caption contest analysis, humour data visualisation, cartoon caption votes.",
 } = Astro.props;
+const description = "Four tips for caption contestants, tested on the crowd's own votes: an interactive data story about The New Yorker Cartoon Caption Contest.";
+const ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 6h44a7 7 0 0 1 7 7v27a7 7 0 0 1-7 7H33L18 60V47h-8a7 7 0 0 1-7-7V13a7 7 0 0 1 7-7Z' fill='%23FBF7EF' stroke='%23221E19' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M27 17c-6 2-9 6-9 12 0 4 2 7 5.500 7s5.500-2.200 5.500-5.300-2.200-5-5.200-4.700c.6-2.400 2.200-4.200 5-5.600zM46 17c-6 2-9 6-9 12 0 4 2 7 5.500 7s5.500-2.200 5.500-5.300-2.200-5-5.200-4.700c.6-2.400 2.200-4.200 5-5.600z' fill='%23B53A22'/%3E%3C/svg%3E";
 ---
 
 <!doctype html>
@@ -31,11 +33,19 @@ const {
     <meta charset="utf-8" />
     <title>{title}</title><meta name="claude:search" content={search} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={ICON} />
     <script is:inline>
       (function (d) {
         d.classList.replace('no-js', 'js');
         d.dataset.boot = 'wait';
+        // the reader's earlier choice of theme, before the first paint (scripts/nav.ts writes it)
+        try {
+          if (!d.dataset.theme && localStorage.getItem('theme') === 'dark') d.dataset.theme = 'dark';
+        } catch (e) {}
         function back() {
           if (d.dataset.boot !== 'ok') {
             d.dataset.boot = 'failed';

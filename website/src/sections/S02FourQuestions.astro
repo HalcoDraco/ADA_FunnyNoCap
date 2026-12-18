@@ -6,15 +6,16 @@
 import Section from '../components/Section.astro';
 import SplitHeadline from '../components/SplitHeadline.astro';
 import Lead from '../components/Lead.astro';
+import StoryText from '../components/StoryText.astro';
 import Caveat from '../components/Caveat.astro';
 import Bridge from '../components/Bridge.astro';
 
 // story.md "Prediction cards" (titles + prompts verbatim) + v1 s02.html data-key/data-dir (grading map, s11)
 const CARDS = [
-  { key: 'short', dir: 'hurts', title: 'Keep it short?', prompt: 'Writing a long caption…', test: 's05' },
-  { key: 'original', dir: 'hurts', title: 'Be original?', prompt: 'Writing an idea few others had…', test: 's06' },
-  { key: 'wording', dir: 'none helps', title: 'Polish the wording?', prompt: "Plainer, calmer phrasing (no '!')…", test: 's07' },
-  { key: 'news', dir: 'none', title: 'Joke about the news?', prompt: 'Naming a current news topic…', test: 's09' },
+  { key: 'short', dir: 'hurts', title: 'Keep it **short**?', prompt: 'Writing a long caption…', test: 's05' },
+  { key: 'original', dir: 'hurts', title: 'Be **original**?', prompt: 'Writing an idea few others had…', test: 's06' },
+  { key: 'wording', dir: 'none helps', title: '**Polish** the wording?', prompt: "Plainer, calmer phrasing (no '!')…", test: 's07' },
+  { key: 'news', dir: 'none', title: 'Joke about the **news**?', prompt: 'Naming a current news topic…', test: 's09' },
 ] as const;
 const OPTS = [
   { v: 'helps', label: 'goes with higher ratings' },
@@ -25,14 +26,14 @@ const OPTS = [
 
 <Section id="s02" chapter="contest">
   <Fragment slot="head">
-    <SplitHeadline id="s02-title" text="Contestants hear four pieces of advice. || We tested each one." rest="soft" />
-    <Lead class="s02-lead" text="Ask around and you will hear the same tips: keep it short, be original, polish the wording, joke about the news. Tell us what you expect for each card below; we will check your answers on the last screen." />
+    <SplitHeadline id="s02-title" text="Four tips for a winning caption. || Which ones hold up?" rest="soft" />
+    <Lead class="s02-lead" text="Keep it short, be original, polish the wording, joke about the news. Tell us what you expect from each tip; at the end, we check your answers against the votes." />
   </Fragment>
 
   <div class="s02-cards" id="s02-cards" data-reveal>
     {CARDS.map((c) => (
       <fieldset class="tile s02-card" data-key={c.key} data-dir={c.dir}>
-        <legend class="s02-legend">{c.title}</legend>
+        <legend class="s02-legend" data-tip={c.key}><StoryText text={c.title} /></legend>
         <a class="s02-go" href={`#${c.test}`} aria-label="Go to the test">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" /></svg>
         </a>
@@ -113,7 +114,7 @@ const OPTS = [
   .s02-cards { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
   @media (min-width: 768px) { .s02-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .s02-card { position: relative; margin: 0; border: 0; min-width: 0; display: grid; gap: 1rem; align-content: start; }
-  /* OV-53: each piece of advice keeps one colour, here and on its s11 verdict card. The cards are paper
+  /* OV-53: each tip keeps one colour, here and on its s11 verdict card. The cards are paper
      index cards, light in both page themes (like the drawings). */
   .s02-card { color-scheme: light; color: var(--ink); }
   .s02-card[data-key="short"] { background-color: var(--wash-short); }

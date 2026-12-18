@@ -54,7 +54,7 @@
     const a = after(e, v);
     ticks[e.tag].m.set(a.m1, opts());
     ticks[e.tag].z.set(a.z1, opts());
-    announce(live, `Your ‘${WORD[v]}’ moved the mean of caption ${e.tag} from ${num(a.m0, 3)} to ${num(a.m1, 3)}. The crowd: ${e.nf} not funny, ${e.sf} somewhat funny, ${e.f} funny.`);
+    announce(live, `Your ‘${WORD[v]}’ moved the average of caption ${e.tag} from ${num(a.m0, 4)} to ${num(a.m1, 4)}. The crowd: ${e.nf} not funny, ${e.sf} somewhat funny, ${e.f} funny.`);
   }
   function skip() {
     examples.forEach((e) => (shown[e.tag] = true));
@@ -130,6 +130,7 @@
             {#each VOTES as n (n)}
               <button type="button" class="pill vote" aria-pressed={v === n} onclick={() => vote(e, n)}>
                 <span class="sw text-vote-{n}" aria-hidden="true"></span>{WORD[n]}
+                <small class="vote__pts"><span data-datum>{n}</span> {n === 1 ? 'point' : 'points'}</small>
               </button>
             {/each}
           </div>
@@ -137,12 +138,14 @@
             <div class="reveal">
               <VoteBar n1={e.nf} n2={e.sf} n3={e.f} />
               <p class="of">of <span data-datum>{num(e.votes)}</span> votes</p>
-              <div class="ticker">
-                <p class="tk"><span class="tk__k">Average</span> <span data-datum>{num(exact(e), 3)}</span>
-                  {#if v}<span class="tk__arrow" aria-hidden="true">→</span> <b data-datum>{num(ticks[e.tag].m.current, 3)}</b>{/if}</p>
-                <p class="tk"><span class="tk__k">z in drawing</span> <span data-datum>{fz(e.z)}</span>
-                  {#if v}<span class="tk__arrow" aria-hidden="true">→</span> <b data-datum>{fz(ticks[e.tag].z.current)}</b>{/if}</p>
-              </div>
+              <p class="ticker">
+                {#if v}
+                  {@const a = after(e, v)}
+                  Your vote moves the average from <span data-datum>{num(exact(e), 4)}</span> to <b data-datum>{num(ticks[e.tag].m.current, 4)}</b> (<span data-datum>{num(a.m1 - a.m0, 4, { sign: true })}</span>).
+                {:else}
+                  Average: <span data-datum>{num(exact(e), 4)}</span>
+                {/if}
+              </p>
             </div>
           {/if}
           {#if isShown(e.tag)}
@@ -181,13 +184,14 @@
         {#each examples as e (e.tag)}
           {#if isShown(e.tag)}
             {@const v = votes[e.tag]}
-            <li class="mark" class:mark--new={mounted && lastDrawn === e.tag} style:top="{y(e.z)}%">
+            {@const z = v ? ticks[e.tag].z.current : e.z}
+            <li class="mark" class:mark--new={mounted && lastDrawn === e.tag} style:top="{y(z)}%">
               <span class="mark__dot" aria-hidden="true"></span>
               <div class="mark__lab">
-                <p class="mark__head" aria-hidden="true"><b>{e.tag}</b> <span data-datum>{fz(e.z)}</span>
+                <p class="mark__head" aria-hidden="true"><b>{e.tag}</b> <span data-datum>{fz(z)}</span>
                   {#if v}<span class="mark__you"><span class="sw text-vote-{v}"></span>you: {WORD[v]}</span>{/if}</p>
                 <p class="mark__cap"><CaptionQuote text={e.caption} size="sm" /></p>
-                <span class="sr-only">Caption {e.tag}, z <span data-datum>{fz(e.z)}</span>{v ? `, your vote ${WORD[v]}` : ''}</span>
+                <span class="sr-only">Caption {e.tag}, z <span data-datum>{fz(z)}</span>{v ? `, your vote ${WORD[v]}` : ''}</span>
               </div>
             </li>
           {:else}
@@ -199,7 +203,6 @@
         {/each}
       </ul>
     </div>
-    <p class="distkey" aria-hidden="true"><span class="sw bg-context"></span><span>grey bars: all <span data-datum>{num(nCaptions)}</span> captions</span></p>
     <figcaption class="fig__caption note-line" data-nolint>
       {#if note === null}
         <CaptionQuote text="Yes, we all had the potato salad. Why?" size="sm" /> stands at the very top of the ladder, <CaptionQuote text="Can you at least wait till' we're finished?" size="sm" /> on the middle rung, and <CaptionQuote text="The Grim Reaper is not allowed!!!" size="sm" /> near the bottom.
@@ -225,19 +228,17 @@
   .slip { display: grid; gap: 0.85rem; padding: clamp(1rem, 2.5vw, 1.5rem); border-radius: 20px; background: var(--surface-2); }
   .slip__text { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start; }
   .votes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .vote { gap: 0.45rem; }
+  .vote { gap: 0.4rem; padding-inline: 0.95rem; }
   .vote:not([aria-pressed='true']) { background: var(--surface); }
   .vote .sw { width: 10px; height: 10px; }
+  .vote__pts { font-size: var(--fs-chart); color: var(--ink-2); }
+  .vote[aria-pressed='true'] .vote__pts { color: inherit; }
   .vote[aria-pressed='true'] .sw { box-shadow: 0 0 0 1.5px var(--surface); }
   .reveal { display: grid; gap: 0.45rem; }
   .reveal :global(.stack-bar) { animation: build 0.45s var(--ease-state) both; }
   @keyframes build { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
   .of { font-size: var(--fs-small); color: var(--ink-2); }
-  .ticker { display: grid; gap: 0.2rem; font-variant-numeric: tabular-nums; }
-  .tk { font-size: var(--fs-small); color: var(--ink); display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: baseline; }
-  .tk__k { color: var(--ink-2); min-width: 7.5rem; }
-  .tk b { font-weight: 650; }
-  .tk__arrow { color: var(--ink-2); }
+  .ticker { font-size: var(--fs-small); color: var(--ink); font-variant-numeric: tabular-nums; }
   .crowd { font-weight: 600; color: var(--ink); }
 
   .ladder { min-width: 0; }

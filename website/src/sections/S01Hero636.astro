@@ -13,6 +13,7 @@ import Bridge from '../components/Bridge.astro';
 import Fact from '../components/Fact.astro';
 import HeroCaptions from '../charts/s01/HeroCaptions.svelte';
 import c636 from '../data/cartoon_636.json';
+import ch0 from '../data/ch0_overview.json';
 import { readExport } from '../utils/exports';
 import { factPairs } from '../utils/facts';
 
@@ -49,12 +50,12 @@ if (best.text !== c636.examples[0].caption) throw new Error('[s01] top caption m
 
   <div data-reveal>
     <HeroCaptions client:near
-      edges={c636.rating_hist.edges} counts={c636.rating_hist.counts} median={c636.rating.median}
+      edges={c636.rating_hist.edges} counts={c636.rating_hist.counts} fine={ch0.fine_636} median={c636.rating.median}
       best={best} maxMean={c636.rating.max} bag={bag} nSample={pts.length} nCaptions={c636.n_captions}
       facts={factPairs(['a2_c636_captions', 'a2_c636_median_mean', 'a2_c636_best_mean'])} />
   </div>
 
-  <Bridge text="So before testing any advice, we wrote down what contestants are usually told." />
+  <Bridge text="What wins over a crowd this tough? We put four tips to the test." />
 </Section>
 
 <style>

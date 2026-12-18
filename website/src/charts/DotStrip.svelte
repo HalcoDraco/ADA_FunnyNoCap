@@ -2,7 +2,7 @@
   // 1-D dot strip / beeswarm with PRECOMPUTED positions (layout.ts beeswarm at build time). x in %, dy in px
   // around the band centre yc (%). One focusable group with roving selection (R5 G5, v1 NOTES §7):
   // ←/→ previous/next, Home/End, PageUp/PageDown ±10; pointer = nearest point within 24px (no Delaunay, I3 M-4).
-  const FILL = { you: 'fill-you', uniform: 'fill-uniform', adaptive: 'fill-adaptive', topical: 'fill-topical', tfidf: 'fill-tfidf', minilm: 'fill-minilm', context: 'fill-context', ink: 'fill-ink' } as const;
+  const FILL = { you: 'fill-you', uniform: 'fill-uniform', adaptive: 'fill-adaptive', topical: 'fill-topical', tfidf: 'fill-tfidf', context: 'fill-context', ink: 'fill-ink' } as const;
   type Pt = { id: string | number; x: number; dy: number; tone: keyof typeof FILL; hollow?: boolean; ring?: boolean };
   let { points, yc = 50, r = 4, label, selected = $bindable(-1), onselect, valuetext }:
     { points: Pt[]; yc?: number; r?: number; label: string; selected?: number; onselect?: (i: number) => void; valuetext?: (i: number) => string } = $props();

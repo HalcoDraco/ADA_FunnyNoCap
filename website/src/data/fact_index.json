@@ -63,7 +63,6 @@
   {
     "id": "a7_matched_topical_somewhat_funny",
     "scenes": [
-      "s03",
       "s09",
       "s12"
     ]
@@ -71,7 +70,6 @@
   {
     "id": "a7_matched_plain_somewhat_funny",
     "scenes": [
-      "s03",
       "s09",
       "s12"
     ]
@@ -79,7 +77,6 @@
   {
     "id": "a7_extreme_gap_pp",
     "scenes": [
-      "s03",
       "s09",
       "s10",
       "s12"
@@ -462,32 +459,6 @@
     ]
   },
   {
-    "id": "a7_lexicon_topics",
-    "scenes": [
-      "s09",
-      "s12"
-    ]
-  },
-  {
-    "id": "a7_precision",
-    "scenes": [
-      "s09"
-    ]
-  },
-  {
-    "id": "a7_recall",
-    "scenes": [
-      "s09"
-    ]
-  },
-  {
-    "id": "a10_core_recall_floor",
-    "scenes": [
-      "s09",
-      "s11"
-    ]
-  },
-  {
     "id": "a10_ext_years",
     "scenes": [
       "s09",
@@ -536,12 +507,6 @@
   },
   {
     "id": "a8_q3_anchor",
-    "scenes": [
-      "s10"
-    ]
-  },
-  {
-    "id": "a1_ch3x_anchor",
     "scenes": [
       "s10"
     ]
@@ -848,6 +813,38 @@
     "id": "p3_longest_z_uneven",
     "scenes": [
       "s05"
+    ]
+  },
+  {
+    "id": "p3_news_topics",
+    "scenes": [
+      "s09",
+      "s12"
+    ]
+  },
+  {
+    "id": "p3_precision_news",
+    "scenes": [
+      "s09"
+    ]
+  },
+  {
+    "id": "p3_recall_floor_news",
+    "scenes": [
+      "s09",
+      "s11"
+    ]
+  },
+  {
+    "id": "p3_recall_news",
+    "scenes": [
+      "s09"
+    ]
+  },
+  {
+    "id": "p3_control_topics",
+    "scenes": [
+      "s12"
     ]
   }
 ]

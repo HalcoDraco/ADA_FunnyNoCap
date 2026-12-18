@@ -8,6 +8,7 @@
   //  - All text is HTML (X1 §5.1); numbers are data-datum leaves or FactSpans.
   import { Tween, prefersReducedMotion } from 'svelte/motion';
   import { cubicInOut } from 'svelte/easing';
+  import { fade } from 'svelte/transition';
   import Plot from '../Plot.svelte';
   import CaptionQuote from '../CaptionQuote.svelte';
   import FactSpan from '../FactSpan.svelte';
@@ -19,6 +20,8 @@
   interface Props {
     edges: number[];
     counts: number[];
+    /** the same captions in bins of 0.01 (five make one bin of `edges`), shown after zooming */
+    fine: { edges: number[]; counts: number[] };
     median: number;
     best: { text: string; mean: number };
     maxMean: number;
@@ -28,10 +31,11 @@
     nCaptions: number;
     facts: Record<'a2_c636_captions' | 'a2_c636_median_mean' | 'a2_c636_best_mean', F>;
   }
-  let { edges, counts, median, best, maxMean, bag, nSample, nCaptions, facts }: Props = $props();
+  let { edges, counts, fine, median, best, maxMean, bag, nSample, nCaptions, facts }: Props = $props();
 
   const FULL = 3, ZOOM = 1.75;
   let zoomed = $state(false);
+  let toggled = false;                                   // no fade on hydration: the server already drew the bars
   const hi = new Tween(FULL, { duration: () => (prefersReducedMotion.current ? 0 : 450), easing: cubicInOut });
   let w = $state(0);
   const narrow = $derived(w > 0 && w < 520);
@@ -57,31 +61,33 @@
   }
   function toggleZoom() {
     zoomed = !zoomed;
+    toggled = true;
     hi.target = zoomed ? ZOOM : FULL;
   }
 
   // ---- geometry (percent of the plot area) ----
   const x = (v: number) => Math.round(((v - 1) / (hi.current - 1)) * 10000) / 100;
-  const maxC = Math.max(...counts);
-  const yMax = Math.ceil(maxC / 200) * 200;
+  const isZoom = $derived(hi.current < 2);
+  const bins = $derived(isZoom ? fine : { edges, counts });
+  const yStep = $derived(isZoom ? 50 : 200);
+  const yMax = $derived(Math.ceil(Math.max(...bins.counts) / yStep) * yStep);
   const TOP = 84;                                        // bars use the lower 84%; labels live above
   const yH = (c: number) => (c / yMax) * TOP;            // bar height in %
-  const grid = Array.from({ length: yMax / 200 }, (_, i) => (i + 1) * 200);
-  const yTicks = grid.map((g) => ({ v: g, pos: 100 - yH(g) }));
+  const grid = $derived(Array.from({ length: yMax / yStep }, (_, i) => (i + 1) * yStep));
+  const yTicks = $derived(grid.map((g) => ({ v: g, pos: 100 - yH(g), label: num(g) })));
 
   const pin = $derived(cur ? { v: cur.mean, label: 'this one', kind: 'drawn', key: cur.n } : { v: best.mean, label: 'best', kind: 'best', key: 0 });
-  const pinBin = $derived(cur ? counts.findIndex((_, i) => cur!.mean >= edges[i] && cur!.mean < edges[i + 1]) : -1);
+  const pinBin = $derived(cur ? bins.counts.findIndex((_, i) => cur!.mean >= bins.edges[i] && cur!.mean < bins.edges[i + 1]) : -1);
 
   const cols = $derived(
-    counts.map((c, i) => {
-      const a = edges[i], b = edges[i + 1];
+    bins.counts.map((c, i) => {
+      const a = bins.edges[i], b = bins.edges[i + 1];
       if (!c || a >= hi.current) return null;
       const x0 = x(a), x1 = Math.min(x(b), 100);
       return { i, c, x0, x1, h: yH(c) };
     }).filter((d) => d !== null),
   );
 
-  const isZoom = $derived(hi.current < 2);
   const xTicks = $derived.by(() => {
     const step = isZoom ? 0.1 : 0.5;
     const out: { v: number; pos: number; label: string }[] = [];
@@ -106,10 +112,12 @@
     if (e.pointerType !== 'mouse' || !area) return;
     const r = area.getBoundingClientRect();
     const v = 1 + ((e.clientX - r.left) / r.width) * (hi.current - 1);
-    const i = counts.findIndex((c, k) => c > 0 && v >= edges[k] && v < edges[k + 1]);
+    const i = bins.counts.findIndex((c, k) => c > 0 && v >= bins.edges[k] && v < bins.edges[k + 1]);
     tip = i >= 0 ? { i } : null;
   }
-  const binLabel = (i: number) => `${num(edges[i], 2)}–${num(edges[i + 1], 2)}`;
+  const binLabel = (i: number) => `${num(bins.edges[i], 2)}–${num(bins.edges[i + 1], 2)}`;
+  // the table lists the wide bins in both views, so its labels must not follow the zoom
+  const tableLabel = (i: number) => `${num(edges[i], 2)}–${num(edges[i + 1], 2)}`;
 </script>
 
 <div class="lab" bind:clientWidth={w}>
@@ -139,10 +147,10 @@
     </div>
     <p class="sr-only" aria-live="polite" aria-atomic="true" bind:this={live}></p>
     <p class="note js-only">
-      Each draw is one of <span data-datum>{num(bag.length)}</span> hand-checked captions from a random sample of
-      <span data-datum>{num(nSample)}</span> (of all <span data-datum>{num(nCaptions)}</span>); unchecked text is never shown.
+      Each draw is one of <span data-datum>{num(bag.length)}</span> screened captions from a random sample of
+      <span data-datum>{num(nSample)}</span> (of all <span data-datum>{num(nCaptions)}</span>); unscreened text is never shown.
     </p>
-    <p class="note nojs-only">Draws come only from hand-checked captions in a random sample of this drawing's captions.</p>
+    <p class="note nojs-only">Draws come only from screened captions in a random sample of this drawing's captions.</p>
   </div>
 
   <figure class="fig" aria-labelledby="s01-fig-t">
@@ -154,7 +162,7 @@
     <div class="fig__controls controls js-only">
       <button type="button" class="pill" aria-pressed={zoomed} onclick={toggleZoom}>{zoomed ? 'Show the full scale' : 'Zoom in'}</button>
     </div>
-    <p class="ax-y" aria-hidden="true">Number of captions</p>
+    <p class="ax-y" aria-hidden="true">Number of captions <small>(per <span data-datum>{isZoom ? '0.01' : '0.05'}</span> points of rating)</small></p>
     <div class="fig__plot" bind:this={area} onpointermove={onMove} onpointerleave={() => (tip = null)} role="presentation">
       <Plot height={300} label="Histogram of the average rating of every caption for this drawing. All captions sit at the 'not funny' end of the scale." {xTicks} {yTicks} grid="y" baseline="bottom">
         {#snippet marks()}
@@ -170,10 +178,14 @@
           {/key}
         {/snippet}
         {#snippet overlay()}
-          {#each cols as c (c.i)}
-            <span class="col" class:bg-you={c.i === pinBin} class:bg-context={c.i !== pinBin}
-              style:left="calc({c.x0}% + 1px)" style:width="max(1px, calc({c.x1 - c.x0}% - 2px))" style:height="{c.h}%"></span>
-          {/each}
+          {#key isZoom}
+            <div class="cols" in:fade={{ duration: toggled && !prefersReducedMotion.current ? 250 : 0 }}>
+              {#each cols as c (c.i)}
+                <span class="col" class:bg-you={c.i === pinBin} class:bg-context={c.i !== pinBin}
+                  style:left="calc({c.x0}% + 1px)" style:width="max(1px, calc({c.x1 - c.x0}% - 2px))" style:height="{c.h}%"></span>
+              {/each}
+            </div>
+          {/key}
           {#each yTicks as t, i (t.v)}
             <span class="ylab" style:top="{t.pos}%"><span data-datum>{num(t.v)}</span></span>
           {/each}
@@ -187,7 +199,7 @@
           {/if}
           {#if tip}
             <Tooltip x={(cols.find((c) => c.i === tip!.i)?.x0 ?? 0)} y={60} open>
-              <div class="tip__value"><span data-datum>{num(counts[tip.i])}</span> captions</div>
+              <div class="tip__value"><span data-datum>{num(bins.counts[tip.i])}</span> captions</div>
               <div class="tip__label">average <span data-datum>{binLabel(tip.i)}</span></div>
             </Tooltip>
           {/if}
@@ -210,7 +222,7 @@
         <table class="data-table">
           <thead><tr><th scope="col">Average rating (bin)</th><th scope="col" class="num">Captions</th></tr></thead>
           <tbody>
-            {#each counts as c, i (i)}<tr><td>{binLabel(i)}</td><td class="num">{num(c)}</td></tr>{/each}
+            {#each counts as c, i (i)}<tr><td>{tableLabel(i)}</td><td class="num">{num(c)}</td></tr>{/each}
           </tbody>
           <tfoot>
             <tr><th scope="row">median</th><td class="num">{num(median, 2)}</td></tr>
@@ -231,6 +243,7 @@
   .slip__meta { color: var(--ink); }
   @keyframes slip-in { from { clip-path: inset(0 100% 0 -2rem); } to { clip-path: inset(0 0 0 -2rem); } }  /* -2rem: keep the hanging quote */
 
+  .cols { position: absolute; inset: 0; }
   .col { position: absolute; bottom: 0; border-radius: 3px 3px 0 0; transition: background-color var(--dur-hover); }
   .ylab { position: absolute; left: 0; transform: translateY(calc(-100% - 3px)); font-size: var(--fs-chart); line-height: 1;
     color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums;

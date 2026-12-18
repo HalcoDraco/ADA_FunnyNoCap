@@ -26,7 +26,7 @@
     "assets/data/similarity_636.json": "raw captions, unsafe; never read",
     "ext_lag_profile": "trimmed by v1 but not shipped by any scene"
   },
-  "execution_summary_sha256": "11f2eece27472e697f60da3d65f442547e9ce9c730351f3ce93af88901f48750",
+  "execution_summary_sha256": "bb36165e14bee2e2e14061f7ce3c23b1a5702e84a7f82ba87a190a7fae7dc33c",
   "generator": "scripts/export_data.py (v1 conversion, no recomputation)",
   "inputs_sha256": {
     "assets/data/cartoon_636.json": "e58a7ba82b814e9fe5888c62ea040ed39f416b2bff7436f4273584d907dbcba7",
@@ -55,9 +55,9 @@
     "length_by_pool.json",
     "similarity_636.json"
   ],
-  "notebook_sha256": "310311092f6bd9c385c7d011d85cb0ef1cf94286c1a17cf07fa8a6f58b7ebafb",
+  "notebook_sha256": "43c7afb83464f51689b4dfddb115e1c49e797a800571dd0fe2ae05f6622d9429",
   "p3_update": {
-    "facts_read": 49,
+    "facts_read": 54,
     "generator": "scripts/p3_update.py (reads the merged results.ipynb and reports/; no recomputation)",
     "inputs_sha256": {
       "README.md": "dcc628d53fa7e04631a34b4090e53e9e78b98cf030077ac4d1213bc2ab9059dd",
@@ -86,10 +86,10 @@
       "reports/ch3_extension/validation/pooled.csv": "222db4115a0714e60415e313cac99de419cab537b474b79871d629a2abbb7de0",
       "reports/ch3_extension_report.md": "82f3870150b86e8855a09cbcf2a5fdbfe787a054f8fdf3d790cac36521715d84",
       "reports/ch3_world_report.md": "fa14eaf922a53371315e0b9972241bb0baef1defc975b7497e523e3524af0dc1",
-      "reports/execution_summary.json": "11f2eece27472e697f60da3d65f442547e9ce9c730351f3ce93af88901f48750",
+      "reports/execution_summary.json": "bb36165e14bee2e2e14061f7ce3c23b1a5702e84a7f82ba87a190a7fae7dc33c",
       "reports/figures/project/09_wording.svg": "4638f9f5ba32f185abfd63eb09215f5bef1fd7cd343c02bcdad662483ca4e81b",
       "reports/figures/project/10_prediction.svg": "53928169aff58a59ffa44858304ed0164207d464513246ba52510254aa66c0c9",
-      "results.ipynb": "310311092f6bd9c385c7d011d85cb0ef1cf94286c1a17cf07fa8a6f58b7ebafb",
+      "results.ipynb": "43c7afb83464f51689b4dfddb115e1c49e797a800571dd0fe2ae05f6622d9429",
       "src/models/wording.py": "31bf8f77ef5a9d05d886d54e764a23a4a10fbda7bf280d7cc7fdbb01b9f16fb0",
       "website/public/data/ext_timeline.json": "011123d0e0c5bd12a97e09a7b54872b4c185578896a24a1b2b592abb07d5a1fb",
       "website/public/data/length_by_pool.json": "c8bdd1d6cf8477c05f4f03215bb9b7f80cabb30dd197a2aea10e1a8286e38fad",
@@ -102,12 +102,12 @@
       "website/src/data/rho_by_pool.json": "d032ea528b0d464b88c5d88b58f890aa51bc5d5db87aad1965550f9233b2b86d",
       "website/src/data/wording_pairs.json": "718c27b6c0906aabca6465a1e00bf61a8dc20a1b5e2e0ac7e7704e6f733276a9"
     },
-    "story_p3_sha256": "47d1729016ba1e0b02c30503edc56b8154b4699f5805b5217c11948549e70012"
+    "story_p3_sha256": "734eefc5067715b1ae773af88f90c9c316ce331f4885f31b409a14318161e061"
   },
   "rows": {
     "drawings": 24,
     "ext_timeline.contests": 378,
-    "facts": 170,
+    "facts": 175,
     "length_by_pool.pools": 382,
     "renderable_facts": 133,
     "rho_by_pool.pools": 382,

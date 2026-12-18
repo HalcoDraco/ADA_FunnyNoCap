@@ -2,7 +2,7 @@
 // Server-rendered dot-and-interval rows (P3 figures: s06 image fit, s08 accuracy, s10 kinds of topic). No JS:
 // complete without hydration (AGENTS §2.6, §9). Pair it with a TableView (the context grey is below 3:1).
 // Each row: a label, an optional sub-label (e.g. "356 pools"), a point with an optional approximate 95% interval
-// and its display value. `accent` rows use series-1; the others use the context grey. `refs` draws vertical
+// and its display value. `accent` rows use ink; the others use the context grey. `refs` draws vertical
 // reference lines (zero, chance, the core season) with a short label under the axis.
 interface Row { label: string; sub?: string; mean: number; low?: number; high?: number; value: string; accent?: boolean }
 interface Ref { at: number; label?: string; strong?: boolean }
@@ -42,7 +42,7 @@ const X = (v: number) => Math.round((1000 * (Math.min(hi, Math.max(lo, v)) - lo)
   .ivc__ref--strong { background: var(--ink-2); }
   .ivc__ci { position: absolute; top: 12px; height: 2px; background: var(--context); border-radius: 1px; }
   .ivc__dot { position: absolute; top: 13px; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--context); box-shadow: 0 0 0 2px var(--surface); }
-  .ivc__row--accent .ivc__ci, .ivc__row--accent .ivc__dot { background: var(--series-1); }
+  .ivc__row--accent .ivc__ci, .ivc__row--accent .ivc__dot { background: var(--ink); }
   .ivc__v { font-size: var(--fs-chart); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
   .ivc__axis { position: relative; height: 2.6rem; margin-left: calc(max(7.5rem, 38%) + 0.6rem); margin-right: 4.6rem; font-size: var(--fs-chart); color: var(--ink-2); }
   .ivc__axis span { position: absolute; top: 0; transform: translateX(-50%); font-variant-numeric: tabular-nums; white-space: nowrap; }

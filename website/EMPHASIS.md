@@ -6,6 +6,10 @@ Do not edit: run `npm run check`.
 
 | Scene | Emphasised text | Prop | V1 match | File |
 |---|---|---|---|---|
+| s05 | short | text | story.md: "Keep it short?" | src/sections/S05KeepShort.astro |
+| s06 | original | text | story.md: "Be original?" | src/sections/S06BeOriginal.astro |
+| s07 | Polish | text | story.md: "Polish the wording?" | src/sections/S07PolishWording.astro |
+| s09 | news | text | story.md: "Joke about the news?" | src/sections/S09News.astro |
 | s09 | Start with every contest pooled. | text | s09: "Start with every contest pooled." | src/sections/S09News.astro |
 | s09 | Magnify the difference. | text | s09: "Magnify the difference." | src/sections/S09News.astro |
 | s09 | One contest at a time. | text | s09: "One contest at a time." | src/sections/S09News.astro |
@@ -25,4 +29,4 @@ Do not edit: run `npm run check`.
 | s11 | What travels. | paras | STORY_P3.md: "What travels." | src/sections/S11Verdicts.astro |
 | s11 | Limits. | paras | s11: "Limits." | src/sections/S11Verdicts.astro |
 
-18 span(s); 0 without a V1 match.
+22 span(s); 0 without a V1 match.

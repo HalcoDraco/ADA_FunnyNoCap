@@ -1,8 +1,8 @@
 <script lang="ts">
   // 2px line in an inner <svg viewBox="0 0 100 100" preserveAspectRatio="none"> so % coordinates work for
   // paths; non-scaling-stroke keeps it 2px. Points: [x%, y%]. Never connect what v1 did not (I1 I13: no s10 trend line).
-  const STROKE = { you: 'stroke-you', topical: 'stroke-topical', tfidf: 'stroke-tfidf', minilm: 'stroke-minilm', uniform: 'stroke-uniform', context: 'stroke-context', ink: 'stroke-ink', coin: 'stroke-coin' } as const;
-  const AREA = { you: 'fill-you', topical: 'fill-topical', tfidf: 'fill-tfidf', minilm: 'fill-minilm', uniform: 'fill-uniform', context: 'fill-context', ink: 'fill-ink', coin: 'fill-context' } as const;
+  const STROKE = { you: 'stroke-you', topical: 'stroke-topical', tfidf: 'stroke-tfidf', uniform: 'stroke-uniform', context: 'stroke-context', ink: 'stroke-ink', coin: 'stroke-coin' } as const;
+  const AREA = { you: 'fill-you', topical: 'fill-topical', tfidf: 'fill-tfidf', uniform: 'fill-uniform', context: 'fill-context', ink: 'fill-ink', coin: 'fill-context' } as const;
   let { pts, tone = 'ink', dashed = false, posthoc = false, area = false }:
     { pts: [number, number][]; tone?: keyof typeof STROKE; dashed?: boolean; posthoc?: boolean; area?: boolean } = $props();
   const d = $derived(pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x},${y}`).join(''));

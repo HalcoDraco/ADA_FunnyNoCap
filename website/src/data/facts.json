@@ -15,7 +15,7 @@
     "value": 2.883
   },
   "a10_636_top10_in_bottom_decile": {
-    "branch": "website@58267a2",
+    "branch": "website@18c9fe8",
     "caveat": "One drawing, TF-IDF density only; illustration.",
     "derived_from": "W/assets/data/similarity_636.json (A3)",
     "display": "none",
@@ -30,7 +30,7 @@
     "value": 0
   },
   "a10_636_top10_in_top_decile": {
-    "branch": "website@58267a2",
+    "branch": "website@18c9fe8",
     "caveat": "One drawing, TF-IDF density only; a single-drawing illustration, not a tested result.",
     "derived_from": "W/assets/data/similarity_636.json (A3)",
     "display": "none",
@@ -45,7 +45,7 @@
     "value": 0
   },
   "a10_636_top10_n": {
-    "branch": "website@58267a2",
+    "branch": "website@18c9fe8",
     "derived_from": "W/assets/data/similarity_636.json (A3)",
     "display": "10",
     "label": "Number of top-rated 636 captions whose density decile is reported",
@@ -581,7 +581,7 @@
     "value": 0.0384690054
   },
   "a3_ph_636_rating_crowded_decile": {
-    "branch": "website@58267a2",
+    "branch": "website@18c9fe8",
     "derived_from": "W/assets/data/similarity_636.json",
     "display": "1.33",
     "label": "Drawing 636: mean rating, most crowded TF-IDF decile",
@@ -595,7 +595,7 @@
     "value": 1.3309
   },
   "a3_ph_636_rating_isolated_decile": {
-    "branch": "website@58267a2",
+    "branch": "website@18c9fe8",
     "derived_from": "W/assets/data/similarity_636.json",
     "display": "1.26",
     "label": "Drawing 636: mean rating, most isolated TF-IDF decile",
@@ -1783,6 +1783,18 @@
     "unit": "captions",
     "value": 2279945
   },
+  "p3_control_topics": {
+    "branch": "website@af167f2",
+    "display": "3",
+    "label": "Ch3: control topics in the frozen lexicon (pop culture and brands)",
+    "locator": "cell 55 table: number of control topic rows",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 55 table: number of control topic rows",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "topics",
+    "value": 3
+  },
   "p3_covid_share_topical_P3": {
     "branch": "website@af167f2",
     "display": "73%",
@@ -1988,6 +2000,18 @@
     "unit": "words",
     "value": 10.0
   },
+  "p3_news_topics": {
+    "branch": "website@af167f2",
+    "display": "17",
+    "label": "Ch3: news topics in the frozen lexicon (dated events, persistent politics and issues)",
+    "locator": "cell 55 table: number of news topic rows",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 55 table: number of news topic rows",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "topics",
+    "value": 17
+  },
   "p3_pools_pred_ext": {
     "branch": "website@af167f2",
     "display": "356",
@@ -2028,6 +2052,18 @@
       352,
       359
     ]
+  },
+  "p3_precision_news": {
+    "branch": "website@af167f2",
+    "display": "92%",
+    "label": "Ch3: precision of the news tag (topical topics only)",
+    "locator": "cell 57 table, row \"Frozen lexicon / Topical only\", column \"Precision\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 57 table, row \"Frozen lexicon / Topical only\", column \"Precision\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "share of tagged captions",
+    "value": 0.92
   },
   "p3_q1_controls_p": {
     "branch": "zhihao/p3-integration@cc86386",
@@ -2114,6 +2150,31 @@
     "story": true,
     "unit": "pp",
     "value": 1.406780758660378
+  },
+  "p3_recall_floor_news": {
+    "branch": "website@af167f2",
+    "caveat": "A worst case allowed by the thin sample of untagged captions, not an estimate",
+    "display": "46%",
+    "label": "Ch3: lowest recall of the news tag compatible with 0 misses among the sampled untagged captions (95%)",
+    "locator": "cell 57 table, row \"Frozen lexicon / Topical only\", column \"Recall 95%, allowing misses\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 57 table, row \"Frozen lexicon / Topical only\", column \"Recall 95%, allowing misses\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "share of news captions",
+    "value": 0.46
+  },
+  "p3_recall_news": {
+    "branch": "website@af167f2",
+    "display": "82%",
+    "label": "Ch3: recall of the news tag (topical topics only)",
+    "locator": "cell 57 table, row \"Frozen lexicon / Topical only\", column \"Recall\"",
+    "post_hoc": false,
+    "source": "results.ipynb · cell 57 table, row \"Frozen lexicon / Topical only\", column \"Recall\"",
+    "source_file": "results.ipynb",
+    "story": true,
+    "unit": "share of news captions",
+    "value": 0.82
   },
   "p3_review_contrastive": {
     "branch": "website@af167f2",

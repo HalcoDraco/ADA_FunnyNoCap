@@ -117,6 +117,24 @@ comments cite the whole group as OV-53.
 | OV-53f | A§7:309–310 no added colours; text in `ink`/`ink-2` | Non-data colours, never used for marks: `--pencil` (hero loop, nav progress line, current-chapter underline), `--marker` (selected pills and segmented controls, text selection), four card washes `--wash-short/original/wording/news` and their note inks `--hand-*` (≥ 4.8:1 on paper). Chart colours are unchanged in number and role. Coloured text is limited to the handwritten notes and links. | User | — | adopt |
 | OV-53g | A§7:262 tiles "radius 28px, surface-2, no heavy shadows"; A§7:255 paper cards; A§7:266–267 nav | Tiles keep `surface-2` with a hand-cut asymmetric radius and an offset pencil outline. The s02 advice cards and s11 verdict cards are pastel index cards, light in both themes like the drawings. Cartoon paper cards stay white with the hairline edge and gain a soft paper shadow. Buttons get a 1.5 px ink border and a flat offset shadow. The cinema nav is 95 % opaque (was 88 %) so it reads ink blue over the paper at the top. | User | — | adopt |
 
+## I. Tips edition (user, 18 Dec 2026)
+
+A review of the whole story by a teammate: every chart readable on its own, one word per concept, no answer given
+away early, one look for every visitor. Code comments cite the group as OV-54. The copy is in `STORY_P3.md`
+("Tips edition"), the strings inside components in `COPY_ADDITIONS.md`.
+
+| ID | AGENTS rule | v2 decision | Authority | From | Status |
+|---|---|---|---|---|---|
+| OV-54a | A§7 light/dark rhythm; global.css followed the system theme | The page is light for everyone. A sun/moon button in the nav switches to dark; the choice is kept in `localStorage`, written only after a click (no cookie, no tracking). | User | — | adopt |
+| OV-54b | OV-53a paper surfaces with a faint grain | The light paper is crumpled: one seamless 44 KB tile (`scripts/paper_texture.py` → `src/assets/paper.webp`), visible on the page background only. Tiles, ink bands and the dark theme keep the plain grain, so charts stay calm. | User | — | adopt |
+| OV-54c | I3 M-6: no favicon | A tab icon, inline as a `data:` URI, so it still costs no request; `dist_check.py` accepts only that form. | User | — | adopt |
+| OV-54d | OV-53c Caveat for kickers and option letters only; A§8 "never rotate or skew text" | "Tip one … four" are large handwritten numbers. The keyword of each tip is drawn as the tip says, in its question card, headline and verdict: **short** squashed, **original** handwritten, **Polish** highlighted, **news** as a generic newspaper nameplate in Newsreader (no magazine's lettering). Static look only; the text stays plain. | User | — | adopt |
+| OV-54e | A§7:273 nav chapters "The contest · The idea · The wording · The world · Methods" | The four tips are four chapters: The length (s05), The idea (s06), The wording (s07, s08), The news (s09, s10). "Tip" replaces "advice", which has no plural. | User | — | adopt |
+| OV-54f | A§7 colour roles: `series-1` = focus | Teal means one thing in the analysis charts: the even contests. The reader is the blue pen (`--link`), highlights and the model are ink. The three-step vote ramp is unchanged. | Review | — | tighten |
+| OV-54g | A§9 figure 02 exposure; OV-46 | The last state of the exposure chart is the notebook's own figure (cell 15): Gini index and correlation ρ of every contest by contest number, appearing from the oldest to the newest with the scroll, and going back with it. It replaces the histogram of correlations; "Rating by number of votes" is removed, because the same point is made there. | User | — | adopt |
+| OV-54h | D17 interaction of s05 | Drag, lock in, compare, try again; nothing locks. The "Longest / Shortest" switch is removed. Hovering an even contest shows its drawing and a typical long caption, chosen by rule (`scripts/ch0_export.py`): in the longest tenth, the rating closest to that group's median. | User | — | adopt |
+| OV-54i | — | Running text, notes and checklists share one centred column (`measure center`); headlines stay on the page's left edge and figures keep the wide measure. | User | — | adopt |
+
 ## F. Considered and NOT overrides (do not record)
 
 - **R4 A9, native horizontal scroll on all widths.** Rejected by D9 at G1, then adopted for the s09 tile row by D9b: now OV-51.

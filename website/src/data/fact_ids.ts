@@ -72,10 +72,6 @@ export const USED_FACT_IDS = [
   'a7_placebo_canon_pp',
   'a10_636_extreme_gap_pp',
   'a10_636_topical_captions',
-  'a7_lexicon_topics',
-  'a7_precision',
-  'a7_recall',
-  'a10_core_recall_floor',
   'a10_ext_years',
   'a8_n_contests',
   'a8_n_captions',
@@ -84,7 +80,6 @@ export const USED_FACT_IDS = [
   'a8_q3_all_above',
   'a8_q3_all',
   'a8_q3_anchor',
-  'a1_ch3x_anchor',
   'a8_q3_epoch_P3',
   'a8_q5_P3_nocovid',
   'a8_q4_canon',
@@ -134,6 +129,11 @@ export const USED_FACT_IDS = [
   'p3_median_votes_uniform',
   'p3_median_words_all',
   'p3_longest_z_uneven',
+  'p3_news_topics',
+  'p3_precision_news',
+  'p3_recall_floor_news',
+  'p3_recall_news',
+  'p3_control_topics',
 ] as const;
 
 export type FactId = (typeof USED_FACT_IDS)[number];
