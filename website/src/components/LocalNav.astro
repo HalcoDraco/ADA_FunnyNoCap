@@ -1,6 +1,7 @@
 ---
 // AGENTS §7 local nav + D3 seven chapters (the score pill was cut on 15 Dec). 56px, translucent, hairline, progress line.
-// Sticky only >= 900px (v1 W3_G2 I15). >= 1100px: title + chapters. < 1100px: current chapter + Menu. Theme button last.
+// Sticky only >= 900px (v1 W3_G2 I15). >= 1100px: title + chapters. < 1100px: current chapter + Menu.
+// No theme button: the page is light for everyone (OV-59a).
 import { CHAPTERS, SCENE_LABELS } from '../utils/chapters';
 ---
 <nav class="local-nav" data-nav aria-label="Chapters" id="cw-nav" data-tone="cinema">
@@ -20,10 +21,6 @@ import { CHAPTERS, SCENE_LABELS } from '../utils/chapters';
         </ol>
       </div>
     </details>
-    <button class="nav__theme js-only" type="button" data-theme-toggle aria-label="Switch to the dark theme">
-      <svg class="nav__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7Z" /></svg>
-      <svg class="nav__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" /></svg>
-    </button>
   </div>
   <div class="nav__progress" aria-hidden="true"></div>
 </nav>

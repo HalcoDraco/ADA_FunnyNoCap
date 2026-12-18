@@ -140,12 +140,12 @@ node $T/js_budget.mjs $S/sub/story/v2
 
 # 3. quick loop for your scene: served under a sub-path (catches absolute URLs) with the artifact CSP
 FOCUS='#s05' CLICKS=1 POST_EVAL="$(cat $T/probes.js)" \
-RUNS="390x844:light 1440x900:dark 390x844:none-light:nojs" \
+RUNS="390x844:light 1440x900:light 390x844:none-light:nojs" \
   bash $T/check.sh $S/sub story/v2/index.html $OUT/s05
 
 # 4. full matrix before you report a scene done
 CLICKS=1 POST_EVAL="$(cat $T/probes.js)" \
-RUNS="390x844:light 390x844:dark 834x1194:none-light 1440x900:light 1440x900:dark 1440x900:none-dark:rm 390x844:none-light:nojs 1440x900:none-light:nojs" \
+RUNS="390x844:light 834x1194:none-light 1440x900:light 1440x900:none-dark:rm 390x844:none-light:nojs 1440x900:none-light:nojs" \
   bash $T/check.sh $S/sub story/v2/index.html $OUT/full
 ```
 
@@ -162,12 +162,25 @@ RUNS="390x844:light 390x844:dark 834x1194:none-light 1440x900:light 1440x900:dar
 ## 6. Definition of done for a scene
 
 `npm run check` and `npm run build` pass (lint-digits clean); the scene matches its X2/X3 spec and
-`story.md` copy; it works at 390/834/1440, light/dark/no theme, reduced motion and JS off (answers in
+`story.md` copy; it works at 390/834/1440, with a dark system setting (the page stays light, OV-59a), reduced motion and JS off (answers in
 `<details>`, SSR chart in the state its h2 claims, table view); new strings are in `COPY_ADDITIONS.md`;
 you looked at the screenshots. Report to B1/the coordinator what changed and what you skipped.
 
 ## 7. Log
 
+- 18 Dec (OV-59, Pablo's request, merged onto Zhiqian's Ch3 plain rewrite 2e7b9b5, OV-56 to OV-58): light only (theme
+  button, its CSS and the dark test runs removed); the Chapter 3 finding is "divided votes" everywhere, defined once in
+  s09 "Result two" (it replaces the rewrite's "divides opinion" / "strong reactions"; copy in `STORY_P3.md`, plain
+  rewrite bullets reworded in place; strings in `COPY_ADDITIONS.md` D1–D16; check questions in `ch3_checks.json` and
+  `p3_update.py`); the s10 period chart lost its view pills and step buttons (the COVID toggle is its one control, the
+  COVID-year state outlines the row instead of fading the others, and the stage caption is filled only at `full`, so
+  elsewhere the steps read as text); the finalist rings are gone (`Finalists.astro` deleted; the editors' finding stays
+  as text); the regimes are "voting methods" (`sections/s10/voting.ts`), defined before the s10 charts, with "why it
+  matters" and "Divided votes under each voting method" moved from Technical details into the main text, and explained
+  in Methods. This supersedes the 14 Dec notes below on the s10 step buttons, the shortlist panel and the s09 "Points
+  vs split" pill. Corpus, `fact_ids.ts`, `fact_index.json` and two manifest fields were regenerated with
+  `p3_update.py`'s `build()`; its other outputs drift on this laptop (branch labels and hashes only) and were left as
+  committed.
 - 14 Dec (B4): s07–s08 built. s07: `charts/s07/FamilyLab.svelte` = chapter hero (D17): loose desk → "Group by idea"
   (folder label fades 0.2 s, then `motion/regroup` Flip 0.8 s, stagger 0.06, `absolute:false`) → pick / "Just show the
   ratings" (second Flip re-ranks, meters fade in, ±2 SE whiskers grow) → "Scatter again" (reverse Flip); SSR/no-JS =

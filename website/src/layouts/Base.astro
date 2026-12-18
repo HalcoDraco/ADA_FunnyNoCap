@@ -42,10 +42,6 @@ const ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewB
       (function (d) {
         d.classList.replace('no-js', 'js');
         d.dataset.boot = 'wait';
-        // the reader's earlier choice of theme, before the first paint (scripts/nav.ts writes it)
-        try {
-          if (!d.dataset.theme && localStorage.getItem('theme') === 'dark') d.dataset.theme = 'dark';
-        } catch (e) {}
         function back() {
           if (d.dataset.boot !== 'ok') {
             d.dataset.boot = 'failed';

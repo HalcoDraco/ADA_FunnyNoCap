@@ -1,14 +1,17 @@
-// s10 period chart behaviour (Ch3 plain rewrite, User 18 Dec). The chart is server-rendered in its final state
-// (data-state="2": both "without COVID jokes" markers), which is what no-JS, reduced-motion and phone readers see,
-// with every step text listed under it. Every state is reachable by a button: the pills in the figure and the
-// "Show ..." button of each step. At `full` (desktop, motion allowed) the scroll steps drive the same states and
-// the active step's text is cloned into the stage caption (WideScrolly contract).
-import { scene, scrollySteps, prefersReduced, currentVariant } from '../../motion';
+// s10 period chart behaviour (Ch3 plain rewrite, User 18 Dec; controls OV-59c). The chart is server-rendered in its
+// final state (data-state="2": both "without COVID jokes" markers), which is what no-JS, reduced-motion and phone
+// readers see, with every step text listed under it. Its one control is the COVID toggle (#s10-covid, state 2 <-> 0);
+// the view pills and the steps' "Show ..." buttons are gone. At `full` (desktop, motion allowed, not an autosized
+// frame) the scroll steps drive the states (0 every period, 1 the COVID year outlined, 2 without COVID jokes) and the
+// text of the step that matches the chart is copied into the stage caption, because the step cards sit hidden under
+// the sticky stage. Everywhere else the caption stays empty, so the steps read as plain text under the chart
+// (WideScrolly hides them only once that caption is filled).
+import { scene, scrollySteps, currentVariant } from '../../motion';
 import { announce } from '../../utils/announce';
 
 const SAY = [
   'Chart: every period, news jokes against ordinary captions with the same average score.',
-  'Chart: the COVID year highlighted.',
+  'Chart: the COVID year outlined.',
   'Chart: the markers show each period without COVID jokes.',
 ];
 
@@ -18,39 +21,34 @@ export function initPeriods(root: HTMLElement): void {
   if (!chart || !sceneEl) return;
   const stepcap = root.querySelector<HTMLElement>('[data-stepcap]');
   const live = root.querySelector<HTMLElement>('#s10-live');
-  const pills = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pstate]'));
+  const covidBtn = root.querySelector<HTMLButtonElement>('#s10-covid');
   const cards = Array.from(sceneEl.querySelectorAll<HTMLElement>('[data-step] .step__card'));
+  // the stage caption is used only where WideScrolly hides the step cards under the sticky stage
+  const capOn = () => currentVariant() === 'full' && document.documentElement.dataset.frame !== 'autosized';
   let lastCap = -1;
 
-  const fillCap = (i: number) => {
-    if (!stepcap || currentVariant() !== 'full' || i === lastCap || !cards[i]) return;
-    lastCap = i;
-    // the text only: the pills above the chart already reach every state
-    stepcap.replaceChildren(...Array.from(cards[i].children).filter((c) => !c.matches('button')).map((c) => c.cloneNode(true)));
+  const paintCap = (i: number) => {
+    if (!stepcap) return;
+    const k = capOn() && cards[i] ? i : -1;
+    if (k === lastCap) return;
+    lastCap = k;
+    stepcap.replaceChildren(...(k >= 0 ? Array.from(cards[k].children).map((c) => c.cloneNode(true)) : []));
   };
   const apply = (i: number) => {
     chart.dataset.state = String(i);
-    pills.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.pstate) === i)));
-    fillCap(i);
+    covidBtn?.setAttribute('aria-pressed', String(i === 2));
+    paintCap(i);
   };
-  const choose = (i: number, scrollTo: boolean) => {
+  covidBtn?.addEventListener('click', () => {
+    const i = chart.dataset.state === '2' ? 0 : 2;
     apply(i);
-    if (scrollTo && currentVariant() !== 'full') root.querySelector('.s10-stage')?.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' });
-    announce(live, SAY[i] || '');
-  };
-  pills.forEach((b) => b.addEventListener('click', () => choose(Number(b.dataset.pstate), false)));
-  sceneEl.querySelectorAll<HTMLElement>('[data-step] [data-go]').forEach((b) => b.addEventListener('click', () => choose(Number(b.dataset.go), true)));
+    announce(live, SAY[i]);
+  });
 
   scene(sceneEl, (v) => {
-    if (v === 'full') {
-      lastCap = -1;
-      // below the viewport: start on step 0 so the scroll tells the story in order
-      apply(sceneEl.getBoundingClientRect().top > innerHeight * 0.5 ? 0 : 2);
-      return () => { stepcap?.replaceChildren(); lastCap = -1; };
-    }
-    stepcap?.replaceChildren();
-    lastCap = -1;
-    apply(2);
+    // full: below the viewport, start on step 0 so the scroll tells the story in order
+    apply(v === 'full' && sceneEl.getBoundingClientRect().top > innerHeight * 0.5 ? 0 : 2);
+    return () => { stepcap?.replaceChildren(); lastCap = -1; };
   });
   scrollySteps(sceneEl, (e) => apply(e.index));
 }

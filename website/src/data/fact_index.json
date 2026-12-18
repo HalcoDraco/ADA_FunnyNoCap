@@ -499,12 +499,6 @@
     ]
   },
   {
-    "id": "a10_fin_range",
-    "scenes": [
-      "s10"
-    ]
-  },
-  {
     "id": "a8_fin_observed",
     "scenes": [
       "s10",
@@ -535,18 +529,6 @@
     "scenes": [
       "s10",
       "s12"
-    ]
-  },
-  {
-    "id": "a8_fin_nocovid_observed",
-    "scenes": [
-      "s10"
-    ]
-  },
-  {
-    "id": "a8_fin_nocovid_expected",
-    "scenes": [
-      "s10"
     ]
   },
   {

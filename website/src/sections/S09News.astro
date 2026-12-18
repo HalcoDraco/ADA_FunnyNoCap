@@ -1,6 +1,7 @@
 ---
 // s09 · News (owner B5; plain rewrite s09a, OV-56a–c). One message: news jokes do not score higher, but they divide
-// opinion (fewer lukewarm votes, more strong reactions than ordinary captions with the same average score).
+// the crowd. The finding has one name, "divided votes" (fewer lukewarm votes, more at the two ends than ordinary
+// captions with the same average score), defined once in "Result two" and used everywhere after it (OV-59b).
 // Order: hook + question -> what a news joke is (example cards) -> how we find them (visible, takeaway in bold)
 // -> result one and two in plain words -> sticky scrolly (NewsSeason: vote mix -> difference enlarged -> the Reaper
 // -> every contest, two panels; SSR = the two panels, the state the h2 claims) -> table -> fluke checks and the
@@ -107,7 +108,7 @@ const pct = (x: number) => num(x * 100, 1, { unit: '%' });
 
 <Section id="s09" chapter="news" opener kicker="Tip four">
   <Fragment slot="head">
-    <SplitHeadline id="s09-title" text="Joke about the **news**. || News jokes don't score higher, but they divide opinion." rest="full" />
+    <SplitHeadline id="s09-title" text="Joke about the **news**. || News jokes don't score higher, but they divide the crowd." rest="full" />
   </Fragment>
 
   <div id="s09-body" class="s09-body">
@@ -157,14 +158,14 @@ const pct = (x: number) => num(x * 100, 1, { unit: '%' });
     <h3 class="s09-h3 s09-found" id="s09-found-t">What we found</h3>
     <Prose class="s09-results" paras={[
       "**Result one: not a better score.** On the same drawing, news jokes score about the same as ordinary captions, and they come out ahead in only {{a7_rating_above}} contests. No clear winner.",
-      "**Result two: news jokes divide opinion.** More people react strongly, fewer shrug. Each vote is 'funny', 'somewhat funny' or 'not funny'. We call 'funny' and 'not funny' strong reactions, and 'somewhat funny' a lukewarm vote: a shrug.",
-      "Think of two students with the same middling average. One always gets middling marks; the other gets top marks and bottom marks. News jokes are the second student. So we compare them with ordinary captions with the same average score: the mix of votes depends heavily on how good a caption is, so we compare like with like.",
+      "**Result two: news jokes divide the crowd.** Each vote is 'funny', 'somewhat funny' or 'not funny'. Some captions get divided votes: fewer of their votes land in the lukewarm middle ('somewhat funny') and more on one of the two ends ('funny' or 'not funny'). News jokes get more divided votes than ordinary captions.",
+      "Think of two students with the same middling average. One always gets middling marks; the other gets top marks and bottom marks. News jokes are the second student. So we compare them with ordinary captions with the same average score: the mix of votes depends heavily on how good a caption is, so we compare like with like, and a difference shows how divided the votes are, not how funny the caption is.",
     ]} />
   </div>
 
   <WideScrolly id="s09-scrolly" sceneH="300svh">
     <figure slot="stage" class="s09-stage" aria-label="News jokes against ordinary captions, contest by contest">
-      <p class="sr-only"><StoryText text="News jokes score higher than ordinary captions in only {{a7_rating_above}} contests, but they get more strong reactions in {{a7_extreme_gap_above}} contests: about {{a7_extreme_gap_pp_v100}} more in every hundred votes, compared with ordinary captions with the same average score." /></p>
+      <p class="sr-only"><StoryText text="News jokes score higher than ordinary captions in only {{a7_rating_above}} contests, but they get more divided votes in {{a7_extreme_gap_above}} contests: of every hundred votes, about {{a7_extreme_gap_pp_v100}} more land on the two ends, compared with ordinary captions with the same average score." /></p>
       <NewsSeason client:near weeks={weeks} pooled={pooled} facts={fp} years={years} />
     </figure>
     <Step index={0}>
@@ -172,15 +173,15 @@ const pct = (x: number) => num(x * 100, 1, { unit: '%' });
       <button class="linkish js-only" type="button" data-go="0">Show the vote mix</button>
     </Step>
     <Step index={1}>
-      <p><StoryText text="**The difference, enlarged.** News jokes get about {{a7_extreme_gap_pp_v100}} more strong reactions in every hundred votes, and as many fewer lukewarm ones ({{a7_matched_topical_somewhat_funny}} lukewarm, against {{a7_matched_plain_somewhat_funny}}). Small, but even the margin of error stays above zero." /></p>
+      <p><StoryText text="**The difference, enlarged.** Of every hundred votes, about {{a7_extreme_gap_pp_v100}} more land on the two ends for news jokes, and as many fewer in the lukewarm middle ({{a7_matched_topical_somewhat_funny}} lukewarm, against {{a7_matched_plain_somewhat_funny}}): divided votes. Small, but even the margin of error stays above zero." /></p>
       <button class="linkish js-only" type="button" data-go="1">Enlarge the difference</button>
     </Step>
     <Step index={2}>
-      <p><StoryText text="**One contest at a time.** The Reaper has the most divided votes of all {{a2_uniform_pools}} contests: {{a10_636_extreme_gap_pp_v100}} more strong reactions in every hundred votes, from only {{a10_636_topical_captions}} news jokes. It is the extreme case, not the typical one. Tap any week to compare." /></p>
+      <p><StoryText text="**One contest at a time.** The Reaper has the most divided votes of all {{a2_uniform_pools}} contests: {{a10_636_extreme_gap_pp_v100}} more of every hundred votes on the two ends, from only {{a10_636_topical_captions}} news jokes. It is the outlier, not the typical case. Tap any week to compare." /></p>
       <button class="linkish js-only" type="button" data-go="2">Show the Reaper's week</button>
     </Step>
     <Step index={3}>
-      <p><StoryText text="**Every contest, two questions.** One dot per contest. Score: the dots fall on both sides, and news jokes score higher in only {{a7_rating_above}} contests. Strong reactions: every dot is on the 'more' side, in {{a7_extreme_gap_above}} contests." /></p>
+      <p><StoryText text="**Every contest, two questions.** One dot per contest. Score: the dots fall on both sides, and news jokes score higher in only {{a7_rating_above}} contests. Divided votes: every dot is on the 'more' side, in {{a7_extreme_gap_above}} contests." /></p>
       <button class="linkish js-only" type="button" data-go="3">Show every contest</button>
     </Step>
   </WideScrolly>
@@ -188,8 +189,8 @@ const pct = (x: number) => num(x * 100, 1, { unit: '%' });
   <TableView label="Table: the contests behind the chart" region="Table: the contests behind the chart">
     <p class="note s09-twin__note"><StoryText text="Per-contest values recomputed from the raw vote files; pooled, they reproduce the {{a7_extreme_gap_pp}} gap." /></p>
     <table class="data-table">
-      <caption class="sr-only">One row per contest: week, share of news jokes, score difference and extra strong reactions.</caption>
-      <thead><tr><th scope="col">Contest</th><th scope="col">Week</th><th scope="col">Top topics</th><th scope="col" class="num">News share</th><th scope="col" class="num">Score difference (SD)</th><th scope="col" class="num">Extra strong reactions (pp)</th></tr></thead>
+      <caption class="sr-only">One row per contest: week, share of news jokes, score difference and divided votes.</caption>
+      <thead><tr><th scope="col">Contest</th><th scope="col">Week</th><th scope="col">Top topics</th><th scope="col" class="num">News share</th><th scope="col" class="num">Score difference (SD)</th><th scope="col" class="num">Divided votes (pp)</th></tr></thead>
       <tbody>
         {weeks.map((w, i) => (
           <tr>
@@ -208,7 +209,7 @@ const pct = (x: number) => num(x * 100, 1, { unit: '%' });
   <FlukeChecks />
   <WikiAttention />
 
-  <Caveat text="'Divides opinion' means fewer lukewarm votes and more strong reactions, not two camps of voters we can see. It is a pattern in past contests, not a cause, and this is one season, heavy on Trump." />
+  <Caveat text="'Divided votes' means fewer lukewarm votes and more at the two ends, not two camps of voters we can see. It is a pattern in past contests, not a cause, and this is one season, heavy on Trump." />
   <Bridge text="One season could be a fluke. So we checked nearly every contest from {{a10_ext_years}}." />
 </Section>
 

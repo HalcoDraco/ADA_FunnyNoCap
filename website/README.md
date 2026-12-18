@@ -62,7 +62,8 @@ exact commands. In short:
 1. `npm run check && npm run build` (one build at a time on a small laptop: see `NOTES.md`);
 2. `python3 -I tools/browser-test/dist_check.py dist` and `node tools/browser-test/js_budget.mjs dist`;
 3. copy `dist/` to a temporary folder under a sub-path and run `tools/browser-test/check.sh` on it (light,
-   dark, no theme, reduced motion, JS off), then **look at the screenshots**;
+   reduced motion, JS off; the page is light only, so a dark system setting must look the same), then **look at the
+   screenshots**;
 4. before a publish: `tools/browser-test/frame/run.sh` (cross-site iframe test).
 
 ## Design and review documents (`docs/`)

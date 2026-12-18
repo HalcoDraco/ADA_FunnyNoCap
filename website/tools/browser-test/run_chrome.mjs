@@ -7,11 +7,12 @@
 //   RUNS        space-separated run specs  width:theme[:flag...]
 //               theme = light | dark          (sets <html data-theme> AND prefers-color-scheme)
 //                     | none-light | none-dark (no data-theme, only the OS preference)
+//               The page is light only (OV-59a): it ignores both, so a dark run must look like a light one.
 //               flags = rm      prefers-reduced-motion: reduce
 //                       nostore localStorage/sessionStorage/indexedDB throw (sandbox-like)
 //                       top     only the first screenshot tile
 //                       notiles no screenshots (errors only)
-//               default: "360:light 360:dark 1240:light 1240:dark 360:none-dark:rm:nostore:top"
+//               default: "360:light 1240:light 360:none-dark:rm:nostore:top"
 //   VH          viewport height override (default 780 for width < 600, else 900)
 //   DPR         device pixel ratio (default 1)
 //   MAX_TILES   max viewport-sized screenshot tiles per run (default 40)
@@ -34,7 +35,7 @@ const [URL_, OUT] = process.argv.slice(2);
 if (!URL_ || !OUT) { console.error('usage: node run_chrome.mjs URL OUT_DIR'); process.exit(2); }
 const CHROME = process.env.CHROME || '/Applications/Google Chrome 2.app/Contents/MacOS/Google Chrome';
 const PROF_ROOT = process.env.PROF_ROOT || path.join(OUT, '.chrome-prof');
-const RUNS = (process.env.RUNS || '360:light 360:dark 1240:light 1240:dark 360:none-dark:rm:nostore:top').trim().split(/\s+/);
+const RUNS = (process.env.RUNS || '360:light 1240:light 360:none-dark:rm:nostore:top').trim().split(/\s+/);
 const DPR = +(process.env.DPR || 1);
 const MAX_TILES = +(process.env.MAX_TILES || 40);
 const SETTLE = +(process.env.SETTLE_MS || 1200);

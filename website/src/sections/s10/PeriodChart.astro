@@ -1,11 +1,12 @@
 ---
-// s10 · "How much news jokes divide opinion, period by period" (Ch3 plain rewrite, User 18 Dec, OV-58b).
+// s10 · "How much news jokes divide the crowd, period by period" (Ch3 plain rewrite, User 18 Dec, OV-58b; OV-59b/c).
 // One row per period, server-rendered from src/data/p3_eras.json (the notebook's era table): a bar from zero to the
-// extra strong reactions per 100 votes (= pp) of news jokes against ordinary captions with the same average score,
+// divided votes per 100 votes (= pp) of news jokes against ordinary captions with the same average score,
 // its margin of error (approximate 95% interval), and the "without COVID jokes" marker: filled where that check was
 // planned (the two COVID periods), hollow where it was added later. Geometry in % (no viewBox), every label in HTML.
-// States (data-state on .s10-pc, set by periods.ts): 0 every period · 1 the COVID year · 2 without COVID jokes.
-// SSR / no JS / reduced motion on load = 2, the final state with both markers.
+// States (data-state on .s10-pc, set by periods.ts): 0 every period · 1 the COVID year outlined (nothing fades: the
+// chart stays at full strength, OV-59c) · 2 without COVID jokes. SSR / no JS / reduced motion on load = 2, the final
+// state with both markers.
 import eras from '../../data/p3_eras.json';
 import { readExport } from '../../utils/exports';
 import { num } from '../../utils/format';
@@ -37,7 +38,7 @@ const v1 = (x: number) => num(x, 1);
     <li class="s10-pc__key-wo"><span class="s10-pc__sw s10-pc__sw--planned"></span>without COVID jokes (planned check)</li>
     <li class="s10-pc__key-wo"><span class="s10-pc__sw s10-pc__sw--later"></span>without COVID jokes (checked later)</li>
   </ul>
-  <p class="sr-only" id="s10-pc-alt"><Txt text="News jokes divide opinion in every period: the bar is above zero each time. It drops to {{a8_q3_epoch_P3_v100}} extra strong reactions per 100 votes in the COVID year and is back to {{a8_q5_P3_nocovid_v100}} without COVID jokes. Later periods stay lower, with or without COVID jokes." /></p>
+  <p class="sr-only" id="s10-pc-alt"><Txt text="News jokes divide the crowd in every period: the bar is above zero each time. Divided votes drop to {{a8_q3_epoch_P3_v100}} per 100 votes in the COVID year and are back to {{a8_q5_P3_nocovid_v100}} without COVID jokes. Later periods stay lower, with or without COVID jokes." /></p>
   <div class="s10-pc__rows" role="img" aria-labelledby="s10-pc-alt">
     {rows.map((r) => (
       <div class:list={['s10-pc__row', { 's10-pc__row--covid': r.epoch === 'P3', 's10-pc__row--moved': r.moved }]} data-epoch={r.epoch}>
@@ -60,7 +61,7 @@ const v1 = (x: number) => num(x, 1);
     {TICKS.map((t) => <span style={`left:${X(t)}%`} data-datum>{t === 0 ? '0' : v1(t)}</span>)}
     <span class="s10-pc__zero" style={`left:${X(0)}%`}>no difference</span>
   </div>
-  <p class="s10-pc__xt" aria-hidden="true" data-nolint>Extra strong reactions per 100 votes</p>
+  <p class="s10-pc__xt" aria-hidden="true" data-nolint>Divided votes: extra votes at the two ends per 100 votes</p>
 </div>
 
 <style is:global>
@@ -73,7 +74,7 @@ const v1 = (x: number) => num(x, 1);
   #s10 .s10-pc__sw--planned { background: var(--ink); }
   #s10 .s10-pc__sw--later { background: var(--surface); }
   #s10 .s10-pc__rows { display: grid; gap: 0.5rem; }
-  #s10 .s10-pc__row { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr) var(--val); gap: 0.75rem; align-items: center; transition: opacity var(--dur-state, 0.45s); }
+  #s10 .s10-pc__row { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr) var(--val); gap: 0.75rem; align-items: center; border-radius: 6px; outline: 1.5px solid transparent; outline-offset: 3px; transition: outline-color var(--dur-state, 0.45s); }
   #s10 .s10-pc__lab { font-size: var(--fs-small); line-height: 1.25; }
   #s10 .s10-pc__name { color: var(--ink); font-weight: 600; }
   #s10 .s10-pc__yrs { color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -97,11 +98,11 @@ const v1 = (x: number) => num(x, 1);
   #s10 .s10-pc__axis span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
   #s10 .s10-pc__axis .s10-pc__zero { top: 1.2rem; transform: none; margin-left: -0.2rem; color: var(--ink); }
   #s10 .s10-pc__xt { margin-left: calc(max(9rem, 34%) + 0.75rem); font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
-  /* states: 0 every period (no markers) · 1 the COVID year highlighted · 2 without COVID jokes */
+  /* states: 0 every period (no markers) · 1 the COVID year outlined, nothing faded · 2 without COVID jokes */
   #s10 .s10-pc:not([data-state='2']) .s10-pc__wo, #s10 .s10-pc:not([data-state='2']) .s10-pc__link,
   #s10 .s10-pc:not([data-state='2']) .s10-pc__v-wo, #s10 .s10-pc:not([data-state='2']) .s10-pc__key-wo { opacity: 0; }
   #s10 .s10-pc:not([data-state='2']) .s10-pc__wo { transform: scale(0.6); }
-  #s10 .s10-pc[data-state='1'] .s10-pc__row:not(.s10-pc__row--covid) { opacity: 0.3; }
+  #s10 .s10-pc[data-state='1'] .s10-pc__row--covid { outline-color: var(--ink); }
   @media (max-width: 599.98px) {
     #s10 .s10-pc { --val: 5rem; }
     #s10 .s10-pc__row { grid-template-columns: minmax(0, 1fr) var(--val); row-gap: 0.1rem; }

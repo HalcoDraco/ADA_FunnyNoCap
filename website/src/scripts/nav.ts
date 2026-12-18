@@ -1,5 +1,5 @@
 // Local nav behaviour: current chapter (v1 line at 30% of the viewport), compact label, menu close,
-// progress line fallback, cinema tone under the bar (T4 "Nav over cinema") and the theme button. No IO needed.
+// progress line fallback and cinema tone under the bar (T4 "Nav over cinema"). No IO needed.
 import { CHAPTERS } from '../utils/chapters';
 export function initNav(): void {
   const nav = document.getElementById('cw-nav');
@@ -33,16 +33,6 @@ export function initNav(): void {
   const schedule = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
-  // Light unless the reader asks for dark; Base.astro restores the choice before the first paint.
-  const theme = nav.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-  const nameTheme = () => theme?.setAttribute('aria-label', `Switch to the ${document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'} theme`);
-  theme?.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch { /* private mode or sandboxed frame: the choice lasts for this visit */ }
-    nameTheme();
-  });
-  nameTheme();
   menu?.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) menu.open = false; });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary')?.focus(); } });
   update();

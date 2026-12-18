@@ -27,7 +27,7 @@ export interface Week {
   topics: string[]; // top 2, "(control)" labels filtered out (v1 s09.js:122)
   share: number; // topical share, fraction
   gapSd: number; // rating gap, SD
-  gap: number; // split, pp (per-contest, website recomputation)
+  gap: number; // divided votes, pp (per-contest, website recomputation)
   n: number; // news captions in that contest
   t: Mix; // news captions vote mix
   p: Mix; // plain captions, same rating

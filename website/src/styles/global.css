@@ -9,9 +9,9 @@
    Newsreader serif headlines, Caveat handwriting for kickers and pencil notes, and colour washes for the
    four tips. Only the look changed: markup roles, motion and chart encodings are as before.
 
-   THEME MODEL (T4_tokens.md §2)
-   - The page is light unless <html data-theme="dark">: the nav's sun/moon button writes it and remembers the
-     choice (Base.astro, scripts/nav.ts). The system setting is not followed, so everybody first sees the same page.
+   THEME MODEL (T4_tokens.md §2; light only since OV-59a)
+   - The page is light for everyone: there is no theme button, the system setting is not followed, and a
+     data-theme attribute set on <html> from outside changes nothing.
    - <section data-tone="cinema"> forces the dark token set (color-scheme: dark), here an ink-blue band.
    - <section data-tone="alt"> paints surface-2; tiles inside it switch to surface.
    - .paper forces the light set and a constant white: drawings never invert, tint or recolour.
@@ -225,14 +225,11 @@
   --ease-state: cubic-bezier(0.455, 0.03, 0.515, 0.955);  /* power2.inOut */
 }
 
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"]  { color-scheme: dark; --crumple: none; }
-
 @media (min-width: 900px) {
   :root { --nav-offset: var(--nav-h); }
 }
 
-/* The cinema band is ink-blue in both page themes. Its light half repeats the root light values, so
+/* The cinema band is the page's ink-blue block (the dark half of each pair). Its light half repeats the root light values, so
    anything that switches back to light inside a band (.paper, the tip cards) still reads as paper. */
 [data-tone="cinema"] {
   --surface:   light-dark(#FBF7EF, #17203A);
@@ -809,12 +806,6 @@
   .nav__menu-panel a { display: flex; align-items: center; min-height: var(--target); padding: 0 0.75rem; border-radius: 12px; color: var(--ink); text-decoration: none; }
   .nav__menu-panel a:hover { background: var(--surface-2); }
   .nav__menu-panel .nav__scenes a { min-height: 40px; padding-left: 1.5rem; font-size: var(--fs-small); color: var(--ink-2); }
-  .nav__theme {                               /* sun / moon: shows the theme it switches to */
-    display: grid; place-items: center; flex: none; width: var(--target); height: var(--target); margin-left: -0.5rem; padding: 0;
-    border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer;
-  }
-  .nav__theme:hover { background: var(--surface-2); }
-  .nav__theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .nav__progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--pencil); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
   @media (min-width: 1100px) {
     .nav__chapters { display: flex; }
@@ -881,8 +872,6 @@
 }
 @keyframes nav-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-:root:not([data-theme="dark"]) .nav__sun, :root[data-theme="dark"] .nav__moon { display: none; }
-
 /* no-JS / JS layers (R5 G1, D15a): the inline head script swaps no-js -> js; the watchdog reverts */
 .no-js .js-only { display: none !important; }
 .js .nojs-only  { display: none !important; }
@@ -894,8 +883,8 @@
 }
 
 /* --------------------------------------------------------------------------
-   B1 addition (14 Dec): theme-safe lit paragraph. src/motion litParagraph() only toggles attributes;
-   CSS owns the colours, so a viewer theme switch can never leave stale inline rgb() (D9: colour, not
+   B1 addition (14 Dec): lit paragraph. src/motion litParagraph() only toggles attributes; CSS owns the
+   colours, so each block's tone decides them and no inline rgb() is left behind (D9: colour, not
    opacity). No JS / reduced motion: [data-lit-armed] is never set, so every phrase stays ink.
    -------------------------------------------------------------------------- */
 .lit strong { transition: color var(--dur-reveal) var(--ease-reveal); }

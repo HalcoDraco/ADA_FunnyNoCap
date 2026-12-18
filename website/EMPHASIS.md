@@ -16,14 +16,13 @@ Do not edit: run `npm run check`.
 | s09 | Every contest, two questions. | text | STORY_P3.md: "Every contest, two questions." | src/sections/S09News.astro |
 | s09 | Missed news jokes end up among the ordinary captions. | paras | STORY_P3.md: "news" | src/sections/S09News.astro |
 | s09 | Result one: not a better score. | paras | STORY_P3.md: "Not a better score." | src/sections/S09News.astro |
-| s09 | Result two: news jokes divide opinion. | paras | STORY_P3.md: "news" | src/sections/S09News.astro |
+| s09 | Result two: news jokes divide the crowd. | paras | STORY_P3.md: "news" | src/sections/S09News.astro |
 | s09 | In this one season, there is a hint, but we can't trust it yet. | text | STORY_P3.md: "In this one season, there is a hint, but we can't trust it yet." | src/sections/s09/WikiAttention.astro |
 | s10 | Not a better score. | text | STORY_P3.md: "Not a better score." | src/sections/S10Extension.astro |
-| s10 | Still divides opinion. | text | STORY_P3.md: "Still divides opinion." | src/sections/S10Extension.astro |
+| s10 | Still divides the crowd. | text | STORY_P3.md: "Still divides the crowd." | src/sections/S10Extension.astro |
 | s10 | Above zero in every period. | text | STORY_P3.md: "Above zero in every period." | src/sections/S10Extension.astro |
 | s10 | Then COVID arrives. | text | s10: "Then COVID arrives." | src/sections/S10Extension.astro |
 | s10 | Leave COVID jokes out | text | STORY_P3.md: "Leave COVID jokes out" | src/sections/S10Extension.astro |
-| s10 | What to notice: | text | STORY_P3.md: "What to notice:" | src/sections/S10Extension.astro |
 | s10 | What to notice: | text | STORY_P3.md: "What to notice:" | src/sections/S10Extension.astro |
 | s10 | What to notice: | text | STORY_P3.md: "What to notice:" | src/sections/S10Extension.astro |
 | s11 | Long captions go with lower ratings. | verdict | s11: "Long captions go with lower ratings." | src/sections/S11Verdicts.astro |
@@ -32,9 +31,9 @@ Do not edit: run `npm run check`.
 | s11 | {{a3_rho_minilm_uniform22}} | keyLine | s11: "{{a3_rho_minilm_uniform22}}" | src/sections/S11Verdicts.astro |
 | s11 | Tiny differences. | verdict | s11: "Tiny differences." | src/sections/S11Verdicts.astro |
 | s11 | {{a6_acc_stylelm_orig}} | keyLine | s11: "{{a6_acc_stylelm_orig}}" | src/sections/S11Verdicts.astro |
-| s11 | News jokes don't score better with the crowd, but they divide opinion, mostly when political: | verdict | STORY_P3.md: "news" | src/sections/S11Verdicts.astro |
+| s11 | News jokes don't score better with the crowd, but they divide it, mostly when political: | verdict | STORY_P3.md: "News jokes don't score better with the crowd, but they divide it, mostly when political:" | src/sections/S11Verdicts.astro |
 | s11 | {{a8_fin_observed}} | keyLine | s11: "{{a8_fin_observed}}" | src/sections/S11Verdicts.astro |
 | s11 | What travels. | paras | STORY_P3.md: "What travels." | src/sections/S11Verdicts.astro |
 | s11 | Limits. | paras | s11: "Limits." | src/sections/S11Verdicts.astro |
 
-30 span(s); 0 without a V1 match.
+29 span(s); 0 without a V1 match.

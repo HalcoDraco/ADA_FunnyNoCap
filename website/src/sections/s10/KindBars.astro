@@ -1,13 +1,15 @@
 ---
-// s10 · "It's mostly politics" (Ch3 plain rewrite, User 18 Dec). Four bars from src/data/p3_divisive.json: extra
-// strong reactions per 100 votes (= pp) against ordinary captions with the same average score, with the margin of
-// error (approximate 95% interval). Politics is the accent (news violet); the other rows are context grey.
-// Same row geometry as PeriodChart (% positions, HTML labels, values with data-datum).
+// s10 bars from zero with a margin of error (approximate 95% interval): divided votes, i.e. the extra votes at the
+// two ends per 100 votes (= pp), against ordinary captions with the same average score (OV-59b). Used twice:
+// "It's mostly politics" (Ch3 plain rewrite, User 18 Dec; src/data/p3_divisive.json; politics is the accent, news
+// violet, the other rows context grey) and "Divided votes under each voting method" (OV-59e; every row accent).
+// Same row geometry as PeriodChart (% positions, HTML labels, values with data-datum). `hi` widens the axis when an
+// interval would end past 1.6.
 import { num } from '../../utils/format';
 interface Row { label: string; mean: number; low: number; high: number; accent?: boolean }
-interface Props { rows: Row[]; ariaLabel: string; facts?: string }
-const { rows, ariaLabel, facts } = Astro.props;
-const lo = 0, hi = 1.6;
+interface Props { rows: Row[]; ariaLabel: string; facts?: string; hi?: number }
+const { rows, ariaLabel, facts, hi = 1.6 } = Astro.props;
+const lo = 0;
 const X = (v: number) => Math.round((1000 * (Math.min(hi, Math.max(lo, v)) - lo)) / (hi - lo)) / 10;
 const TICKS = [0, 0.5, 1, 1.5];
 const v1 = (x: number) => num(x, 1);
@@ -30,7 +32,7 @@ const v1 = (x: number) => num(x, 1);
     {TICKS.map((t) => <span style={`left:${X(t)}%`} data-datum>{t === 0 ? '0' : v1(t)}</span>)}
     <span class="s10-kb__zero">no difference</span>
   </div>
-  <p class="s10-kb__xt" aria-hidden="true" data-nolint>Extra strong reactions per 100 votes, compared with ordinary captions with the same average score</p>
+  <p class="s10-kb__xt" aria-hidden="true" data-nolint>Divided votes: extra votes at the two ends per 100 votes, compared with ordinary captions with the same average score</p>
 </div>
 
 <style is:global>

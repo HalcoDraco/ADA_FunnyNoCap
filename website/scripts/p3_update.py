@@ -792,16 +792,20 @@ POLAR = 'polar = analysis.world_summary(world_scores, ["polar_matched", "polar_a
 
 
 def ch3_checks(A: Analysis) -> dict:
-    """Patch two s09 stamps of the committed src/data/ch3_checks.json (rigor review A6, B3); keep the others.
+    """Patch s09 stamps of the committed src/data/ch3_checks.json (rigor review A6, B3; OV-59b); keep the others.
     A6: the controls stamp quoted +0.48 pp (free controls only, summary.csv control_free); the notebook row is all
     controls, cell 63: +0.36 pp (-0.10 to +0.82), 14/16, so it is not clearly above zero.
-    B3: "no single topic" reflects too few contests per topic (low power), not evidence of no link."""
+    B3: "no single topic" reflects too few contests per topic (low power), not evidence of no link.
+    OV-59b: the finding is called "divided votes" on the page (never "split" or "extreme votes"), so the two
+    questions that named it are set here; the notebook row names in `source` keep the notebook's own words."""
     d = json.loads((WEB / 'src/data/ch3_checks.json').read_text(encoding='utf-8'))
     g = A.table(POLAR)
     row = ('Extreme-vote share · same rating bin', 'Controls')
     mean, low, high = (to_float(g.get(row, c)) for c in ('Mean', 'Low', 'High'))
     above, n = to_int(g.get(row, 'Above plain')), to_int(g.get(row, 'Drawings'))
     by_id = {c['id']: c for c in d['checks']}
+    by_id['main_gap']['question'] = 'More divided votes at equal rating?'
+    by_id['vote_halves']['question'] = 'Same votes used twice? (rating from one half, divided votes from the other)'
     c = by_id['controls']
     c.update(label='not clearly above zero', verdict='mixed',
              result=f'{signed(mean, 2, True)} pp (95% CI {signed(low, 2)} to {signed(high, 2)}); above plain in {above}/{n}',

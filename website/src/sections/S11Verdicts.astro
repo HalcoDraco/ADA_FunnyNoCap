@@ -47,7 +47,7 @@ const meters: Record<string, Meter> = {
       keyLine="**{{a6_acc_stylelm_orig}}** the Model, baseline: the Coin, {{a6_chance}}"
       caveat="Vote noise is bigger than the wording effect." meter={meters.wording} />
     <VerdictCard k="news" dir="none" no="Verdict 4" title="Joke about the **news**"
-      verdict="**News jokes don't score better with the crowd, but they divide opinion, mostly when political:** compared with ordinary captions with the same average score, they get more strong reactions and fewer shrugs, in {{a7_extreme_gap_above}} contests of one season and {{a8_q3_all_above}} across {{a10_ext_years}}. Editors almost never pick them as finalists: {{a8_fin_observed}}, against about {{a8_fin_expected}} if picked at random."
+      verdict="**News jokes don't score better with the crowd, but they divide it, mostly when political:** compared with ordinary captions with the same average score, they get more divided votes in {{a7_extreme_gap_above}} contests of one season and {{a8_q3_all_above}} across {{a10_ext_years}}. Editors almost never pick them as finalists: {{a8_fin_observed}}, against about {{a8_fin_expected}} if picked at random."
       keyLine="**{{a8_fin_observed}}** finalists picked by editors, baseline: {{a8_fin_expected}} expected by chance"
       caveat="We only catch jokes that name the news outright." meter={meters.news} />
   </ol>
@@ -67,12 +67,12 @@ const meters: Record<string, Meter> = {
     <p class="s11-calls js-only" id="s11-calls"></p>
   </section>
 
-  <p class="s11-punch"><StoryText text="Our reading: in past contests the crowd favoured captions that were not long-winded and were easy to place, and news jokes split the room." /></p>
+  <p class="s11-punch"><StoryText text="Our reading: in past contests the crowd favoured captions that were not long-winded and were easy to place, and news jokes divided the crowd." /></p>
 
   <Fragment slot="tail">
     <section class="s11-limits tile" aria-labelledby="s11-limits-title">
       <h3 id="s11-limits-title" class="s11-h3">What this can't tell you</h3>
-      <Prose paras={["**What travels.** Beyond the {{a2_uniform_pools}} even contests, a familiar idea still goes with a higher rating, but less strongly ({{a3_rho_minilm_uneven359}}, positive in {{p3_positive_minilm_uneven}}); families cover a similar share of captions, but ratings agree much less inside them ({{a3_icc_main_uneven359}} against {{a3_icc_main_uniform22}}); the language scores' extra edge over style alone does not hold up ({{a6_acc_stylelm_ext}}, against {{p3_acc_style_ext}}); and across {{a10_ext_years}} the news split stays positive but shrinks ({{a8_q3_all}}).", "**Limits.** These are associations in past contests, not recipes. Votes are anonymous totals, and the crowd is not the editors. The main results come from {{a2_uniform_pools}} contests with approximately even exposure; the uneven contests are a separate replication, and the news chapter's core is one season. Joke families are provisional. The news lists miss allusions (recall possibly as low as {{p3_recall_floor_news}} in the core; about {{a8_llm_recall}} in the extension, whose voting rules changed over time)."]} />
+      <Prose paras={["**What travels.** Beyond the {{a2_uniform_pools}} even contests, a familiar idea still goes with a higher rating, but less strongly ({{a3_rho_minilm_uneven359}}, positive in {{p3_positive_minilm_uneven}}); families cover a similar share of captions, but ratings agree much less inside them ({{a3_icc_main_uneven359}} against {{a3_icc_main_uniform22}}); the language scores' extra edge over style alone does not hold up ({{a6_acc_stylelm_ext}}, against {{p3_acc_style_ext}}); and across {{a10_ext_years}} news captions still get more divided votes, though the gap is smaller ({{a8_q3_all}}).", "**Limits.** These are associations in past contests, not recipes. Votes are anonymous totals, and the crowd is not the editors. The main results come from {{a2_uniform_pools}} contests with approximately even exposure; the uneven contests are a separate replication, and the news chapter's core is one season. Joke families are provisional. The news lists miss allusions (recall possibly as low as {{p3_recall_floor_news}} in the core; about {{a8_llm_recall}} in the extension, whose voting rules changed over time)."]} />
     </section>
     <Bridge text="How did we get these numbers? Here is the short version." />
   </Fragment>

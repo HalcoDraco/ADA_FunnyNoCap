@@ -101,14 +101,14 @@
       "website/src/data/rho_by_pool.json": "d032ea528b0d464b88c5d88b58f890aa51bc5d5db87aad1965550f9233b2b86d",
       "website/src/data/wording_pairs.json": "718c27b6c0906aabca6465a1e00bf61a8dc20a1b5e2e0ac7e7704e6f733276a9"
     },
-    "story_p3_sha256": "68f3858c14e029b88c09a4d04c533db690d6c9c4a9bb1049290a7287fce73621"
+    "story_p3_sha256": "5786608f0f322832aa657e16d104a75323ece0e97e013480db18cc54e0985fcd"
   },
   "rows": {
     "drawings": 24,
     "ext_timeline.contests": 378,
     "facts": 187,
     "length_by_pool.pools": 382,
-    "renderable_facts": 140,
+    "renderable_facts": 137,
     "rho_by_pool.pools": 382,
     "similarity_636.allowlisted": 60,
     "similarity_636.points": 600

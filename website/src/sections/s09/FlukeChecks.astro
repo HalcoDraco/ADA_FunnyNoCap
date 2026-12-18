@@ -18,7 +18,7 @@ const get = (id: string): Check => {
 // the five other checks, each with its plain line (written here) and its committed result string
 const more = [
   { c: get('quadratic'), line: 'A smooth curve instead of score bands to match average scores (a quadratic adjustment): the same.' },
-  { c: get('vote_halves'), line: "Average score from one half of each caption's votes, strong reactions from the other half: the same." },
+  { c: get('vote_halves'), line: "Average score from one half of each caption's votes, divided votes from the other half: the same." },
   { c: get('strict_lexicon'), line: 'A stricter word list for finding news jokes: the same.' },
   { c: get('length'), line: 'Allowing for caption length (news jokes are longer): the same.' },
   { c: get('controls'), line: "Naming something that isn't news, but popular, like Game of Thrones, dating apps or Amazon (our control topics): smaller, not clearly above zero." },
@@ -41,12 +41,12 @@ const ICON_OK = 'M4.5 12.8 L9.6 18.2 L19.8 5.4';
   <ol class="fluke__grid">
     <li class="fluke__card">
       <p class="fluke__q">Is it just Trump?</p>
-      <p class="fluke__a" data-nolint><StoryText text="No. Leave out every Trump joke and news jokes still get {{a7_no_trump_pp_v100}} more strong reactions per 100 votes: smaller, but still there." /></p>
+      <p class="fluke__a" data-nolint><StoryText text="No. Leave out every Trump joke and news jokes still get {{a7_no_trump_pp_v100}} more divided votes per 100 votes: smaller, but still there." /></p>
       <p class="fluke__mark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d={ICON_OK} /></svg>Holds</p>
     </li>
     <li class="fluke__card">
       <p class="fluke__q">Is it just a few drawings?</p>
-      <p class="fluke__a" data-nolint><StoryText text="No. Leave out the three drawings with the most news jokes and the difference stays: {{p3_no_dominant_v100}} more strong reactions per 100 votes." /></p>
+      <p class="fluke__a" data-nolint><StoryText text="No. Leave out the three drawings with the most news jokes and the difference stays: {{p3_no_dominant_v100}} more divided votes per 100 votes." /></p>
       <p class="fluke__mark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d={ICON_OK} /></svg>Holds</p>
     </li>
     <li class="fluke__card">
@@ -56,7 +56,7 @@ const ICON_OK = 'M4.5 12.8 L9.6 18.2 L19.8 5.4';
     </li>
     <li class="fluke__card">
       <p class="fluke__q">Does naming anything do it?</p>
-      <p class="fluke__a" data-nolint><StoryText text="Mostly not. Naming something that isn't news, like a fairy tale, a myth or a film, adds only {{a7_placebo_canon_pp_v100}} strong reactions per 100 votes, about a sixth as much." /></p>
+      <p class="fluke__a" data-nolint><StoryText text="Mostly not. Naming something that isn't news, like a fairy tale, a myth or a film, adds only {{a7_placebo_canon_pp_v100}} divided votes per 100 votes, about a sixth as much." /></p>
       <p class="fluke__mark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d={ICON_OK} /></svg>Holds</p>
     </li>
   </ol>

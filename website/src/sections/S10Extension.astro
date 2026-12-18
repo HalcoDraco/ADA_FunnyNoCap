@@ -1,11 +1,13 @@
 ---
-// s10 · Nine years, 2016–2024 (Ch3 plain rewrite, User 18 Dec; OV-58a/b). One thread for a reader who never saw
-// the analysis: G0 head + intro · G1 "Does it still hold?" (score, divides opinion, how votes were collected) ·
-// G2 one period chart with three scroll steps (WideScrolly + Step + buttons; SSR / no JS = the final state with both
-// "without COVID jokes" markers) · G3 "What do nine years add?" (mostly politics, editors' finalists, Wikipedia) ·
-// G4 one closed "Technical details" disclosure (voting regimes, period table, the five planned checks, codes) ·
-// G5 caveat + bridge. Replaces the three-lane timeline (ExtTimeline + timeline.ts, removed), the regime forest
-// (now in G4), the cluttered shortlist and the 8-row "Which news splits the crowd?" chart and its table.
+// s10 · Nine years, 2016–2024 (Ch3 plain rewrite, User 18 Dec; OV-58a/b; divided votes and voting methods, OV-59).
+// One thread for a reader who never saw the analysis: G0 head + intro · G1 "Does it still hold?" (score, divided
+// votes, and the four voting methods defined before any chart, OV-59e) · G2 one period chart with three scroll steps
+// (WideScrolly + Step; the COVID toggle is its one control, OV-59c; SSR / no JS = the final state with both "without
+// COVID jokes" markers) · G2b why the voting method matters + "Divided votes under each voting method" (OV-59e) ·
+// G3 "What do nine years add?" (mostly politics, editors' finalists in words only, OV-59d, Wikipedia) · G4 one closed
+// "Technical details" disclosure (reference contests, period table, the five planned checks, period codes) ·
+// G5 caveat + bridge. Replaces the three-lane timeline (ExtTimeline + timeline.ts, removed), the regime forest, the
+// shortlist panel and the 8-row kinds chart and its table.
 import Section from '../components/Section.astro';
 import SplitHeadline from '../components/SplitHeadline.astro';
 import StoryText from '../components/StoryText.astro';
@@ -14,13 +16,12 @@ import Caveat from '../components/Caveat.astro';
 import Bridge from '../components/Bridge.astro';
 import Step from '../components/Step.astro';
 import TableView from '../components/TableView.astro';
-import IntervalChart from '../components/IntervalChart.astro';
 import WideScrolly from './s09/WideScrolly.astro';
 import PeriodChart from './s10/PeriodChart.astro';
-import Finalists from './s10/Finalists.astro';
 import Txt from './s10/Txt.astro';
 import KindBars from './s10/KindBars.astro';
 import { PERIOD_NAMES } from './s10/periodNames';
+import { VOTING_METHOD } from './s10/voting';
 import { readExport } from '../utils/exports';
 import { display } from '../utils/facts';
 import { num } from '../utils/format';
@@ -30,6 +31,11 @@ import divisive from '../data/p3_divisive.json';
 
 const v1 = (x: number) => num(x, 1);
 const pp2 = (x: number) => num(x, 2, { sign: true });
+const method = (code: string) => {
+  const name = VOTING_METHOD[code];
+  if (!name) throw new Error(`[s10] no plain name for voting method ${code}`);
+  return name;
+};
 
 // ---- G3.1 "It's mostly politics": four bars (kinds of topic + naming something that isn't news)
 const KINDS: [string, string][] = [
@@ -44,18 +50,15 @@ const kindRows = KINDS.map(([k, label]) => {
   return { label, mean: r.mean_pp, low: r.low_pp, high: r.high_pp, accent: k === 'politics' };
 });
 
-// ---- G4 voting regimes (technical): one row per regime, plus all contests
-const REGIME: Record<string, string> = { U: 'even voting', A1: 'mildly adaptive', A2: 'strongly adaptive', A3: 'floor and boosted top' };
-const regRows = regime.rows
-  .filter((r) => (r.section === 'overall' && !/anchor/i.test(r.label)) || r.section === 'regime')
-  .map((r) => {
-    const key = 'key' in r ? (r.key as string) : '';
-    return {
-      label: key ? `${key} · ${REGIME[key] ?? r.label}` : 'All contests',
-      sub: `${r.cartoons} contests, above zero in ${Math.round(r.positive)}`,
-      mean: r.mean_pp, low: r.low_pp, high: r.high_pp, value: pp2(r.mean_pp), accent: !key,
-    };
-  });
+// ---- G2b divided votes under each voting method (OV-59e): one bar per method, plain names only
+const methodRows = regime.rows
+  .filter((r) => r.section === 'regime')
+  .map((r) => ({
+    label: method('key' in r ? (r.key as string) : ''),
+    mean: r.mean_pp, low: r.low_pp, high: r.high_pp, accent: true,
+    contests: r.cartoons, positive: Math.round(r.positive),
+  }));
+if (methodRows.length !== Object.keys(VOTING_METHOD).length) throw new Error('[s10] expected one row per voting method');
 
 // ---- G4 period table (technical)
 type Ep = { epoch: string; name: string; start: string; end: string };
@@ -65,14 +68,14 @@ const dlabel = (s: string) => { const p = s.split('-'); return MON[+p[1] - 1] + 
 const periodRows = eras.rows.map((p) => {
   const e = TL.epochs.find((x) => x.epoch === p.epoch);
   if (!e) throw new Error(`[s10] no ext_timeline epoch ${p.epoch}`);
-  return { p, e, name: PERIOD_NAMES[p.epoch] };
+  return { p, e, name: PERIOD_NAMES[p.epoch], methods: p.regimes.split(' + ').map(method).join(', ') };
 });
 ---
 
 <Section id="s10" chapter="news" tone="alt">
   <Fragment slot="head">
     <p class="kicker"><StoryText text="Does it hold beyond {{a10_core_years}}?" /></p>
-    <SplitHeadline id="s10-title" size="title" rest="full" text="Nine years later, news jokes still divide opinion, || and editors almost never pick them." />
+    <SplitHeadline id="s10-title" size="title" rest="full" text="Nine years later, news jokes still divide the crowd, || and editors almost never pick them." />
   </Fragment>
 
   <Prose paras={["One season could be a fluke. So we checked nearly every contest from {{a10_ext_years}}: {{a8_n_contests}} contests and {{a8_n_captions}} captions."]} />
@@ -82,19 +85,17 @@ const periodRows = eras.rows.map((p) => {
     <h3 class="s10-h3" id="s10-hold">Does it still hold? Yes.</h3>
     <div class="prose">
       <p><StoryText text="**Not a better score.** {{a8_q2_top10_share_topical}} of news jokes reach their contest's best-rated tenth, against {{a8_q2_top10_share_plain}} of ordinary captions: no better." /></p>
-      <p><Txt text="**Still divides opinion.** Compared with ordinary captions with the same average score, news jokes get fewer lukewarm votes and more strong reactions in {{a8_q3_all_above}} contests: {{a8_q3_all_v100}} extra strong reactions per 100 votes on average." /></p>
-      <p><StoryText text="In these years the site showed promising captions to more voters. Our checks found no sign that this creates the effect, and it appears however the votes were collected." /></p>
+      <p><Txt text="**Still divides the crowd.** Compared with ordinary captions with the same average score, news jokes get more divided votes in {{a8_q3_all_above}} contests: on average {{a8_q3_all_v100}} more per 100 votes." /></p>
+      <p><StoryText text="How votes were collected changed over these years. With even voting, every caption is shown about equally often, as in our even contests. Adaptive voting, the kind we met in the uneven contests at the start, lets software show promising captions more: mildly in the earliest contests, strongly later on, so some captions collect many more votes than others. In the most recent contests every caption seems to get a minimum number of votes and the leading ones many more; we call this 'floor and boosted top', our reading of the vote counts, not a documented method." /></p>
     </div>
   </section>
 
-  <!-- G2 · one chart, period by period -->
+  <!-- G2 · one chart, period by period; the COVID toggle is its one control (OV-59c) -->
   <WideScrolly id="s10-scrolly" sceneH="260svh">
     <figure slot="stage" class="s10-stage tile" aria-labelledby="s10-stage-title">
-      <p class="fig__title" id="s10-stage-title">How much news jokes divide opinion, period by period</p>
-      <div class="seg js-only s10-seg" role="group" aria-label="Chart view">
-        <button class="pill" type="button" data-pstate="0" aria-pressed="false">Every period</button>
-        <button class="pill" type="button" data-pstate="1" aria-pressed="false">COVID year</button>
-        <button class="pill" type="button" data-pstate="2" aria-pressed="true">Without COVID</button>
+      <p class="fig__title" id="s10-stage-title">How much news jokes divide the crowd, period by period</p>
+      <div class="s10-ctl js-only">
+        <button class="pill" type="button" id="s10-covid" aria-pressed="true">Leave COVID jokes out</button>
       </div>
       <div class="s10-stepcap js-only" data-stepcap></div>
       <PeriodChart />
@@ -102,23 +103,20 @@ const periodRows = eras.rows.map((p) => {
       <p class="sr-only" id="s10-live" aria-live="polite" aria-atomic="true"></p>
     </figure>
     <Step index={0}>
-      <p><Txt text="**Above zero in every period.** Each bar shows how many extra strong reactions news jokes get per 100 votes, compared with ordinary captions with the same average score. Every bar is above zero: news jokes divide opinion every time." /></p>
-      <button class="linkish js-only" type="button" data-go="0">Show every period</button>
+      <p><Txt text="**Above zero in every period.** Each bar shows how many more divided votes news jokes get per 100 votes, compared with ordinary captions with the same average score. Every bar is above zero: news jokes divide the crowd every time." /></p>
     </Step>
     <Step index={1}>
-      <p><Txt text="**Then COVID arrives.** In the COVID year, about {{p3_covid_share_topical_P3}} of news jokes were about COVID, and COVID jokes barely divided opinion ({{p3_q3_covid_P3_v100}} per 100 votes). The bar drops to {{a8_q3_epoch_P3_v100}}." /></p>
-      <button class="linkish js-only" type="button" data-go="1">Show the COVID year</button>
+      <p><Txt text="**Then COVID arrives.** In the COVID year, about {{p3_covid_share_topical_P3}} of news jokes were about COVID, and COVID jokes barely divided the crowd ({{p3_q3_covid_P3_v100}} per 100 votes). The bar drops to {{a8_q3_epoch_P3_v100}}." /></p>
     </Step>
     <Step index={2}>
-      <p><StoryText text="**Leave COVID jokes out**, and the COVID year is back to {{a8_q5_P3_nocovid_v100}}, like the years before (a check we planned in advance). Later periods stay lower even without COVID jokes (hollow rings: checked later). After the COVID year the way votes were collected changed too, so we can describe this drop but not explain it." /></p>
-      <button class="linkish js-only" type="button" data-go="2">Leave COVID jokes out</button>
+      <p><StoryText text="**Leave COVID jokes out**, and the COVID year is back to {{a8_q5_P3_nocovid_v100}}, like the years before (a check we planned in advance). Later periods stay lower even without COVID jokes (hollow rings: checked later). After the COVID year the voting method changed too, so we can describe this drop but not explain it." /></p>
     </Step>
   </WideScrolly>
 
-  <TableView region="Table: how much news jokes divide opinion, period by period">
+  <TableView region="Table: how much news jokes divide the crowd, period by period">
     <table class="data-table">
-      <caption>Extra strong reactions per 100 votes, news jokes against ordinary captions with the same average score, by period, with the margin of error and the value without COVID jokes (planned for the two COVID periods, checked later for the others).</caption>
-      <thead><tr><th scope="col">Period</th><th scope="col">Dates</th><th scope="col" class="num">Extra strong reactions per 100 votes</th><th scope="col" class="num">Margin of error</th><th scope="col" class="num">Without COVID jokes</th></tr></thead>
+      <caption>Divided votes per 100 votes, news jokes against ordinary captions with the same average score, by period, with the margin of error and the value without COVID jokes (planned for the two COVID periods, checked later for the others).</caption>
+      <thead><tr><th scope="col">Period</th><th scope="col">Dates</th><th scope="col" class="num">Divided votes per 100 votes</th><th scope="col" class="num">Margin of error</th><th scope="col" class="num">Without COVID jokes</th></tr></thead>
       <tbody>
         {periodRows.map(({ p, e, name }) => (
           <tr><th scope="row">{name}</th><td>{dlabel(e.start)} – {dlabel(e.end)}</td><td class="num">{v1(p.gap_pp)}</td><td class="num">{v1(p.gap_low_pp)} to {v1(p.gap_high_pp)}</td><td class="num">{v1(p.gap_no_covid_pp)}{p.no_covid_post_hoc ? ' (checked later)' : ' (planned)'}</td></tr>
@@ -127,19 +125,34 @@ const periodRows = eras.rows.map((p) => {
     </table>
   </TableView>
 
+  <!-- G2b · why the voting method matters (OV-59e) -->
+  <Prose class="s10-why" paras={["Both the news and the voting method changed over these years. Divided votes appear under every voting method, so the finding is not an artefact of one of them. They are largest with even voting and smallest with the latest method, but because method and period changed together, we cannot tell whether news jokes divide the crowd less today or the voting method hides it."]} />
+  <section class="s10-find s10-methods tile" aria-labelledby="s10-methods-title">
+    <h3 class="s10-h4" id="s10-methods-title">Divided votes under each voting method</h3>
+    <p class="s10-p">News jokes against ordinary captions with the same average score, with the margin of error.</p>
+    <KindBars rows={methodRows} hi={1.8} ariaLabel="Divided votes are above zero under every voting method, largest with even voting and smallest with floor and boosted top." />
+    <p class="s10-p s10-notice">Voting method and period changed together, so we can't tell which one weakens the effect.</p>
+    <TableView region="Table: divided votes under each voting method">
+      <table class="data-table">
+        <thead><tr><th scope="col">Voting method</th><th scope="col" class="num">Contests</th><th scope="col" class="num">Above zero in</th><th scope="col" class="num">Divided votes per 100 votes</th><th scope="col" class="num">Margin of error</th></tr></thead>
+        <tbody>{methodRows.map((r) => <tr><th scope="row">{r.label}</th><td class="num">{r.contests}</td><td class="num">{r.positive}</td><td class="num">{v1(r.mean)}</td><td class="num">{v1(r.low)} to {v1(r.high)}</td></tr>)}</tbody>
+      </table>
+    </TableView>
+  </section>
+
   <!-- G3 · What do nine years add? -->
   <section class="s10-add" aria-labelledby="s10-add-title">
     <h3 class="s10-h3" id="s10-add-title">What do nine years add?</h3>
 
     <article class="s10-find tile" aria-labelledby="s10-pol">
       <h4 class="s10-h4" id="s10-pol"><span class="s10-n" aria-hidden="true" data-nolint>1</span>{" "}It's mostly politics.</h4>
-      <p class="s10-p"><Txt text="Political jokes get {{p3_q3_politics_v100}} extra strong reactions per 100 votes, other news {{p3_q3_news_v100}}, and naming something that isn't news only {{a8_q4_canon_v100}}." /></p>
+      <p class="s10-p"><Txt text="Political jokes get the most divided votes: {{p3_q3_politics_v100}} per 100 votes, against {{p3_q3_news_v100}} for other news and only {{a8_q4_canon_v100}} for naming something that isn't news." /></p>
       <KindBars rows={kindRows} facts="p3_q3_politics_v100 p3_q3_news_v100 a8_q4_canon_v100"
-        ariaLabel={`Politics divides opinion most (${display('p3_q3_politics_v100')}), then other news (${display('p3_q3_news_v100')}); social issues and naming something that isn't news (${display('a8_q4_canon_v100')}) divide it only a little. Every bar is above zero.`} />
-      <p class="s10-p s10-notice"><StoryText text="**What to notice:** the politics bar is far longer than the others. Naming anything divides opinion a little; politics divides it much more." /></p>
-      <TableView region="Table: how much each kind of topic divides opinion">
+        ariaLabel={`Politics divides the crowd most (${display('p3_q3_politics_v100')}), then other news (${display('p3_q3_news_v100')}); social issues and naming something that isn't news (${display('a8_q4_canon_v100')}) divide it only a little. Every bar is above zero.`} />
+      <p class="s10-p s10-notice"><StoryText text="**What to notice:** the politics bar is far longer than the others. Naming anything divides the crowd a little; politics divides it much more." /></p>
+      <TableView region="Table: how much each kind of topic divides the crowd">
         <table class="data-table">
-          <thead><tr><th scope="col">Kind of topic</th><th scope="col" class="num">Extra strong reactions per 100 votes</th><th scope="col" class="num">Margin of error</th></tr></thead>
+          <thead><tr><th scope="col">Kind of topic</th><th scope="col" class="num">Divided votes per 100 votes</th><th scope="col" class="num">Margin of error</th></tr></thead>
           <tbody>{kindRows.map((r) => <tr><th scope="row">{r.label}</th><td class="num">{v1(r.mean)}</td><td class="num">{v1(r.low)} to {v1(r.high)}</td></tr>)}</tbody>
         </table>
       </TableView>
@@ -148,8 +161,7 @@ const periodRows = eras.rows.map((p) => {
     <article class="s10-find tile" aria-labelledby="s10-ed">
       <h4 class="s10-h4" id="s10-ed"><span class="s10-n" aria-hidden="true" data-nolint>2</span>{" "}Editors almost never pick them.</h4>
       <p class="s10-p"><StoryText text="Each week the editors pick a few finalists. If they picked at random, we would expect {{a8_fin_expected}} news jokes among the finalists of these {{a8_fin_contests}} contests. They picked {{a8_fin_observed}}." /></p>
-      <Finalists />
-      <p class="s10-p s10-notice"><StoryText text="**What to notice:** most rings stay empty. Editors pick news jokes far less often than chance would. We don't know how editors choose, or how much they look at the crowd's votes." /></p>
+      <p class="s10-p s10-notice"><StoryText text="We don't know how editors choose, or how much they look at the crowd's votes." /></p>
     </article>
 
     <article class="s10-find tile" aria-labelledby="s10-wiki">
@@ -163,25 +175,22 @@ const periodRows = eras.rows.map((p) => {
   <details class="s10-tech">
     <summary>Technical details</summary>
     <div class="s10-tech__body">
-      <p class="s10-p"><Txt text="Here are the analysis terms the story leaves out. The effect is the extra share of extreme votes ('funny' plus 'not funny') of news ('topical') captions against plain captions of the same contest in the same rating band, in percentage points (pp): the same number as extra strong reactions per 100 votes." /></p>
+      <p class="s10-p"><Txt text="Here are the analysis terms the story leaves out. Divided votes are the extra share of votes at the two ends ('funny' plus 'not funny') of news ('topical') captions against plain captions of the same contest in the same rating band, in percentage points (pp): the same number as divided votes per 100 votes." /></p>
 
-      <h4 class="s10-h5">How votes were collected (voting regimes)</h4>
-      <IntervalChart rows={regRows} domain={[-0.2, 1.8]} ticks={[0, 0.5, 1, 1.5]} tick={(t) => (t === 0 ? '0' : num(t, 1, { sign: true }))} refs={[{ at: 0, strong: true }]}
-        xTitle="Extra extreme votes, pp" xSub="news minus plain captions at equal rating; mean over contests with 95% interval"
-        ariaLabel="The effect is above zero under every voting regime: largest under even voting, smallest under the floor-and-boost rule." />
-      <p class="s10-p" data-nolint><StoryText text="U shows every caption about equally often; A1 and A2 show promising captions more often, mildly or strongly; A3 gives every caption a minimum of votes and boosts the top. The U row holds every evenly voted contest with enough news captions; {{a1_ch3x_anchor}} of them (the {{a2_uniform_pools}} contests of {{a10_core_years}} plus one earlier contest where captions were shown at random) are the clean reference used in the checks: {{a8_q3_anchor}} there." /></p>
-      <p class="s10-p" data-nolint><StoryText text="How votes were collected and the period changed together: the COVID year (P3) was all A2, and every later period (P4 to P6) was all A3. So differences between regimes or periods are described, not explained." /></p>
+      <h4 class="s10-h5">Voting methods and the reference contests</h4>
+      <p class="s10-p" data-nolint><StoryText text="The even-voting bar holds every evenly voted contest with enough news captions; {{a1_ch3x_anchor}} of them (the {{a2_uniform_pools}} contests of {{a10_core_years}} plus one earlier contest where captions were shown at random) are the clean reference used in the checks: {{a8_q3_anchor}} there." /></p>
+      <p class="s10-p" data-nolint><StoryText text="Voting method and period changed together: the COVID year (P3) used only strongly adaptive voting, and every later period (P4 to P6) only floor and boosted top." /></p>
 
       <h4 class="s10-h5">The seven periods</h4>
       <div class="s10-tablewrap" data-lenis-prevent tabindex="0" role="region" aria-label="Table: the seven periods">
         <table class="data-table s10-table">
-          <thead><tr><th scope="col">Period</th><th scope="col">Dates</th><th scope="col">Voting</th><th scope="col" class="num">Contests measured</th><th scope="col" class="num">News share of captions</th><th scope="col" class="num">COVID share of news</th><th scope="col" class="num">Effect, pp (95% interval)</th><th scope="col" class="num">Without COVID, pp</th></tr></thead>
+          <thead><tr><th scope="col">Period</th><th scope="col">Dates</th><th scope="col">Voting method</th><th scope="col" class="num">Contests measured</th><th scope="col" class="num">News share of captions</th><th scope="col" class="num">COVID share of news</th><th scope="col" class="num">Divided votes, pp (95% interval)</th><th scope="col" class="num">Without COVID, pp</th></tr></thead>
           <tbody>
-            {periodRows.map(({ p, e, name }) => (
+            {periodRows.map(({ p, e, name, methods }) => (
               <tr>
                 <th scope="row">{p.epoch} · {name}</th>
                 <td>{dlabel(e.start)} – {dlabel(e.end)}</td>
-                <td>{p.regimes.split(' + ').join(', ')}</td>
+                <td>{methods}</td>
                 <td class="num">{p.contests}</td>
                 <td class="num">{num(p.topical_pct, 1, { unit: '%' })}</td>
                 <td class="num">{num(p.covid_share_of_topical_pct, 1, { unit: '%' })}</td>
@@ -194,16 +203,16 @@ const periodRows = eras.rows.map((p) => {
       </div>
 
       <h4 class="s10-h5">The five checks fixed in advance</h4>
-      <p class="s10-p"><StoryText text="The effect passes all {{a8_q4_checks_passed}} checks we fixed in advance: it is above zero over all contests ({{a8_q3_all}}) and in the evenly voted reference contests ({{a8_q3_anchor}}); simulated contests with no extra effect, keeping each caption's number of votes, stay within {{a8_q4_null_all}}; replays of adaptive voting raise no more false alarms than expected and, with the real labels, move the reference estimate by only {{a8_q4_replay_klucb_bias}} and {{a8_q4_replay_a3_bias}}; and taking the rating and the vote mix from separate halves of each caption's votes keeps the sign." /></p>
+      <p class="s10-p"><StoryText text="Divided votes pass all {{a8_q4_checks_passed}} checks we fixed in advance: they are above zero over all contests ({{a8_q3_all}}) and in the evenly voted reference contests ({{a8_q3_anchor}}); simulated contests with no extra effect, keeping each caption's number of votes, stay within {{a8_q4_null_all}}; replays of adaptive voting raise no more false alarms than expected and, with the real labels, move the reference estimate by only {{a8_q4_replay_klucb_bias}} and {{a8_q4_replay_a3_bias}}; and taking the rating and the vote mix from separate halves of each caption's votes keeps the sign." /></p>
       <p class="s10-p"><StoryText text="Limits: the false-alarm replay tests the statistical test more than adaptive voting itself, the two halves are read for the sign only, and the p-values assume that contests are independent; the count of contests above zero ({{a8_q3_all_above}}) needs no such assumption." /></p>
 
       <h4 class="s10-h5">Other checks and limits</h4>
-      <p class="s10-p"><StoryText text="Without Trump captions the effect falls to {{p3_q3_no_trump}}, still above zero. Control topics that are not news (films, brands, stars) give {{a8_q4_controls}} and evergreen names {{a8_q4_canon}}; news captions divide opinion {{a8_q4_ratio_topical_canon}} as much as evergreen names (post hoc). The word list catches about {{a8_llm_recall}} of news captions (checked with a language model), so the results describe captions that name a topic outright; the human check covers the precision of dated news topics only. For the Wikipedia link, no single topic passes after Holm correction for testing that many, and for long-running topics part of the link is slow trends over the years." /></p>
+      <p class="s10-p"><StoryText text="Without Trump captions, divided votes fall to {{p3_q3_no_trump}}, still above zero. Control topics that are not news (films, brands, stars) give {{a8_q4_controls}} and evergreen names {{a8_q4_canon}}; news captions divide the crowd {{a8_q4_ratio_topical_canon}} as much as evergreen names (post hoc). The word list catches about {{a8_llm_recall}} of news captions (checked with a language model), so the results describe captions that name a topic outright; the human check covers the precision of dated news topics only. For the Wikipedia link, no single topic passes after Holm correction for testing that many, and for long-running topics part of the link comes from slow changes over the years." /></p>
     </div>
   </details>
 
   <!-- G5 · closing -->
-  <Caveat text="These are patterns in past contests, not causes, and we see vote totals, not voters: 'divides opinion' means fewer lukewarm votes and more strong reactions, not two camps we can name." />
+  <Caveat text="These are patterns in past contests, not causes, and we see vote totals, not voters: 'divided votes' means fewer lukewarm votes and more at the two ends, not two camps we can name." />
   <Bridge text="So we put the four tips side by side." />
 </Section>
 
@@ -223,16 +232,13 @@ const periodRows = eras.rows.map((p) => {
   #s10 .s10-notice { color: var(--ink); }
   #s10 .wscrolly { margin-top: var(--space-block, 3rem); }
   #s10 .s10-stage { margin: 0; display: grid; gap: 0.9rem; min-width: 0; width: 100%; padding: clamp(1rem, 2.4vw, 1.75rem); }
-  #s10 .s10-seg { justify-self: start; max-width: 100%; }
-  #s10 .s10-seg .pill { padding-inline: 0.85em; }
-  @media (max-width: 479.98px) {
-    #s10 .s10-seg { flex-wrap: nowrap; width: 100%; min-width: 0; }
-    #s10 .s10-seg .pill { flex: 1 1 0; min-width: 0; padding-inline: 0.35em; font-size: var(--fs-small); line-height: 1.15; text-align: center; }
-  }
+  #s10 .s10-ctl { justify-self: start; }
   #s10 .s10-stepcap { max-width: 46rem; }
   @media (min-width: 1024px) { #s10 .s10-stepcap { min-height: calc(3 * 1.45rem); } }
   #s10 .s10-stepcap:empty { display: none; }
   #s10 .s10-stepcap p { font-size: 1rem; line-height: 1.45; }
+  #s10 .s10-why { margin-top: var(--space-block, 3rem); }
+  #s10 .s10-methods { margin-top: var(--gap, 1.5rem); }
   #s10 .s10-add { display: grid; gap: var(--gap, 1.5rem); margin-top: var(--space-block, 3rem); }
   #s10 .s10-add > .s10-h3 { margin: 0 auto; width: 100%; max-width: 52rem; }
   #s10 .s10-find { display: grid; gap: 1rem; width: 100%; max-width: 52rem; margin-inline: auto; padding: clamp(1.25rem, 3vw, 2rem); min-width: 0; }

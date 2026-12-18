@@ -1,12 +1,12 @@
 <script lang="ts">
-  // s09 NewsSeason (owner B5; plain rewrite s09a, OV-56a–c). Three views of one comparison, news jokes against
-  // ordinary captions with the same average score:
+  // s09 NewsSeason (owner B5; plain rewrite s09a, OV-56a–c; one name for the finding, "divided votes", OV-59b).
+  // Three views of one comparison, news jokes against ordinary captions with the same average score:
   //   mix     = the two groups' vote mix, lukewarm ('somewhat funny') highlighted, the other votes muted;
   //   magnify = the difference between the two bars, enlarged, per 100 votes, with its margin of error;
-  //   strips  = the key visual: one dot per contest, score difference | extra strong reactions, same layout.
+  //   strips  = the key visual: one dot per contest, score difference | divided votes, same layout.
   // Driven by the week tiles (mix, magnify), the view pills, the step buttons [data-go] and, at `full`, by
   // scrollySteps on the sticky scene (v1 applyStep). View changes are a short crossfade.
-  // SSR = strips (the state the h2 claims: no better score, but more strong reactions in every contest).
+  // SSR = strips (the state the h2 claims: no better score, but more divided votes in every contest).
   import { onMount, tick } from 'svelte';
   import { gsap } from 'gsap';
   import Segmented from '../Segmented.svelte';
@@ -36,7 +36,7 @@
   let running: gsap.core.Timeline | null = null;
 
   const reaperIdx = weeks.findIndex((w) => w.contest === REAPER);
-  // lukewarm is the vote the chapter is about; the two strong reactions are muted context
+  // lukewarm is the vote the chapter is about; the votes at the two ends are muted context
   const VOTES = [
     { k: 'nf', name: "'not funny'", short: 'not funny', cls: 'v1' },
     { k: 'sf', name: "lukewarm ('somewhat funny')", short: 'lukewarm', cls: 'v2' },
@@ -45,10 +45,10 @@
   const TITLES: Record<Mode, string> = {
     mix: 'The mix of votes',
     magnify: 'The difference between the two bars, enlarged',
-    strips: 'Every contest: score and strong reactions',
+    strips: 'Every contest: score and divided votes',
   };
   const CAP_MIX = "Each bar is a group of captions with all their votes added up, not one caption. The ordinary captions are picked on the same drawings to have the news jokes' average score, because the mix of votes depends heavily on how good a caption is.";
-  const CAP_MAG = "News jokes minus ordinary captions with the same average score. Strong reactions are 'funny' plus 'not funny' votes.";
+  const CAP_MAG = "News jokes minus ordinary captions with the same average score. Both ends: 'funny' plus 'not funny' votes, the divided votes.";
   const MODES = [
     { value: 'mix', label: 'Vote mix' },
     { value: 'magnify', label: 'Magnify' },
@@ -76,7 +76,7 @@
   // ---- Magnify geometry (v1 drawMagnify, s09.js:287)
   const mag = $derived.by(() => {
     const rows = VOTES.map((v) => ({ k: v.k as string, name: v.name as string, cls: v.cls as string, d: 100 * (cur.t[v.k as keyof Mix] - cur.p[v.k as keyof Mix]), total: false }));
-    rows.push({ k: 'both', name: "Strong reactions ('funny' + 'not funny')", cls: 'both', d: rows[0].d + rows[2].d, total: true });
+    rows.push({ k: 'both', name: "Both ends ('funny' + 'not funny')", cls: 'both', d: rows[0].d + rows[2].d, total: true });
     let m = 0;
     for (const r of rows) m = Math.max(m, Math.abs(r.d));
     if (cur.ci) m = Math.max(m, Math.abs(cur.ci[1]));
@@ -114,9 +114,9 @@
       { key: 'gapSd' as const, title: 'Score', sub: 'news jokes minus ordinary captions', lo: 'news jokes score lower', hi: 'news jokes score higher',
         pre: 'Better score in only', fact: facts.a7_rating_above, post: 'contests: no clear winner', unit: ' SD',
         axis: "difference in standard deviations (SD) of the drawing's scores", aria: 'Score: the dots fall on both sides of no difference.', dp: 2 },
-      { key: 'gap' as const, title: 'Strong reactions', sub: 'extra, compared with ordinary captions', lo: 'fewer strong reactions', hi: 'more strong reactions',
-        pre: 'More strong reactions in', fact: facts.a7_extreme_gap_above, post: 'contests: every time', unit: ' per 100 votes',
-        axis: 'extra strong reactions per 100 votes', aria: "Strong reactions: every dot is on the 'more' side.", dp: 1 },
+      { key: 'gap' as const, title: 'Divided votes', sub: 'extra, compared with ordinary captions', lo: 'less divided', hi: 'more divided',
+        pre: 'More divided votes in', fact: facts.a7_extreme_gap_above, post: 'contests: every time', unit: ' per 100 votes',
+        axis: 'extra votes at the two ends per 100 votes', aria: "Divided votes: every dot is on the 'more' side.", dp: 1 },
     ];
     return specs.map((sp) => {
       const vals = weeks.map((w) => w[sp.key]);
@@ -159,8 +159,8 @@
     scrollTileIntoView(i);
     if (focus) (row?.children[i + 1] as HTMLElement | undefined)?.focus();
     if (user) {
-      if (i < 0) announce(live, `All contests: news jokes get ${d100(pooled.gap)} strong reactions per 100 votes.`);
-      else announce(live, `Contest ${weeks[i].contest}: news jokes get ${d100(weeks[i].gap)} strong reactions per 100 votes, from ${weeks[i].n} news jokes.`);
+      if (i < 0) announce(live, `All contests: divided votes, ${d100(pooled.gap)} per 100 votes for news jokes.`);
+      else announce(live, `Contest ${weeks[i].contest}: divided votes, ${d100(weeks[i].gap)} per 100 votes for news jokes, from ${weeks[i].n} news jokes.`);
     }
   }
   function tileKey(e: KeyboardEvent) {
@@ -290,7 +290,7 @@
         {#each mag.ticks as t (t)}<span class="mag__tick" class:mag__tick--zero={t === 0} style:left="{mag.x(t)}%" data-datum>{t === 0 ? '0' : num(t, 0, { sign: true })}</span>{/each}
       </div>
       <p class="mag__xt" aria-hidden="true"><span class="mag__dir">← fewer for news jokes</span><span class="mag__unit" data-nolint>votes per 100 votes</span><span class="mag__dir mag__dir--r">more for news jokes →</span></p>
-      <p class="note">{cur.ci ? 'The whisker on the last bar is its margin of error. ' : 'One contest has few news jokes, so its numbers are noisy. '}Lukewarm votes go down by about as much as strong reactions go up.</p>
+      <p class="note">{cur.ci ? 'The whisker on the last bar is its margin of error. ' : 'One contest has few news jokes, so its numbers are noisy. '}Lukewarm votes go down by about as much as votes at the two ends go up: divided votes.</p>
     </div>
 {/snippet}
 
@@ -406,7 +406,7 @@
     {:else if mode === 'magnify'}
       <p class="fig__caption ns-cap">{CAP_MAG}</p>
     {:else}
-      <p class="fig__caption ns-cap">One dot per contest. Average score difference <FactSpan f={facts.a7_rating_gap_sd} /> (margin of error <FactSpan f={facts.a7_rating_gap_ci} />); strong reactions compared with ordinary captions with the same average score.</p>
+      <p class="fig__caption ns-cap">One dot per contest. Average score difference <FactSpan f={facts.a7_rating_gap_sd} /> (margin of error <FactSpan f={facts.a7_rating_gap_ci} />); divided votes compared with ordinary captions with the same average score.</p>
     {/if}
   </div>
 
@@ -479,7 +479,7 @@
   .ns-panel__scope { font-size: var(--fs-small); color: var(--ink-2); }
   .ns-chart { min-height: 18.5rem; position: relative; }
   .ns-cap { min-height: 2.9em; }
-  /* vote mix: lukewarm in colour, the two strong reactions muted grey */
+  /* vote mix: lukewarm in colour, the votes at the two ends muted grey */
   .mix { display: grid; gap: 1.2rem; }
   .mix__row { display: grid; gap: 0.45rem; }
   .mix__lab { font-size: var(--fs-small); font-weight: 600; }
