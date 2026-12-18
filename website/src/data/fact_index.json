@@ -78,7 +78,6 @@
     "id": "a7_extreme_gap_pp",
     "scenes": [
       "s09",
-      "s10",
       "s12"
     ]
   },
@@ -88,6 +87,7 @@
       "s04",
       "s06",
       "s08",
+      "s09",
       "s10",
       "s11",
       "s12"
@@ -417,8 +417,7 @@
   {
     "id": "a7_rating_above",
     "scenes": [
-      "s09",
-      "s11"
+      "s09"
     ]
   },
   {
@@ -426,30 +425,6 @@
     "scenes": [
       "s09",
       "s11"
-    ]
-  },
-  {
-    "id": "a7_kind_persistent_politics_pp",
-    "scenes": [
-      "s09"
-    ]
-  },
-  {
-    "id": "a7_no_trump_pp",
-    "scenes": [
-      "s09"
-    ]
-  },
-  {
-    "id": "a7_placebo_canon_pp",
-    "scenes": [
-      "s09"
-    ]
-  },
-  {
-    "id": "a10_636_extreme_gap_pp",
-    "scenes": [
-      "s09"
     ]
   },
   {
@@ -512,18 +487,6 @@
     ]
   },
   {
-    "id": "a8_q3_epoch_P3",
-    "scenes": [
-      "s10"
-    ]
-  },
-  {
-    "id": "a8_q5_P3_nocovid",
-    "scenes": [
-      "s10"
-    ]
-  },
-  {
     "id": "a8_q4_canon",
     "scenes": [
       "s10"
@@ -558,22 +521,19 @@
   {
     "id": "a8_q2_top10_share_topical",
     "scenes": [
-      "s10",
-      "s11"
+      "s10"
     ]
   },
   {
     "id": "a8_q2_top10_share_plain",
     "scenes": [
-      "s10",
-      "s11"
+      "s10"
     ]
   },
   {
     "id": "a8_q4_checks_passed",
     "scenes": [
       "s10",
-      "s11",
       "s12"
     ]
   },
@@ -592,6 +552,7 @@
   {
     "id": "a8_llm_recall",
     "scenes": [
+      "s10",
       "s11"
     ]
   },
@@ -744,43 +705,13 @@
     ]
   },
   {
-    "id": "p3_fin_p_pct",
-    "scenes": [
-      "s10"
-    ]
-  },
-  {
     "id": "p3_q1_controls_rho",
     "scenes": [
       "s10"
     ]
   },
   {
-    "id": "p3_q3_covid_P3",
-    "scenes": [
-      "s10"
-    ]
-  },
-  {
-    "id": "p3_q3_issues",
-    "scenes": [
-      "s10"
-    ]
-  },
-  {
-    "id": "p3_q3_news",
-    "scenes": [
-      "s10"
-    ]
-  },
-  {
     "id": "p3_q3_no_trump",
-    "scenes": [
-      "s10"
-    ]
-  },
-  {
-    "id": "p3_q3_politics",
     "scenes": [
       "s10"
     ]
@@ -845,6 +776,114 @@
     "id": "p3_control_topics",
     "scenes": [
       "s12"
+    ]
+  },
+  {
+    "id": "a10_636_extreme_gap_pp_v100",
+    "scenes": [
+      "s09"
+    ]
+  },
+  {
+    "id": "a7_extreme_gap_pp_v100",
+    "scenes": [
+      "s09"
+    ]
+  },
+  {
+    "id": "a7_no_trump_pp_v100",
+    "scenes": [
+      "s09"
+    ]
+  },
+  {
+    "id": "a7_placebo_canon_pp_v100",
+    "scenes": [
+      "s09"
+    ]
+  },
+  {
+    "id": "p3_no_dominant_v100",
+    "scenes": [
+      "s09"
+    ]
+  },
+  {
+    "id": "a1_ch3x_anchor",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_q3_all_v100",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_q3_epoch_P3_v100",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_q4_canon_v100",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_q4_controls",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_q4_null_all",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_q4_ratio_topical_canon",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_q4_replay_a3_bias",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_q4_replay_klucb_bias",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "a8_q5_P3_nocovid_v100",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "p3_q3_covid_P3_v100",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "p3_q3_news_v100",
+    "scenes": [
+      "s10"
+    ]
+  },
+  {
+    "id": "p3_q3_politics_v100",
+    "scenes": [
+      "s10"
     ]
   }
 ]

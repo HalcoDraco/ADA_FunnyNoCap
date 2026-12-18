@@ -23,7 +23,7 @@ const meters: Record<string, Meter> = {
   short: { lo: 0, hi: 100, v: (100 * val('a2_longest_below_avg')) / val('a2_course_pools'), base: 50, baseLab: 'half' },
   original: { lo: -0.5, hi: 0.5, v: val('a3_rho_minilm_uniform22'), base: 0, baseLab: 'no link', zero: true },
   wording: { lo: 0, hi: 100, v: val('a6_acc_stylelm_orig'), base: val('a6_chance'), baseLab: 'the Coin' },
-  news: { lo: 0, hi: Math.ceil(val('a8_fin_expected') / 5) * 5, v: val('a8_fin_observed'), base: val('a8_fin_expected'), baseLab: 'random draw' },
+  news: { lo: 0, hi: Math.ceil(val('a8_fin_expected') / 5) * 5, v: val('a8_fin_observed'), base: val('a8_fin_expected'), baseLab: 'expected by chance' },
 };
 ---
 
@@ -47,16 +47,16 @@ const meters: Record<string, Meter> = {
       keyLine="**{{a6_acc_stylelm_orig}}** the Model, baseline: the Coin, {{a6_chance}}"
       caveat="Vote noise is bigger than the wording effect." meter={meters.wording} />
     <VerdictCard k="news" dir="none" no="Verdict 4" title="Joke about the **news**"
-      verdict="**No clear rating advantage, but it splits the crowd.** News captions are ahead in only {{a7_rating_above}} contests, and across {{a10_ext_years}} they do no better with the crowd either ({{a8_q2_top10_share_topical}} vs {{a8_q2_top10_share_plain}} reach the top tenth), while the split (in {{a7_extreme_gap_above}} core contests and {{a8_q3_all_above}} across nine years) passes all {{a8_q4_checks_passed}} planned checks. Editors shortlisted them less often than their share of entries would predict: {{a8_fin_observed}} against {{a8_fin_expected}}."
-      keyLine="**{{a8_fin_observed}}** finalists, baseline: {{a8_fin_expected}} by a random draw"
-      caveat="We only catch captions that name a topic outright." meter={meters.news} />
+      verdict="**News jokes don't score better with the crowd, but they divide opinion, mostly when political:** compared with ordinary captions with the same average score, they get more strong reactions and fewer shrugs, in {{a7_extreme_gap_above}} contests of one season and {{a8_q3_all_above}} across {{a10_ext_years}}. Editors almost never pick them as finalists: {{a8_fin_observed}}, against about {{a8_fin_expected}} if picked at random."
+      keyLine="**{{a8_fin_observed}}** finalists picked by editors, baseline: {{a8_fin_expected}} expected by chance"
+      caveat="We only catch jokes that name the news outright." meter={meters.news} />
   </ol>
 
   <!-- "The votes say" lines (story.md s11, v1 VOTES_SAY), cloned into each card's match line by board.ts -->
   <template id="s11-says-short"><StoryText text="a long caption goes with lower ratings ({{a2_longest_below_avg}} of {{a2_course_pools}} contests); the shortest are only average." /></template>
   <template id="s11-says-original"><StoryText text="an idea few others had goes with lower ratings, as far as 'unlike the others' can be measured: isolated captions rate lowest." /></template>
   <template id="s11-says-wording"><StoryText text="plainer, calmer phrasing goes with slightly higher ratings, but the difference is tiny, so 'no difference' and 'higher' both count." /></template>
-  <template id="s11-says-news"><StoryText text="no detectable difference in the crowd's rating. If you said 'lower': editors shortlist news captions less often; in the crowd's top tenth they are slightly rarer, but only because of COVID captions (a check we added later), so the robust reading is 'not higher', not 'lower'." /></template>
+  <template id="s11-says-news"><StoryText text="the crowd rates news jokes about the same as ordinary captions. If you said 'lower': editors do pick them less often, and among each contest's top-scoring tenth they are slightly rarer, but only because of COVID jokes (a check we added later), so the safe reading is 'not higher', not 'lower'." /></template>
 
   <section class="s11-score" aria-labelledby="s11-score-title">
     <h3 id="s11-score-title" class="s11-h3"><StoryText text="Final score: you vs the Model vs the Coin." /></h3>

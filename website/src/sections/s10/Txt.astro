@@ -1,0 +1,11 @@
+---
+// s10 story text with the unit "per 100 votes" (Ch3 plain rewrite, User 18 Dec). Same as StoryText, but the
+// unit's digits are structural, not data, so they are marked data-nolint; every number stays a {{fact}}.
+// The whole string is still passed as a literal `text=` prop, so lint-story checks it against STORY_P3.md.
+// Never put the unit inside a **bold** span (the string is cut around it).
+import StoryText from '../../components/StoryText.astro';
+interface Props { text: string }
+const UNIT = 'per 100 votes';
+const parts = Astro.props.text.split(UNIT);
+---
+{parts.map((p, i) => <>{p && <StoryText text={p} />}{i < parts.length - 1 && <span data-nolint>{UNIT}</span>}</>)}

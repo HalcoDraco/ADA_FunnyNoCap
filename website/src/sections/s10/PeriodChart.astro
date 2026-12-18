@@ -1,0 +1,115 @@
+---
+// s10 · "How much news jokes divide opinion, period by period" (Ch3 plain rewrite, User 18 Dec, OV-58b).
+// One row per period, server-rendered from src/data/p3_eras.json (the notebook's era table): a bar from zero to the
+// extra strong reactions per 100 votes (= pp) of news jokes against ordinary captions with the same average score,
+// its margin of error (approximate 95% interval), and the "without COVID jokes" marker: filled where that check was
+// planned (the two COVID periods), hollow where it was added later. Geometry in % (no viewBox), every label in HTML.
+// States (data-state on .s10-pc, set by periods.ts): 0 every period · 1 the COVID year · 2 without COVID jokes.
+// SSR / no JS / reduced motion on load = 2, the final state with both markers.
+import eras from '../../data/p3_eras.json';
+import { readExport } from '../../utils/exports';
+import { num } from '../../utils/format';
+import Txt from './Txt.astro';
+import { PERIOD_NAMES } from './periodNames';
+
+type Ep = { epoch: string; start: string; end: string };
+const T = readExport<{ epochs: Ep[] }>('ext_timeline');
+const dt = (s: string) => { const p = s.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); };
+// Years a period covers: its first and last submission deadline, ignoring a stray first or last three weeks
+// (e.g. the COVID year runs from 8 Mar 2020 to 17 Jan 2021 and reads "2020").
+const years = (e: Ep) => {
+  const a = new Date(dt(e.start) + 21 * 864e5).getUTCFullYear(), b = new Date(dt(e.end) - 21 * 864e5).getUTCFullYear();
+  return a === b ? String(a) : `${a}–${String(b).slice(2)}`;
+};
+const rows = eras.rows.map((r) => {
+  const e = T.epochs.find((x) => x.epoch === r.epoch);
+  if (!e || !PERIOD_NAMES[r.epoch]) throw new Error(`[s10] no period name or dates for ${r.epoch}`);
+  return { ...r, name: PERIOD_NAMES[r.epoch], years: years(e), moved: Math.abs(r.gap_no_covid_pp - r.gap_pp) >= 0.05 };
+});
+const lo = 0, hi = 1.6;
+const X = (v: number) => Math.round((1000 * (Math.min(hi, Math.max(lo, v)) - lo)) / (hi - lo)) / 10;
+const TICKS = [0, 0.5, 1, 1.5];
+const v1 = (x: number) => num(x, 1);
+---
+<div class="s10-pc" data-state="2" data-periods>
+  <ul class="s10-pc__key" aria-hidden="true">
+    <li><span class="s10-pc__sw s10-pc__sw--bar"></span>news jokes, with margin of error</li>
+    <li class="s10-pc__key-wo"><span class="s10-pc__sw s10-pc__sw--planned"></span>without COVID jokes (planned check)</li>
+    <li class="s10-pc__key-wo"><span class="s10-pc__sw s10-pc__sw--later"></span>without COVID jokes (checked later)</li>
+  </ul>
+  <p class="sr-only" id="s10-pc-alt"><Txt text="News jokes divide opinion in every period: the bar is above zero each time. It drops to {{a8_q3_epoch_P3_v100}} extra strong reactions per 100 votes in the COVID year and is back to {{a8_q5_P3_nocovid_v100}} without COVID jokes. Later periods stay lower, with or without COVID jokes." /></p>
+  <div class="s10-pc__rows" role="img" aria-labelledby="s10-pc-alt">
+    {rows.map((r) => (
+      <div class:list={['s10-pc__row', { 's10-pc__row--covid': r.epoch === 'P3', 's10-pc__row--moved': r.moved }]} data-epoch={r.epoch}>
+        <p class="s10-pc__lab"><span class="s10-pc__name">{r.name}</span> <span class="s10-pc__yrs" data-datum>{r.years}</span></p>
+        <div class="s10-pc__track" aria-hidden="true">
+          {TICKS.map((t) => <i class:list={['s10-pc__grid', { 's10-pc__grid--zero': t === 0 }]} style={`left:${X(t)}%`}></i>)}
+          <span class="s10-pc__bar" style={`width:${X(r.gap_pp)}%`}></span>
+          <span class="s10-pc__moe" style={`left:${X(r.gap_low_pp)}%;width:${X(r.gap_high_pp) - X(r.gap_low_pp)}%`}></span>
+          {r.moved && <span class="s10-pc__link" style={`left:${X(Math.min(r.gap_pp, r.gap_no_covid_pp))}%;width:${Math.abs(X(r.gap_no_covid_pp) - X(r.gap_pp))}%`}></span>}
+          <span class:list={['s10-pc__wo', r.no_covid_post_hoc ? 's10-pc__wo--later' : 's10-pc__wo--planned']} style={`left:${X(r.gap_no_covid_pp)}%`}></span>
+        </div>
+        <p class="s10-pc__v">
+          <span class="s10-pc__v-with" data-datum>{v1(r.gap_pp)}</span>
+          {r.moved && <span class="s10-pc__v-wo"><span class="s10-pc__arrow">→ </span><span data-datum>{v1(r.gap_no_covid_pp)}</span></span>}
+        </p>
+      </div>
+    ))}
+  </div>
+  <div class="s10-pc__axis" aria-hidden="true">
+    {TICKS.map((t) => <span style={`left:${X(t)}%`} data-datum>{t === 0 ? '0' : v1(t)}</span>)}
+    <span class="s10-pc__zero" style={`left:${X(0)}%`}>no difference</span>
+  </div>
+  <p class="s10-pc__xt" aria-hidden="true" data-nolint>Extra strong reactions per 100 votes</p>
+</div>
+
+<style is:global>
+  #s10 .s10-pc { --lab: minmax(9rem, 34%); --val: 5.2rem; display: grid; gap: 0.5rem; min-width: 0; }
+  #s10 .s10-pc__key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.2rem; font-size: var(--fs-small); color: var(--ink); list-style: none; padding: 0; margin: 0 0 0.4rem; }
+  #s10 .s10-pc__key li { display: inline-flex; align-items: center; gap: 0.45rem; transition: opacity var(--dur-state, 0.45s); }
+  #s10 .s10-pc__sw { display: inline-block; flex: none; }
+  #s10 .s10-pc__sw--bar { width: 22px; height: 10px; border-radius: 0 4px 4px 0; background: var(--c-topical); }
+  #s10 .s10-pc__sw--planned, #s10 .s10-pc__sw--later { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); }
+  #s10 .s10-pc__sw--planned { background: var(--ink); }
+  #s10 .s10-pc__sw--later { background: var(--surface); }
+  #s10 .s10-pc__rows { display: grid; gap: 0.5rem; }
+  #s10 .s10-pc__row { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr) var(--val); gap: 0.75rem; align-items: center; transition: opacity var(--dur-state, 0.45s); }
+  #s10 .s10-pc__lab { font-size: var(--fs-small); line-height: 1.25; }
+  #s10 .s10-pc__name { color: var(--ink); font-weight: 600; }
+  #s10 .s10-pc__yrs { color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #s10 .s10-pc__track { position: relative; height: 38px; }
+  #s10 .s10-pc__grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--grid); }
+  #s10 .s10-pc__grid--zero { width: 1.5px; background: var(--ink-2); }
+  #s10 .s10-pc__bar { position: absolute; left: 0; top: 5px; height: 12px; border-radius: 0 4px 4px 0; background: var(--c-topical); }
+  #s10 .s10-pc__moe { position: absolute; top: 10px; height: 2px; background: var(--ink); opacity: 0.75; }
+  #s10 .s10-pc__moe::before, #s10 .s10-pc__moe::after { content: ''; position: absolute; top: -5px; width: 2px; height: 12px; background: inherit; }
+  #s10 .s10-pc__moe::before { left: 0; }
+  #s10 .s10-pc__moe::after { right: 0; }
+  #s10 .s10-pc__link { position: absolute; top: 28.25px; height: 1.5px; background: var(--ink-2); transition: opacity var(--dur-state, 0.45s); }
+  #s10 .s10-pc__wo { position: absolute; top: 29px; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid var(--ink); box-shadow: 0 0 0 2px var(--surface); transition: opacity var(--dur-state, 0.45s), transform var(--dur-state, 0.45s); }
+  #s10 .s10-pc__wo--planned { background: var(--ink); }
+  #s10 .s10-pc__wo--later { background: var(--surface); }
+  #s10 .s10-pc__v { display: grid; grid-template-columns: 2.1rem 2.9rem; justify-content: end; gap: 0.15rem; white-space: nowrap; font-size: var(--fs-small); line-height: 1.25; font-variant-numeric: tabular-nums; color: var(--ink); }
+  #s10 .s10-pc__v-with { grid-column: 1; text-align: right; font-weight: 600; }
+  #s10 .s10-pc__v-wo { grid-column: 2; text-align: left; color: var(--ink); white-space: nowrap; transition: opacity var(--dur-state, 0.45s); }
+  #s10 .s10-pc__arrow { color: var(--ink-2); }
+  #s10 .s10-pc__axis { position: relative; height: 2.5rem; margin-left: calc(max(9rem, 34%) + 0.75rem); margin-right: calc(var(--val) + 0.75rem); font-size: var(--fs-chart); color: var(--ink-2); }
+  #s10 .s10-pc__axis span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #s10 .s10-pc__axis .s10-pc__zero { top: 1.2rem; transform: none; margin-left: -0.2rem; color: var(--ink); }
+  #s10 .s10-pc__xt { margin-left: calc(max(9rem, 34%) + 0.75rem); font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
+  /* states: 0 every period (no markers) · 1 the COVID year highlighted · 2 without COVID jokes */
+  #s10 .s10-pc:not([data-state='2']) .s10-pc__wo, #s10 .s10-pc:not([data-state='2']) .s10-pc__link,
+  #s10 .s10-pc:not([data-state='2']) .s10-pc__v-wo, #s10 .s10-pc:not([data-state='2']) .s10-pc__key-wo { opacity: 0; }
+  #s10 .s10-pc:not([data-state='2']) .s10-pc__wo { transform: scale(0.6); }
+  #s10 .s10-pc[data-state='1'] .s10-pc__row:not(.s10-pc__row--covid) { opacity: 0.3; }
+  @media (max-width: 599.98px) {
+    #s10 .s10-pc { --val: 5rem; }
+    #s10 .s10-pc__row { grid-template-columns: minmax(0, 1fr) var(--val); row-gap: 0.1rem; }
+    #s10 .s10-pc__lab { grid-column: 1 / -1; }
+    #s10 .s10-pc__axis { margin-left: 0; }
+    #s10 .s10-pc__xt { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #s10 .s10-pc__row, #s10 .s10-pc__wo, #s10 .s10-pc__link, #s10 .s10-pc__v-wo, #s10 .s10-pc__key li { transition-duration: 0.15s; }
+  }
+</style>

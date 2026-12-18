@@ -1,0 +1,63 @@
+---
+// s09 · "Do people joke about what they read?" (OV-57b, user 18 Dec): a short aside for the curious.
+// Question -> short answer for this one season -> three plain reasons -> pointer to s10 (nine years).
+// rho / p / Holm and the four attention rows of ch3_checks.json stay inside ONE closed disclosure (data-datum).
+import StoryText from '../../components/StoryText.astro';
+import data from '../../data/ch3_checks.json';
+
+const attn = data.checks.filter((c) => /^attention/.test(c.id));
+if (attn.length !== 4) throw new Error(`[s09 WikiAttention] expected 4 attention checks in ch3_checks.json, got ${attn.length}`);
+---
+
+<aside class="wiki" aria-labelledby="s09-wiki-title">
+  <p class="wiki__eyebrow">For the curious</p>
+  <h3 id="s09-wiki-title" class="wiki__h">Do people joke about what they read?</h3>
+  <p class="wiki__sub"><StoryText text="When more people read about a topic on Wikipedia, do more captions joke about it?" /></p>
+  <p class="wiki__answer"><StoryText text="**In this one season, there is a hint, but we can't trust it yet.**" /></p>
+  <p class="wiki__why">Why not:</p>
+  <ul class="wiki__list">
+    <li><StoryText text="Each topic appears in only a few weeks, too few to judge it on its own." /></li>
+    <li><StoryText text="Many news stories peaked in January, so they all look alike: another January story fits about as well as the right one." /></li>
+    <li><StoryText text="A topic that isn't news (Amazon) passes the same test, thanks to drawings that invite delivery jokes." /></li>
+  </ul>
+  <p class="wiki__next"><StoryText text="Across {{a10_ext_years}} the answer is clearer:" /> <a href="#s10">see the next section</a>.</p>
+
+  <details class="wiki__more disclosure">
+    <summary>The numbers behind this</summary>
+    <div class="wiki__body">
+      <p class="wiki__legend">ρ (rho): rank correlation between a topic's weekly share of captions and its Wikipedia views; zero means no link. p: how often chance alone gives a link this strong. Holm: p corrected for testing several topics at once.</p>
+      <ul class="wiki__rows">
+        {attn.map((c) => (
+          <li>
+            <b data-datum>{c.question}</b>{' '}
+            <span class="wiki__lab" data-datum>({c.label})</span>{' '}
+            <span data-datum>{c.result}</span>
+            {'caveat' in c && c.caveat && <>{' '}<span data-datum>{c.caveat}</span></>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </details>
+</aside>
+
+<style>
+  /* the same secondary look as FlukeChecks, as a narrow aside (OV-57b) */
+  .wiki {
+    display: grid; gap: 0.7rem; width: 100%; max-width: var(--measure); margin-inline: auto; box-sizing: border-box;
+    padding: clamp(1rem, 2.5vw, 1.6rem); border: var(--hairline) solid var(--grid); border-radius: 16px;
+    background: color-mix(in oklab, var(--surface-2) 60%, transparent);
+    font-size: var(--fs-small); line-height: 1.5; color: var(--ink);
+  }
+  .wiki__eyebrow { margin: 0; font: 600 var(--fs-chart)/1.2 var(--ff-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+  .wiki__h { margin: 0; font-family: var(--ff-display); font-size: 1.375rem; line-height: 1.2; font-weight: 560; letter-spacing: -0.01em; text-wrap: balance; }
+  .wiki__sub { margin: 0; color: var(--ink-2); text-wrap: pretty; }
+  .wiki__answer { margin: 0.2rem 0 0; font-size: 1rem; line-height: 1.4; }
+  .wiki__why { margin: 0.2rem 0 0; font-weight: 600; }
+  .wiki__list { margin: 0; padding-left: 1.1em; list-style: disc; display: grid; gap: 0.35rem; }
+  .wiki__next { margin: 0.2rem 0 0; }
+  .wiki__more > summary { font-size: var(--fs-small); }
+  .wiki__body { display: grid; gap: 0.6rem; padding: 0.25rem 0; }
+  .wiki__legend { margin: 0; color: var(--ink-2); }
+  .wiki__rows { margin: 0; padding-left: 1.1em; list-style: disc; display: grid; gap: 0.45rem; }
+  .wiki__lab { color: var(--ink-2); }
+</style>

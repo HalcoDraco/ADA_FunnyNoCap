@@ -1,8 +1,10 @@
 ---
-// s09 · News: 22 weeks, Magnify (owner B5). Spec: v2/plan/X3_scenes_s07_s12.md §3; v1 site/src/scenes/s09.*.
-// Opener band (cinema) with kicker + h2; light body: body -> "How we measured this" (I1 I5, M13)
-// -> sticky scrolly (NewsSeason island, chapter hero Magnify, D17) -> table -> 11 check tiles (D9b: tile row is a
-// native scroller; checks are plain <details>, no stamps, no rotation) -> attention block -> caveat -> bridge.
+// s09 · News (owner B5; plain rewrite s09a, OV-56a–c). One message: news jokes do not score higher, but they divide
+// opinion (fewer lukewarm votes, more strong reactions than ordinary captions with the same average score).
+// Order: hook + question -> what a news joke is (example cards) -> how we find them (visible, takeaway in bold)
+// -> result one and two in plain words -> sticky scrolly (NewsSeason: vote mix -> difference enlarged -> the Reaper
+// -> every contest, two panels; SSR = the two panels, the state the h2 claims) -> table -> fluke checks and the
+// Wikipedia box (agent B) -> caveat -> bridge to s10.
 import Section from '../components/Section.astro';
 import SplitHeadline from '../components/SplitHeadline.astro';
 import StoryText from '../components/StoryText.astro';
@@ -10,6 +12,8 @@ import Prose from '../components/Prose.astro';
 import Caveat from '../components/Caveat.astro';
 import Bridge from '../components/Bridge.astro';
 import WideScrolly from './s09/WideScrolly.astro';
+import FlukeChecks from './s09/FlukeChecks.astro';
+import WikiAttention from './s09/WikiAttention.astro';
 import Step from '../components/Step.astro';
 import TableView from '../components/TableView.astro';
 import CaptionQuote from '../components/CaptionQuote.astro';
@@ -20,7 +24,6 @@ import { num } from '../utils/format';
 import { weekLabel, yearOf, REAPER, type Week } from '../charts/s09/weeks';
 import weekly from '../data/ch3_weekly.json';
 import split from '../data/ch3_split.json';
-import checks from '../data/ch3_checks.json';
 
 type Raw = (typeof weekly.weeks)[number];
 const byC = new Map(split.per_contest.map((p) => [p.contest, p]));
@@ -48,14 +51,36 @@ const weeks: Week[] = await Promise.all(
 );
 const m = split.matched;
 const pooled = { t: mix(m.topical), p: mix(m.plain), gap: m.extreme_gap_pp, ci: m.ci95_pp as [number, number] };
+// The Reaper step says "the most divided of the 22": fail the build if the data ever says otherwise.
+if (Math.max(...weeks.map((w) => w.gap)) !== weeks.find((w) => w.contest === REAPER)?.gap) throw new Error('[s09] the Reaper is no longer the contest with the largest gap');
 const first = weekly.weeks[0], last = weekly.weeks[weekly.weeks.length - 1];
 const years = `${yearOf(first.window_end)}–${String(yearOf(last.window_end)).slice(2)}`; // v1 s09.js:101
-const fp = factPairs(['a7_rating_above', 'a7_extreme_gap_above']);
+const fp = factPairs(['a7_rating_above', 'a7_extreme_gap_above', 'a7_extreme_gap_pp_v100', 'a7_rating_gap_sd', 'a7_rating_gap_ci']);
 
-// "What a news caption looks like": the exported illustration examples (picked for readability, not at random),
+// The news behind each example card, in plain words (OV-56b): short, neutral, factual, no digits. Keyed by topic id
+// (data/lexicon topic ids as exported in ch3_weekly.json); every topic that can be picked has an entry.
+const NEWS: Record<string, string> = {
+  kavanaugh: 'Brett Kavanaugh had just been confirmed to the US Supreme Court after contested hearings',
+  trump: 'Donald Trump, then US president; Trump Tower is his building in New York',
+  border_wall: 'President Trump was pressing Congress to pay for a wall on the US–Mexico border',
+  us_elections: 'The US midterm elections for Congress were held that week',
+  fake_news_media: 'President Trump kept dismissing unwelcome reporting as fake news',
+  brexit: "Britain's Parliament was about to vote on the deal for leaving the European Union; the vote was put off",
+  climate: 'Governments were arguing over how fast to cut the carbon emissions that warm the planet',
+  shutdown: 'The US federal government was partly shut down in a fight over funding for a border wall',
+  mueller_russia: "Special counsel Robert Mueller was investigating Russia's meddling in the last US presidential election",
+  kondo: "Marie Kondo's tidying show, which asks whether things 'spark joy', had just come out",
+  polar_vortex: 'A blast of Arctic air brought record cold to the American Midwest',
+  fyre: 'Two new documentaries told how the Fyre Festival, a luxury music festival, collapsed',
+  anti_vax: 'Measles outbreaks in the US were blamed on parents refusing vaccines',
+  metoo: '#MeToo, the movement against sexual harassment and assault',
+  trump_taxes: "A newspaper investigation into Donald Trump's taxes and his family's fortune",
+};
+
+// "What a news joke looks like": the exported illustration examples (picked for readability, not at random),
 // one per topic, controls left out, then six spread evenly over the season. No numbers beyond the contest number
-// and the week. Each card: topic, week (≈ when the submission dates are uncertain, as in NewsSeason), the drawing
-// on paper with its real alt text, the caption, and the credit by official contest number (cartoonProps label).
+// and the week. Each card: topic and the news behind it, week (≈ when the submission dates are uncertain, as in
+// NewsSeason), the drawing on paper with its real alt text, the caption, and the credit by official contest number.
 const topicName: Record<string, string> = {};
 for (const w of weekly.weeks) for (const t of w.top_topics) topicName[t.topic] = t.label;
 const seen = new Set<string>();
@@ -65,50 +90,37 @@ const pool = weekly.weeks.flatMap((w) => {
   seen.add(e.topics[0]);
   return [{
     contest: w.contest, file: w.cartoon_file_id, start: w.window_start, end: w.window_end,
-    unsure: !!(w.date_caveat || w.long_window_probable), caption: e.caption, topic: topicName[e.topics[0]] ?? e.topics[0],
+    unsure: !!(w.date_caveat || w.long_window_probable), caption: e.caption, topic: topicName[e.topics[0]] ?? e.topics[0], topicId: e.topics[0],
   }];
 });
 const NEX = 6;
 const newsExamples = await Promise.all(
   Array.from({ length: Math.min(NEX, pool.length) }, (_, i) => pool[Math.round((i * (pool.length - 1)) / (NEX - 1))]).map(async (e) => {
     const img = await cartoonProps(e.file, 'md');
-    return { ...e, img, week: (e.unsure ? '≈ ' : '') + weekLabel(e.start, e.end), credit: e.contest === REAPER ? `The Reaper · ${img.label}` : img.label };
+    const news = NEWS[e.topicId];
+    if (!news) throw new Error(`[s09] no plain-words explanation for news topic "${e.topicId}"`);
+    return { ...e, img, news, week: (e.unsure ? '≈ ' : '') + weekLabel(e.start, e.end), credit: e.contest === REAPER ? `The Reaper · ${img.label}` : img.label };
   }),
 );
 const pct = (x: number) => num(x * 100, 1, { unit: '%' });
-
-// check tiles (v1 buildStamps): 11 robustness checks; the 4 attention checks go to the attention list
-// First appearance of "CI" on the page (robust rows render before attn rows): spell it out once.
-let ciDone = false;
-const longCI = <T extends { result: string }>(c: T): T => {
-  if (ciDone || !c.result.includes('95% CI')) return c;
-  ciDone = true;
-  return { ...c, result: c.result.replace('95% CI', '95% confidence interval (CI)') };
-};
-const robust = checks.checks.filter((c) => !/^attention/.test(c.id)).map(longCI);
-const attn = checks.checks.filter((c) => /^attention/.test(c.id)).map(longCI);
-if (robust.length !== 11) throw new Error(`[s09] expected 11 check tiles, got ${robust.length}`);
-const ICON: Record<string, string> = {
-  pass: 'M4.5 12.8 L9.6 18.2 L19.8 5.4',
-  fail: 'M5.6 5.2 L18.6 18.9 M18.9 5.5 L5.3 18.4',
-  neutral: 'M5 9.4 L19.2 9 M5.2 15.2 L19 14.8',
-  mixed: 'M4 13 Q8 7.5 12 12.4 Q16 17.4 20.2 11.6',
-  weak: 'M4 13 Q8 7.5 12 12.4 Q16 17.4 20.2 11.6',
-  warning: 'M12 4.4 L11.8 14.6 M11.9 19.2 L12 19.6',
-};
 ---
 
 <Section id="s09" chapter="news" opener kicker="Tip four">
   <Fragment slot="head">
-    <SplitHeadline id="s09-title" text="Joke about the **news**. || News jokes do not score higher, but they split the crowd." rest="full" />
+    <SplitHeadline id="s09-title" text="Joke about the **news**. || News jokes don't score higher, but they divide opinion." rest="full" />
   </Fragment>
 
   <div id="s09-body" class="s09-body">
-    <Prose paras={["On the Reaper drawing, one contestant wrote \"Still managing Trump Tower?\". Captions that name a current topic are rare: {{a7_topical_share}} of the {{a2_uniform_captions}} captions in the even contests of {{a10_core_years}}. Do they score higher? Not detectably: against plain captions on the same drawing the gap is {{a7_rating_gap_sd}} (likely range {{a7_rating_gap_ci}}), and news captions are ahead in only {{a7_rating_above}} contests."]} />
+    <Prose paras={["On the Reaper drawing, one contestant wrote \"Still managing Trump Tower?\". The joke is not only about the drawing: it names something in the news. Such captions are rare, {{a7_topical_share}} of the {{a2_uniform_captions}} captions in the even contests of {{a10_core_years}}. Do they score higher? And do voters react to them differently?"]} />
 
+    <!-- A. Examples: a lead-in, then cards that look like specimens, not results -->
+    <Prose paras={["Before the results, here is what we mean by a news joke: a caption that names something in the news that week. Every other caption is an ordinary caption: it jokes about the drawing, not the news."]} />
     <figure class="s09-ex" aria-labelledby="s09-ex-t">
-      <p class="fig__title s09-ex__t" id="s09-ex-t">What a news caption looks like: one per topic, across the season</p>
-      <ul class="s09-ex__list">
+      <div class="s09-ex__head">
+        <p class="s09-ex__label">Examples</p>
+        <p class="s09-ex__t" id="s09-ex-t">What a news joke looks like: one per topic, across the season</p>
+      </div>
+      <ul class="s09-ex__list" tabindex="0" aria-labelledby="s09-ex-t">
         {newsExamples.map((e) => (
           <li class="s09-ex__card">
             <p class="s09-ex__top">
@@ -121,48 +133,63 @@ const ICON: Record<string, string> = {
               </div>
             </div>
             <p class="s09-ex__cap"><CaptionQuote text={e.caption} size="md" /></p>
+            <p class="s09-ex__news"><span class="s09-ex__newsk">The news:</span> {e.news}.</p>
             <p class="s09-ex__credit paper-credit"><span data-datum>{e.credit}</span></p>
           </li>
         ))}
       </ul>
-      {newsExamples.some((e) => e.unsure) && <figcaption class="s09-ex__note">≈ submission dates uncertain by a day or more (timing only; votes unaffected).</figcaption>}
+      <figcaption class="s09-ex__note">
+        One example per topic, picked to be easy to read, not at random.
+        {newsExamples.some((e) => e.unsure) && <> ≈ submission dates uncertain by a day or more (timing only; votes unaffected).</>}
+      </figcaption>
     </figure>
-    <Prose paras={["But look at how people vote. At the same average rating, news captions get {{a7_extreme_gap_pp|long}} more votes at both ends of the scale, in {{a7_extreme_gap_above}} contests: their lukewarm 'somewhat funny' share is {{a7_matched_topical_somewhat_funny}}, against {{a7_matched_plain_somewhat_funny}} for plain captions. The split is largest for political topics ({{a7_kind_persistent_politics_pp}}) and survives without Trump ({{a7_no_trump_pp}}). Naming evergreen things, like fairy tales, goes with only {{a7_placebo_canon_pp}}."]} />
-    <!-- I1 I5 / M13: the method text with the recall caveat stays in the scene, closed, directly under the body -->
-    <details class="s09-how tile">
-      <summary>How we measured this</summary>
-      <Prose paras={["A fixed list of {{p3_news_topics}} news topics, built from Wikipedia's news pages, finds the news captions. When it tags a caption it is right {{p3_precision_news}} of the time (two people checked blind). It misses some indirect references: it catches about {{p3_recall_news}} of news captions, possibly as few as {{p3_recall_floor_news}}. Missed ones count as plain, which blurs the comparison."]} />
-    </details>
+
+    <!-- B. How we find them: visible, in plain words; the takeaway in bold (I1 I5 / M13: the recall caveat stays here) -->
+    <section class="s09-how" aria-labelledby="s09-how-t">
+      <h3 class="s09-h3" id="s09-how-t">How we find news jokes</h3>
+      <Prose paras={[
+        "We used a fixed list of news keywords for {{p3_news_topics}} topics, taken from Wikipedia's news pages. A caption that names one counts as a news joke. When the list says 'news', it is right {{p3_precision_news}} of the time (two people checked by hand, without seeing the list's choice). It finds about {{p3_recall_news}} of all news jokes, possibly as few as {{p3_recall_floor_news}}: jokes that only hint at the news are missed.",
+        "**Missed news jokes end up among the ordinary captions.** If they behave like the ones we find, that makes the two groups look more alike, so the true difference is, if anything, larger than what we show.",
+      ]} />
+    </section>
+
+    <!-- Results in plain words, before the chart shows them -->
+    <h3 class="s09-h3 s09-found" id="s09-found-t">What we found</h3>
+    <Prose class="s09-results" paras={[
+      "**Result one: not a better score.** On the same drawing, news jokes score about the same as ordinary captions, and they come out ahead in only {{a7_rating_above}} contests. No clear winner.",
+      "**Result two: news jokes divide opinion.** More people react strongly, fewer shrug. Each vote is 'funny', 'somewhat funny' or 'not funny'. We call 'funny' and 'not funny' strong reactions, and 'somewhat funny' a lukewarm vote: a shrug.",
+      "Think of two students with the same middling average. One always gets middling marks; the other gets top marks and bottom marks. News jokes are the second student. So we compare them with ordinary captions with the same average score: the mix of votes depends heavily on how good a caption is, so we compare like with like.",
+    ]} />
   </div>
 
   <WideScrolly id="s09-scrolly" sceneH="300svh">
-    <figure slot="stage" class="s09-stage" aria-label="The season, week by week">
-      <p class="sr-only"><StoryText text="At the same average rating, news captions get {{a7_extreme_gap_pp}} more votes at both ends of the scale than plain captions, in {{a7_extreme_gap_above}} contests; their rating is ahead in only {{a7_rating_above}}." /></p>
-      <NewsSeason client:near weeks={weeks} pooled={pooled} facts={{ above: fp.a7_rating_above, gapAbove: fp.a7_extreme_gap_above }} years={years} />
+    <figure slot="stage" class="s09-stage" aria-label="News jokes against ordinary captions, contest by contest">
+      <p class="sr-only"><StoryText text="News jokes score higher than ordinary captions in only {{a7_rating_above}} contests, but they get more strong reactions in {{a7_extreme_gap_above}} contests: about {{a7_extreme_gap_pp_v100}} more in every hundred votes, compared with ordinary captions with the same average score." /></p>
+      <NewsSeason client:near weeks={weeks} pooled={pooled} facts={fp} years={years} />
     </figure>
     <Step index={0}>
-      <p><StoryText text="**Start with every contest pooled.** At the same average rating, news captions and plain ones get almost the same mix of votes. At this scale the bars look identical." /></p>
+      <p><StoryText text="**Two groups, all their votes added up.** Top bar: every news joke. Bottom bar: ordinary captions with the same average score. Most votes are 'not funny' anyway, hence the long grey part. Look at the lukewarm middle." /></p>
       <button class="linkish js-only" type="button" data-go="0">Show the vote mix</button>
     </Step>
     <Step index={1}>
-      <p><StoryText text="**Magnify the difference.** News captions get fewer lukewarm 'somewhat funny' votes ({{a7_matched_topical_somewhat_funny}} against {{a7_matched_plain_somewhat_funny}}) and more of both extremes: {{a7_extreme_gap_pp}} in all. Small, but it is there." /></p>
-      <button class="linkish js-only" type="button" data-go="1">Magnify</button>
+      <p><StoryText text="**The difference, enlarged.** News jokes get about {{a7_extreme_gap_pp_v100}} more strong reactions in every hundred votes, and as many fewer lukewarm ones ({{a7_matched_topical_somewhat_funny}} lukewarm, against {{a7_matched_plain_somewhat_funny}}). Small, but even the margin of error stays above zero." /></p>
+      <button class="linkish js-only" type="button" data-go="1">Enlarge the difference</button>
     </Step>
     <Step index={2}>
-      <p><StoryText text="**One contest at a time.** Reaper: {{a10_636_extreme_gap_pp}} from only {{a10_636_topical_captions}} news captions. Tap any week to see its own split." /></p>
+      <p><StoryText text="**One contest at a time.** The Reaper has the most divided votes of all {{a2_uniform_pools}} contests: {{a10_636_extreme_gap_pp_v100}} more strong reactions in every hundred votes, from only {{a10_636_topical_captions}} news jokes. It is the extreme case, not the typical one. Tap any week to compare." /></p>
       <button class="linkish js-only" type="button" data-go="2">Show the Reaper's week</button>
     </Step>
     <Step index={3}>
-      <p><StoryText text="**Points against split.** One dot per contest. The rating gap scatters around zero: news captions are ahead in only {{a7_rating_above}}. The split sits to the right of zero in {{a7_extreme_gap_above}}." /></p>
-      <button class="linkish js-only" type="button" data-go="3">Show both strips</button>
+      <p><StoryText text="**Every contest, two questions.** One dot per contest. Score: the dots fall on both sides, and news jokes score higher in only {{a7_rating_above}} contests. Strong reactions: every dot is on the 'more' side, in {{a7_extreme_gap_above}} contests." /></p>
+      <button class="linkish js-only" type="button" data-go="3">Show every contest</button>
     </Step>
   </WideScrolly>
 
   <TableView label="Table: the contests behind the chart" region="Table: the contests behind the chart">
     <p class="note s09-twin__note"><StoryText text="Per-contest values recomputed from the raw vote files; pooled, they reproduce the {{a7_extreme_gap_pp}} gap." /></p>
     <table class="data-table">
-      <caption class="sr-only">One row per contest: week, share of news captions, rating gap and split.</caption>
-      <thead><tr><th scope="col">Contest</th><th scope="col">Week</th><th scope="col">Top topics</th><th scope="col" class="num">News share</th><th scope="col" class="num">Rating gap (SD)</th><th scope="col" class="num">Split (pp)</th></tr></thead>
+      <caption class="sr-only">One row per contest: week, share of news jokes, score difference and extra strong reactions.</caption>
+      <thead><tr><th scope="col">Contest</th><th scope="col">Week</th><th scope="col">Top topics</th><th scope="col" class="num">News share</th><th scope="col" class="num">Score difference (SD)</th><th scope="col" class="num">Extra strong reactions (pp)</th></tr></thead>
       <tbody>
         {weeks.map((w, i) => (
           <tr>
@@ -178,58 +205,48 @@ const ICON: Record<string, string> = {
     </table>
   </TableView>
 
-  <section class="s09-checks" aria-labelledby="s09-checks-title">
-    <h3 id="s09-checks-title" class="s09-h3">Does the split survive our checks?</h3>
-    <p class="prose"><StoryText text="The first two rows are the results; the other nine are ways the split could be a fluke of our method, and what we found. Open a row for the details." /></p>
-    <div class="s09-tiles" id="s09-stamps">
-      {robust.map((c) => (
-        <details class="s09-check" data-verdict={c.verdict}>
-          <summary>
-            <span class="s09-check__q" data-datum>{c.question}</span>
-            <span class="s09-check__mark">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d={ICON[c.verdict] || ICON.neutral} /></svg>
-              <span class="s09-check__label" data-datum>{c.label}</span>
-            </span>
-          </summary>
-          <p class="s09-check__res"><span data-datum>{c.result}</span>{'caveat' in c && c.caveat && <>{' '}<span class="s09-check__cav" data-datum>{c.caveat}</span></>}</p>
-        </details>
-      ))}
-    </div>
+  <FlukeChecks />
+  <WikiAttention />
 
-    <div class="s09-attn tile">
-      <p class="s09-attn__head">Does Wikipedia reading predict news captions? Only weakly.</p>
-      <Prose paras={["Weekly Wikipedia reading tracks caption choice only weakly in this season: the news events pass as a set, fragilely, and no single topic can be shown on its own, with too few contests per topic to tell. A non-news control (Amazon) passes too, so the link is only suggestive."]} />
-      <details class="s09-attn__more disclosure">
-        <summary>The attention checks, one by one</summary>
-        <ul>
-          {attn.map((c) => <li><b data-datum>{c.question} </b><span class="s09-attn__lab" data-datum>({c.label}) </span><span data-datum>{c.result}</span>{'caveat' in c && c.caveat && <span class="s09-check__cav" data-datum>{` ${c.caveat}`}</span>}</li>)}
-        </ul>
-      </details>
-    </div>
-  </section>
-
-  <Caveat text="'Splitting the crowd' means fewer lukewarm votes, not two camps of voters we can see, and this is one season, heavy on Trump." />
-  <Bridge text="One season is a narrow window. So we looked at nearly every contest from {{a10_ext_years}}." />
+  <Caveat text="'Divides opinion' means fewer lukewarm votes and more strong reactions, not two camps of voters we can see. It is a pattern in past contests, not a cause, and this is one season, heavy on Trump." />
+  <Bridge text="One season could be a fluke. So we checked nearly every contest from {{a10_ext_years}}." />
 </Section>
 
 <style>
   .s09-body { display: grid; gap: 1.5rem; }
   .s09-body > :global(.prose), .s09-how { width: 100%; max-width: var(--measure); margin-inline: auto; }
-  /* news caption cards: 3 columns wide, 2 on tablets, 1 on phones; equal heights, credits aligned at the bottom */
-  .s09-ex { margin: 0; display: grid; gap: 1rem; min-width: 0; }
-  .s09-ex__t { text-wrap: balance; }
+  .s09-h3 { font-size: var(--fs-title); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; text-wrap: balance; }
+  /* A. Example cards: specimens on a dashed news-green frame, set apart from result text and charts */
+  .s09-ex {
+    margin: 0.5rem 0; display: grid; gap: 1rem; min-width: 0;
+    padding: clamp(1rem, 3vw, 1.75rem); border: 1.5px dashed var(--hand-news); border-radius: var(--r-tile);
+  }
+  .s09-ex__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.9rem; }
+  .s09-ex__label {
+    font: 700 0.8125rem/1.2 var(--ff-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--hand-news);
+  }
+  .s09-ex__t { font-size: var(--fs-small); font-weight: 600; color: var(--ink); text-wrap: balance; }
+  /* 3 columns wide, 2 on tablets, 1 on phones; equal heights, credits aligned at the bottom */
   .s09-ex__list {
     list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2vw, 1.5rem);
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
   }
+  /* phones: the six cards side by side in a native scroller, so the examples take one screen, not three */
+  @media (max-width: 599.98px) {
+    .s09-ex__list {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+      padding-bottom: 0.5rem; scrollbar-width: thin;
+    }
+    .s09-ex__card { flex: 0 0 86%; scroll-snap-align: start; }
+  }
   .s09-ex__card {
-    --ex-h: 7.5rem;           /* the drawing's box: every print the same height, never cropped */
-    display: flex; flex-direction: column; gap: 1rem; min-width: 0;
+    --ex-h: 7.5rem;          /* the drawing's box: every print the same height, never cropped */
+    display: flex; flex-direction: column; gap: 0.85rem; min-width: 0;
     padding: 1.25rem 1.35rem 1.2rem; border-radius: var(--r-tile);
     background-color: var(--surface-2); background-image: var(--grain); background-size: 220px 220px;
   }
   .s09-ex__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 0.75rem; }
-  .s09-ex__topic { gap: 0.45em; }
+  .s09-ex__topic { gap: 0.45em; white-space: normal; }
   .s09-ex__topic::before { content: ''; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--c-topical); }
   .s09-ex__wk { margin-left: auto; font-size: var(--fs-chart); line-height: 1.3; color: var(--ink-2); white-space: nowrap; }
   .s09-ex__vis { display: flex; align-items: center; justify-content: center; height: var(--ex-h); }
@@ -239,35 +256,15 @@ const ICON: Record<string, string> = {
   }
   /* fixed print height (no % so the paper hugs the drawing); contain, never crop, never filter */
   .s09-ex__paper img { width: auto; max-width: 100%; height: calc(var(--ex-h) - 0.8rem - 2px); object-fit: contain; }
-  .s09-ex__cap { flex: 1 1 auto; color: var(--ink); text-wrap: pretty; }
+  .s09-ex__cap { color: var(--ink); text-wrap: pretty; }
+  .s09-ex__news { flex: 1 1 auto; font-size: var(--fs-small); line-height: 1.45; color: var(--ink); text-wrap: pretty; }
+  .s09-ex__newsk { font-weight: 600; color: var(--hand-news); }
   .s09-ex__credit { margin: 0; }
   .s09-ex__note { font-size: var(--fs-chart); line-height: 1.4; color: var(--ink-2); }
-  .s09-how { max-width: var(--measure); padding: 0.5rem 1.5rem; border-radius: 20px; }
-  .s09-how > summary, .s09-attn__more > summary {
-    display: flex; align-items: center; gap: 0.6rem; min-height: var(--target); cursor: pointer; font-weight: 600; list-style: none;
-  }
-  .s09-how > summary::-webkit-details-marker, .s09-check > summary::-webkit-details-marker { display: none; }
-  .s09-how > summary::before {
-    content: ''; width: 0.5em; height: 0.5em; flex: none; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
-    transform: rotate(-45deg); transition: transform var(--dur-hover);
-  }
-  .s09-how[open] > summary::before { transform: rotate(45deg); }
-  .s09-how :global(.prose) { padding-bottom: 1rem; }
+  /* B. How we find them */
+  .s09-how { display: grid; gap: 0.9rem; }
+  .s09-how :global(.prose > p:last-child) { padding-left: 1rem; border-left: 3px solid var(--hand-news); }
+  .s09-found { width: 100%; max-width: var(--measure); margin: 1.5rem auto 0; }
   .s09-stage { margin: 0; min-width: 0; width: 100%; }
   .s09-twin__note { margin-bottom: 0.75rem; max-width: var(--measure); }
-  .s09-checks { display: grid; gap: 1.25rem; max-width: var(--measure); margin-inline: auto; }
-  .s09-h3 { font-size: var(--fs-title); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; }
-  .s09-tiles { display: grid; gap: 0; border-top: var(--hairline) solid var(--grid); }
-  .s09-check { border-bottom: var(--hairline) solid var(--grid); }
-  .s09-check > summary { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; flex-wrap: wrap;
-    cursor: pointer; list-style: none; min-height: var(--target); padding: 0.7rem 0; }
-  .s09-check__mark { display: inline-flex; align-items: center; gap: 0.4rem; flex: none; font: 600 var(--fs-small)/1.2 var(--ff-sans); color: var(--ink); }
-  .s09-check__mark svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-  .s09-check__q { font-weight: 500; line-height: 1.35; flex: 1 1 22rem; }
-  .s09-check__res { margin: 0 0 0.9rem; font-size: var(--fs-small); line-height: 1.5; color: var(--ink); max-width: var(--measure); }
-  .s09-check__cav { color: var(--ink); }
-  .s09-attn { display: grid; gap: 1rem; }
-  .s09-attn__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-weight: 600; }
-  .s09-attn__more ul { margin: 0.4rem 0 0; padding-left: 1.1em; font-size: var(--fs-small); display: grid; gap: 0.4rem; }
-  .s09-attn__lab { color: var(--ink-2); }
 </style>

@@ -145,6 +145,17 @@ Changes Pablo asked for after the tips edition. Code comments cite the group as 
 | OV-55b | A§7 light/dark rhythm: dark sections for "the game" | s08 (the rematch) is the light closing block of the wording chapter with a Title-size headline, not a dark band that reads as a new chapter. | User | — | adopt |
 | OV-55c | — | The coefficient chart in s07 is a sticky scene on desktop (A§8): scrolling switches it from the even to the uneven contests at the scene's halfway line; the pills still work, and below 1024 px or with reduced motion only the pills switch it. | User | — | adopt |
 
+## Ch3 plain rewrite · s09 main flow (user, 18 Dec 2026)
+
+s09 retold for a reader who never saw the analysis: one message ("news jokes don't score higher, but they divide
+opinion"), one word per idea (OV-54), the method and its takeaway visible. Code comments cite the group as OV-56.
+
+| ID | AGENTS rule | v2 decision | Authority | From | Status |
+|---|---|---|---|---|---|
+| OV-56a | A§6 "Jargon goes to footnotes"; A§9 number formats (pp) | In s09's main text the vote-share gaps read "per 100 votes" / "in every hundred votes", from display-only fact variants `a7_extreme_gap_pp_v100` and `a10_636_extreme_gap_pp_v100` (same sources and cross-checks as the pp facts, unit-less display). SD, pp, "split", "plain", "topical", "matched", "lexicon", "precision", "recall" stay out of the main text (tables, axis notes and tooltips keep the units). | User, 18 Dec | — | adopt |
+| OV-56b | A§6 "Examples follow a stated rule" | The example cards add one plain, neutral line per topic on the news behind it (a map in `S09News.astro`, no digits, reviewed by the team), an "Examples" label and the selection rule under the cards. | User, 18 Dec | — | adopt |
+| OV-56c | NOTES §6 "SSR chart in the state its h2 claims"; D17 Magnify as the chapter hero | The key visual is "Every contest": two panels with the same layout, one dot per contest, score difference and extra strong reactions, sides labelled in words. It is the SSR / no-JS state and stays the default on phones and under reduced motion; on desktop the scroll still starts on the vote mix. The week tiles show only with the vote mix and Magnify. Step 3 now shows all contests, not the Reaper. | User, 18 Dec | — | adopt |
+
 ## F. Considered and NOT overrides (do not record)
 
 - **R4 A9, native horizontal scroll on all widths.** Rejected by D9 at G1, then adopted for the s09 tile row by D9b: now OV-51.
@@ -154,3 +165,22 @@ Changes Pablo asked for after the tips edition. Code comments cite the group as 
 - **D9/T3, the lit paragraph animates colour, not opacity.** Within AGENTS (A§8:421 allows either).
 - **R5 G1, the `no-js`/`js` class swap set by an inline head script.** Compatible with A§8:386–387: answers are hidden only once JS has run.
 - **R1, footnote superscript digits.** Handled by the digit-lint whitelist, not an override.
+
+## Ch3 plain rewrite · s10 (User, 18 Dec 2026)
+
+s10 rewritten for a reader who never saw the analysis (one thread, the chapter's plain vocabulary). Code comments
+cite the group as OV-58a/b.
+
+| ID | AGENTS rule | v2 decision | Authority | From | Status |
+|---|---|---|---|---|---|
+| OV-58a | A§9 number formats ("pp" differences); NOTES §1 no hand-typed digits | Main-text differences of the vote mix are shown as "extra strong reactions per 100 votes" (1 dp, no unit). Each display is a separate fact `<id>_v100` in `scripts/p3_update.py` (block "ch3 plain rewrite · s10") that reads the same report row as `<id>`, is cross-checked against its committed value and source file, and changes only the display. The unit's digits are structural: `sections/s10/Txt.astro` renders story strings like StoryText and wraps the literal "per 100 votes" in `data-nolint`; the whole string stays a literal `text=` prop, so lint-story still checks it. | User, 18 Dec | — | adopt |
+| OV-58b | A§9 "every chart has hover and focus tooltips"; A§9 figure 11/12 treatments; X3 §4 (s10 three-lane timeline, regime forest, shortlist toggle) | s10 shows one server-rendered period chart (bars from zero with margin of error, "without COVID jokes" markers: filled = planned, hollow = checked later) with three scroll steps and three pills, four bars for kinds of topic and the finalist rings. Values are printed next to every bar instead of tooltips; each chart has a screen-reader table. The three-lane timeline (`ExtTimeline.astro`, `timeline.ts`) is removed; the regime chart, the period table with codes, the five planned checks and "without Trump" move into one closed "Technical details" disclosure, the only place with codes (U/A1–A3, P0–P6) and technical terms. | User, 18 Dec | — | adopt |
+
+
+## Ch3 plain rewrite · checks, Wikipedia, s11 news card (user, 18 Dec 2026)
+
+| ID | AGENTS rule | v2 decision | Authority | From | Status |
+|---|---|---|---|---|---|
+| OV-57a | D9b / OV-51 s09 check tiles (11 rows, the first two the results) | s09's checks become a secondary "For the curious" box (`sections/s09/FlukeChecks.astro`): four reader doubts (Trump, a few drawings, the method itself, naming anything) with a plain one-line answer and a "holds" mark. The two result rows are not shown there. The other five checks and the raw numbers sit in one closed "More checks" disclosure. Effects in that box read "per 100 votes": new display-only facts `a7_no_trump_pp_v100`, `a7_placebo_canon_pp_v100`, `p3_no_dominant_v100` (same sources as the pp facts, 1 dp, unit-less). `data-nolint` on those answer paragraphs covers only the unit "per 100 votes"; the numbers stay `<Fact>` spans. | User, 18 Dec | — | adopt |
+| OV-57b | s09 attention tile | The Wikipedia check is a short aside (`sections/s09/WikiAttention.astro`): question, a plain answer for this season ("a hint, but we can't trust it yet"), three plain reasons, a pointer to s10. ρ, p, Holm and the four attention rows only in a closed "The numbers behind this" disclosure. | User, 18 Dec | — | adopt |
+| OV-57c | s11 news card copy | The news verdict card and its "votes say" line use the chapter's vocabulary (divides opinion, strong reactions, ordinary captions, news jokes); the key line and meter say "picked by editors" against "expected by chance". Grading unchanged (`dir="none"`). | User, 18 Dec | — | adopt |

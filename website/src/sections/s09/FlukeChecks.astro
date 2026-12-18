@@ -1,0 +1,112 @@
+---
+// s09 · "Could it be a fluke?" (OV-57a, user 18 Dec): a secondary box for the curious. Four doubts a sceptical
+// reader might have, each with a one-line plain answer and a "holds" mark; every other robustness check sits in
+// ONE closed "More checks" disclosure, where the technical terms and the raw numbers of ch3_checks.json are allowed.
+// The two result rows of ch3_checks.json (rating, main_gap) are results, not checks: they are not shown here.
+// Numbers: facts ({{id}} via StoryText) in the answers; the committed result strings (data-datum) in the disclosure.
+// data-nolint on an answer covers only the unit "per 100 votes" (not a datum); its numbers are still <Fact> spans.
+import StoryText from '../../components/StoryText.astro';
+import data from '../../data/ch3_checks.json';
+
+type Check = (typeof data.checks)[number];
+const byId = new Map<string, Check>(data.checks.map((c) => [c.id, c]));
+const get = (id: string): Check => {
+  const c = byId.get(id);
+  if (!c) throw new Error(`[s09 FlukeChecks] ch3_checks.json has no check "${id}"`);
+  return c;
+};
+// the five other checks, each with its plain line (written here) and its committed result string
+const more = [
+  { c: get('quadratic'), line: 'A smooth curve instead of score bands to match average scores (a quadratic adjustment): the same.' },
+  { c: get('vote_halves'), line: "Average score from one half of each caption's votes, strong reactions from the other half: the same." },
+  { c: get('strict_lexicon'), line: 'A stricter word list for finding news jokes: the same.' },
+  { c: get('length'), line: 'Allowing for caption length (news jokes are longer): the same.' },
+  { c: get('controls'), line: "Naming something that isn't news, but popular, like Game of Thrones, dating apps or Amazon (our control topics): smaller, not clearly above zero." },
+];
+// the raw numbers behind the four doubts, in the order of the cards
+const four = [
+  { c: get('no_trump'), line: 'Without Trump jokes:' },
+  { c: get('no_dominant'), line: 'Without the three drawings with the most news jokes:' },
+  { c: get('simulated_null'), line: 'Simulated contests with no difference:' },
+  { c: get('placebo_evergreen'), line: 'Myths, fairy tales and classic films (placebo):' },
+];
+const ICON_OK = 'M4.5 12.8 L9.6 18.2 L19.8 5.4';
+---
+
+<aside class="fluke" aria-labelledby="s09-fluke-title">
+  <p class="fluke__eyebrow">For the curious</p>
+  <h3 id="s09-fluke-title" class="fluke__h">Could it be a fluke?</h3>
+  <p class="fluke__intro"><StoryText text="Before trusting this, we tried to break it. Four doubts a sceptical reader might have:" /></p>
+
+  <ol class="fluke__grid">
+    <li class="fluke__card">
+      <p class="fluke__q">Is it just Trump?</p>
+      <p class="fluke__a" data-nolint><StoryText text="No. Leave out every Trump joke and news jokes still get {{a7_no_trump_pp_v100}} more strong reactions per 100 votes: smaller, but still there." /></p>
+      <p class="fluke__mark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d={ICON_OK} /></svg>Holds</p>
+    </li>
+    <li class="fluke__card">
+      <p class="fluke__q">Is it just a few drawings?</p>
+      <p class="fluke__a" data-nolint><StoryText text="No. Leave out the three drawings with the most news jokes and the difference stays: {{p3_no_dominant_v100}} more strong reactions per 100 votes." /></p>
+      <p class="fluke__mark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d={ICON_OK} /></svg>Holds</p>
+    </li>
+    <li class="fluke__card">
+      <p class="fluke__q">Could our method create it by itself?</p>
+      <p class="fluke__a"><StoryText text="No. In simulated contests where news jokes are no different from ordinary captions, our method never finds a difference this large." /></p>
+      <p class="fluke__mark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d={ICON_OK} /></svg>Holds</p>
+    </li>
+    <li class="fluke__card">
+      <p class="fluke__q">Does naming anything do it?</p>
+      <p class="fluke__a" data-nolint><StoryText text="Mostly not. Naming something that isn't news, like a fairy tale, a myth or a film, adds only {{a7_placebo_canon_pp_v100}} strong reactions per 100 votes, about a sixth as much." /></p>
+      <p class="fluke__mark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d={ICON_OK} /></svg>Holds</p>
+    </li>
+  </ol>
+
+  <details class="fluke__more disclosure">
+    <summary>More checks</summary>
+    <div class="fluke__body">
+      <p class="fluke__legend" data-nolint>Numbers in grey: the difference in percentage points (pp, the same as per 100 votes), and how many contests point the same way.</p>
+      <ul class="fluke__list">
+        {more.map(({ c, line }) => <li><span>{line}</span> <span class="fluke__num" data-datum>{c.result}</span></li>)}
+        <li><span>A limit: fairy tales and myths are almost never political, so that check cannot tell 'news' apart from 'political'.</span></li>
+      </ul>
+      <p class="fluke__sub">The four doubts above, in numbers</p>
+      <ul class="fluke__list">
+        {four.map(({ c, line }) => <li><span>{line}</span> <span class="fluke__num" data-datum>{c.result}</span></li>)}
+      </ul>
+    </div>
+  </details>
+</aside>
+
+<style>
+  /* secondary on purpose: small type, muted surface, no pencil outline, compact grid (OV-57a) */
+  .fluke {
+    display: grid; gap: 0.9rem; width: 100%; max-width: 60rem; margin-inline: auto; box-sizing: border-box;
+    padding: clamp(1rem, 2.5vw, 1.6rem); border: var(--hairline) solid var(--grid); border-radius: 16px;
+    background: color-mix(in oklab, var(--surface-2) 60%, transparent);
+    font-size: var(--fs-small); line-height: 1.5; color: var(--ink);
+  }
+  .fluke__eyebrow { margin: 0; font: 600 var(--fs-chart)/1.2 var(--ff-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+  .fluke__h { margin: 0; font-family: var(--ff-display); font-size: 1.375rem; line-height: 1.2; font-weight: 560; letter-spacing: -0.01em; }
+  .fluke__intro { margin: 0; max-width: var(--measure); color: var(--ink-2); }
+  .fluke__grid {
+    list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+  }
+  .fluke__card {
+    display: flex; flex-direction: column; gap: 0.4rem; min-width: 0;
+    padding: 0.85rem 1rem 0.8rem; border-radius: 12px; background: var(--surface); border: var(--hairline) solid var(--grid);
+  }
+  .fluke__q { margin: 0; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+  .fluke__a { margin: 0; flex: 1 1 auto; text-wrap: pretty; }
+  .fluke__mark {
+    margin: 0.2rem 0 0; display: inline-flex; align-items: center; gap: 0.3rem; align-self: flex-start;
+    font: 600 var(--fs-chart)/1.2 var(--ff-sans); color: var(--ink-2);
+  }
+  .fluke__mark svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fluke__more > summary { font-size: var(--fs-small); }
+  .fluke__body { display: grid; gap: 0.6rem; padding: 0.25rem 0 0.25rem; max-width: var(--measure); }
+  .fluke__legend { margin: 0; color: var(--ink-2); }
+  .fluke__sub { margin: 0.3rem 0 0; font-weight: 600; }
+  .fluke__list { margin: 0; padding-left: 1.1em; list-style: disc; display: grid; gap: 0.4rem; }
+  .fluke__num { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+</style>

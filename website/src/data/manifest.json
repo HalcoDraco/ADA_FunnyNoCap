@@ -26,7 +26,7 @@
     "assets/data/similarity_636.json": "raw captions, unsafe; never read",
     "ext_lag_profile": "trimmed by v1 but not shipped by any scene"
   },
-  "execution_summary_sha256": "bb36165e14bee2e2e14061f7ce3c23b1a5702e84a7f82ba87a190a7fae7dc33c",
+  "execution_summary_sha256": "693aed88b9279551d940ef9e0fa923e932d17c932722722b2d4b3cb68b30487b",
   "generator": "scripts/export_data.py (v1 conversion, no recomputation)",
   "inputs_sha256": {
     "assets/data/cartoon_636.json": "e58a7ba82b814e9fe5888c62ea040ed39f416b2bff7436f4273584d907dbcba7",
@@ -55,15 +55,14 @@
     "length_by_pool.json",
     "similarity_636.json"
   ],
-  "notebook_sha256": "43c7afb83464f51689b4dfddb115e1c49e797a800571dd0fe2ae05f6622d9429",
+  "notebook_sha256": "9dfca408f68a4744c5621db77cd4ba9235ec2b650e11344c20514659539afa3b",
   "p3_update": {
-    "facts_read": 54,
+    "facts_read": 66,
     "generator": "scripts/p3_update.py (reads the merged results.ipynb and reports/; no recomputation)",
     "inputs_sha256": {
-      "README.md": "dcc628d53fa7e04631a34b4090e53e9e78b98cf030077ac4d1213bc2ab9059dd",
+      "README.md": "61bc494bd2feb6334c75299943bb64f92447583c55ade4fc7f11c90e4270e5b5",
       "data/lexicon/world_topics_ext_v1.json": "4b66a61e4d70d99c865f52a4a17f42de9ffdf1c338cefba5018f9517c4282db9",
-      "data/raw/nextml/summaries/636_lil-KLUCB.csv": "213ab9dbf13237c545a6c83a893db009d8312710056b9594d491c89e40e449e6",
-      "reports/ch12_replication.json": "fba01ef03ea79da74d65fd074b43809366a0934f98490a6b036bbe00cd86642a",
+      "reports/ch12_replication.json": "72d11064759918f600fb5cd1b3a86845fcb71401e802f19b508ce8558ec0c15a",
       "reports/ch3_checks/placebo/summary.csv": "7b38b0aa163aa3d6adb8309b97d804aa725cd8820ef485de8acf0878f9005734",
       "reports/ch3_checks/summary.csv": "95d0bb66eb1f470d0498e6657b7761e8e9cd3379e12dbf3e32f6c9253b624c7c",
       "reports/ch3_extension/q1_news/pooled.csv": "dfe71c5b4c8ba503441e52a5dc7ab09a9e487662d1f8c63fbede09781a087751",
@@ -84,12 +83,12 @@
       "reports/ch3_extension/q5_time/effects_by_time.csv": "d5abc39baa1864bb1543c936f319bebf0a1ef61d84ff53b61b8e342c293e5830",
       "reports/ch3_extension/validation/human_sensitivity/sensitivity.csv": "44d0b3cbfd5f2a6abda201b9fb28f0fa848d76fd4e797c55bd06b1e5d426c111",
       "reports/ch3_extension/validation/pooled.csv": "222db4115a0714e60415e313cac99de419cab537b474b79871d629a2abbb7de0",
-      "reports/ch3_extension_report.md": "82f3870150b86e8855a09cbcf2a5fdbfe787a054f8fdf3d790cac36521715d84",
+      "reports/ch3_extension_report.md": "18155b592c38b1d52073c0a42e0a358a4cedaae2fbd37b43774e50fdda439481",
       "reports/ch3_world_report.md": "fa14eaf922a53371315e0b9972241bb0baef1defc975b7497e523e3524af0dc1",
-      "reports/execution_summary.json": "bb36165e14bee2e2e14061f7ce3c23b1a5702e84a7f82ba87a190a7fae7dc33c",
+      "reports/execution_summary.json": "693aed88b9279551d940ef9e0fa923e932d17c932722722b2d4b3cb68b30487b",
       "reports/figures/project/09_wording.svg": "4638f9f5ba32f185abfd63eb09215f5bef1fd7cd343c02bcdad662483ca4e81b",
       "reports/figures/project/10_prediction.svg": "53928169aff58a59ffa44858304ed0164207d464513246ba52510254aa66c0c9",
-      "results.ipynb": "43c7afb83464f51689b4dfddb115e1c49e797a800571dd0fe2ae05f6622d9429",
+      "results.ipynb": "9dfca408f68a4744c5621db77cd4ba9235ec2b650e11344c20514659539afa3b",
       "src/models/wording.py": "31bf8f77ef5a9d05d886d54e764a23a4a10fbda7bf280d7cc7fdbb01b9f16fb0",
       "website/public/data/ext_timeline.json": "011123d0e0c5bd12a97e09a7b54872b4c185578896a24a1b2b592abb07d5a1fb",
       "website/public/data/length_by_pool.json": "c8bdd1d6cf8477c05f4f03215bb9b7f80cabb30dd197a2aea10e1a8286e38fad",
@@ -102,14 +101,14 @@
       "website/src/data/rho_by_pool.json": "d032ea528b0d464b88c5d88b58f890aa51bc5d5db87aad1965550f9233b2b86d",
       "website/src/data/wording_pairs.json": "718c27b6c0906aabca6465a1e00bf61a8dc20a1b5e2e0ac7e7704e6f733276a9"
     },
-    "story_p3_sha256": "734eefc5067715b1ae773af88f90c9c316ce331f4885f31b409a14318161e061"
+    "story_p3_sha256": "68f3858c14e029b88c09a4d04c533db690d6c9c4a9bb1049290a7287fce73621"
   },
   "rows": {
     "drawings": 24,
     "ext_timeline.contests": 378,
-    "facts": 175,
+    "facts": 187,
     "length_by_pool.pools": 382,
-    "renderable_facts": 133,
+    "renderable_facts": 140,
     "rho_by_pool.pools": 382,
     "similarity_636.allowlisted": 60,
     "similarity_636.points": 600

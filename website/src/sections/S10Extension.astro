@@ -1,377 +1,249 @@
 ---
-// s10 · Beyond 2016–2024: the extension (owner B5). Spec: X3 §4 with D23 (caveat at v1's position, after the
-// forest + shortlist grid), D24 (step buttons + focus auto-select), I1 M14 (v1's COVID note directly under the
-// toggle). Whole scene alt (D21). Ribbons and post hoc badges cut on 15 Dec (plain words instead).
+// s10 · Nine years, 2016–2024 (Ch3 plain rewrite, User 18 Dec; OV-58a/b). One thread for a reader who never saw
+// the analysis: G0 head + intro · G1 "Does it still hold?" (score, divides opinion, how votes were collected) ·
+// G2 one period chart with three scroll steps (WideScrolly + Step + buttons; SSR / no JS = the final state with both
+// "without COVID jokes" markers) · G3 "What do nine years add?" (mostly politics, editors' finalists, Wikipedia) ·
+// G4 one closed "Technical details" disclosure (voting regimes, period table, the five planned checks, codes) ·
+// G5 caveat + bridge. Replaces the three-lane timeline (ExtTimeline + timeline.ts, removed), the regime forest
+// (now in G4), the cluttered shortlist and the 8-row "Which news splits the crowd?" chart and its table.
 import Section from '../components/Section.astro';
 import SplitHeadline from '../components/SplitHeadline.astro';
 import StoryText from '../components/StoryText.astro';
 import Prose from '../components/Prose.astro';
 import Caveat from '../components/Caveat.astro';
 import Bridge from '../components/Bridge.astro';
-import Fact from '../components/Fact.astro';
 import Step from '../components/Step.astro';
 import TableView from '../components/TableView.astro';
+import IntervalChart from '../components/IntervalChart.astro';
 import WideScrolly from './s09/WideScrolly.astro';
-import ExtTimeline from './s10/ExtTimeline.astro';
+import PeriodChart from './s10/PeriodChart.astro';
+import Finalists from './s10/Finalists.astro';
+import Txt from './s10/Txt.astro';
+import KindBars from './s10/KindBars.astro';
+import { PERIOD_NAMES } from './s10/periodNames';
 import { readExport } from '../utils/exports';
 import { display } from '../utils/facts';
 import { num } from '../utils/format';
 import regime from '../data/ext_split_by_regime.json';
-import fin from '../data/ext_finalists.json';
-import erasData from '../data/p3_eras.json';
+import eras from '../data/p3_eras.json';
 import divisive from '../data/p3_divisive.json';
-import IntervalChart from '../components/IntervalChart.astro';
-const P3ERA = Object.fromEntries(erasData.rows.map((r) => [r.epoch, r]));
-const KIND_ORDER = ['all', 'politics', 'news', 'issues', 'controls', 'evergreen', 'no_trump', 'no_covid'];
-const kindRows = KIND_ORDER.map((k) => divisive.rows.find((r) => r.key === k)!).map((r) => ({
-  label: r.label, sub: `${r.section} · ${r.contests} contests`, mean: r.mean_pp, low: r.low_pp, high: r.high_pp,
-  value: num(r.mean_pp, 2, { sign: true }), accent: r.key === 'politics',
-}));
 
-// ---- era table (v1 buildTable)
-type Ep = { epoch: string; name: string; start: string; end: string; contests: number; topical_pct: number; covid_pct: number };
-const T = readExport<{ epochs: Ep[] }>('ext_timeline');
+const v1 = (x: number) => num(x, 1);
+const pp2 = (x: number) => num(x, 2, { sign: true });
+
+// ---- G3.1 "It's mostly politics": four bars (kinds of topic + naming something that isn't news)
+const KINDS: [string, string][] = [
+  ['politics', 'Politics (Trump, the Russia inquiry, Biden…)'],
+  ['news', 'Other news (Brexit, COVID, AI chatbots…)'],
+  ['issues', 'Social issues (climate, #MeToo, guns)'],
+  ['evergreen', 'Naming something that isn’t news (a fairy tale, a classic film)'],
+];
+const kindRows = KINDS.map(([k, label]) => {
+  const r = divisive.rows.find((x) => x.key === k);
+  if (!r) throw new Error(`[s10] no p3_divisive row ${k}`);
+  return { label, mean: r.mean_pp, low: r.low_pp, high: r.high_pp, accent: k === 'politics' };
+});
+
+// ---- G4 voting regimes (technical): one row per regime, plus all contests
+const REGIME: Record<string, string> = { U: 'even voting', A1: 'mildly adaptive', A2: 'strongly adaptive', A3: 'floor and boosted top' };
+const regRows = regime.rows
+  .filter((r) => (r.section === 'overall' && !/anchor/i.test(r.label)) || r.section === 'regime')
+  .map((r) => {
+    const key = 'key' in r ? (r.key as string) : '';
+    return {
+      label: key ? `${key} · ${REGIME[key] ?? r.label}` : 'All contests',
+      sub: `${r.cartoons} contests, above zero in ${Math.round(r.positive)}`,
+      mean: r.mean_pp, low: r.low_pp, high: r.high_pp, value: pp2(r.mean_pp), accent: !key,
+    };
+  });
+
+// ---- G4 period table (technical)
+type Ep = { epoch: string; name: string; start: string; end: string };
+const TL = readExport<{ epochs: Ep[] }>('ext_timeline');
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const dlabel = (s: string) => { const p = s.split('-'); return MON[+p[1] - 1] + ' ' + p[0]; };
-type Row = (typeof regime.rows)[number];
-const eras: Record<string, { with?: Row; without?: Row }> = {};
-for (const r of regime.rows) {
-  const code = r.label.split(' ')[0];
-  if (r.section === 'epoch') (eras[code] ??= {}).with = r;
-  if (r.section === 'epoch_no_covid') (eras[code] ??= {}).without = r;
-}
-const p3 = eras.P3;
-const pp = (x: number, dp = 2) => num(x, dp, { sign: true, unit: ' pp' });
-
-// ---- regime forest (v1 drawForest)
-const FOREST_TABLE = 'Table: the split under each voting regime'; // NEW UI label (X3 §8 #9, COPY_ADDITIONS B5)
-const lo = -0.2, hi = 1.8;
-const FX = (v: number) => Math.round((1000 * (v - lo)) / (hi - lo)) / 10;
-const NAMES: Record<string, string> = { U: 'Even voting', A1: 'Mildly adaptive', A2: 'Strongly adaptive', A3: 'Floor and boosted top' };
-const forest = regime.rows
-  .filter((r) => r.section === 'overall' || r.section === 'regime')
-  .map((r) => {
-    const code = r.label.split(' ')[0];
-    const kind = r.section === 'regime' ? 'regime' : /anchor/i.test(r.label) ? 'anchor' : 'all';
-    return { r, code, kind, name: kind === 'regime' ? (NAMES[code] || r.label) : kind === 'all' ? 'All contests' : '' };
-  });
-// The 22 even contests and contest 540 are part of the even-voting regime: show them as its subset, right under it.
-const anchorRow = forest.splice(forest.findIndex((f) => f.kind === 'anchor'), 1);
-forest.splice(forest.findIndex((f) => f.code === 'U') + 1, 0, ...anchorRow);
-
-// ---- finalists (v1 finData / drawInk)
-const noCovid = fin.rows.find((r) => r.split === 'all' && /covid captions become plain/i.test(r.variant));
-if (!noCovid) throw new Error('[s10] no "Without COVID (covid captions become plain)" finalist row');
-const sets = [
-  { mode: 'all', obs: fin.overall.observed, exp: fin.overall.expected, say: `Shortlist with all news captions: ${fin.overall.observed} picked where a random draw predicts ${num(fin.overall.expected, 1)}.`, facts: 'a8_fin_observed a8_fin_expected' },
-  { mode: 'nocovid', obs: noCovid.observed, exp: noCovid.expected, say: `Shortlist without COVID captions, a check we added later: ${noCovid.observed} picked where a random draw predicts ${num(noCovid.expected, 1)}.`, facts: 'a8_fin_nocovid_observed a8_fin_nocovid_expected' },
-].map((s) => {
-  const nFull = Math.floor(s.exp), frac = s.exp - nFull;
-  const n = nFull + (frac > 0.01 ? 1 : 0);
-  return { ...s, rings: Array.from({ length: n }, (_, i) => ({ i, clip: i === nFull && frac > 0.01 ? Math.round((1 - frac) * 100) : 0, obs: i < s.obs })) };
+const periodRows = eras.rows.map((p) => {
+  const e = TL.epochs.find((x) => x.epoch === p.epoch);
+  if (!e) throw new Error(`[s10] no ext_timeline epoch ${p.epoch}`);
+  return { p, e, name: PERIOD_NAMES[p.epoch] };
 });
 ---
 
 <Section id="s10" chapter="news" tone="alt">
   <Fragment slot="head">
     <p class="kicker"><StoryText text="Does it hold beyond {{a10_core_years}}?" /></p>
-    <SplitHeadline id="s10-title" size="title" rest="full" text="Across {{a10_ext_years}} the split holds almost everywhere but shrinks, || and editors shortlist news jokes less often than their share of entries would predict." />
+    <SplitHeadline id="s10-title" size="title" rest="full" text="Nine years later, news jokes still divide opinion, || and editors almost never pick them." />
   </Fragment>
 
-  <Prose paras={["Next, nearly every contest from {{a10_ext_years}}: {{a8_n_contests}} contests and {{a8_n_captions}} captions, most of them voted adaptively. Captions follow the news: a topic's share of captions rises and falls with its own Wikipedia views (average correlation {{a8_q1_mean_rho}}, where chance alone rarely exceeds {{a8_q1_null_q95}}), though control topics such as films and brands track their views a little too ({{p3_q1_controls_rho}}).", "The split shows up in {{a8_q3_all_above}} contests: {{a8_q3_all}} more extreme votes at equal rating, and {{a8_q3_anchor}} in our {{a2_uniform_pools}} even contests plus the random-allocation contest. Naming any specific thing divides a little too ({{a8_q4_canon}}), so the split is only partly about the news.", "Editors are less keen. In the {{a8_fin_contests}} contests with finalist data, they shortlisted {{a8_fin_observed}} news captions where a random draw predicts {{a8_fin_expected}}; random draws are that far off only {{p3_fin_p_pct}} of the time."]} />
+  <Prose paras={["One season could be a fluke. So we checked nearly every contest from {{a10_ext_years}}: {{a8_n_contests}} contests and {{a8_n_captions}} captions."]} />
 
-  <details class="s10-checks tile" open>
-    <summary>Does it survive the checks?</summary>
-    <Prose paras={["With the crowd, news captions still do no better: {{a8_q2_top10_share_topical}} reach a contest's top tenth, against {{a8_q2_top10_share_plain}} of plain ones. The split passes all {{a8_q4_checks_passed}} checks we fixed in advance: overall, in the even and random-allocation contests, against simulated contests with no effect, in replays of adaptive voting, and with the votes split in halves."]} />
-  </details>
+  <!-- G1 · Does it still hold? -->
+  <section class="s10-g measure center" aria-labelledby="s10-hold">
+    <h3 class="s10-h3" id="s10-hold">Does it still hold? Yes.</h3>
+    <div class="prose">
+      <p><StoryText text="**Not a better score.** {{a8_q2_top10_share_topical}} of news jokes reach their contest's best-rated tenth, against {{a8_q2_top10_share_plain}} of ordinary captions: no better." /></p>
+      <p><Txt text="**Still divides opinion.** Compared with ordinary captions with the same average score, news jokes get fewer lukewarm votes and more strong reactions in {{a8_q3_all_above}} contests: {{a8_q3_all_v100}} extra strong reactions per 100 votes on average." /></p>
+      <p><StoryText text="In these years the site showed promising captions to more voters. Our checks found no sign that this creates the effect, and it appears however the votes were collected." /></p>
+    </div>
+  </section>
 
-  <WideScrolly id="s10-scrolly" sceneH="300svh">
-    <figure slot="stage" class="s10-stage tile" aria-labelledby="s10-stage-cap">
-      <div class="s10-stage__top">
-        <p class="s10-stage__title"><StoryText text="Every contest, {{a10_ext_years}}" /></p>
-      </div>
-      <div class="s10-controls">
-        <div class="seg js-only" role="group" aria-label="Chart view">
-          <button class="pill" type="button" data-view="0" aria-pressed="false">Timeline</button>
-          <button class="pill" type="button" data-view="1" aria-pressed="true">Split by era</button>
-          <button class="pill" type="button" data-view="2" aria-pressed="false">COVID era</button>
-        </div>
-        <div class="s10-covid">
-          <span class="s10-covid__row">
-            <button class="pill js-only" type="button" id="s10-covid" aria-pressed="false" data-with={pp(p3.with!.mean_pp)} data-without={pp(p3.without!.mean_pp)}>Remove COVID captions</button>
-          </span>
-          <p class="s10-covid__note"><StoryText text="Leaving COVID captions out was planned for the two COVID eras; for the other eras it is an extra check we added after seeing the results (dotted)." /></p>
-        </div>
+  <!-- G2 · one chart, period by period -->
+  <WideScrolly id="s10-scrolly" sceneH="260svh">
+    <figure slot="stage" class="s10-stage tile" aria-labelledby="s10-stage-title">
+      <p class="fig__title" id="s10-stage-title">How much news jokes divide opinion, period by period</p>
+      <div class="seg js-only s10-seg" role="group" aria-label="Chart view">
+        <button class="pill" type="button" data-pstate="0" aria-pressed="false">Every period</button>
+        <button class="pill" type="button" data-pstate="1" aria-pressed="false">COVID year</button>
+        <button class="pill" type="button" data-pstate="2" aria-pressed="true">Without COVID</button>
       </div>
       <div class="s10-stepcap js-only" data-stepcap></div>
-      <p class="s10-swipe note js-only" id="s10-swipe" hidden>Swipe the chart sideways to see every year →</p>
-      <div class="s10-scroll" id="s10-scroll" data-lenis-prevent tabindex="-1">
-        <p class="sr-only"><StoryText text="The split shows up in {{a8_q3_all_above}} contests. It dips to {{a8_q3_epoch_P3}} once COVID arrives and is back to {{a8_q5_P3_nocovid}} without COVID jokes." /></p>
-        <ExtTimeline />
-      </div>
-      <p class="s10-readout" id="s10-readout"></p>
-      <ul class="legend-row s10-legend" aria-hidden="true">
-        <li><svg width="10" height="10"><circle class="s10-dot" cx="5" cy="5" r="3.5" /></svg>one contest</li>
-        <li><svg width="10" height="10"><circle class="s10-dot s10-dot--hollow" cx="5" cy="5" r="3.5" /></svg>too few news captions to measure a split</li>
-        <li><svg width="22" height="10"><rect class="s10-era__ci" x="0" y="1" width="22" height="8" /><line class="s10-era__m" x1="0" x2="22" y1="5" y2="5" /></svg>era average and likely range</li>
-        <li><svg width="16" height="8"><rect class="s10-reg--u" width="16" height="8" /></svg>bottom strip: even voting</li>
-        <li><svg width="16" height="8"><rect class="s10-reg--a" width="16" height="8" /></svg>adaptive voting</li>
-      </ul>
-      <figcaption class="fig__caption" id="s10-stage-cap">Top: share of each contest's captions that name a news topic; the pale layer is COVID captions. Bottom: the split in each era, with its likely range. Bottom strip: how votes were collected.</figcaption>
+      <PeriodChart />
+      <figcaption class="fig__caption">Each bar compares news jokes with ordinary captions with the same average score, in the contests of that period with enough news jokes to measure. The line across the end of each bar is its margin of error.</figcaption>
       <p class="sr-only" id="s10-live" aria-live="polite" aria-atomic="true"></p>
     </figure>
     <Step index={0}>
-      <p><StoryText text="**Every dot is one contest.** Its height is the share of captions that name a news topic. Most weeks it is a few in a hundred; the Reaper is ringed." /></p>
-      <button class="linkish js-only" type="button" data-go="0">Show the timeline</button>
+      <p><Txt text="**Above zero in every period.** Each bar shows how many extra strong reactions news jokes get per 100 votes, compared with ordinary captions with the same average score. Every bar is above zero: news jokes divide opinion every time." /></p>
+      <button class="linkish js-only" type="button" data-go="0">Show every period</button>
     </Step>
     <Step index={1}>
-      <p><StoryText text="**The split, era by era.** The lower lane gives the extra extreme votes at equal rating: {{a8_q3_all}} overall, against {{a7_extreme_gap_pp}} in the core season. Positive in every era." /></p>
+      <p><Txt text="**Then COVID arrives.** In the COVID year, about {{p3_covid_share_topical_P3}} of news jokes were about COVID, and COVID jokes barely divided opinion ({{p3_q3_covid_P3_v100}} per 100 votes). The bar drops to {{a8_q3_epoch_P3_v100}}." /></p>
+      <button class="linkish js-only" type="button" data-go="1">Show the COVID year</button>
     </Step>
     <Step index={2}>
-      <p><StoryText text="**Then COVID arrives.** COVID jokes flood in, about {{p3_covid_share_topical_P3}} of news captions, and the split dips to {{a8_q3_epoch_P3}}." /></p>
-      <button class="linkish js-only" type="button" data-go="2">Show the COVID era</button>
-    </Step>
-    <Step index={3}>
-      <p><StoryText text="**Remove COVID captions.** They divide the crowd much less ({{p3_q3_covid_P3}} against plain captions); leave them out and the COVID era is back to {{a8_q5_P3_nocovid}}, a check we planned in advance. A smaller dip remains in later years, when voting rules also changed." /></p>
-      <button class="linkish js-only" type="button" data-go="3">Remove COVID captions</button>
+      <p><StoryText text="**Leave COVID jokes out**, and the COVID year is back to {{a8_q5_P3_nocovid_v100}}, like the years before (a check we planned in advance). Later periods stay lower even without COVID jokes (hollow rings: checked later). After the COVID year the way votes were collected changed too, so we can describe this drop but not explain it." /></p>
+      <button class="linkish js-only" type="button" data-go="2">Leave COVID jokes out</button>
     </Step>
   </WideScrolly>
 
-  <TableView label="Table: the seven eras" region="Table: the seven eras">
+  <TableView region="Table: how much news jokes divide opinion, period by period">
     <table class="data-table">
-      <caption class="sr-only">One row per era: dates, voting regimes, contests in the split, share of news captions, COVID share of news captions, the split, and the split without COVID captions (planned for the two COVID eras, added later for the others).</caption>
-      <thead><tr><th scope="col">Era</th><th scope="col">Dates</th><th scope="col">Voting</th><th scope="col" class="num">Contests in the split</th><th scope="col" class="num">News share</th><th scope="col" class="num">COVID share of news</th><th scope="col" class="num">Split (pp)</th><th scope="col" class="num">Without COVID</th></tr></thead>
+      <caption>Extra strong reactions per 100 votes, news jokes against ordinary captions with the same average score, by period, with the margin of error and the value without COVID jokes (planned for the two COVID periods, checked later for the others).</caption>
+      <thead><tr><th scope="col">Period</th><th scope="col">Dates</th><th scope="col" class="num">Extra strong reactions per 100 votes</th><th scope="col" class="num">Margin of error</th><th scope="col" class="num">Without COVID jokes</th></tr></thead>
       <tbody>
-        {T.epochs.map((e) => {
-          const p = P3ERA[e.epoch];
-          if (!p) throw new Error(`[s10] no notebook era row for ${e.epoch}`);
-          return (
-            <tr>
-              <td>{e.name}</td>
-              <td>{dlabel(e.start)} – {dlabel(e.end)}</td>
-              <td>{p.regimes.split(' + ').map((c: string) => NAMES[c] ?? c).join(', ')}</td>
-              <td class="num">{p.contests}</td>
-              <td class="num">{num(p.topical_pct, 1, { unit: '%' })}</td>
-              <td class="num">{num(p.covid_share_of_topical_pct, 1, { unit: '%' })}</td>
-              <td class="num">{`${num(p.gap_pp, 2, { sign: true })} (${num(p.gap_low_pp, 2)} to ${num(p.gap_high_pp, 2)})`}</td>
-              <td class="num">{num(p.gap_no_covid_pp, 2, { sign: true })}{p.no_covid_post_hoc ? ' (added later)' : ' (planned)'}</td>
-            </tr>
-          );
-        })}
+        {periodRows.map(({ p, e, name }) => (
+          <tr><th scope="row">{name}</th><td>{dlabel(e.start)} – {dlabel(e.end)}</td><td class="num">{v1(p.gap_pp)}</td><td class="num">{v1(p.gap_low_pp)} to {v1(p.gap_high_pp)}</td><td class="num">{v1(p.gap_no_covid_pp)}{p.no_covid_post_hoc ? ' (checked later)' : ' (planned)'}</td></tr>
+        ))}
       </tbody>
     </table>
   </TableView>
 
-  <div class="s10-grid">
-    <section class="s10-block tile" aria-labelledby="s10-forest-title">
-      <h3 id="s10-forest-title" class="s10-h3">The split under each voting regime</h3>
-      <p class="s10-sub">Extra extreme votes for news captions at equal rating, with likely range. Grey band: what no extra split would look like.</p>
-      <div class="s10-fo" role="img" aria-label="The split is positive under every voting regime, largest under even voting and smallest under the floor-and-boost rule.">
-        {forest.map(({ r, kind, name }) => (
-          <div class:list={['s10-fo__row', { 's10-fo__row--all': kind === 'all' }]}>
-            <p class="s10-fo__lab">
-              {kind === 'anchor' ? <span class="s10-fo__name s10-fo__name--sub">of these: <Fact id="a2_uniform_pools" /> even + contest <span data-datum>540</span></span> : <span class="s10-fo__name" data-datum>{name}</span>}
-              <span class="s10-fo__n" data-datum>{r.cartoons} contests, positive in {Math.round(r.positive)}</span>
-            </p>
-            <div class="s10-fo__track" aria-hidden="true">
-              {[0, 0.5, 1, 1.5].map((t) => <i class:list={['s10-fo__grid', { 's10-fo__grid--zero': t === 0 }]} style={`left:${FX(t)}%`}></i>)}
-              <i class="s10-fo__core" style={`left:${FX(regime.core_reference_pp)}%`}></i>
-              {'null_band_pp' in r && r.null_band_pp && <span class="s10-fo__null" style={`left:${FX(r.null_band_pp[0])}%;width:${FX(r.null_band_pp[1]) - FX(r.null_band_pp[0])}%`}></span>}
-              <span class="s10-fo__ci" style={`left:${FX(r.low_pp)}%;width:${FX(r.high_pp) - FX(r.low_pp)}%`}></span>
-              <span class="s10-fo__dot" style={`left:${FX(r.mean_pp)}%`}></span>
-            </div>
-            <p class="s10-fo__v"><span data-datum>{num(r.mean_pp, 2, { sign: true })}</span></p>
-          </div>
-        ))}
-        <div class="s10-fo__axis" aria-hidden="true">
-          {[0, 0.5, 1, 1.5].map((t) => <span style={`left:${FX(t)}%`} data-datum>{t === 0 ? '0' : num(t, 1, { sign: true })}</span>)}
-          <span class="s10-fo__corelab" style={`left:${FX(regime.core_reference_pp)}%`}>core season</span>
-        </div>
-        <p class="ax-x s10-fo__xt" aria-hidden="true" data-nolint>Extra votes at both ends of the scale <small>(percentage points; 0 = no split)</small></p>
-      </div>
-      <p class="note s10-fo__note">Regime and era change together, so these rows describe; they do not explain.</p>
-      <TableView label={FOREST_TABLE} region={FOREST_TABLE}>
+  <!-- G3 · What do nine years add? -->
+  <section class="s10-add" aria-labelledby="s10-add-title">
+    <h3 class="s10-h3" id="s10-add-title">What do nine years add?</h3>
+
+    <article class="s10-find tile" aria-labelledby="s10-pol">
+      <h4 class="s10-h4" id="s10-pol"><span class="s10-n" aria-hidden="true" data-nolint>1</span>{" "}It's mostly politics.</h4>
+      <p class="s10-p"><Txt text="Political jokes get {{p3_q3_politics_v100}} extra strong reactions per 100 votes, other news {{p3_q3_news_v100}}, and naming something that isn't news only {{a8_q4_canon_v100}}." /></p>
+      <KindBars rows={kindRows} facts="p3_q3_politics_v100 p3_q3_news_v100 a8_q4_canon_v100"
+        ariaLabel={`Politics divides opinion most (${display('p3_q3_politics_v100')}), then other news (${display('p3_q3_news_v100')}); social issues and naming something that isn't news (${display('a8_q4_canon_v100')}) divide it only a little. Every bar is above zero.`} />
+      <p class="s10-p s10-notice"><StoryText text="**What to notice:** the politics bar is far longer than the others. Naming anything divides opinion a little; politics divides it much more." /></p>
+      <TableView region="Table: how much each kind of topic divides opinion">
         <table class="data-table">
-          <thead><tr><th scope="col">Regime</th><th scope="col" class="num">Contests</th><th scope="col" class="num">Positive</th><th scope="col" class="num">Split (pp)</th><th scope="col" class="num">Likely range</th><th scope="col" class="num">Null band</th></tr></thead>
+          <thead><tr><th scope="col">Kind of topic</th><th scope="col" class="num">Extra strong reactions per 100 votes</th><th scope="col" class="num">Margin of error</th></tr></thead>
+          <tbody>{kindRows.map((r) => <tr><th scope="row">{r.label}</th><td class="num">{v1(r.mean)}</td><td class="num">{v1(r.low)} to {v1(r.high)}</td></tr>)}</tbody>
+        </table>
+      </TableView>
+    </article>
+
+    <article class="s10-find tile" aria-labelledby="s10-ed">
+      <h4 class="s10-h4" id="s10-ed"><span class="s10-n" aria-hidden="true" data-nolint>2</span>{" "}Editors almost never pick them.</h4>
+      <p class="s10-p"><StoryText text="Each week the editors pick a few finalists. If they picked at random, we would expect {{a8_fin_expected}} news jokes among the finalists of these {{a8_fin_contests}} contests. They picked {{a8_fin_observed}}." /></p>
+      <Finalists />
+      <p class="s10-p s10-notice"><StoryText text="**What to notice:** most rings stay empty. Editors pick news jokes far less often than chance would. We don't know how editors choose, or how much they look at the crowd's votes." /></p>
+    </article>
+
+    <article class="s10-find tile" aria-labelledby="s10-wiki">
+      <h4 class="s10-h4" id="s10-wiki"><span class="s10-n" aria-hidden="true" data-nolint>3</span>{" "}People joke about what they read.</h4>
+      <p class="s10-p"><StoryText text="In weeks when a topic was read more on Wikipedia, more captions joked about it. Over nine years the link is positive for {{a8_q1_positive}} topics (average correlation {{a8_q1_mean_rho}}; chance alone rarely gives more than {{a8_q1_null_q95}})." /></p>
+      <p class="s10-p s10-notice"><StoryText text="**What to notice:** one season left this open; over nine years the answer is clearer, but only for topics as a group. No single topic can be shown on its own, films and brands track their readership a little too ({{p3_q1_controls_rho}}), and captions and reading may both just follow the same events." /></p>
+    </article>
+  </section>
+
+  <!-- G4 · Technical details (closed, secondary) -->
+  <details class="s10-tech">
+    <summary>Technical details</summary>
+    <div class="s10-tech__body">
+      <p class="s10-p"><Txt text="Here are the analysis terms the story leaves out. The effect is the extra share of extreme votes ('funny' plus 'not funny') of news ('topical') captions against plain captions of the same contest in the same rating band, in percentage points (pp): the same number as extra strong reactions per 100 votes." /></p>
+
+      <h4 class="s10-h5">How votes were collected (voting regimes)</h4>
+      <IntervalChart rows={regRows} domain={[-0.2, 1.8]} ticks={[0, 0.5, 1, 1.5]} tick={(t) => (t === 0 ? '0' : num(t, 1, { sign: true }))} refs={[{ at: 0, strong: true }]}
+        xTitle="Extra extreme votes, pp" xSub="news minus plain captions at equal rating; mean over contests with 95% interval"
+        ariaLabel="The effect is above zero under every voting regime: largest under even voting, smallest under the floor-and-boost rule." />
+      <p class="s10-p" data-nolint><StoryText text="U shows every caption about equally often; A1 and A2 show promising captions more often, mildly or strongly; A3 gives every caption a minimum of votes and boosts the top. The U row holds every evenly voted contest with enough news captions; {{a1_ch3x_anchor}} of them (the {{a2_uniform_pools}} contests of {{a10_core_years}} plus one earlier contest where captions were shown at random) are the clean reference used in the checks: {{a8_q3_anchor}} there." /></p>
+      <p class="s10-p" data-nolint><StoryText text="How votes were collected and the period changed together: the COVID year (P3) was all A2, and every later period (P4 to P6) was all A3. So differences between regimes or periods are described, not explained." /></p>
+
+      <h4 class="s10-h5">The seven periods</h4>
+      <div class="s10-tablewrap" data-lenis-prevent tabindex="0" role="region" aria-label="Table: the seven periods">
+        <table class="data-table s10-table">
+          <thead><tr><th scope="col">Period</th><th scope="col">Dates</th><th scope="col">Voting</th><th scope="col" class="num">Contests measured</th><th scope="col" class="num">News share of captions</th><th scope="col" class="num">COVID share of news</th><th scope="col" class="num">Effect, pp (95% interval)</th><th scope="col" class="num">Without COVID, pp</th></tr></thead>
           <tbody>
-            {forest.map(({ r, kind, name }) => (
+            {periodRows.map(({ p, e, name }) => (
               <tr>
-                <td>{kind === 'anchor' ? `Of these, the ${display('a2_uniform_pools')} even contests and contest 540` : name}</td>
-                <td class="num">{r.cartoons}</td>
-                <td class="num">{Math.round(r.positive)}</td>
-                <td class="num">{num(r.mean_pp, 2, { sign: true })}</td>
-                <td class="num">{num(r.low_pp, 2)} to {num(r.high_pp, 2)}</td>
-                <td class="num">{'null_band_pp' in r && r.null_band_pp ? `${num(r.null_band_pp[0], 2)} to ${num(r.null_band_pp[1], 2)}` : '–'}</td>
+                <th scope="row">{p.epoch} · {name}</th>
+                <td>{dlabel(e.start)} – {dlabel(e.end)}</td>
+                <td>{p.regimes.split(' + ').join(', ')}</td>
+                <td class="num">{p.contests}</td>
+                <td class="num">{num(p.topical_pct, 1, { unit: '%' })}</td>
+                <td class="num">{num(p.covid_share_of_topical_pct, 1, { unit: '%' })}</td>
+                <td class="num">{`${pp2(p.gap_pp)} (${num(p.gap_low_pp, 2)} to ${num(p.gap_high_pp, 2)})`}</td>
+                <td class="num">{pp2(p.gap_no_covid_pp)}{p.no_covid_post_hoc ? ' (post hoc)' : ' (planned)'}</td>
               </tr>
             ))}
           </tbody>
         </table>
-      </TableView>
-    </section>
-
-    <section class="s10-block tile" aria-labelledby="s10-fin-title">
-      <h3 id="s10-fin-title" class="s10-h3">Who reaches the shortlist?</h3>
-      <p class="s10-sub"><StoryText text="Editors pick a few finalists per contest. In the {{a8_fin_contests}} contests numbered {{a10_fin_range}}, how many shortlisted captions were news captions?" /></p>
-      <div class="s10-fin" data-mode="all">
-        <div class="seg js-only" role="group" aria-label="Which captions count as news">
-          {sets.map((s) => (
-            <button class="pill" type="button" data-fin={s.mode} aria-pressed={s.mode === 'all' ? 'true' : 'false'} data-say={s.say}>
-              {s.mode === 'all' ? 'All news captions' : 'Without COVID'}
-            </button>
-          ))}
-        </div>
-        {sets.map((s) => (
-          <div class="s10-ink" data-set={s.mode} role="img" data-facts={s.facts}
-            aria-label={`Shortlist: ${s.obs} news captions picked by the editors, where a random draw predicts ${num(s.exp, 1)}.`}>
-            {s.rings.map((g) => (
-              <span class="s10-ink__slot">
-                <span class="s10-ink__exp" style={g.clip ? `clip-path:inset(0 ${g.clip}% 0 0)` : undefined}></span>
-                {g.obs && <span class="s10-ink__obs"></span>}
-              </span>
-            ))}
-          </div>
-        ))}
-        <p class="s10-fin__legend" aria-hidden="true"><span class="s10-key s10-key--exp"></span> expected by a random draw <span class="s10-key s10-key--obs"></span> picked by the editors</p>
-        <p class="s10-fin__read" data-only="all"><StoryText text="Editors shortlisted {{a8_fin_observed}} news captions where a random draw predicts {{a8_fin_expected}}." /></p>
-        <p class="note s10-fin__share" data-only="all">News captions were <span data-datum>{num(fin.overall.share_of_submissions_pct, 1, { unit: '%' })}</span> of all entries in those <span data-datum>{fin.overall.contests}</span> contests (mean per contest) but <span data-datum>{num(fin.overall.share_of_finalists_pct, 1, { unit: '%' })}</span> of finalists.</p>
-        <p class="s10-fin__read" data-only="nocovid"><StoryText text="Without COVID captions, a check we added later: {{a8_fin_nocovid_observed}} where a random draw predicts {{a8_fin_nocovid_expected}}." /></p>
       </div>
-    </section>
-  </div>
 
-  <section class="s10-block s10-kinds tile" aria-labelledby="s10-kinds-title">
-    <h3 id="s10-kinds-title" class="s10-h3">Which news splits the crowd?</h3>
-    <p class="s10-sub"><StoryText text="Political captions show the largest split: persistent politics (Trump, the Mueller inquiry) {{p3_q3_politics}}, dated news events {{p3_q3_news}} and persistent issues {{p3_q3_issues}}; without Trump captions the overall split falls to {{p3_q3_no_trump}}." /></p>
-    <IntervalChart rows={kindRows} domain={[-0.2, 1.8]} ticks={[0, 0.5, 1, 1.5]} tick={(t) => (t === 0 ? '0' : num(t, 1, { sign: true }))} refs={[{ at: 0, strong: true }]}
-      xTitle="Extra votes at both ends of the scale, at equal rating" xSub="percentage points, against plain captions; 0 = no split"
-      facts="p3_q3_politics p3_q3_news p3_q3_issues p3_q3_no_trump"
-      ariaLabel={`Extra extreme votes at equal rating: persistent politics ${display('p3_q3_politics')}, dated news events ${display('p3_q3_news')}, persistent issues ${display('p3_q3_issues')}, without Trump captions ${display('p3_q3_no_trump')}.`} />
-    <p class="note"><StoryText text="As a group, {{a8_q1_positive}} topics move with their news, but no single topic passes once we correct for testing that many." /></p>
-    <TableView label="Table: the split by kind of topic" region="Table: the split by kind of topic">
-      <table class="data-table">
-        <thead><tr><th scope="col">Group</th><th scope="col">Comparison</th><th scope="col" class="num">Split (pp)</th><th scope="col" class="num">Likely range</th><th scope="col" class="num">Contests</th></tr></thead>
-        <tbody>{KIND_ORDER.map((k) => divisive.rows.find((r) => r.key === k)!).map((r) => <tr><th scope="row">{r.label}</th><td>{r.section}</td><td class="num">{num(r.mean_pp, 2, { sign: true })}</td><td class="num">{num(r.low_pp, 2)} to {num(r.high_pp, 2)}</td><td class="num">{r.contests}</td></tr>)}</tbody>
-      </table>
-    </TableView>
-  </section>
+      <h4 class="s10-h5">The five checks fixed in advance</h4>
+      <p class="s10-p"><StoryText text="The effect passes all {{a8_q4_checks_passed}} checks we fixed in advance: it is above zero over all contests ({{a8_q3_all}}) and in the evenly voted reference contests ({{a8_q3_anchor}}); simulated contests with no extra effect, keeping each caption's number of votes, stay within {{a8_q4_null_all}}; replays of adaptive voting raise no more false alarms than expected and, with the real labels, move the reference estimate by only {{a8_q4_replay_klucb_bias}} and {{a8_q4_replay_a3_bias}}; and taking the rating and the vote mix from separate halves of each caption's votes keeps the sign." /></p>
+      <p class="s10-p"><StoryText text="Limits: the false-alarm replay tests the statistical test more than adaptive voting itself, the two halves are read for the sign only, and the p-values assume that contests are independent; the count of contests above zero ({{a8_q3_all_above}}) needs no such assumption." /></p>
 
-  <!-- D23 / I1 G2-I2: the (d) caveat stays at v1's position, after the forest + shortlist grid -->
-  <Caveat text="Voting rules and the news changed together after COVID, so the smaller split is described, not explained." />
+      <h4 class="s10-h5">Other checks and limits</h4>
+      <p class="s10-p"><StoryText text="Without Trump captions the effect falls to {{p3_q3_no_trump}}, still above zero. Control topics that are not news (films, brands, stars) give {{a8_q4_controls}} and evergreen names {{a8_q4_canon}}; news captions divide opinion {{a8_q4_ratio_topical_canon}} as much as evergreen names (post hoc). The word list catches about {{a8_llm_recall}} of news captions (checked with a language model), so the results describe captions that name a topic outright; the human check covers the precision of dated news topics only. For the Wikipedia link, no single topic passes after Holm correction for testing that many, and for long-running topics part of the link is slow trends over the years." /></p>
+    </div>
+  </details>
+
+  <!-- G5 · closing -->
+  <Caveat text="These are patterns in past contests, not causes, and we see vote totals, not voters: 'divides opinion' means fewer lukewarm votes and more strong reactions, not two camps we can name." />
   <Bridge text="So we put the four tips side by side." />
 </Section>
 
 <script>
-  import { initTimeline, initFinalists } from './s10/timeline';
+  import { initPeriods } from './s10/periods';
   const root = document.getElementById('s10');
-  if (root) { initTimeline(root); initFinalists(root); }
+  if (root) initPeriods(root);
 </script>
 
 <style is:global>
-  #s10 .s10-checks { max-width: var(--measure); margin-inline: auto; padding: 0.5rem 1.5rem 1.25rem; border-radius: 20px; }
-  #s10 .s10-checks > summary { display: flex; align-items: center; gap: 0.6rem; min-height: var(--target); cursor: pointer; font-weight: 600; list-style: none; }
-  #s10 .s10-checks > summary::-webkit-details-marker { display: none; }
-  #s10 .s10-checks > summary::before { content: ''; width: 0.5em; height: 0.5em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform var(--dur-hover); }
-  #s10 .s10-checks[open] > summary::before { transform: rotate(45deg); }
-  /* stage */
-  #s10 .s10-stage { margin: 0; display: grid; gap: 0.8rem; min-width: 0; width: 100%; padding: clamp(1rem, 2.4vw, 1.75rem); }
-  #s10 .s10-stage__top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
-  #s10 .s10-stage__title { font-size: 1.0625rem; font-weight: 600; }
-  #s10 .s10-controls { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem 1.5rem; }
-  #s10 .s10-covid { display: grid; gap: 0.35rem; max-width: 26rem; }
-  #s10 .s10-covid__row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-  #s10 .s10-covid__note { font-size: var(--fs-small); line-height: 1.4; color: var(--ink); }
-  #s10 .s10-stepcap { max-width: 44rem; }
-  @media (min-width: 1024px) { #s10 .s10-stepcap { min-height: calc(2 * 1.45rem + var(--target)); } }
-  @media (max-width: 1023.98px) { #s10 .s10-stepcap:empty { display: none; } }
+  #s10 .s10-g { margin-top: var(--space-block, 3rem); }
+  #s10 .s10-h3 { font-family: var(--ff-display); font-size: var(--fs-title); line-height: 1.15; letter-spacing: -0.012em; font-weight: 560; color: var(--ink); margin-bottom: 1rem; text-wrap: balance; }
+  #s10 .s10-h4 { display: flex; align-items: baseline; gap: 0.6rem; font-family: var(--ff-display); font-size: 1.5rem; line-height: 1.2; font-weight: 560; color: var(--ink); text-wrap: balance; }
+  #s10 .s10-n { font-family: var(--ff-hand, inherit); font-size: 1.6em; line-height: 1; color: var(--ink-2); }
+  #s10 .s10-h5 { font-size: 1.0625rem; font-weight: 650; color: var(--ink); margin-top: 1.75rem; }
+  #s10 .s10-p { max-width: var(--measure); text-wrap: pretty; }
+  #s10 .s10-notice { color: var(--ink); }
+  #s10 .wscrolly { margin-top: var(--space-block, 3rem); }
+  #s10 .s10-stage { margin: 0; display: grid; gap: 0.9rem; min-width: 0; width: 100%; padding: clamp(1rem, 2.4vw, 1.75rem); }
+  #s10 .s10-seg { justify-self: start; max-width: 100%; }
+  #s10 .s10-seg .pill { padding-inline: 0.85em; }
+  @media (max-width: 479.98px) {
+    #s10 .s10-seg { flex-wrap: nowrap; width: 100%; min-width: 0; }
+    #s10 .s10-seg .pill { flex: 1 1 0; min-width: 0; padding-inline: 0.35em; font-size: var(--fs-small); line-height: 1.15; text-align: center; }
+  }
+  #s10 .s10-stepcap { max-width: 46rem; }
+  @media (min-width: 1024px) { #s10 .s10-stepcap { min-height: calc(3 * 1.45rem); } }
+  #s10 .s10-stepcap:empty { display: none; }
   #s10 .s10-stepcap p { font-size: 1rem; line-height: 1.45; }
-  #s10 .s10-stepcap .linkish { min-height: var(--target); font-size: var(--fs-small); padding: 0; }
-  #s10 .s10-scroll { overflow-x: auto; overscroll-behavior-x: contain; min-width: 0; }
-  #s10 .s10-readout { min-height: 2.9em; font-size: var(--fs-small); color: var(--ink); font-variant-numeric: tabular-nums; }
-  /* timeline */
-  #s10 .s10-tl { position: relative; padding-left: 2.6rem; }
-  @media (max-width: 1023.98px) { #s10 .s10-tl { min-width: 720px; } }
-  #s10 .s10-tl__plot { position: relative; height: var(--h); }
-  #s10 .s10-tl__plot:focus-visible { outline: var(--ring-w) solid var(--link); outline-offset: 4px; border-radius: 4px; }
-  #s10 .s10-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  #s10 .s10-labels { position: absolute; inset: 0; pointer-events: none; font-size: var(--fs-chart); line-height: 1.15; }
-  #s10 .s10-labels > span { position: absolute; white-space: nowrap; color: var(--ink-2); text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface); }
-  #s10 .s10-band { fill: transparent; }
-  #s10 .s10-band--odd { fill: var(--surface-2); }
-  #s10 .s10-band--covid { fill: var(--grid); transition: stroke var(--dur-state); }
-  #s10 [data-state='2'] .s10-band--covid, #s10 [data-state='3'] .s10-band--covid { stroke: var(--ink); stroke-width: 1.5; }
-  #s10 .s10-labels > .s10-band__lab { top: 6px; padding-left: 4px; white-space: normal; color: var(--ink-2); font-weight: 600; }
-  #s10 [data-state='2'] .s10-band__lab--covid, #s10 [data-state='3'] .s10-band__lab--covid { color: var(--ink); }
-  #s10 .s10-labels > .s10-lane__title { left: 0; color: var(--ink); font-weight: 600; }
-  #s10 .s10-labels > .s10-ytick { left: -0.5rem; transform: translate(-100%, -50%); font-variant-numeric: tabular-nums; }
-  #s10 .s10-share { transition: opacity var(--dur-state); }
-  #s10 [data-state='1'] .s10-share { opacity: 0.45; }
-  #s10 .s10-covlayer rect { fill: var(--c-covid); transition: opacity 0.5s; }
-  #s10 .s10-labels > .s10-covlab { color: var(--ink); transition: opacity 0.5s; }
-  #s10 .is-nocovid .s10-covlayer rect, #s10 .is-nocovid .s10-covlab { opacity: 0; }
-  #s10 .s10-dot { fill: var(--c-topical); transition: transform 0.6s var(--ease-state); }
-  #s10 .s10-dot--hollow { fill: var(--surface); stroke: var(--c-topical); stroke-width: 1.5; }
-  #s10 .s10-reaper { transition: transform 0.6s var(--ease-state); }
-  #s10 .s10-labels > .s10-reaper__lab { transform: translateX(-50%); color: var(--ink); font-weight: 600; transition: transform 0.6s var(--ease-state); }
-  #s10 .is-nocovid .s10-dot, #s10 .is-nocovid .s10-reaper { transform: translateY(var(--dy)); }
-  #s10 .is-nocovid .s10-labels > .s10-reaper__lab { transform: translate(-50%, var(--dy)); }
-  #s10 .s10-core { stroke: var(--ink-2); stroke-width: 1; }
-  #s10 .s10-labels > .s10-core__lab { right: 0; color: var(--ink); }
-  #s10 .s10-era__ci { fill: var(--c-topical); opacity: 0.22; }
-  #s10 .s10-era__m { stroke: var(--c-topical); stroke-width: 3; stroke-linecap: round; }
-  #s10 .s10-era__with, #s10 .s10-era__without { transition: opacity 0.6s var(--ease-state), transform 0.6s var(--ease-state); }
-  #s10 .s10-era__without { opacity: 0; transform: translateY(var(--shift)); }
-  #s10 .is-nocovid .s10-era__without { opacity: 1; transform: none; }
-  #s10 .is-nocovid .s10-era__with { opacity: 0; }
-  #s10 .s10-era__without.is-ph .s10-era__m { stroke-dasharray: 0.5 5; stroke-width: 3.5; }
-  #s10 .s10-era__without.is-ph .s10-era__ci { fill: none; stroke: var(--c-topical); stroke-dasharray: 1 3; opacity: 0.8; }
-  #s10 .s10-labels > .s10-era__v { transform: translateX(-50%); padding: 0 0.3em; border-radius: 4px; background: var(--surface); color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
-  #s10 .s10-labels > .s10-era__v--without, #s10 .is-nocovid .s10-labels > .s10-era__v--with { visibility: hidden; }
-  #s10 .is-nocovid .s10-labels > .s10-era__v--without { visibility: visible; }
-  #s10 .s10-reg--u { fill: var(--c-uniform); }
-  #s10 .s10-reg--a { fill: var(--context); }
-  #s10 .s10-reg__br, #s10 .s10-tick { stroke: var(--ink-2); stroke-width: 1; }
-  #s10 .s10-labels > .s10-reg__lab { transform: translateX(-50%); }
-  #s10 .s10-labels > .s10-year { transform: translateX(-50%); font-variant-numeric: tabular-nums; }
-  #s10 .s10-labels > .s10-year--first { transform: none; }
-  /* forest + shortlist */
-  #s10 .s10-kinds { margin-top: var(--gap); max-width: 68rem; }
-  #s10 .s10-grid { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); align-items: start; }
-  @media (min-width: 900px) { #s10 .s10-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  #s10 .s10-block { display: grid; gap: 0.9rem; min-width: 0; }
-  #s10 .s10-h3 { font-size: var(--fs-title); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; }
-  #s10 .s10-sub { font-size: var(--fs-small); line-height: 1.45; color: var(--ink); }
-  #s10 .s10-fo { display: grid; gap: 0.55rem; }
-  #s10 .s10-fo__row { display: grid; grid-template-columns: minmax(7.5rem, 38%) minmax(0, 1fr) 3.2rem; gap: 0.6rem; align-items: center; }
-  #s10 .s10-fo__lab { display: grid; gap: 0.1rem; font-size: var(--fs-chart); line-height: 1.25; }
-  #s10 .s10-fo__name { color: var(--ink); font-weight: 600; }
-  #s10 .s10-fo__row--all .s10-fo__name { font-weight: 700; }
-  #s10 .s10-fo__name--sub { padding-left: 1.1em; font-weight: 500; }
-  #s10 .s10-fo__n { color: var(--ink-2); }
-  #s10 .s10-fo__track { position: relative; height: 26px; }
-  #s10 .s10-fo__grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--grid); }
-  #s10 .s10-fo__grid--zero { background: var(--axis); width: 1.5px; }
-  #s10 .s10-fo__core { position: absolute; top: -3px; bottom: -3px; width: 1.5px; background: var(--ink-2); }
-  #s10 .s10-fo__null { position: absolute; top: 5px; bottom: 5px; background: var(--context); opacity: 0.55; border-radius: 3px; }
-  #s10 .s10-fo__ci { position: absolute; top: 12px; height: 2px; background: var(--c-topical); border-radius: 1px; }
-  #s10 .s10-fo__dot { position: absolute; top: 13px; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--c-topical); box-shadow: 0 0 0 2px var(--surface); }
-  #s10 .s10-fo__v { font-size: var(--fs-chart); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
-  #s10 .s10-fo__axis { position: relative; height: 2.6rem; margin-left: calc(max(7.5rem, 38%) + 0.6rem); margin-right: 3.8rem; font-size: var(--fs-chart); color: var(--ink-2); }
-  #s10 .s10-fo__axis span { position: absolute; top: 0; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
-  #s10 .s10-fo__axis .s10-fo__corelab { top: 1.25rem; color: var(--ink); white-space: nowrap; }
-  #s10 .s10-fo__xt { margin: 0 3.8rem 0 calc(max(7.5rem, 38%) + 0.6rem); }
-  #s10 .s10-fo__note { color: var(--ink); }
-  @media (max-width: 599.98px) { #s10 .s10-fo__axis span:nth-child(2), #s10 .s10-fo__axis span:nth-child(4) { visibility: hidden; } }
-  #s10 .s10-ink { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.4rem; }
-  #s10 .s10-ink__slot { position: relative; width: 26px; height: 26px; }
-  #s10 .s10-ink__exp { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--c-topical); }
-  #s10 .s10-ink__obs { position: absolute; inset: 5px; border-radius: 50%; background: var(--c-topical); }
-  #s10 .s10-fin__legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--fs-small); color: var(--ink); }
-  #s10 .s10-key { display: inline-block; width: 14px; height: 14px; border-radius: 50%; }
-  #s10 .s10-key--exp { border: 2px solid var(--c-topical); }
-  #s10 .s10-key--obs { background: var(--c-topical); margin-left: 0.6rem; }
-  #s10 .s10-fin__read { font-weight: 600; color: var(--ink); }
-  #s10 .s10-fin { display: grid; gap: 0.75rem; }
-  html.js #s10 .s10-fin[data-mode='all'] [data-only='nocovid'], html.js #s10 .s10-fin[data-mode='all'] .s10-ink[data-set='nocovid'],
-  html.js #s10 .s10-fin[data-mode='nocovid'] [data-only='all'], html.js #s10 .s10-fin[data-mode='nocovid'] .s10-ink[data-set='all'] { display: none; }
-  #s10 .s10-fin .pill .badge { margin-left: 0.25rem; }
+  #s10 .s10-add { display: grid; gap: var(--gap, 1.5rem); margin-top: var(--space-block, 3rem); }
+  #s10 .s10-add > .s10-h3 { margin: 0 auto; width: 100%; max-width: 52rem; }
+  #s10 .s10-find { display: grid; gap: 1rem; width: 100%; max-width: 52rem; margin-inline: auto; padding: clamp(1.25rem, 3vw, 2rem); min-width: 0; }
+  #s10 .s10-tech { max-width: 52rem; margin: var(--space-block, 3rem) auto 0; border-top: var(--hairline, 1px) solid var(--grid); border-bottom: var(--hairline, 1px) solid var(--grid); }
+  #s10 .s10-tech > summary { display: flex; align-items: center; gap: 0.6rem; min-height: var(--target, 44px); cursor: pointer; font-size: var(--fs-small); font-weight: 600; color: var(--ink-2); list-style: none; }
+  #s10 .s10-tech > summary::-webkit-details-marker { display: none; }
+  #s10 .s10-tech > summary::before { content: ''; width: 0.5em; height: 0.5em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform var(--dur-hover, 0.2s); }
+  #s10 .s10-tech[open] > summary::before { transform: rotate(45deg); }
+  #s10 .s10-tech__body { display: grid; gap: 0.9rem; padding: 0.5rem 0 1.75rem; font-size: var(--fs-small); line-height: 1.5; }
+  #s10 .s10-tablewrap { overflow-x: auto; min-width: 0; }
+  #s10 .s10-table { min-width: 50rem; font-size: var(--fs-small); }
+  #s10 .s10-table td:nth-child(2) { white-space: nowrap; }
+  #s10 .s10-tech + .caveat { margin-top: 2rem; }
 </style>

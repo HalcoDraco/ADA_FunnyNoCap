@@ -583,6 +583,33 @@ spec('a10_core_recall_floor', nb_md('could be as low as', r'could be as low as '
      caveat='A worst case allowed by the thin sample of untagged captions, not an estimate')
 
 
+# ---- ch3 plain rewrite · s09b (User, 18 Dec; OV-57a): "per 100 votes" displays for the s09 fluke checks.
+# The same readers as the pp facts (a7_no_trump_pp, a7_placebo_canon_pp above; the notebook's "Without the three drawings"
+# row cross-checked with summary.csv): one percentage point of extreme-vote share = one more strong reaction per 100 votes.
+# Display only (unit-less, 1 dp); the text around the number says "per 100 votes".
+for fid, rel, sel, row, label in (
+        ('a7_no_trump_pp_v100', CH3_SUMMARY, dict(variant='no_trump', group='topical'), ('Other samples', 'Without Trump captions'),
+         'Gap without Trump captions, as extra strong reactions per 100 votes (= pp of extreme-vote share)'),
+        ('a7_placebo_canon_pp_v100', CH3_PLACEBO, dict(family='placebo', group='canon'), ('Placebo', 'Evergreen names (myths, fairy tales, classics)'),
+         "Gap for evergreen names (myths, fairy tales, classics) vs plain', as extra strong reactions per 100 votes (= pp)"),
+        ('p3_no_dominant_v100', CH3_SUMMARY, dict(variant='no_dominant', group='topical'), ('Other samples', 'Without the three drawings richest in topical captions'),
+         'Gap without the three drawings richest in topical captions (19/19 above), as extra strong reactions per 100 votes (= pp)')):
+    new(fid, checked(nb_table(ROBUST, row, 'Gap (pp)'), csv_val(rel, 'mean', 100, check='full', outcome='polar_matched', **sel)),
+        fmt_num(1), label, 'per 100 votes')
+
+
+# ---- ch3 plain rewrite · s09a (User, 18 Dec; OV-56a): "per 100 votes" displays of existing gaps. Same sources and
+# cross-checks as the original facts; only the display changes (a pp gap is a count per 100 votes, so no unit).
+new('a7_extreme_gap_pp_v100',
+    checked(nb_table(ROBUST, ('Same votes, other checks', 'All 22 drawings'), 'Gap (pp)'),
+            csv_val(CH3_SUMMARY, 'mean', 100, check='full', outcome='polar_matched', variant='main', group='topical')),
+    fmt_num(1), 'Extra strong reactions (funny + not funny) of news captions at equal rating, per 100 votes (= a7_extreme_gap_pp)',
+    'votes per 100 votes')
+new('a10_636_extreme_gap_pp_v100', json_val('website/src/data/ch3_split.json', ['per_contest', {'contest': 636}, 'extreme_gap_pp']),
+    fmt_num(1), 'Drawing 636: extra strong reactions of news captions at equal rating, per 100 votes (= a10_636_extreme_gap_pp)',
+    'votes per 100 votes', caveat='Only a few topical captions in this contest; per-contest values are noisy.')
+
+
 # Label- and provenance-only patches (no value change): META[fid] = fields to overwrite.
 META: dict[str, dict] = {}
 
@@ -601,6 +628,33 @@ for fid in ('p3_fit_mid_vs_low', 'p3_fit_mid_vs_low_ci', 'p3_fit_high_vs_mid', '
 # V2 #2: the P2 review CSV (f532ff1) has `same_joke` and `reviewer` empty in all 24 rows: never judged.
 meta('a10_game_pairs_unchecked', label='Vs-model game pairs from families drawn for the P2 review, which recorded no verdicts (punchlines never checked)')
 meta('a6_game_vs_pairs', label='Vs-model rounds: within-family pairs on even-exposure drawings (2 of the 7 come from audited P3 families)')
+
+
+# ---- ch3 plain rewrite · s10 (User, 18 Dec; OV-58a): "per 100 votes" displays of existing pp facts.
+# Each `<id>_v100` reads the SAME source row as `<id>` (cross-checked against its committed value and source file)
+# and only changes the display: one decimal, no unit ("0.8" extra strong reactions per 100 votes = 0.8 pp).
+_COMMITTED = json.loads((WEB / 'src/data/facts.json').read_text(encoding='utf-8'))
+
+
+def v100(base, read):
+    old = _COMMITTED[base]
+
+    def r(A: Analysis):
+        v, f, loc = read(A)
+        if f != old.get('source_file') or abs(v - float(old['value'])) > 0.0006:
+            raise ValueError(f'{base}_v100: {f} {loc} = {v}, but {base} is {old.get("value")} from {old.get("source_file")}')
+        return v, f, f'{loc}; = {base}, shown per 100 votes'
+    new(f'{base}_v100', r, fmt_num(1), f'{old["label"]} (display per 100 votes, 1 dp: the same value as {base})',
+        'extra votes per 100', caveat=old.get('caveat'), post_hoc=bool(old.get('post_hoc', False)))
+
+
+v100('a8_q3_all', csv_val(Q3, 'mean', 100, **MATCHED, group='topical', split='all', level='all'))
+v100('a8_q3_epoch_P3', csv_val(Q3, 'mean', 100, **MATCHED, group='topical', split='epoch', level='P3'))
+v100('a8_q5_P3_nocovid', csv_val(COVID, 'mean', 100, label='other topical (no COVID) vs plain', question='Q3', epochs='P3'))
+v100('p3_q3_covid_P3', csv_val(COVID, 'mean', 100, label='COVID vs plain', question='Q3', epochs='P3'))
+v100('p3_q3_politics', csv_val(Q3, 'mean', 100, **MATCHED, group='persistent_politics', split='all', level='all'))
+v100('p3_q3_news', csv_val(Q3, 'mean', 100, **MATCHED, group='news_event', split='all', level='all'))
+v100('a8_q4_canon', csv_val(VARIANTS, 'mean', 100, variant='placebo: evergreen names (canon)', sample='all'))
 
 
 # ----------------------------------------------------------------------------- figure data

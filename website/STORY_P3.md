@@ -157,3 +157,65 @@ then run `python3 -I scripts/p3_update.py` and `npm run check`.
 - Now every contest, from the oldest to the newest. Top: how unequally the votes were shared out (Gini index; zero means every caption got the same number). Bottom: how closely the votes follow the rating (ρ again). Only the {{a2_uniform_pools}} even contests and the one contest with random allocation sit near zero on both.
 - So, with a fair test in hand, we began with the simplest tip: keep it short.
 - The {{a4_review_families}} families we audited
+
+## Ch3 plain rewrite · s10
+Rewrite of s10 for a reader who never saw the analysis (User, 18 Dec; OV-58a/b): one thread, the mandatory vocabulary ("divides opinion", "strong reactions", "lukewarm votes", "per 100 votes", "news joke", "ordinary caption", "margin of error", plain period names). Codes and technical terms only in the closed "Technical details". Supersedes the s10 bullets above for the live page.
+- Nine years later, news jokes still divide opinion, || and editors almost never pick them.
+- **Not a better score.** {{a8_q2_top10_share_topical}} of news jokes reach their contest's best-rated tenth, against {{a8_q2_top10_share_plain}} of ordinary captions: no better.
+- **Still divides opinion.** Compared with ordinary captions with the same average score, news jokes get fewer lukewarm votes and more strong reactions in {{a8_q3_all_above}} contests: {{a8_q3_all_v100}} extra strong reactions per 100 votes on average.
+- In these years the site showed promising captions to more voters. Our checks found no sign that this creates the effect, and it appears however the votes were collected.
+- **Above zero in every period.** Each bar shows how many extra strong reactions news jokes get per 100 votes, compared with ordinary captions with the same average score. Every bar is above zero: news jokes divide opinion every time.
+- **Then COVID arrives.** In the COVID year, about {{p3_covid_share_topical_P3}} of news jokes were about COVID, and COVID jokes barely divided opinion ({{p3_q3_covid_P3_v100}} per 100 votes). The bar drops to {{a8_q3_epoch_P3_v100}}.
+- **Leave COVID jokes out**, and the COVID year is back to {{a8_q5_P3_nocovid_v100}}, like the years before (a check we planned in advance). Later periods stay lower even without COVID jokes (hollow rings: checked later). After the COVID year the way votes were collected changed too, so we can describe this drop but not explain it.
+- Political jokes get {{p3_q3_politics_v100}} extra strong reactions per 100 votes, other news {{p3_q3_news_v100}}, and naming something that isn't news only {{a8_q4_canon_v100}}.
+- **What to notice:** the politics bar is far longer than the others. Naming anything divides opinion a little; politics divides it much more.
+- Each week the editors pick a few finalists. If they picked at random, we would expect {{a8_fin_expected}} news jokes among the finalists of these {{a8_fin_contests}} contests. They picked {{a8_fin_observed}}.
+- **What to notice:** most rings stay empty. Editors pick news jokes far less often than chance would. We don't know how editors choose, or how much they look at the crowd's votes.
+- In weeks when a topic was read more on Wikipedia, more captions joked about it. Over nine years the link is positive for {{a8_q1_positive}} topics (average correlation {{a8_q1_mean_rho}}; chance alone rarely gives more than {{a8_q1_null_q95}}).
+- **What to notice:** one season left this open; over nine years the answer is clearer, but only for topics as a group. No single topic can be shown on its own, films and brands track their readership a little too ({{p3_q1_controls_rho}}), and captions and reading may both just follow the same events.
+- Here are the analysis terms the story leaves out. The effect is the extra share of extreme votes ('funny' plus 'not funny') of news ('topical') captions against plain captions of the same contest in the same rating band, in percentage points (pp): the same number as extra strong reactions per 100 votes.
+- U shows every caption about equally often; A1 and A2 show promising captions more often, mildly or strongly; A3 gives every caption a minimum of votes and boosts the top. The U row holds every evenly voted contest with enough news captions; {{a1_ch3x_anchor}} of them (the {{a2_uniform_pools}} contests of {{a10_core_years}} plus one earlier contest where captions were shown at random) are the clean reference used in the checks: {{a8_q3_anchor}} there.
+- How votes were collected and the period changed together: the COVID year (P3) was all A2, and every later period (P4 to P6) was all A3. So differences between regimes or periods are described, not explained.
+- The effect passes all {{a8_q4_checks_passed}} checks we fixed in advance: it is above zero over all contests ({{a8_q3_all}}) and in the evenly voted reference contests ({{a8_q3_anchor}}); simulated contests with no extra effect, keeping each caption's number of votes, stay within {{a8_q4_null_all}}; replays of adaptive voting raise no more false alarms than expected and, with the real labels, move the reference estimate by only {{a8_q4_replay_klucb_bias}} and {{a8_q4_replay_a3_bias}}; and taking the rating and the vote mix from separate halves of each caption's votes keeps the sign.
+- Limits: the false-alarm replay tests the statistical test more than adaptive voting itself, the two halves are read for the sign only, and the p-values assume that contests are independent; the count of contests above zero ({{a8_q3_all_above}}) needs no such assumption.
+- Without Trump captions the effect falls to {{p3_q3_no_trump}}, still above zero. Control topics that are not news (films, brands, stars) give {{a8_q4_controls}} and evergreen names {{a8_q4_canon}}; news captions divide opinion {{a8_q4_ratio_topical_canon}} as much as evergreen names (post hoc). The word list catches about {{a8_llm_recall}} of news captions (checked with a language model), so the results describe captions that name a topic outright; the human check covers the precision of dated news topics only. For the Wikipedia link, no single topic passes after Holm correction for testing that many, and for long-running topics part of the link is slow trends over the years.
+- These are patterns in past contests, not causes, and we see vote totals, not voters: 'divides opinion' means fewer lukewarm votes and more strong reactions, not two camps we can name.
+- One season could be a fluke. So we checked nearly every contest from {{a10_ext_years}}: {{a8_n_contests}} contests and {{a8_n_captions}} captions.
+- News jokes divide opinion in every period: the bar is above zero each time. It drops to {{a8_q3_epoch_P3_v100}} extra strong reactions per 100 votes in the COVID year and is back to {{a8_q5_P3_nocovid_v100}} without COVID jokes. Later periods stay lower, with or without COVID jokes.
+- Without COVID jokes: {{a8_fin_nocovid_observed}} where chance predicts {{a8_fin_nocovid_expected}} (a check we added later).
+
+
+## Ch3 plain rewrite · checks, Wikipedia, s11 news card
+- Before trusting this, we tried to break it. Four doubts a sceptical reader might have:
+- No. Leave out every Trump joke and news jokes still get {{a7_no_trump_pp_v100}} more strong reactions per 100 votes: smaller, but still there.
+- No. Leave out the three drawings with the most news jokes and the difference stays: {{p3_no_dominant_v100}} more strong reactions per 100 votes.
+- No. In simulated contests where news jokes are no different from ordinary captions, our method never finds a difference this large.
+- Mostly not. Naming something that isn't news, like a fairy tale, a myth or a film, adds only {{a7_placebo_canon_pp_v100}} strong reactions per 100 votes, about a sixth as much.
+- When more people read about a topic on Wikipedia, do more captions joke about it?
+- **In this one season, there is a hint, but we can't trust it yet.**
+- Each topic appears in only a few weeks, too few to judge it on its own.
+- Many news stories peaked in January, so they all look alike: another January story fits about as well as the right one.
+- A topic that isn't news (Amazon) passes the same test, thanks to drawings that invite delivery jokes.
+- Across {{a10_ext_years}} the answer is clearer:
+- **News jokes don't score better with the crowd, but they divide opinion, mostly when political:** compared with ordinary captions with the same average score, they get more strong reactions and fewer shrugs, in {{a7_extreme_gap_above}} contests of one season and {{a8_q3_all_above}} across {{a10_ext_years}}. Editors almost never pick them as finalists: {{a8_fin_observed}}, against about {{a8_fin_expected}} if picked at random.
+- **{{a8_fin_observed}}** finalists picked by editors, baseline: {{a8_fin_expected}} expected by chance
+- We only catch jokes that name the news outright.
+- the crowd rates news jokes about the same as ordinary captions. If you said 'lower': editors do pick them less often, and among each contest's top-scoring tenth they are slightly rarer, but only because of COVID jokes (a check we added later), so the safe reading is 'not higher', not 'lower'.
+
+
+## Ch3 plain rewrite · s09 main flow
+- Joke about the **news**. || News jokes don't score higher, but they divide opinion.
+- On the Reaper drawing, one contestant wrote "Still managing Trump Tower?". The joke is not only about the drawing: it names something in the news. Such captions are rare, {{a7_topical_share}} of the {{a2_uniform_captions}} captions in the even contests of {{a10_core_years}}. Do they score higher? And do voters react to them differently?
+- Before the results, here is what we mean by a news joke: a caption that names something in the news that week. Every other caption is an ordinary caption: it jokes about the drawing, not the news.
+- We used a fixed list of news keywords for {{p3_news_topics}} topics, taken from Wikipedia's news pages. A caption that names one counts as a news joke. When the list says 'news', it is right {{p3_precision_news}} of the time (two people checked by hand, without seeing the list's choice). It finds about {{p3_recall_news}} of all news jokes, possibly as few as {{p3_recall_floor_news}}: jokes that only hint at the news are missed.
+- **Missed news jokes end up among the ordinary captions.** If they behave like the ones we find, that makes the two groups look more alike, so the true difference is, if anything, larger than what we show.
+- **Result one: not a better score.** On the same drawing, news jokes score about the same as ordinary captions, and they come out ahead in only {{a7_rating_above}} contests. No clear winner.
+- **Result two: news jokes divide opinion.** More people react strongly, fewer shrug. Each vote is 'funny', 'somewhat funny' or 'not funny'. We call 'funny' and 'not funny' strong reactions, and 'somewhat funny' a lukewarm vote: a shrug.
+- Think of two students with the same middling average. One always gets middling marks; the other gets top marks and bottom marks. News jokes are the second student. So we compare them with ordinary captions with the same average score: the mix of votes depends heavily on how good a caption is, so we compare like with like.
+- News jokes score higher than ordinary captions in only {{a7_rating_above}} contests, but they get more strong reactions in {{a7_extreme_gap_above}} contests: about {{a7_extreme_gap_pp_v100}} more in every hundred votes, compared with ordinary captions with the same average score.
+- **Two groups, all their votes added up.** Top bar: every news joke. Bottom bar: ordinary captions with the same average score. Most votes are 'not funny' anyway, hence the long grey part. Look at the lukewarm middle.
+- **The difference, enlarged.** News jokes get about {{a7_extreme_gap_pp_v100}} more strong reactions in every hundred votes, and as many fewer lukewarm ones ({{a7_matched_topical_somewhat_funny}} lukewarm, against {{a7_matched_plain_somewhat_funny}}). Small, but even the margin of error stays above zero.
+- **One contest at a time.** The Reaper has the most divided votes of all {{a2_uniform_pools}} contests: {{a10_636_extreme_gap_pp_v100}} more strong reactions in every hundred votes, from only {{a10_636_topical_captions}} news jokes. It is the extreme case, not the typical one. Tap any week to compare.
+- **Every contest, two questions.** One dot per contest. Score: the dots fall on both sides, and news jokes score higher in only {{a7_rating_above}} contests. Strong reactions: every dot is on the 'more' side, in {{a7_extreme_gap_above}} contests.
+- 'Divides opinion' means fewer lukewarm votes and more strong reactions, not two camps of voters we can see. It is a pattern in past contests, not a cause, and this is one season, heavy on Trump.
+- One season could be a fluke. So we checked nearly every contest from {{a10_ext_years}}.

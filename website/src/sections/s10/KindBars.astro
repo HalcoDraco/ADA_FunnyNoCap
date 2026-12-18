@@ -1,0 +1,62 @@
+---
+// s10 · "It's mostly politics" (Ch3 plain rewrite, User 18 Dec). Four bars from src/data/p3_divisive.json: extra
+// strong reactions per 100 votes (= pp) against ordinary captions with the same average score, with the margin of
+// error (approximate 95% interval). Politics is the accent (news violet); the other rows are context grey.
+// Same row geometry as PeriodChart (% positions, HTML labels, values with data-datum).
+import { num } from '../../utils/format';
+interface Row { label: string; mean: number; low: number; high: number; accent?: boolean }
+interface Props { rows: Row[]; ariaLabel: string; facts?: string }
+const { rows, ariaLabel, facts } = Astro.props;
+const lo = 0, hi = 1.6;
+const X = (v: number) => Math.round((1000 * (Math.min(hi, Math.max(lo, v)) - lo)) / (hi - lo)) / 10;
+const TICKS = [0, 0.5, 1, 1.5];
+const v1 = (x: number) => num(x, 1);
+---
+<div class="s10-kb">
+  <div class="s10-kb__rows" role="img" aria-label={ariaLabel} data-facts={facts}>
+    {rows.map((r) => (
+      <div class:list={['s10-kb__row', { 's10-kb__row--accent': r.accent }]}>
+        <p class="s10-kb__lab"><span data-datum>{r.label}</span></p>
+        <div class="s10-kb__track" aria-hidden="true">
+          {TICKS.map((t) => <i class:list={['s10-kb__grid', { 's10-kb__grid--zero': t === 0 }]} style={`left:${X(t)}%`}></i>)}
+          <span class="s10-kb__bar" style={`width:${X(r.mean)}%`}></span>
+          <span class="s10-kb__moe" style={`left:${X(r.low)}%;width:${X(r.high) - X(r.low)}%`}></span>
+        </div>
+        <p class="s10-kb__v"><span data-datum>{v1(r.mean)}</span></p>
+      </div>
+    ))}
+  </div>
+  <div class="s10-kb__axis" aria-hidden="true">
+    {TICKS.map((t) => <span style={`left:${X(t)}%`} data-datum>{t === 0 ? '0' : v1(t)}</span>)}
+    <span class="s10-kb__zero">no difference</span>
+  </div>
+  <p class="s10-kb__xt" aria-hidden="true" data-nolint>Extra strong reactions per 100 votes, compared with ordinary captions with the same average score</p>
+</div>
+
+<style is:global>
+  #s10 .s10-kb { --lab: minmax(10rem, 40%); --val: 3rem; display: grid; gap: 0.5rem; min-width: 0; }
+  #s10 .s10-kb__rows { display: grid; gap: 0.6rem; }
+  #s10 .s10-kb__row { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr) var(--val); gap: 0.75rem; align-items: center; }
+  #s10 .s10-kb__lab { font-size: var(--fs-small); line-height: 1.3; color: var(--ink); }
+  #s10 .s10-kb__row--accent .s10-kb__lab { font-weight: 600; }
+  #s10 .s10-kb__track { position: relative; height: 26px; }
+  #s10 .s10-kb__grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--grid); }
+  #s10 .s10-kb__grid--zero { width: 1.5px; background: var(--ink-2); }
+  #s10 .s10-kb__bar { position: absolute; left: 0; top: 7px; height: 12px; border-radius: 0 4px 4px 0; background: var(--context); }
+  #s10 .s10-kb__row--accent .s10-kb__bar { background: var(--c-topical); }
+  #s10 .s10-kb__moe { position: absolute; top: 12px; height: 2px; background: var(--ink); opacity: 0.75; }
+  #s10 .s10-kb__moe::before, #s10 .s10-kb__moe::after { content: ''; position: absolute; top: -5px; width: 2px; height: 12px; background: inherit; }
+  #s10 .s10-kb__moe::before { left: 0; }
+  #s10 .s10-kb__moe::after { right: 0; }
+  #s10 .s10-kb__v { text-align: right; font-size: var(--fs-small); font-variant-numeric: tabular-nums; color: var(--ink); }
+  #s10 .s10-kb__row--accent .s10-kb__v { font-weight: 600; }
+  #s10 .s10-kb__axis { position: relative; height: 2.5rem; margin-left: calc(max(10rem, 40%) + 0.75rem); margin-right: calc(var(--val) + 0.75rem); font-size: var(--fs-chart); color: var(--ink-2); }
+  #s10 .s10-kb__axis span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #s10 .s10-kb__axis .s10-kb__zero { left: 0; top: 1.2rem; transform: none; margin-left: -0.2rem; color: var(--ink); }
+  #s10 .s10-kb__xt { margin-left: calc(max(10rem, 40%) + 0.75rem); font-size: var(--fs-small); line-height: 1.4; color: var(--ink); }
+  @media (max-width: 599.98px) {
+    #s10 .s10-kb__row { grid-template-columns: minmax(0, 1fr) var(--val); row-gap: 0.1rem; }
+    #s10 .s10-kb__lab { grid-column: 1 / -1; }
+    #s10 .s10-kb__axis, #s10 .s10-kb__xt { margin-left: 0; }
+  }
+</style>

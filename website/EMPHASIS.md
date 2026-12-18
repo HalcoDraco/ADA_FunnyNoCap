@@ -10,23 +10,31 @@ Do not edit: run `npm run check`.
 | s06 | original | text | story.md: "Be original?" | src/sections/S06BeOriginal.astro |
 | s07 | Polish | text | story.md: "Polish the wording?" | src/sections/S07PolishWording.astro |
 | s09 | news | text | story.md: "Joke about the news?" | src/sections/S09News.astro |
-| s09 | Start with every contest pooled. | text | s09: "Start with every contest pooled." | src/sections/S09News.astro |
-| s09 | Magnify the difference. | text | s09: "Magnify the difference." | src/sections/S09News.astro |
+| s09 | Two groups, all their votes added up. | text | STORY_P3.md: "Two groups, all their votes added up." | src/sections/S09News.astro |
+| s09 | The difference, enlarged. | text | STORY_P3.md: "The difference, enlarged." | src/sections/S09News.astro |
 | s09 | One contest at a time. | text | s09: "One contest at a time." | src/sections/S09News.astro |
-| s09 | Points against split. | text | s09: "Points against split." | src/sections/S09News.astro |
-| s10 | Every dot is one contest. | text | s10: "Every dot is one contest." | src/sections/S10Extension.astro |
-| s10 | The split, era by era. | text | s10: "The split, era by era." | src/sections/S10Extension.astro |
+| s09 | Every contest, two questions. | text | STORY_P3.md: "Every contest, two questions." | src/sections/S09News.astro |
+| s09 | Missed news jokes end up among the ordinary captions. | paras | STORY_P3.md: "news" | src/sections/S09News.astro |
+| s09 | Result one: not a better score. | paras | STORY_P3.md: "Not a better score." | src/sections/S09News.astro |
+| s09 | Result two: news jokes divide opinion. | paras | STORY_P3.md: "news" | src/sections/S09News.astro |
+| s09 | In this one season, there is a hint, but we can't trust it yet. | text | STORY_P3.md: "In this one season, there is a hint, but we can't trust it yet." | src/sections/s09/WikiAttention.astro |
+| s10 | Not a better score. | text | STORY_P3.md: "Not a better score." | src/sections/S10Extension.astro |
+| s10 | Still divides opinion. | text | STORY_P3.md: "Still divides opinion." | src/sections/S10Extension.astro |
+| s10 | Above zero in every period. | text | STORY_P3.md: "Above zero in every period." | src/sections/S10Extension.astro |
 | s10 | Then COVID arrives. | text | s10: "Then COVID arrives." | src/sections/S10Extension.astro |
-| s10 | Remove COVID captions. | text | s10: "Remove COVID captions." | src/sections/S10Extension.astro |
+| s10 | Leave COVID jokes out | text | STORY_P3.md: "Leave COVID jokes out" | src/sections/S10Extension.astro |
+| s10 | What to notice: | text | STORY_P3.md: "What to notice:" | src/sections/S10Extension.astro |
+| s10 | What to notice: | text | STORY_P3.md: "What to notice:" | src/sections/S10Extension.astro |
+| s10 | What to notice: | text | STORY_P3.md: "What to notice:" | src/sections/S10Extension.astro |
 | s11 | Long captions go with lower ratings. | verdict | s11: "Long captions go with lower ratings." | src/sections/S11Verdicts.astro |
 | s11 | {{a2_longest_below_avg}} of {{a2_course_pools}} | keyLine | s11: "{{a2_longest_below_avg}} of {{a2_course_pools}}" | src/sections/S11Verdicts.astro |
 | s11 | Isolated captions rate lowest; a familiar idea is no handicap, and on average goes with slightly higher ratings | verdict | s11: "Isolated captions rate lowest; a familiar idea is no handicap, and on average goes with slightly higher ratings" | src/sections/S11Verdicts.astro |
 | s11 | {{a3_rho_minilm_uniform22}} | keyLine | s11: "{{a3_rho_minilm_uniform22}}" | src/sections/S11Verdicts.astro |
 | s11 | Tiny differences. | verdict | s11: "Tiny differences." | src/sections/S11Verdicts.astro |
 | s11 | {{a6_acc_stylelm_orig}} | keyLine | s11: "{{a6_acc_stylelm_orig}}" | src/sections/S11Verdicts.astro |
-| s11 | No clear rating advantage, but it splits the crowd. | verdict | STORY_P3.md: "No clear rating advantage, but it splits the crowd." | src/sections/S11Verdicts.astro |
+| s11 | News jokes don't score better with the crowd, but they divide opinion, mostly when political: | verdict | STORY_P3.md: "news" | src/sections/S11Verdicts.astro |
 | s11 | {{a8_fin_observed}} | keyLine | s11: "{{a8_fin_observed}}" | src/sections/S11Verdicts.astro |
 | s11 | What travels. | paras | STORY_P3.md: "What travels." | src/sections/S11Verdicts.astro |
 | s11 | Limits. | paras | s11: "Limits." | src/sections/S11Verdicts.astro |
 
-22 span(s); 0 without a V1 match.
+30 span(s); 0 without a V1 match.
