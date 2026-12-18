@@ -160,7 +160,20 @@ They write `reports/ch3_checks/attention/` and `reports/ch3_checks/placebo/`. Th
 cached Wikipedia pageviews in `data/raw/wikipedia/`; the placebo check uses the frozen rules in
 `data/lexicon/placebo_names_v1.json` (`--freeze` refuses to overwrite them).
 
-The 2016–2024 extension is also computed by scripts (`src/scripts/ch3x_*.py`), which write
+**Only for rebuilding the nine-year extension.** The normal notebook reads the
+committed tables. To regenerate them, run the following from the project root after setup.
+
+```bash
+python src/scripts/download_v3_sources.py --full-archive
+```
+
+This adds the 397 NextML summary CSVs and `data/raw/nextml/info-510-thru-659.yaml`
+from [the fixed archive revision](https://github.com/nextml/caption-contest-data/tree/6f5066fbe382ca4fd36f468784170d54fc473fd6).
+Use a fresh raw-data directory if you previously used another revision, as existing files are reused.
+PyYAML reads the historical dates. The reviewed labels are in
+`data/lexicon/validation_ext_sample.csv`, so the original spreadsheet is unnecessary.
+
+The 2016–2024 extension is computed by scripts (`src/scripts/ch3x_*.py`), which write
 `reports/ch3_extension/`; the notebook only reads these saved results. Its design, fixed before
 any outcome was read, is in [ch3_extension_design.md](ch3_extension_design.md). The commands, in
 order and with run times, are in the "Reproduce" section of the
@@ -343,7 +356,7 @@ or GPU. Keep `BUILD_MISSING_FEATURES = False` after restoration.
   captions and drawings. No cells need execution; the confirmed labels and stable source IDs are in the CSV.
 - `reports/execution_summary.json`: last full execution of the notebook and its checksum.
 
-Run `python -m pytest tests -q` for the tests. The token-scoring check uses a tiny
+Run `python -m pytest tests -q -rs` for the tests. Integration checks skip missing optional data, including the full NextML archive. The token-scoring check uses a tiny
 mocked model and is skipped if Torch is absent; no test downloads model weights.
 Neighbour calculations use blocks; average-linkage trees still have quadratic memory costs.
 The 22 cartoons contain 137,879 usable captions and 26,690,143 ratings.

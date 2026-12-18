@@ -2,7 +2,7 @@
 
 **Question.** Is a topic's caption share higher in contests whose submission window had more Wikipedia attention to the topic?
 
-**Command** (repo root): `/Users/zhiqian/miniconda3/envs/ada/bin/python -m src.scripts.ch3x_q1_news --download` (once, needs internet; cached) then `... -m src.scripts.ch3x_q1_news` (`--quick` for a smoke run). Runtime of the analysis: 53.4 min (offline once cached). Seed 2026.
+**Command** (repo root): `python -m src.scripts.ch3x_q1_news --download` (once, needs internet; cached) then `... -m src.scripts.ch3x_q1_news` (`--quick` for a smoke run). Runtime of the analysis: 53.4 min (offline once cached). Seed 2026.
 
 ## Design as implemented
 

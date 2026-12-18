@@ -1,5 +1,8 @@
 """The extension's display tables read one saved row per comparison."""
 
+import pandas as pd
+import pytest
+
 from src.models import ch3x_results as r
 
 
@@ -28,6 +31,17 @@ def test_epoch_table_has_one_row_per_news_period():
 def test_contest_table_covers_the_archive():
     table = r.contest_table()
     assert len(table) == 382 and table["excluded"].notna().sum() == 4
+
+
+def test_exposure_uses_drawing_id_after_snapshot_replacement():
+    audit = pd.DataFrame({"kept": [False, True], "cartoon": [643, 643],
+                          "gini": [.1, .2]}, index=[643, 644])
+    archive = pd.DataFrame({"cartoon": [540, 643], "gini": [.05, .2]})
+    shared = r.exposure_comparison(audit, archive)
+    assert shared.index.tolist() == [643]
+    assert shared.loc[643].tolist() == [.2, .2]
+    with pytest.raises(ValueError, match="Missing exposure"):
+        r.exposure_comparison(audit, archive.iloc[:1])
 
 
 def test_human_check_table_reports_both_weightings():

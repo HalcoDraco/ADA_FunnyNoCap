@@ -2,7 +2,7 @@
 
 **Question.** Within the same cartoon and at the same mean rating, do captions about current events (`topical`: confirmatory lexicon, in window) get a larger extreme-vote share ((funny + not_funny) / votes) than plain captions? Design: `docs/ch3_extension_design.md`, "Q3 More divisive", and the change log. Core result (22 uniform contests 635–659, lexicon v1): +1.39 pp.
 
-**Command** (repo root): `/Users/zhiqian/miniconda3/envs/ada/bin/python -m src.scripts.ch3x_q3_divisive`; ~30 s, no random draws. `--quick`: smoke run on ~70 contests, written to `quick/`. Tables from `summary.csv`, `drop_by_regime.csv`, `drop_by_decile.csv`, `bin_profile.csv`, `posthoc_checks.csv`, `confirmation.csv`; full versions in `tables.md`.
+**Command** (repo root): `python -m src.scripts.ch3x_q3_divisive`; ~30 s, no random draws. `--quick`: smoke run on ~70 contests, written to `quick/`. Tables from `summary.csv`, `drop_by_regime.csv`, `drop_by_decile.csv`, `bin_profile.csv`, `posthoc_checks.csv`, `confirmation.csv`; full versions in `tables.md`.
 
 **Design as run.**
 - Sample: captions with ≥ 20 votes (2,158,419 of 2,255,721).

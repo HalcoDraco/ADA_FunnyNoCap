@@ -1,8 +1,8 @@
 {
   "notebook": "results.ipynb",
   "status": "Executed CH0-CH3 analysis (382-pool CH1-2 + 22-pool & 378-contest CH3)",
-  "prepared_on": "2026-12-14",
-  "notebook_sha256": "43c7afb83464f51689b4dfddb115e1c49e797a800571dd0fe2ae05f6622d9429",
+  "prepared_on": "2026-12-18",
+  "notebook_sha256": "9dfca408f68a4744c5621db77cd4ba9235ec2b650e11344c20514659539afa3b",
   "cells": 92,
   "code_cells": 42,
   "code_cells_executed_for_this_revision": 42,
@@ -30,9 +30,6 @@
     "reports/ch3_world_report.md",
     "reports/ch3_extension_report.md",
     "reports/ch3_checks/summary.md"
-  ],
-  "pending": [
-    "Final data story deployment and URL insertion in README.md"
   ],
   "feature_publication": {
     "url": "https://huggingface.co/datasets/thatsfunnynocap/newyorker-caption-features",

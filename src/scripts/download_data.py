@@ -59,9 +59,9 @@ def _github_sha(repo, branch):
     return _get_json(f"https://api.github.com/repos/{repo}/commits/{branch}")["sha"]
 
 
-def download_nextml(out, images=True, workers=16):
+def download_nextml(out, images=True, workers=16, revision=None):
     """Vote summaries (+ cartoons) and contest metadata from the NextML repo."""
-    sha = _github_sha(NEXTML, "gh-pages")
+    sha = revision or _github_sha(NEXTML, "gh-pages")
     tree = _get_json(f"https://api.github.com/repos/{NEXTML}/git/trees/{sha}?recursive=1")
     wanted = ("summaries/", "cartoons/") if images else ("summaries/",)
     paths = [t["path"] for t in tree["tree"]

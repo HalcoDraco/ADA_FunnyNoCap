@@ -6,8 +6,9 @@ import pytest
 
 from src.data.nextml import RAW, EVEN_EXPOSURE_CONTESTS, cartoon_path, read_summary, summary_path
 
-pytestmark = pytest.mark.skipif(not os.path.isdir(os.path.join(RAW, "nextml")),
-                                reason="run src/scripts/download_data.py first")
+pytestmark = pytest.mark.skipif(not os.path.isdir(os.path.join(RAW, "course", "data"))
+                                and not os.path.isdir(os.path.join(RAW, "nextml", "cartoons")),
+                                reason="prepare the course archive first")
 
 
 def _summary(stem):

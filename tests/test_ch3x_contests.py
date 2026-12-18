@@ -1,6 +1,6 @@
 """Contest table of the Chapter 3 extension (src/models/ch3x_contests.py)."""
 
-import os
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -47,10 +47,13 @@ def test_sunday_snapping():
     assert list(cx.nearest_sunday(days).dt.strftime("%m-%d")) == ["03-06", "03-06", "03-06", "03-13", "03-13"]
 
 
-RAW_TABLE = os.path.join("data", "raw", "nextml", "nyc_winners2.json")
+NEXTML = Path("data/raw/nextml")
+ARCHIVE_READY = ((NEXTML / "nyc_winners2.json").is_file()
+                 and (NEXTML / "info-510-thru-659.yaml").is_file()
+                 and len(list((NEXTML / "summaries").glob("*.csv"))) >= 397)
 
 
-@pytest.mark.skipif(not os.path.exists(RAW_TABLE), reason="raw NextML data not available")
+@pytest.mark.skipif(not ARCHIVE_READY, reason="run python src/scripts/download_v3_sources.py --full-archive")
 def test_contest_table_on_the_real_archive():
     table = cx.contest_table()
     usable = table[table.excluded.isna()]
@@ -62,5 +65,5 @@ def test_contest_table_on_the_real_archive():
     assert list(uniform.official) == [off for _, off in cx.EVEN_EXPOSURE_CONTESTS.values()]
     assert (uniform.regime == "U").all()
     exact = table[table.date_quality.isin(["exact", "derived", "corrected"])]
-    assert (exact.submission_end.dt.weekday == 6).all()  # every deadline is a Sunday
+    assert (exact.submission_end.dt.day_of_week == 6).all()  # every deadline is a Sunday
     assert table.submission_end.is_monotonic_increasing

@@ -8,7 +8,7 @@ Chapter 3 code is not modified.
 ## Commands (from the repo root)
 
 ```bash
-PY=/Users/zhiqian/miniconda3/envs/ada/bin/python
+PY=python
 $PY -m src.scripts.ch3x_trends --download top        # daily top-1000 lists
 $PY -m src.scripts.ch3x_trends --download articles   # resolve titles -> data/lexicon/ext_articles.csv
                                                      #   + data/lexicon/wikipedia_ext_titles.json

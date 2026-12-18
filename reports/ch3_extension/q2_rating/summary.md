@@ -3,7 +3,7 @@
 **Question.** Within the same drawing, do captions about a current topic (confirmatory lexicon, topic inside its active window) end up higher in their contest than plain captions? Design: `docs/ch3_extension_design.md` (Q2, "What counts as a confirmation", change log of 13 Dec).
 
 **Command** (repo root; ~18 s on the 8 GB laptop; seed 2026; 10,000 permutations):
-`/Users/zhiqian/miniconda3/envs/ada/bin/python -m src.scripts.ch3x_q2_rating` (`--quick`: 1,000 permutations, no figures). Code: `src/models/ch3x_q2_rating.py`, `src/scripts/ch3x_q2_rating.py`; tests: `tests/test_ch3x_q2_rating.py`. Every table below is also written to `tables.md` by the script.
+`python -m src.scripts.ch3x_q2_rating` (`--quick`: 1,000 permutations, no figures). Code: `src/models/ch3x_q2_rating.py`, `src/scripts/ch3x_q2_rating.py`; tests: `tests/test_ch3x_q2_rating.py`. Every table below is also written to `tables.md` by the script.
 
 ## Primary: share in the top 10% (empirical-Bayes score)
 

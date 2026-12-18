@@ -45,3 +45,16 @@ def test_full_download_preserves_course_manifest(tmp_path, monkeypatch):
     assert manifest["course"]["archive_sha256"] == "original"
     assert manifest["v3_auxiliary"]["hessel"] == sources.HESSEL
     assert revisions == [sources.HESSEL]
+
+
+def test_historical_archive_is_optional_and_pinned(tmp_path, monkeypatch):
+    archives = []
+    monkeypatch.setattr(sources, "RAW", tmp_path)
+    monkeypatch.setattr(sources, "_fetch", lambda *args: None)
+    monkeypatch.setattr(sources, "download_hessel", lambda *args, **kwargs: None)
+    monkeypatch.setattr(sources, "download_nextml",
+                        lambda out, images, revision: archives.append((out, images, revision)))
+    sources.main()
+    assert not archives
+    sources.main(full_archive=True)
+    assert archives == [(tmp_path, False, sources.NEXTML)]

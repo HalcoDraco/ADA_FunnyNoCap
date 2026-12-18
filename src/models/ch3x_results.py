@@ -317,6 +317,16 @@ def contest_table(root=ROOT):
     return c[["cartoon", "regime", "epoch", "gini", "excluded", "submission_end"]].sort_values("cartoon")
 
 
+def exposure_comparison(audit, contests):
+    """Match retained course exports to the archive by drawing, including flagged contests."""
+    course = audit.loc[audit.kept, ["cartoon", "gini"]].set_index("cartoon")
+    archive = contests.set_index("cartoon").gini.rename("gini_archive")
+    shared = course.join(archive, validate="one_to_one")
+    if shared.isna().any().any():
+        raise ValueError("Missing exposure data for a retained course drawing.")
+    return shared
+
+
 def human_check_table(root=ROOT):
     """Precision of the dated news-event topics, human reviewers against the LLM labels of the same captions."""
     p = human_validation(root).query("scope == 'all news_event topics'")

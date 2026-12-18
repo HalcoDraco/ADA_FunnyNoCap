@@ -4,7 +4,7 @@
 (1) does the extension code give the core +1.39 pp on contests 635–659 with lexicon v1, and what does the extension lexicon give there? (2) Do the Q3 effect (more extreme votes at equal rating) and the Q2 effect (share in the top 10%) change by epoch, by vote-allocation regime, between old (v1) and new topics, and with COVID? (3) What does "topical" mean in each epoch?
 All epoch and regime differences are **descriptive**. Epoch and regime cannot be separated after contest 741 (P4–P6 are all A3; P3 is all A2). Nothing here is a causal claim.
 
-**Command** (repo root): `/Users/zhiqian/miniconda3/envs/ada/bin/python -m src.scripts.ch3x_q5_time` (`--quick`: part 1 only). Runtime 20–27 s, peak memory ~2 GB, no random draws. Code: `src/models/ch3x_q5_time.py`, `src/scripts/ch3x_q5_time.py`; tests `tests/test_ch3x_q5_time.py`.
+**Command** (repo root): `python -m src.scripts.ch3x_q5_time` (`--quick`: part 1 only). Runtime 20–27 s, peak memory ~2 GB, no random draws. Code: `src/models/ch3x_q5_time.py`, `src/scripts/ch3x_q5_time.py`; tests `tests/test_ch3x_q5_time.py`.
 
 **Samples.** Q3: `matched_diffs`, group vs plain at equal rating (20 score bins), captions with ≥ 20 votes (2,158,419), mean over cartoons with ≥ 5 group captions: 366 of 378 (missing: 510–513, 515–517, 606, 690, 695, 730, 850, all low-vote snapshots). Q2: `rank_frame` + `top_share_diffs`; 11 contests not estimable (τ² ≤ 1e-6): 511–513, 515–517, 606, 690, 695, 730, 850. Summaries: mean over cartoons with 95% t-interval, cartoons above 0, DerSimonian–Laird random-effects mean (`re_mean`). Effects in percentage points (pp).
 

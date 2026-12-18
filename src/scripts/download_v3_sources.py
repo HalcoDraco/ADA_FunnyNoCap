@@ -10,7 +10,7 @@ import certifi
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from src.scripts.download_data import _fetch, download_hessel
+from src.scripts.download_data import _fetch, download_hessel, download_nextml
 
 RAW = Path("data/raw")
 NEXTML = "6f5066fbe382ca4fd36f468784170d54fc473fd6"
@@ -19,7 +19,7 @@ GPT4O = "1cd70477b6a99a473690a25a2fed359f75184c64"
 HESSEL = "d81cbab7d0392708d5371d3a4960e69261824db4"
 
 
-def main(dates_only=False):
+def main(dates_only=False, full_archive=False):
     os.environ.setdefault("SSL_CERT_FILE", certifi.where())
     RAW.mkdir(parents=True, exist_ok=True)
     manifest_path = RAW / "MANIFEST.json"
@@ -31,6 +31,9 @@ def main(dates_only=False):
         manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
         print("Pinned official contest dates are ready.")
         return
+    if full_archive:
+        download_nextml(RAW, images=False, revision=NEXTML)
+        print("NextML summaries and historical date metadata are ready.")
     _fetch(f"https://raw.githubusercontent.com/nextml/caption-contest-data/{NEXTML}/summaries/540_Random.csv",
            str(RAW / "nextml/summaries/540_Random.csv"))
     _fetch(f"https://raw.githubusercontent.com/nextml/caption-contest-data-api/{LEGACY}/contests/metadata/descriptions.txt",
@@ -48,5 +51,7 @@ def main(dates_only=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dates-only", action="store_true", help="fetch only the official dates required by Chapter 3")
-    main(dates_only=parser.parse_args().dates_only)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--dates-only", action="store_true", help="fetch only the official dates required by Chapter 3")
+    mode.add_argument("--full-archive", action="store_true", help="also fetch the pinned NextML archive for Chapter 3")
+    main(**vars(parser.parse_args()))

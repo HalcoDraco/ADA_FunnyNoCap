@@ -98,7 +98,8 @@ def ensure_results():
     if not all((CACHE / name).exists() for name in ["family_counts.parquet", "family_summary.parquet", "cuts.parquet"]):
         families()
     if not all((CACHE / name).exists() for name in ["prediction_summary.parquet", "effects_original.parquet",
-            "effects_other.parquet", "wording_checks.parquet", "wording_fits.parquet", "wording_eligibility.parquet"]):
+            "effects_other.parquet", "wording_checks.parquet", "wording_fits.parquet", "wording_eligibility.parquet",
+            "wording_inputs.parquet"]):
         wording()
     review_sheet()
 
@@ -249,6 +250,19 @@ def wording():
     pd.concat(checks, ignore_index=True).to_parquet(CACHE / "wording_checks.parquet", index=False)
     pd.concat(predictions, ignore_index=True).to_parquet(CACHE / "prediction_summary.parquet", index=False)
     return all_families
+
+
+def rating_sensitivity(excluded, manifest):
+    """Repeat the uneven-exposure analyses without contests flagged in Chapter 3."""
+    checks = read_result("neighbour_checks.parquet")
+    checks = checks.query("cohort == @EXTENSION and representation == 'MiniLM' and neighbours == 10")
+    rho = checks.loc[~checks.cartoon.isin(excluded), "rho"].median()
+    inputs = read_result("wording_inputs.parquet")
+    kept = inputs.loc[inputs.cohort.eq(EXTENSION) & ~inputs.cartoon.isin(excluded)].reset_index(drop=True)
+    fit = analysis.wording_effects(kept)
+    scores = analysis.prediction(kept, manifest, folds=5)
+    accuracy = scores.query("subset == 'All pairs' and model == 'Style + LM'").accuracy.mean()
+    return rho, fit.attrs["r2_within"], accuracy
 
 
 def precision_table():

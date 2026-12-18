@@ -81,9 +81,11 @@ def spread_stats(votes, score):
     votes = np.asarray(votes, dtype=float)
     low = np.sort(votes)[: max(2, int(0.8 * len(votes)))]
     p90, p10 = np.percentile(votes, [90, 10])
+    # A constant score or exposure has no defined rank correlation.
+    rho = pd.Series(votes).corr(pd.Series(score), method="spearman") if np.ptp(votes) and np.ptp(score) else np.nan
     return dict(n_captions=len(votes), total_votes=int(votes.sum()), median_votes=float(np.median(votes)),
                 gini=gini(votes), gini80=gini(low), p90_p10=p90 / max(p10, 1),
-                rho=pd.Series(votes).corr(pd.Series(score), method="spearman"), mean_score=float(np.nanmean(score)))
+                rho=rho, mean_score=float(np.nanmean(score)))
 
 
 def regime_rule(s):
@@ -137,13 +139,13 @@ def chosen_files(raw=RAW):
 def sunday_on_or_before(dates):
     """Snap dates to the Sunday on or before them (contest deadlines are Sunday evenings)."""
     dates = pd.to_datetime(pd.Series(dates)).dt.normalize()
-    return dates - pd.to_timedelta((dates.dt.weekday + 1) % 7, unit="D")
+    return dates - pd.to_timedelta((dates.dt.day_of_week + 1) % 7, unit="D")
 
 
 def nearest_sunday(dates):
     """Snap dates to the nearest Sunday (for interpolated or extrapolated dates)."""
     dates = pd.to_datetime(pd.Series(dates)).dt.normalize()
-    shift = (dates.dt.weekday + 1) % 7  # days since the last Sunday
+    shift = (dates.dt.day_of_week + 1) % 7  # days since the last Sunday
     return dates - pd.to_timedelta(np.where(shift <= 3, shift, shift - 7), unit="D")
 
 
