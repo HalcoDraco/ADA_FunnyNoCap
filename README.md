@@ -2,7 +2,7 @@
 
 *The New Yorker Cartoon Caption Contest · EPFL Applied Data Analysis 2026 · Group 33, ThatsFunnyNoCap*
 
-**[Explore the interactive story](https://halcodraco.github.io/ADA_FunnyNoCap/)** · [Results notebook](results.ipynb) · [Reproduction guide](docs/reproduction.md) · [Hugging Face features](https://huggingface.co/datasets/thatsfunnynocap/newyorker-caption-features)
+**[Explore the interactive story]()** · [Results notebook](results.ipynb) · [Reproduction guide](docs/reproduction.md) · [Hugging Face features](https://huggingface.co/datasets/thatsfunnynocap/newyorker-caption-features)
 
 Every week, thousands of readers try to make the same drawing funny. Some arrive at almost identical punchlines. Others bring in a politician, a headline or an unexpected turn of phrase. Which captions make people laugh?
 
